@@ -1,0 +1,23 @@
+{
+  "nama": "Organisasi Baharu",
+  "logo": "",
+  "warna": "#1F3A33",
+  "zonMasa": "Asia/Kuala_Lumpur",
+  "waktuOperasi": {
+    "isn": { "buka": "08:00", "tutup": "17:00" },
+    "sel": { "buka": "08:00", "tutup": "17:00" },
+    "rab": { "buka": "08:00", "tutup": "17:00" },
+    "kha": { "buka": "08:00", "tutup": "17:00" },
+    "jum": { "buka": "08:00", "tutup": "12:15" },
+    "sab": null,
+    "aha": null
+  },
+  "tajuk": {
+    "ms": "Selamat datang",
+    "en": "Welcome"
+  },
+  "subtajuk": {
+    "ms": "",
+    "en": ""
+  }
+}

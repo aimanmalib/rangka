@@ -12,5 +12,17 @@
     "simpan": "Simpan",
     "batal": "Batal",
     "kembali": "Kembali"
+  },
+  "ralat": {
+    "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
+    "tetapan": {
+      "nama": "Nama mesti antara 1 hingga 80 aksara.",
+      "logo": "Logo mesti kosong, bermula dengan '/', atau URL https yang sah.",
+      "warna": "Warna mesti dalam format heks 6 digit seperti #1F3A33.",
+      "zonMasa": "Zon masa tidak sah. Sila pilih zon masa IANA yang diiktiraf.",
+      "waktu": "Waktu mesti dalam format HH:MM (24 jam) dan waktu buka mesti sebelum waktu tutup.",
+      "tajuk": "Tajuk mesti antara 1 hingga 120 aksara.",
+      "subtajuk": "Subtajuk tidak boleh melebihi 200 aksara."
+    }
   }
 }

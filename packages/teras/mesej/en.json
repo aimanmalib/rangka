@@ -12,5 +12,17 @@
     "simpan": "Save",
     "batal": "Cancel",
     "kembali": "Back"
+  },
+  "ralat": {
+    "tiadaAkses": "You do not have permission to perform this action.",
+    "tetapan": {
+      "nama": "Name must be between 1 and 80 characters.",
+      "logo": "Logo must be empty, start with '/', or be a valid https URL.",
+      "warna": "Colour must be a 6-digit hex code such as #1F3A33.",
+      "zonMasa": "Invalid time zone. Please select a recognised IANA time zone.",
+      "waktu": "Time must be in HH:MM (24-hour) format and opening time must be before closing time.",
+      "tajuk": "Title must be between 1 and 120 characters.",
+      "subtajuk": "Subtitle must not exceed 200 characters."
+    }
   }
 }

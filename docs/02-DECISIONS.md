@@ -63,3 +63,12 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
 - **Ukuran:** 120 ujian vitest (FK cascade, peranan, audit, tetapan, sign-up/sign-in, benih idempoten, sasaran selamat); pelayan dev
   sebenar: sign-in salah 401, betul → sesi; WebKit iPhone 13 simpan tetapan berjaya.
 - **Undur:** tukar pemacu = ganti `sambung.ts` (skema Drizzle sama); revert komit P3 satu demi satu.
+
+## D8 — Waktu operasi = medan teks HH:MM 24 jam, bukan `type="time"`; fon melalui `next/font/google` (1 Nov 2026, P3 baiki)
+- **Keputusan:** `MedanWaktu` memakai `<input type="text" pattern="HH:MM" maxLength=5>` (pattern sama dengan `skemaWaktu` pelayan);
+  ralat pelayan `waktuOperasi.<hari>.<buka|tutup>` dipetakan ke baris hari (`ralatMap.ts`). Bricolage Grotesque + Atkinson Hyperlegible
+  dimuat `next/font/google` dalam layout `[locale]` → pemboleh ubah `--fon-*-muat`, token `--fon-tajuk/--fon-badan` merujuknya.
+- **Sebab:** penyemak P3: WebKit melukis `8:00:00 PG` walaupun `step=60` (diukur semula selepas `step` ditambah) dan nilai terpotong
+  pada 390 px; jadual sekolah/kedai Malaysia ditulis 24 jam. Fon sebelum ini hanya dinamakan, tidak pernah dimuat.
+- **Ukuran:** WebKit iPhone 13: `08:00`/`12:15` penuh, `25:99` → 2 `aria-invalid` + mesej; `document.fonts` = kedua-dua fon `loaded`.
+- **Undur:** kembalikan `type="time" step={60}` dalam `MedanWaktu.tsx` (skema pelayan tidak berubah).

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsep K2 — Rangka</title>
+<link rel="stylesheet" href="../rangka.css">
+<style>
+/* K2 page-specific styles — max 150 lines */
+.k2-intro { margin-block-end: var(--sp-3); }
+.k2-intro h1 { font-size: var(--t-xl); margin-block-end: var(--sp-1); }
+.k2-intro p  { color: var(--lembut); font-size: var(--t-sm); max-width: 64ch; }
+
+@media (min-width: 1024px) {
+  .k2-dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); align-items: start; }
+  .k2-dua-panel > * { min-width: 0; }
+}
+
+.seksyen-jurang { margin-block: var(--sp-3); }
+.panel-tajuk { font-size: var(--t-md); font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; margin-block-end: var(--sp-2); }
+
+/* Filter chips */
+.cip-bar { display: flex; gap: var(--sp-1); flex-wrap: wrap; margin-block-end: var(--sp-2); }
+.cip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 99px;
+  border: 1px solid var(--garis); background: #fff;
+  font-size: var(--t-xs); cursor: pointer; min-height: 36px;
+}
+.cip--aktif { background: var(--papan); color: var(--kapur); border-color: var(--papan); }
+.cip__kiraan { font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; }
+.cip:focus-visible { outline: 2px solid var(--pensel); outline-offset: 2px; }
+
+/* Aduan list */
+.aduan-senarai { list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); margin-block-end: var(--sp-3); }
+.aduan-item { display: flex; gap: var(--sp-2); align-items: flex-start; padding: var(--sp-2); border: 1px solid var(--garis); border-radius: var(--r-ctrl); background: var(--kapur); }
+.aduan-foto { flex-shrink: 0; width: 56px; height: 56px; border-radius: 6px; border: 1px solid var(--garis); overflow: hidden; }
+.aduan-info { flex: 1; min-width: 0; }
+.aduan-tajuk { font-weight: 700; font-size: var(--t-sm); line-height: 1.3; margin-block-end: 4px; }
+.aduan-meta { font-size: var(--t-xs); color: var(--lembut); }
+.aduan-bawah { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-block-start: 6px; }
+.aduan-teknisi { font-size: var(--t-xs); color: var(--lembut); }
+
+/* Status badges */
+.status-baj { font-size: var(--t-xs); font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.s-baharu   { background: #e8f0fe; color: #1a56c4; }
+.s-tindakan { background: #fff3cd; color: #7a5a00; }
+.s-selesai  { background: #d6f0e0; color: var(--hijau-ok); }
+
+/* Cuti panel */
+.cuti-kad { border: 1px solid var(--garis); border-radius: var(--r-ctrl); padding: var(--sp-2); margin-block-end: var(--sp-2); background: var(--kapur); }
+.cuti-tajuk { font-weight: 700; font-size: var(--t-sm); margin-block-end: 4px; }
+.cuti-sub   { font-size: var(--t-xs); color: var(--lembut); margin-block-end: var(--sp-2); }
+
+/* Approval stepper */
+.stepper { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.stepper__item { display: flex; align-items: flex-start; gap: var(--sp-2); position: relative; padding-block-end: var(--sp-2); }
+.stepper__item:last-child { padding-block-end: 0; }
+.stepper__item:not(:last-child)::before {
+  content: ''; position: absolute; left: 11px; top: 24px;
+  width: 2px; bottom: 0; background: var(--garis);
+}
+.stepper__dot {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--garis); background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; z-index: 1;
+}
+.stepper__dot--lulus { border-color: var(--hijau-ok); background: #d6f0e0; color: var(--hijau-ok); }
+.stepper__dot--tunggu { border-color: var(--pensel); background: #fffbe6; }
+.stepper__dot--belum  { border-color: var(--garis); background: #f5f5f5; }
+.stepper__label { font-size: var(--t-sm); font-weight: 700; line-height: 1.3; }
+.stepper__status { font-size: var(--t-xs); margin-block-start: 2px; }
+.stepper__status--lulus  { color: var(--hijau-ok); }
+.stepper__status--tunggu { color: #7a5a00; }
+.stepper__status--belum  { color: var(--lembut); }
+
+/* Balance row */
+.baki-row { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--garis); border-radius: var(--r-ctrl); background: #f5f7f5; margin-block: var(--sp-2); }
+.baki-label { font-size: var(--t-xs); color: var(--lembut); }
+.baki-nilai { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+
+/* Button row */
+.butang-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.r-btn--tolak { background: transparent; color: var(--semak); border-color: var(--semak); }
+.r-btn--tolak:hover { background: #fce8e7; }
+
+/* Settings grid */
+.tetapan-grid { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline; margin-block: var(--sp-2); }
+.tetapan-kunci { font-size: var(--t-xs); color: var(--lembut); }
+.tetapan-nilai { font-size: var(--t-sm); }
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR (rangka · navigasi) ═══════════════════════════════════════ -->
+<header class="r-atas" role="banner">
+  <div class="r-atas__logo" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="#F2B705"/>
+      <text x="14" y="20" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="13" fill="#1F3A33">SK</text>
+    </svg>
+  </div>
+  <span class="r-atas__nama">SK Taman Seri Cempaka</span>
+  <div class="r-togol" role="group" aria-label="Pilih bahasa">
+    <button class="r-togol__item r-togol__item--aktif" aria-pressed="true">BM</button>
+    <button class="r-togol__item" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<!-- ═══ NAV (bawah / kiri desktop) ════════════════════════════════════════ -->
+<nav class="r-nav" aria-label="Navigasi utama">
+  <a href="#" class="r-nav__item">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Utama
+  </a>
+  <a href="#aduan" class="r-nav__item" aria-current="page">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Aduan
+  </a>
+  <a href="#cuti" class="r-nav__item">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+    Cuti
+  </a>
+  <a href="#tetapan" class="r-nav__item">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Tetapan
+  </a>
+</nav>
+
+<!-- ═══ MAIN ════════════════════════════════════════════════════════════════ -->
+<main class="r-isi" id="main">
+
+  <!-- Measuring line: rangka · navigasi -->
+  <div class="r-ukur r-ukur--h" aria-hidden="true">
+    <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+      <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="r-ukur__label">rangka · navigasi</span>
+  </div>
+
+  <!-- Intro -->
+  <div class="k2-intro seksyen-jurang">
+    <h1>Konsep K2: Aduan + Cuti</h1>
+    <p>Garis kuning menandakan bahagian yang dikongsi oleh semua aplikasi (rangka), manakala setiap panel berwarna menunjukkan aplikasi yang berbeza di atas rangka yang sama.</p>
+  </div>
+
+  <!-- Two-app panels -->
+  <div class="k2-dua-panel">
+
+    <!-- ── APP A: ADUAN ─────────────────────────────────────────────── -->
+    <section class="r-panel" id="aduan" aria-labelledby="tajuk-aduan">
+      <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
+        <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+          <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="r-ukur__label">aplikasi A · Aduan</span>
+      </div>
+
+      <h2 class="panel-tajuk" id="tajuk-aduan">Aduan Kerosakan</h2>
+
+      <!-- Filter chips -->
+      <div class="cip-bar" role="group" aria-label="Tapis aduan">
+        <button class="cip cip--aktif" aria-pressed="true">Semua <span class="cip__kiraan">4</span></button>
+        <button class="cip" aria-pressed="false">Baharu <span class="cip__kiraan">2</span></button>
+        <button class="cip" aria-pressed="false">Dalam tindakan <span class="cip__kiraan">1</span></button>
+        <button class="cip" aria-pressed="false">Selesai <span class="cip__kiraan">1</span></button>
+      </div>
+
+      <!-- Report list -->
+      <ul class="aduan-senarai" aria-label="Senarai aduan kerosakan">
+
+        <li class="aduan-item">
+          <div class="aduan-foto" aria-hidden="true">
+            <!-- Inline SVG: ceiling fan sketch -->
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" fill="#e8f0ee"/>
+              <circle cx="28" cy="28" r="5" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+              <ellipse cx="28" cy="15" rx="8" ry="4" fill="none" stroke="#5B6B66" stroke-width="1.5" transform="rotate(-30 28 15)"/>
+              <ellipse cx="40" cy="32" rx="8" ry="4" fill="none" stroke="#5B6B66" stroke-width="1.5" transform="rotate(60 40 32)"/>
+              <ellipse cx="16" cy="32" rx="8" ry="4" fill="none" stroke="#5B6B66" stroke-width="1.5" transform="rotate(-60 16 32)"/>
+              <line x1="28" y1="4" x2="28" y2="23" stroke="#5B6B66" stroke-width="1.5" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="aduan-info">
+            <div class="aduan-tajuk">Kipas siling rosak · Kelas 4 Amanah</div>
+            <div class="aduan-meta">Dilaporkan oleh Cikgu Salmah · 2 jam lalu</div>
+            <div class="aduan-bawah">
+              <span class="status-baj s-baharu">Baharu</span>
+              <span class="aduan-teknisi">Belum ditugaskan</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="aduan-item">
+          <div class="aduan-foto" aria-hidden="true">
+            <!-- Inline SVG: dripping tap sketch -->
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" fill="#ddeaf5"/>
+              <path d="M28 8 L28 32" stroke="#5B6B66" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20 18 L28 18 L36 18" stroke="#5B6B66" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="28" cy="36" rx="4" ry="6" fill="none" stroke="#1a56c4" stroke-width="1.5"/>
+              <circle cx="28" cy="46" r="2" fill="#1a56c4" opacity="0.5"/>
+              <circle cx="28" cy="50" r="1.2" fill="#1a56c4" opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="aduan-info">
+            <div class="aduan-tajuk">Paip bocor · Tandas blok B</div>
+            <div class="aduan-meta">Dilaporkan oleh En. Razif · 5 jam lalu</div>
+            <div class="aduan-bawah">
+              <span class="status-baj s-tindakan">Dalam tindakan</span>
+              <span class="aduan-teknisi">En. Rosli</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="aduan-item">
+          <div class="aduan-foto" aria-hidden="true">
+            <!-- Inline SVG: projector sketch -->
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" fill="#f0ebe8"/>
+              <rect x="10" y="20" width="36" height="20" rx="4" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+              <circle cx="38" cy="30" r="5" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="10" y1="30" x2="4" y2="24" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="10" y1="30" x2="4" y2="36" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="4" y1="24" x2="4" y2="36" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="28" y1="22" x2="28" y2="18" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="20" y1="40" x2="20" y2="46" stroke="#5B6B66" stroke-width="1.5"/>
+              <!-- X mark for "tidak menyala" -->
+              <line x1="34" y1="26" x2="42" y2="34" stroke="#C8372D" stroke-width="1.75"/>
+              <line x1="42" y1="26" x2="34" y2="34" stroke="#C8372D" stroke-width="1.75"/>
+            </svg>
+          </div>
+          <div class="aduan-info">
+            <div class="aduan-tajuk">Projektor tidak menyala · Makmal Sains</div>
+            <div class="aduan-meta">Dilaporkan oleh Cikgu Rajan · 1 hari lalu</div>
+            <div class="aduan-bawah">
+              <span class="status-baj s-baharu">Baharu</span>
+              <span class="aduan-teknisi">Belum ditugaskan</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="aduan-item">
+          <div class="aduan-foto" aria-hidden="true">
+            <!-- Inline SVG: gate sketch -->
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" fill="#eef0e8"/>
+              <rect x="8" y="16" width="16" height="28" rx="2" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+              <rect x="32" y="16" width="16" height="28" rx="2" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+              <line x1="8" y1="44" x2="48" y2="44" stroke="#5B6B66" stroke-width="2"/>
+              <line x1="12" y1="20" x2="12" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <line x1="16" y1="20" x2="16" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <line x1="20" y1="20" x2="20" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <line x1="36" y1="20" x2="36" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <line x1="40" y1="20" x2="40" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <line x1="44" y1="20" x2="44" y2="40" stroke="#5B6B66" stroke-width="1"/>
+              <circle cx="30" cy="30" r="3" fill="none" stroke="#5B6B66" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="aduan-info">
+            <div class="aduan-tajuk">Pintu pagar sukar ditutup</div>
+            <div class="aduan-meta">Dilaporkan oleh En. Zaki · 2 hari lalu</div>
+            <div class="aduan-bawah">
+              <span class="status-baj s-selesai">Selesai</span>
+              <span class="aduan-teknisi">En. Rosli</span>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+
+      <button class="r-btn r-btn--utama" style="width:100%">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Lapor kerosakan
+      </button>
+    </section>
+
+    <!-- ── APP B: CUTI ───────────────────────────────────────────────── -->
+    <section class="r-panel" id="cuti" aria-labelledby="tajuk-cuti">
+      <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
+        <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+          <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="r-ukur__label">aplikasi B · Cuti</span>
+      </div>
+
+      <h2 class="panel-tajuk" id="tajuk-cuti">Permohonan Cuti</h2>
+
+      <!-- Leave request card -->
+      <div class="cuti-kad" aria-label="Permohonan cuti: Cuti sakit, 3 hingga 4 Disember, Cikgu Hafiz">
+        <div class="cuti-tajuk">Cuti sakit · 3–4 Dis · Cikgu Hafiz</div>
+        <div class="cuti-sub">2 hari · Dikemukakan 1 Nov 2026</div>
+
+        <!-- Approval stepper -->
+        <ol class="stepper" aria-label="Rantai kelulusan">
+          <li class="stepper__item">
+            <div class="stepper__dot stepper__dot--lulus" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="stepper__label">Guru Penolong Kanan</div>
+              <div class="stepper__status stepper__status--lulus">Diluluskan</div>
+            </div>
+          </li>
+          <li class="stepper__item">
+            <div class="stepper__dot stepper__dot--tunggu" aria-label="Menunggu kelulusan" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7a5a00" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 14.5 14.5"/></svg>
+            </div>
+            <div>
+              <div class="stepper__label">Pengetua</div>
+              <div class="stepper__status stepper__status--tunggu">Menunggu kelulusan</div>
+            </div>
+          </li>
+          <li class="stepper__item">
+            <div class="stepper__dot stepper__dot--belum" aria-hidden="true"></div>
+            <div>
+              <div class="stepper__label">Guru relief ditetapkan</div>
+              <div class="stepper__status stepper__status--belum">Belum</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Balance row -->
+      <div class="baki-row" aria-label="Baki cuti rehat: 7 daripada 10 hari">
+        <span class="baki-label">Cuti rehat berbaki</span>
+        <span class="baki-nilai tabnum">7 / 10 hari</span>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="butang-row">
+        <button class="r-btn r-btn--utama">Luluskan</button>
+        <button class="r-btn r-btn--tolak">Tolak</button>
+      </div>
+    </section>
+
+  </div><!-- /k2-dua-panel -->
+
+  <!-- ── SETTINGS PANEL ─────────────────────────────────────────────────── -->
+  <section class="r-panel seksyen-jurang" id="tetapan" aria-labelledby="tajuk-tetapan">
+    <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
+      <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
+        <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="r-ukur__label">rangka · tetapan organisasi</span>
+    </div>
+
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:var(--sp-2)">
+      <h2 class="panel-tajuk" id="tajuk-tetapan" style="margin:0">Tetapan Organisasi</h2>
+      <button class="r-btn r-btn--kedua">Ubah tetapan</button>
+    </div>
+
+    <div class="tetapan-grid" style="margin-block-start:var(--sp-2)">
+      <span class="tetapan-kunci">Nama</span>
+      <span class="tetapan-nilai">SK Taman Seri Cempaka</span>
+      <span class="tetapan-kunci">Waktu operasi</span>
+      <span class="tetapan-nilai tabnum">07:00 – 17:30</span>
+      <span class="tetapan-kunci">Kuota cuti rehat</span>
+      <span class="tetapan-nilai tabnum">10 hari / tahun</span>
+      <span class="tetapan-kunci">Zon masa</span>
+      <span class="tetapan-nilai tabnum">Asia/Kuala_Lumpur</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

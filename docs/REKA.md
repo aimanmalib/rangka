@@ -29,6 +29,7 @@ aplikasi. Juri nampak terus apa yang dikongsi dan apa yang khusus. Hanya SATU te
 | `--garis` | `#C9D3CE` | garis pemisah, sempadan input |
 | `--lembut` | `#5B6B66` | teks sekunder (kontras ≥ 4.5:1 atas `--kapur`) |
 | `--hijau-ok` | `#2E7D4F` | berjaya/hadir/diluluskan |
+| `--kertas` | `#FFFFFF` | permukaan panel dan input atas `--kapur` (ditambah P3) |
 
 - **Taip:** `Bricolage Grotesque` (tajuk, nombor besar, 600–800, lebar sedikit) + `Atkinson Hyperlegible` (badan, borang, jadual —
   dibina untuk kebolehbacaan; sesuai murid/guru). Skala 1.25: 13 · 16 · 20 · 25 · 31 · 39 · 49 px. Badan 16 px, baris 1.5, ≤ 72 aksara.

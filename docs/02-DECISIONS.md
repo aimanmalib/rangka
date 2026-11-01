@@ -50,3 +50,16 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
 - **Sebab:** Biome satu binari pantas (CPU hos dikongsi), tiada plugin; pnpm 12.9.1 = versi templat Depot `gerbang.yml`.
 - **Ukuran:** `bash scripts/gerbang-ujian.sh` hijau tempatan + Depot.
 - **Undur:** tukar ke ESLint = keputusan baharu + `eslint.config.*` (dibenarkan skop gerbang).
+
+## D7 — DB teras: SQLite melalui `@libsql/client` + Drizzle; auth better-auth; `@rangka/teras` dipecah dua entri (1 Nov 2026, P3)
+- **Keputusan:** `drizzle-orm/libsql` (bukan better-sqlite3); jadual better-auth dinamakan `pengguna/sesi/akaun/pengesahan`;
+  `@rangka/teras` = selamat pelayar (i18n, peranan, skema tetapan), `@rangka/teras/pelayan` = DB/auth/servis/audit;
+  `migrasiDb(db, folder)` menerima folder (app menghantar `<repo>/packages/teras/drizzle`, override `RANGKA_MIGRASI_DIR`).
+  Tetapan lalai = `packages/teras/tetapan.lalai.json`; data demo = `packages/teras/benih.json` (`pnpm seed`, idempoten);
+  had audit skrin = `apps/laman/konfig.json`.
+- **Sebab:** libsql membawa binari prabina (tiada skrip binaan — pnpm `allowBuilds` dan Depot CI kekal ringkas); komponen klien
+  (navigasi next-intl) mengimport `@rangka/teras`, jadi kod node/DB tidak boleh berada dalam entri itu; Turbopack menulis semula
+  `import.meta.url` sehingga laluan migrasi relatif gagal ("Module not found: ../../drizzle", diukur pelayan dev).
+- **Ukuran:** 120 ujian vitest (FK cascade, peranan, audit, tetapan, sign-up/sign-in, benih idempoten, sasaran selamat); pelayan dev
+  sebenar: sign-in salah 401, betul → sesi; WebKit iPhone 13 simpan tetapan berjaya.
+- **Undur:** tukar pemacu = ganti `sambung.ts` (skema Drizzle sama); revert komit P3 satu demi satu.

@@ -38,3 +38,9 @@ Server API (import from "@rangka/teras/pelayan"): pengawalPeranan(db, {penggunaI
 7. apps/laman/mesej/ms.json + en.json — add "tetapan": { tajuk, label: { nama, logo, logoBantuan, warna, zonMasa, waktu, buka, dariJam, hinggaJam, tajuk, subtajuk, ms, en }, bahagian: { identiti, masa, teks }, hari: { isn, sel, rab, kha, jum, sab, aha }, simpan, menyimpan, berjaya, audit: { tajuk, kosong, tindakan: { tetapan_simpan } }, kembali } in natural Malay / English. Keep existing keys.
 Do not touch any other file.
 ```
+
+## Pembaikan pagar (pembina, selepas komit tugasan 6)
+- `pagar semak` GAGAL: blok `.label`/`.input` berulang dalam `masuk.module.css` + `tetapan.module.css` → `apps/laman/src/app/[locale]/borang.module.css`
+  dikongsi melalui `composes` (pindah ke `packages/ui` dalam P4). Putih tertanam (`#fff`/`#FFFFFF`, 7 tempat) → token baharu `--kertas`
+  (`packages/ui/tokens.css`, senarai token, jadual REKA.md). Diuji semula WebKit: gaya input kekal, simpan berjaya, tiada limpahan.
+- Nota polish P4: garis ukur kad masuk hanya menunjukkan tanda hujung kiri.

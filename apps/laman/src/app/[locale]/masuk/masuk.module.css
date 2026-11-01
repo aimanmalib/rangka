@@ -12,7 +12,7 @@
 .kotak {
   width: 100%;
   max-width: 26rem;
-  background-color: #FFFFFF;
+  background-color: var(--kertas);
   border: 1px solid var(--garis);
   border-radius: var(--jejari-panel);
   padding: var(--ruang-4);
@@ -66,36 +66,14 @@
 }
 
 .label {
-  font-family: var(--fon-badan);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--dakwat);
-  line-height: 1.5;
+  composes: label from "../borang.module.css";
 }
 
 .input {
-  min-width: 0;
-  width: 100%;
-  min-height: 44px;
-  padding: var(--ruang-1) var(--ruang-2);
-  font-family: var(--fon-badan);
-  font-size: 16px;
-  color: var(--dakwat);
-  border: 1px solid var(--garis);
-  border-radius: var(--jejari-kecil);
-  background-color: #FFFFFF;
-  line-height: 1.5;
+  composes: input from "../borang.module.css";
 }
 
-.input:focus {
-  outline: 2px solid var(--pensel);
-  outline-offset: 2px;
-}
 
-.input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 
 .ralat {
   font-family: var(--fon-badan);

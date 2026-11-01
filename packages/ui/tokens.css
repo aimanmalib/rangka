@@ -31,6 +31,9 @@
   /** Berjaya / hadir / diluluskan */
   --hijau-ok: #2E7D4F;
 
+  /** Permukaan panel dan input (atas --kapur) */
+  --kertas: #FFFFFF;
+
   /* === Tipografi / Typography === */
 
   /** Fon tajuk: Bricolage Grotesque, berat 600–800 */

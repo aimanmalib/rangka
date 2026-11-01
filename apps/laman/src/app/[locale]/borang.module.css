@@ -1,0 +1,37 @@
+/*
+ * borang.module.css — shared form field styles for apps/laman screens (sign-in, settings).
+ * Screen modules reuse these with `composes`; moves to packages/ui in P4.
+ */
+
+.label {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+.input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--dakwat);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background-color: var(--kertas);
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

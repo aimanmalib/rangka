@@ -12,6 +12,7 @@ export const namaToken = [
   "--garis",
   "--lembut",
   "--hijau-ok",
+  "--kertas",
   "--fon-tajuk",
   "--fon-badan",
   "--ruang-1",

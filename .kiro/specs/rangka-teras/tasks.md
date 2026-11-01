@@ -9,11 +9,11 @@
   - `apps/laman`: minimal Next.js App Router + next-intl, `/[locale]` home page using messages only, `mesej/{ms,en}.json`, BM/EN switch link.
   - _Requirements: R1, R2, R7_
 - [x] 2. `scripts/semak-i18n.mjs` + `scripts/gerbang-ujian.sh` + test fixtures for semak-i18n (P2) — _R1, R2_
-- [ ] 3. DB + Drizzle schema (organisasi, pengguna, ahli, tetapan, audit) + migrations (P3) — _R3, R4, R5, R6_
-- [ ] 4. Settings schema + defaults file + service with audit (P3) — _R5, R6_
-- [ ] 5. better-auth sign-in + role guard (P3) — _R4_
-- [ ] 6. Admin settings screen (P3) — _R5_
-- [ ] 7. Seed fictional demo data (P3) — _R9_
+- [x] 3. DB + Drizzle schema (organisasi, pengguna, ahli, tetapan, audit) + migrations (P3) — _R3, R4, R5, R6_
+- [x] 4. Settings schema + defaults file + service with audit (P3) — _R5, R6_
+- [x] 5. better-auth sign-in + role guard (P3) — _R4_
+- [x] 6. Admin settings screen (P3) — _R5_
+- [x] 7. Seed fictional demo data (P3) — _R9_
 - [ ] 8. `packages/ui` components + app shell + PWA (P4) — _R7_
 - [ ] 9. Kiro hooks + custom agent (P4) — _R1, R2_
 - [ ] 10. Generator `pnpm rangka baharu` (P5) — _R8_

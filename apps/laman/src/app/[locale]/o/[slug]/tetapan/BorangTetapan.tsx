@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { type ChangeEvent, useState, useTransition } from "react";
 import type { HariMinggu } from "./jenis";
 import MedanWaktu, { type SlotWaktu } from "./MedanWaktu";
+import { buatRalatMap, type RalatMap } from "./ralatMap";
 import styles from "./tetapan.module.css";
 import { simpanTetapanTindakan } from "./tindakan";
 
@@ -24,16 +25,6 @@ interface Props {
   tetapan: Tetapan;
   /** Time zones from the server: the browser's Intl list differs (e.g. WebKit) and would break hydration. */
   senaraiZon: string[];
-}
-
-// ---------------------------------------------------------------------------
-// Field error map — keyed by "medan" from the server
-// ---------------------------------------------------------------------------
-
-type RalatMap = Record<string, string>;
-
-function buatRalatMap(ralat: Array<{ medan: string; kunci: string }>): RalatMap {
-  return Object.fromEntries(ralat.map((r) => [r.medan, r.kunci]));
 }
 
 // ---------------------------------------------------------------------------

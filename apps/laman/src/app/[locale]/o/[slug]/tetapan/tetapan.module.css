@@ -258,10 +258,9 @@
 
 .barisHari {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: 44px minmax(4.5rem, 7rem) minmax(0, 1fr);
   align-items: center;
-  gap: var(--ruang-1) var(--ruang-2);
+  gap: var(--ruang-1);
   padding: var(--ruang-1) 0;
   border-bottom: 1px solid var(--garis);
   min-width: 0;
@@ -289,17 +288,16 @@
 }
 
 .masaHari {
-  grid-column: 2;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--ruang-1);
   min-width: 0;
 }
 
 .inputMasa {
+  width: 100%;
   min-width: 0;
-  width: 7rem;
   min-height: 44px;
   padding: var(--ruang-1);
   font-family: var(--fon-badan);
@@ -335,16 +333,11 @@
 
 @media (max-width: 359px) {
   .barisHari {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 44px minmax(0, 1fr);
   }
 
   .masaHari {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .inputMasa {
-    width: 100%;
+    grid-column: 1 / -1;
   }
 }
 

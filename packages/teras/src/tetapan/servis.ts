@@ -92,6 +92,11 @@ export async function simpanTetapan(
     (k) => JSON.stringify(baharu[k]) !== JSON.stringify(lama[k]),
   );
 
+  // If nothing changed, return early without audit
+  if (kunciDiubah.length === 0) {
+    return { ok: true, tetapan: baharu };
+  }
+
   // 4. Upsert + audit in a single transaction
   await db.transaction(async (tx) => {
     await tx

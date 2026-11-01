@@ -106,6 +106,22 @@ describe("simpanTetapan — simpan + audit", () => {
     expect(butiran?.kunciDiubah).not.toContain("warna");
   });
 
+  it("simpan sama dua kali — senaraiAudit tetap 1", async () => {
+    await simpanTetapan(db, {
+      organisasiId: ID_ORG,
+      aktorId: ID_PENTADBIR,
+      data: tetapanSah,
+    });
+    await simpanTetapan(db, {
+      organisasiId: ID_ORG,
+      aktorId: ID_PENTADBIR,
+      data: tetapanSah,
+    });
+
+    const senarai = await senaraiAudit(db, ID_ORG, 10);
+    expect(senarai).toHaveLength(1);
+  });
+
   it("simpan berjaya → rekod terkini dapat dibaca semula", async () => {
     await simpanTetapan(db, {
       organisasiId: ID_ORG,

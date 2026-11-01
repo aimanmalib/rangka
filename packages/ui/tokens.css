@@ -37,10 +37,10 @@
   /* === Tipografi / Typography === */
 
   /** Fon tajuk: Bricolage Grotesque, berat 600–800 */
-  --fon-tajuk: "Bricolage Grotesque", system-ui, sans-serif;
+  --fon-tajuk: var(--fon-tajuk-muat, "Bricolage Grotesque"), system-ui, sans-serif;
 
   /** Fon badan: Atkinson Hyperlegible — kebolehbacaan tinggi */
-  --fon-badan: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --fon-badan: var(--fon-badan-muat, "Atkinson Hyperlegible"), system-ui, sans-serif;
 
   /* === Ruang / Spacing (grid 8px) === */
   --ruang-1: 8px;

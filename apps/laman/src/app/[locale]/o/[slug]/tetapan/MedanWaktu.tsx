@@ -80,12 +80,10 @@ export default function MedanWaktu({ hari, nilai, onChange, ralatKunci, idPrefix
 
       {/* Time inputs — hidden (aria) and visually disabled when closed */}
       <div className={styles.masaHari} aria-live="polite">
-        <label htmlFor={dariId} className={styles.labelMasa}>
-          {t("label.dariJam")}
-        </label>
         <input
           id={dariId}
           type="time"
+          step={60}
           className={styles.inputMasa}
           value={nilai?.buka ?? ""}
           onChange={(e) => handleMasa("buka", e)}
@@ -94,12 +92,13 @@ export default function MedanWaktu({ hari, nilai, onChange, ralatKunci, idPrefix
           aria-describedby={ralatKunci ? ralatId : undefined}
           aria-label={`${t(`hari.${hari}`)} ${t("label.dariJam")}`}
         />
-        <label htmlFor={hinggaId} className={styles.labelMasa}>
+        <span className={styles.labelMasa} aria-hidden="true">
           {t("label.hinggaJam")}
-        </label>
+        </span>
         <input
           id={hinggaId}
           type="time"
+          step={60}
           className={styles.inputMasa}
           value={nilai?.tutup ?? ""}
           onChange={(e) => handleMasa("tutup", e)}

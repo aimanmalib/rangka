@@ -4,3 +4,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-01	P2	5.67	27.88	kiro-cli /usage	perancah monorepo 3.53 + semak-i18n/gerbang 2.14 (16.45 → 22.12 dipakai daripada 50)
 2026-11-01	P3	24.18	3.57	kiro-cli /usage	skema 1.43 + tetapan 8.12 + baiki fixture 0.96 (haiku) + auth 5.09 + CSS masuk 0.23 (haiku) + skrin tetapan 6.65 + benih 1.37 + semakan /usage ~0.3 (22.25 → 46.43 daripada 50); baki < 10 = P4 TERSEKAT sehingga kredit Kiroween ditebus (D4)
 2026-11-01	P3-baiki	2.68	0.89	kiro-cli /usage	baiki semakan P3 (haiku): fon/waktu/audit 0.55 + borang masuk 0.77 + rupa tetapan 0.99 + waktu 24j 0.16 + ralat waktu 0.21 (46.43 → 49.11 daripada 50); baki < 1 = P4 TERSEKAT sehingga kredit Kiroween ditebus (D4)
+2026-11-01	P3-baiki2	0.60	0.29	kiro-cli /usage	baiki semakan P3 (5) haiku: masuk bar+togol, GarisUkur dikongsi, jurang legend (49.11 → 49.71 daripada 50); baki 0.29 = P4 TERSEKAT sehingga kredit Kiroween ditebus (D4)

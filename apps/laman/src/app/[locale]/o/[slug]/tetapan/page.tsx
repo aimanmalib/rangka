@@ -11,6 +11,7 @@ import type React from "react";
 import { Link } from "@/i18n/navigation";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
 import konfig from "../../../../../../konfig.json" with { type: "json" };
+import GarisUkur from "../../../GarisUkur";
 import BarRangka from "../BarRangka";
 import BorangTetapan from "./BorangTetapan";
 import SenaraiAudit from "./SenaraiAudit";
@@ -64,12 +65,7 @@ export default async function TetapanLaman({ params }: Props) {
       <>
         <BarRangka namaOrg="" logo="" />
         <main className={styles.halaman}>
-          <svg className={styles.garisUkur} width="100%" height="12" aria-hidden="true" focusable="false">
-            <line x1="0" y1="6" x2="100%" y2="6" />
-            <line x1="0.5" y1="1" x2="0.5" y2="11" />
-            <line x1="100%" y1="1" x2="100%" y2="11" transform="translate(-0.5 0)" />
-          </svg>
-          <span className={styles.garisanLabel}>rangka · tetapan</span>
+          <GarisUkur label="rangka · tetapan" />
           <div className={styles.panelTolak} role="alert">
             <p className={styles.panelTolakTeks}>{tGlobal(mesejKunci)}</p>
             <Link href={`/${locale}`} className={styles.pautan}>
@@ -96,12 +92,7 @@ export default async function TetapanLaman({ params }: Props) {
     <div style={pageStyle}>
       <BarRangka namaOrg={pengawal.organisasi.nama} logo={tetapan.logo} />
       <main className={styles.halaman}>
-        <svg className={styles.garisUkur} width="100%" height="12" aria-hidden="true" focusable="false">
-          <line x1="0" y1="6" x2="100%" y2="6" />
-          <line x1="0.5" y1="1" x2="0.5" y2="11" />
-          <line x1="100%" y1="1" x2="100%" y2="11" transform="translate(-0.5 0)" />
-        </svg>
-        <span className={styles.garisanLabel}>rangka · tetapan</span>
+        <GarisUkur label="rangka · tetapan" />
 
         <h1 className={styles.tajukOrg}>{pengawal.organisasi.nama}</h1>
         <p className={styles.subtajuk}>{t("tajuk")}</p>

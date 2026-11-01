@@ -1,0 +1,45 @@
+/* ---------------------------------------------------------------------------
+ * Signature measuring line — animated SVG with ticks
+ * "rangka · tetapan" in small label below the line
+ * Stroke animation on page load: 600ms ease-out.
+ * ------------------------------------------------------------------------- */
+
+.garisUkur {
+  display: block;
+  overflow: visible;
+  stroke: var(--pensel);
+  stroke-width: 1;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 0;
+  animation: lukisGaris 600ms ease-out 1 both;
+  margin-bottom: 0;
+}
+
+@keyframes lukisGaris {
+  from {
+    stroke-dashoffset: 2400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garisUkur {
+    animation: none;
+  }
+}
+
+.garisanLabel {
+  position: static;
+  display: block;
+  margin: var(--ruang-1) 0 var(--ruang-3);
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--lembut);
+  background-color: transparent;
+  padding: 0;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}

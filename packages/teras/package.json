@@ -4,13 +4,23 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./mesej/*": "./mesej/*"
+    "./mesej/*": "./mesej/*",
+    "./ujian": "./src/db/ujian.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:jana": "drizzle-kit generate"
   },
   "devDependencies": {
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "4.0.5"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "better-auth": "1.7.14",
+    "drizzle-orm": "0.45.4",
+    "zod": "4.6.7"
   }
 }

@@ -1,6 +1,6 @@
 # Tasks — rangka-teras
 
-- [ ] 1. Workspace scaffold (P2)
+- [x] 1. Workspace scaffold (P2)
   - Root `package.json` (private, `packageManager: pnpm@12.9.1`, engines node ≥ 22, scripts lint/typecheck/test/semak-i18n),
     `pnpm-workspace.yaml`, `tsconfig.base.json` (strict), `biome.json`, `vitest.workspace.ts`, `.nvmrc` (22).
   - `packages/teras`: `package.json`, `tsconfig.json`, `src/i18n.ts` (locales `ms`,`en`, default `ms`, `isLocale`), `src/index.ts`,
@@ -8,7 +8,7 @@
   - `packages/ui`: `package.json`, `tsconfig.json`, `tokens.css` holding the REKA.md tokens, `src/index.ts` exporting token names, test.
   - `apps/laman`: minimal Next.js App Router + next-intl, `/[locale]` home page using messages only, `mesej/{ms,en}.json`, BM/EN switch link.
   - _Requirements: R1, R2, R7_
-- [ ] 2. `scripts/semak-i18n.mjs` + `scripts/gerbang-ujian.sh` + test fixtures for semak-i18n (P2) — _R1, R2_
+- [x] 2. `scripts/semak-i18n.mjs` + `scripts/gerbang-ujian.sh` + test fixtures for semak-i18n (P2) — _R1, R2_
 - [ ] 3. DB + Drizzle schema (organisasi, pengguna, ahli, tetapan, audit) + migrations (P3) — _R3, R4, R5, R6_
 - [ ] 4. Settings schema + defaults file + service with audit (P3) — _R5, R6_
 - [ ] 5. better-auth sign-in + role guard (P3) — _R4_

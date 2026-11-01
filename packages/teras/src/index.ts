@@ -21,5 +21,5 @@ export { isPeranan, peranan, slugSah } from "./peranan";
 // Settings schema (no DB — schema and defaults only)
 // ---------------------------------------------------------------------------
 
-export type { Tetapan } from "./tetapan/skema";
+export type { HariMinggu, Tetapan } from "./tetapan/skema";
 export { hariMinggu, skemaTetapan, tetapanLalai } from "./tetapan/skema";

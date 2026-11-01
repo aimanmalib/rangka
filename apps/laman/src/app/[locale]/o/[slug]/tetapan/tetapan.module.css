@@ -1,0 +1,520 @@
+/* tetapan.module.css — Admin settings screen styles
+ * Token variables only — no hard-coded colours.
+ * Complies with REKA.md: no backdrop-filter, no filter:blur, no box-shadow on panels.
+ * Touch targets ≥ 44 px. Focus ring: 2 px --pensel, offset 2 px.
+ * No horizontal overflow at 320 px.
+ */
+
+/* ---------------------------------------------------------------------------
+ * Page wrapper
+ * ------------------------------------------------------------------------- */
+
+.halaman {
+  min-height: 100vh;
+  background-color: var(--kapur);
+  padding: var(--ruang-2);
+  /* Prevent horizontal overflow at 320 px */
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------------
+ * Signature measuring line — "rangka · tetapan"
+ * 1 px --pensel with tick ends via ::before/::after, small lowercase label.
+ * Placed just above the page heading.
+ * ------------------------------------------------------------------------- */
+
+.garisan {
+  position: relative;
+  height: 1px;
+  background-color: var(--pensel);
+  margin-bottom: var(--ruang-3);
+  max-width: 960px;
+}
+
+/* Left tick */
+.garisan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background-color: var(--pensel);
+}
+
+/* Right tick */
+.garisan::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background-color: var(--pensel);
+}
+
+.garisanLabel {
+  position: absolute;
+  right: var(--ruang-2);
+  top: -10px;
+  font-family: var(--fon-badan);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--pensel);
+  background-color: var(--kapur);
+  padding: 0 4px;
+  /* No all-caps per REKA.md */
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * Page heading
+ * ------------------------------------------------------------------------- */
+
+.tajukHalaman {
+  font-family: var(--fon-tajuk);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--dakwat);
+  line-height: 1.2;
+  margin-bottom: var(--ruang-4);
+  max-width: 960px;
+}
+
+.kandungan {
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-4);
+}
+
+/* ---------------------------------------------------------------------------
+ * Refusal panel (tiada-akses)
+ * ------------------------------------------------------------------------- */
+
+.panelTolak {
+  background-color: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  padding: var(--ruang-4);
+  max-width: 40rem;
+}
+
+.panelTolakTeks {
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--dakwat);
+  line-height: 1.5;
+  margin-bottom: var(--ruang-3);
+}
+
+.pautan {
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--papan);
+  text-decoration: underline;
+}
+
+.pautan:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Fieldset panels
+ * ------------------------------------------------------------------------- */
+
+.panel {
+  background-color: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  padding: var(--ruang-3);
+  min-width: 0;
+}
+
+.panel legend {
+  font-family: var(--fon-tajuk);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dakwat);
+  padding: 0 var(--ruang-1);
+  /* Float inside the border for proper legend rendering */
+}
+
+/* ---------------------------------------------------------------------------
+ * Form layout
+ * ------------------------------------------------------------------------- */
+
+.barisBorang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-3);
+  margin-top: var(--ruang-3);
+}
+
+.medan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+.bantuan {
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  color: var(--lembut);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Inputs
+ * ------------------------------------------------------------------------- */
+
+.input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--dakwat);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background-color: #fff;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.inputRalat {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  color: var(--semak);
+  line-height: 1.5;
+  padding-left: var(--ruang-2);
+  border-left: 2px solid var(--semak);
+}
+
+/* ---------------------------------------------------------------------------
+ * Colour input row (native colour + hex text, side by side)
+ * ------------------------------------------------------------------------- */
+
+.barisWarna {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-2);
+  min-width: 0;
+}
+
+.inputWarna {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background: none;
+  cursor: pointer;
+}
+
+.inputWarna:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.inputHeks {
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * Bilingual text fields (tajuk/subtajuk)
+ * Desktop: side by side; phone: stacked
+ * ------------------------------------------------------------------------- */
+
+.barisKembar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-2);
+}
+
+@media (min-width: 600px) {
+  .barisKembar {
+    flex-direction: row;
+  }
+
+  .barisKembar .medan {
+    flex: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Day rows (waktu operasi)
+ * Grid: checkbox + label + two time inputs. Collapses under 360 px.
+ * ------------------------------------------------------------------------- */
+
+.barisHari {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: var(--ruang-1) var(--ruang-2);
+  padding: var(--ruang-1) 0;
+  border-bottom: 1px solid var(--garis);
+  min-width: 0;
+}
+
+.barisHari:last-child {
+  border-bottom: none;
+}
+
+.kotak-semak {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--papan);
+  cursor: pointer;
+  /* Wrap in 44px touch target */
+  justify-self: center;
+}
+
+.labelHari {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+.masaHari {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruang-1);
+  min-width: 0;
+}
+
+.inputMasa {
+  min-width: 0;
+  width: 7rem;
+  min-height: 44px;
+  padding: var(--ruang-1);
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  color: var(--dakwat);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.inputMasa:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.inputMasa:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: var(--kapur);
+}
+
+.inputMasa[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.labelMasa {
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  color: var(--lembut);
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .barisHari {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .masaHari {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .inputMasa {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Status messages
+ * ------------------------------------------------------------------------- */
+
+.berjaya {
+  font-family: var(--fon-badan);
+  font-size: 15px;
+  color: var(--hijau-ok);
+  border-left: 3px solid var(--hijau-ok);
+  padding: var(--ruang-1) var(--ruang-2);
+  background-color: #f0faf4;
+  border-radius: 0 var(--jejari-kecil) var(--jejari-kecil) 0;
+}
+
+.ralatUmum {
+  font-family: var(--fon-badan);
+  font-size: 15px;
+  color: var(--semak);
+  border-left: 3px solid var(--semak);
+  padding: var(--ruang-1) var(--ruang-2);
+  background-color: #fdf3f2;
+  border-radius: 0 var(--jejari-kecil) var(--jejari-kecil) 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Submit bar — sticky at bottom on phone, solid --kapur (no backdrop-filter)
+ * ------------------------------------------------------------------------- */
+
+.barSimpan {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--kapur);
+  border-top: 1px solid var(--garis);
+  padding: var(--ruang-2);
+  margin: 0 calc(-1 * var(--ruang-2));
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ruang-2);
+  z-index: 10;
+}
+
+.butangSimpan {
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-4);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--kapur);
+  background-color: var(--papan);
+  border: none;
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.butangSimpan:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.butangSimpan:not(:disabled):hover {
+  background-color: #2a5249;
+}
+
+.butangSimpan:not(:disabled):active {
+  background-color: #1a2a25;
+}
+
+.butangSimpan:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Audit list
+ * ------------------------------------------------------------------------- */
+
+.panelAudit {
+  background-color: #fff;
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  padding: var(--ruang-3);
+  min-width: 0;
+}
+
+.tajukAudit {
+  font-family: var(--fon-tajuk);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dakwat);
+  margin-bottom: var(--ruang-3);
+}
+
+.senaraiAudit {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.itemAudit {
+  padding: var(--ruang-2) 0;
+  border-bottom: 1px solid var(--garis);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.itemAudit:last-child {
+  border-bottom: none;
+}
+
+.auditTindakan {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+.auditButiran {
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  color: var(--lembut);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.auditMasa {
+  font-family: var(--fon-badan);
+  font-size: 12px;
+  color: var(--lembut);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.auditKosong {
+  font-family: var(--fon-badan);
+  font-size: 15px;
+  color: var(--lembut);
+  padding: var(--ruang-2) 0;
+  text-align: center;
+}

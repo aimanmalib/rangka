@@ -6,6 +6,12 @@ export default defineConfig({
       "packages/*",
       {
         test: {
+          name: "laman",
+          include: ["apps/laman/src/**/*.test.ts"],
+        },
+      },
+      {
+        test: {
           name: "scripts",
           include: ["scripts/**/*.test.mjs"],
         },

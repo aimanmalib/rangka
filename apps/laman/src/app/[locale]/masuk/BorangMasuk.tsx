@@ -5,10 +5,10 @@
 // Posts credentials to /api/auth/sign-in/email and redirects on success.
 // All display text comes from next-intl messages (masuk.*).
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
+import { sasaranSelamat } from "@/lib/sasaran";
 import styles from "./masuk.module.css";
 
 interface Props {
@@ -44,7 +44,7 @@ export default function BorangMasuk({ locale }: Props) {
 
       // Redirect: honour ?ke= query param if it starts with "/"
       const ke = searchParams.get("ke");
-      const sasaran = ke?.startsWith("/") ? ke : `/${locale}`;
+      const sasaran = sasaranSelamat(ke, locale);
       router.push(sasaran);
     } catch {
       setRalat(t("ralat"));

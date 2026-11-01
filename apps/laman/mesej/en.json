@@ -10,5 +10,48 @@
     "hantar": "Sign in",
     "sedang": "Signing in…",
     "ralat": "Wrong email or password."
+  },
+  "tetapan": {
+    "tajuk": "Organisation settings",
+    "label": {
+      "nama": "Organisation name",
+      "logo": "Logo (URL or path)",
+      "logoBantuan": "Leave empty, or enter a https:// URL or a path starting with /",
+      "warna": "Theme colour",
+      "zonMasa": "Time zone",
+      "waktu": "Operating hours",
+      "buka": "Open",
+      "dariJam": "From",
+      "hinggaJam": "To",
+      "tajuk": "Page title",
+      "subtajuk": "Page subtitle",
+      "ms": "Bahasa Melayu",
+      "en": "English"
+    },
+    "bahagian": {
+      "identiti": "Identity",
+      "masa": "Time",
+      "teks": "Main text"
+    },
+    "hari": {
+      "isn": "Monday",
+      "sel": "Tuesday",
+      "rab": "Wednesday",
+      "kha": "Thursday",
+      "jum": "Friday",
+      "sab": "Saturday",
+      "aha": "Sunday"
+    },
+    "simpan": "Save settings",
+    "menyimpan": "Saving…",
+    "berjaya": "Settings saved successfully.",
+    "kembali": "Back to home",
+    "audit": {
+      "tajuk": "Recent audit log",
+      "kosong": "No audit records yet.",
+      "tindakan": {
+        "tetapan_simpan": "Settings updated"
+      }
+    }
   }
 }

@@ -10,5 +10,48 @@
     "hantar": "Log masuk",
     "sedang": "Sedang log masuk…",
     "ralat": "E-mel atau kata laluan salah."
+  },
+  "tetapan": {
+    "tajuk": "Tetapan organisasi",
+    "label": {
+      "nama": "Nama organisasi",
+      "logo": "Logo (URL atau laluan)",
+      "logoBantuan": "Biarkan kosong, atau masukkan URL https:// atau laluan bermula dengan /",
+      "warna": "Warna tema",
+      "zonMasa": "Zon masa",
+      "waktu": "Waktu operasi",
+      "buka": "Buka",
+      "dariJam": "Dari",
+      "hinggaJam": "Hingga",
+      "tajuk": "Tajuk halaman",
+      "subtajuk": "Subtajuk halaman",
+      "ms": "Bahasa Melayu",
+      "en": "English"
+    },
+    "bahagian": {
+      "identiti": "Identiti",
+      "masa": "Masa",
+      "teks": "Teks utama"
+    },
+    "hari": {
+      "isn": "Isnin",
+      "sel": "Selasa",
+      "rab": "Rabu",
+      "kha": "Khamis",
+      "jum": "Jumaat",
+      "sab": "Sabtu",
+      "aha": "Ahad"
+    },
+    "simpan": "Simpan tetapan",
+    "menyimpan": "Sedang menyimpan…",
+    "berjaya": "Tetapan berjaya disimpan.",
+    "kembali": "Kembali ke laman utama",
+    "audit": {
+      "tajuk": "Log audit terkini",
+      "kosong": "Tiada rekod audit lagi.",
+      "tindakan": {
+        "tetapan_simpan": "Tetapan dikemas kini"
+      }
+    }
   }
 }

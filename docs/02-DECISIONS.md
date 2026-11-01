@@ -35,3 +35,18 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
 - **Sebab:** P1 memakai 16.45 kredit (empat sesi); baki pelan FREE tidak cukup untuk P2–P11 — kredit Kiroween (4,000) wajib sebelum P3.
 - **Ukuran:** baris `kredit.tsv` setiap potongan; baki < 10 tanpa kredit Kiroween → potongan berikutnya TERSEKAT (bukan tulis kod sendiri).
 - **Undur:** model lebih murah (`claude-haiku-4.5` 0.4×) untuk tugasan kecil jika kredit ketat — direkod sebagai keputusan baharu.
+
+## D5 — Konsep K1 dipilih: aplikasi A = `apps/tempah`, aplikasi B = `apps/hadir` (1 Nov 2026, P2)
+- **Keputusan:** K1 (Tempah + Hadir) dengan arah visual D3. Folder `apps/tempah` (P6–P8), `apps/hadir` (P9–P11); spec `.kiro/specs/tempah`,
+  `.kiro/specs/hadir`. Spec rangka `.kiro/specs/rangka-teras/` ditulis pembina (Claude), kod dijana Kiro tugasan demi tugasan.
+- **Sebab:** jawapan flag arah visual 1 Nov 05:58 UTC (penilai flag): teruskan dengan cadangan pembina = K1; dua bentuk data paling
+  berbeza (sumber×masa vs orang×sesi) = bukti kepelbagaian Skeleton Crew paling jelas.
+- **Ukuran:** P6/P9 dicipta melalui penjana P5; gerbang menyemak spec aplikasi wujud.
+- **Undur:** pemilik menukar ke K2/K3 sebelum P6 → hanya nama folder + spec aplikasi berubah; rangka (P2–P5) kekal.
+
+## D6 — Alat repo: pnpm 12.9.1 (dipin `packageManager`), Biome untuk lint, vitest projek per pakej, Node 22 (1 Nov 2026, P2)
+- **Keputusan:** satu `biome.json` (lint + format) dan bukan ESLint; mesej di `<pakej>/mesej/{ms,en}.json`; `scripts/semak-i18n.mjs`
+  tanpa kebergantungan; `scripts/gerbang-ujian.sh` = satu gerbang untuk hos dan Depot CI.
+- **Sebab:** Biome satu binari pantas (CPU hos dikongsi), tiada plugin; pnpm 12.9.1 = versi templat Depot `gerbang.yml`.
+- **Ukuran:** `bash scripts/gerbang-ujian.sh` hijau tempatan + Depot.
+- **Undur:** tukar ke ESLint = keputusan baharu + `eslint.config.*` (dibenarkan skop gerbang).

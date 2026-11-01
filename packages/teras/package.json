@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./pelayan": "./src/pelayan.ts",
     "./mesej/*": "./mesej/*",
     "./ujian": "./src/db/ujian.ts"
   },

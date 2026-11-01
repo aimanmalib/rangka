@@ -1,0 +1,46 @@
+// packages/teras/src/pelayan.ts
+// SERVER-ONLY — this file imports database and auth code.
+// Do NOT import from client components or packages/teras/src/index.ts.
+// Import as "@rangka/teras/pelayan" in server code.
+
+// ---------------------------------------------------------------------------
+// Database
+// ---------------------------------------------------------------------------
+
+export type { Db } from "./db/sambung";
+export { migrasiDb, sambungDb } from "./db/sambung";
+export * as skema from "./db/skema";
+
+// ---------------------------------------------------------------------------
+// Access control
+// ---------------------------------------------------------------------------
+
+export { pastikanPeranan, perananAhli, RalatAkses } from "./akses";
+
+// ---------------------------------------------------------------------------
+// Audit log
+// ---------------------------------------------------------------------------
+
+export type { MasukAudit } from "./audit";
+export { catatAudit, senaraiAudit } from "./audit";
+
+// ---------------------------------------------------------------------------
+// Settings (server operations — read/write with DB)
+// ---------------------------------------------------------------------------
+
+export type { HasilSimpan, RalatMedan } from "./tetapan/servis";
+export { bacaTetapan, simpanTetapan } from "./tetapan/servis";
+
+// ---------------------------------------------------------------------------
+// Auth
+// ---------------------------------------------------------------------------
+
+export type { Auth, PilihanAuth } from "./auth/ciptaAuth";
+export { ciptaAuth } from "./auth/ciptaAuth";
+
+// ---------------------------------------------------------------------------
+// Role guard
+// ---------------------------------------------------------------------------
+
+export type { HasilPengawal } from "./auth/pengawal";
+export { organisasiIkutSlug, pengawalPeranan } from "./auth/pengawal";

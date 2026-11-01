@@ -2,5 +2,13 @@
   "laman": {
     "pengenalan": "Rangka is a bilingual SaaS skeleton for Malaysian schools and small businesses — auth, roles, settings, audit log, and UI all in one extensible package.",
     "tajukMeta": "Rangka — Malaysian SaaS Skeleton"
+  },
+  "masuk": {
+    "tajuk": "Sign in",
+    "emel": "Email",
+    "kataLaluan": "Password",
+    "hantar": "Sign in",
+    "sedang": "Signing in…",
+    "ralat": "Wrong email or password."
   }
 }

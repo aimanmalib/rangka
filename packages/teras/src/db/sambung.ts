@@ -1,4 +1,3 @@
-import { fileURLToPath } from "node:url";
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
@@ -35,7 +34,7 @@ export type Db = Awaited<ReturnType<typeof sambungDb>>;
  *   `<this file's dir>/../../drizzle`
  *   → `packages/teras/drizzle`
  */
-export async function migrasiDb(db: Db): Promise<void> {
-  const migrasiFolder = fileURLToPath(new URL("../../drizzle", import.meta.url));
-  await migrate(db, { migrationsFolder: migrasiFolder });
+export async function migrasiDb(db: Db, folder: string): Promise<void> {
+  // The caller passes the folder: bundlers (Next/Turbopack) rewrite import.meta.url, so it cannot be resolved here.
+  await migrate(db, { migrationsFolder: folder });
 }

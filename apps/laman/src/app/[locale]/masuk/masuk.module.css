@@ -1,0 +1,142 @@
+/* masuk.module.css — Halaman log masuk */
+
+.halaman {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--kapur);
+  padding: var(--ruang-2);
+}
+
+.kotak {
+  width: 100%;
+  max-width: 26rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  padding: var(--ruang-4);
+  position: relative;
+}
+
+/* Signature measuring line at top: 1px --pensel line with small tick ends */
+.kotak::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--pensel);
+  border-radius: var(--jejari-panel) var(--jejari-panel) 0 0;
+}
+
+/* Left tick */
+.kotak::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: var(--ruang-2);
+  width: 1px;
+  height: 9px;
+  background-color: var(--pensel);
+}
+
+/* Right tick — using nested element would require markup change, so we'll use a visual marker via border technique */
+.tajuk {
+  font-family: var(--fon-tajuk);
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--dakwat);
+  margin-top: var(--ruang-3);
+  margin-bottom: var(--ruang-4);
+  line-height: 1.2;
+}
+
+.borang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-3);
+}
+
+.medan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+}
+
+.label {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+.input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--dakwat);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background-color: #FFFFFF;
+  line-height: 1.5;
+}
+
+.input:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ralat {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  color: var(--semak);
+  line-height: 1.5;
+  padding-left: var(--ruang-2);
+  border-left: 2px solid var(--semak);
+  margin-top: calc(var(--ruang-1) * -1);
+}
+
+.butang {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--kapur);
+  background-color: var(--papan);
+  border: none;
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+  line-height: 1.5;
+  margin-top: var(--ruang-2);
+}
+
+.butang:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.butang:not(:disabled):hover {
+  background-color: #2a5249;
+}
+
+.butang:not(:disabled):active {
+  background-color: #1a2a25;
+}
+
+.butang:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

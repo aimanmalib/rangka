@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import type { Db } from "./sambung";
 import { migrasiDb, sambungDb } from "./sambung";
 
@@ -9,6 +10,6 @@ import { migrasiDb, sambungDb } from "./sambung";
  */
 export async function dbUjian(): Promise<Db> {
   const db = await sambungDb(":memory:");
-  await migrasiDb(db);
+  await migrasiDb(db, fileURLToPath(new URL("../../drizzle", import.meta.url)));
   return db;
 }

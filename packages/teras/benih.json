@@ -1,0 +1,78 @@
+{
+  "kataLaluanDemo": "demo-rangka-2026",
+  "organisasi": [
+    {
+      "slug": "sk-cempaka-biru",
+      "nama": "SK Taman Cempaka Biru",
+      "tetapan": {
+        "nama": "SK Taman Cempaka Biru",
+        "warna": "#2D5A4B",
+        "tajuk": {
+          "ms": "Sekolah Kebangsaan Taman Cempaka Biru",
+          "en": "Taman Cempaka Biru National School"
+        },
+        "subtajuk": {
+          "ms": "Sistem penempahan dan kehadiran",
+          "en": "Booking and attendance system"
+        }
+      },
+      "ahli": [
+        {
+          "nama": "Razuan Harun",
+          "emel": "pentadbir@sk-cempaka-biru.contoh.test",
+          "peranan": "pentadbir"
+        },
+        {
+          "nama": "Siti Nurhaliza",
+          "emel": "staf@sk-cempaka-biru.contoh.test",
+          "peranan": "staf"
+        },
+        {
+          "nama": "Muhammad Fariq",
+          "emel": "pengguna@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        }
+      ]
+    },
+    {
+      "slug": "bengkel-seri-jati",
+      "nama": "Bengkel Kayu Seri Jati",
+      "tetapan": {
+        "nama": "Bengkel Kayu Seri Jati",
+        "warna": "#3D4A42",
+        "tajuk": {
+          "ms": "Bengkel Kayu Seri Jati",
+          "en": "Seri Jati Woodcraft Workshop"
+        },
+        "subtajuk": {
+          "ms": "Pengurusan kemudahan dan kehadiran",
+          "en": "Facility and attendance management"
+        }
+      },
+      "ahli": [
+        {
+          "nama": "Ahmad Rezza",
+          "emel": "pentadbir@bengkel-seri-jati.contoh.test",
+          "peranan": "pentadbir"
+        },
+        {
+          "nama": "Noraini Dahlan",
+          "emel": "staf@bengkel-seri-jati.contoh.test",
+          "peranan": "staf"
+        },
+        {
+          "nama": "Lim Wei Chen",
+          "emel": "pengguna@bengkel-seri-jati.contoh.test",
+          "peranan": "pengguna"
+        }
+      ]
+    }
+  ],
+  "juri": [
+    {
+      "nama": "Demo Juri",
+      "emel": "demo@contoh.test",
+      "peranan": "pentadbir"
+    }
+  ]
+}

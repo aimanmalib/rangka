@@ -10,7 +10,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "db:jana": "drizzle-kit generate"
+    "db:jana": "drizzle-kit generate",
+    "seed": "tsx src/benih/jalan.ts"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.11",

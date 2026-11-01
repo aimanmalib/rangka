@@ -1,6 +1,6 @@
 /*
  * global.css — gaya asas laman
- * Tiada backdrop-filter, tiada filter, tiada gradien hiasan.
+ * Tiada penapis kabur (larangan WebKit, REKA.md), tiada gradien hiasan.
  */
 
 *,

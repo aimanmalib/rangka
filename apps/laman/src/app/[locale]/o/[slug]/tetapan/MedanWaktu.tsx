@@ -82,8 +82,11 @@ export default function MedanWaktu({ hari, nilai, onChange, ralatKunci, idPrefix
       <div className={styles.masaHari} aria-live="polite">
         <input
           id={dariId}
-          type="time"
-          step={60}
+          type="text"
+          pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+          maxLength={5}
+          placeholder="08:00"
+          autoComplete="off"
           className={styles.inputMasa}
           value={nilai?.buka ?? ""}
           onChange={(e) => handleMasa("buka", e)}
@@ -97,8 +100,11 @@ export default function MedanWaktu({ hari, nilai, onChange, ralatKunci, idPrefix
         </span>
         <input
           id={hinggaId}
-          type="time"
-          step={60}
+          type="text"
+          pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+          maxLength={5}
+          placeholder="08:00"
+          autoComplete="off"
           className={styles.inputMasa}
           value={nilai?.tutup ?? ""}
           onChange={(e) => handleMasa("tutup", e)}

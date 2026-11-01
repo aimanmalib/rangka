@@ -308,12 +308,14 @@
   min-height: 44px;
   padding: var(--ruang-1);
   font-family: var(--fon-badan);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--dakwat);
   border: 1px solid var(--garis);
   border-radius: var(--jejari-kecil);
   background-color: var(--kertas);
   box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .inputMasa:focus {
@@ -338,13 +340,13 @@
   white-space: nowrap;
 }
 
-@media (max-width: 359px) {
+@media (max-width: 599px) {
   .barisHari {
     grid-template-columns: 44px minmax(0, 1fr);
   }
 
   .masaHari {
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
   }
 }
 

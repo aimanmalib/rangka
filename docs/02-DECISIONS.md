@@ -19,3 +19,19 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
   menjadi bukti dan jawapan "explain test".
 - **Ukuran:** gerbang pelari menolak perubahan `apps|packages|konsep` tanpa log sesi baharu; `kiro-cli 2.37.0` dipasang (`--version`).
 - **Undur:** Kiro tidak tersedia (log masuk/kredit) → potongan TERSEKAT dan menunggu pemilik; tiada laluan kod tanpa Kiro.
+
+## D3 — Arah visual "rangka yang kelihatan" + tiga lakaran konsep statik (1 Nov 2026, P1)
+- **Keputusan:** token + taip + reka letak dalam `docs/REKA.md` (kapur/papan/pensel/semak, Bricolage Grotesque + Atkinson Hyperlegible);
+  satu unsur berani = garis ukur pensel kuning yang menandakan bahagian RANGKA lawan bahagian APLIKASI. Lakaran `konsep/k{1,2,3}/`
+  berkongsi `konsep/rangka.css` (bukti struktur rangka sama, aplikasi berbeza). Cadangan K1 (Tempah + Hadir).
+- **Sebab:** kategori Skeleton Crew dinilai pada "rangka + dua aplikasi berbeza" — garis ukur menjadikan itu kelihatan dalam setiap
+  tangkapan/video; bahan dunia sekolah Malaysia (papan hitam, pensel, dakwat semak) memberi identiti yang tidak generik.
+- **Ukuran:** `scripts/tangkap-konsep.py` (WebKit iPhone 13 + 1440 + 320 px, tunggu 3 s, limpahan sebelum/selepas tatal) LULUS.
+- **Undur:** pemilik memilih konsep lain / menolak arah → REKA.md diganti sebelum P4 (`packages/ui` belum wujud; kos = lakaran sahaja).
+
+## D4 — Kredit Kiro: pelan FREE (50) dipakai dahulu; model `auto` (1 Nov 2026, P1)
+- **Keputusan:** sehingga kod Kiroween ditebus, setiap potongan dijalankan dengan model `auto` (1.0×) dan prompt satu-tugasan yang
+  padat; `/usage` dibaca sebelum/selepas dan direkod dalam `docs/kiro/kredit.tsv`.
+- **Sebab:** P1 memakai 16.45 kredit (empat sesi); baki pelan FREE tidak cukup untuk P2–P11 — kredit Kiroween (4,000) wajib sebelum P3.
+- **Ukuran:** baris `kredit.tsv` setiap potongan; baki < 10 tanpa kredit Kiroween → potongan berikutnya TERSEKAT (bukan tulis kod sendiri).
+- **Undur:** model lebih murah (`claude-haiku-4.5` 0.4×) untuk tugasan kecil jika kredit ketat — direkod sebagai keputusan baharu.

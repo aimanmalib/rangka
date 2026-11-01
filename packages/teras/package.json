@@ -1,0 +1,16 @@
+{
+  "name": "@rangka/teras",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mesej/*": "./mesej/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.0.5"
+  }
+}

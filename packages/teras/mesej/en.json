@@ -1,0 +1,16 @@
+{
+  "rangka": {
+    "nama": "Rangka",
+    "slogan": "A bilingual SaaS skeleton for Malaysian schools and SMEs"
+  },
+  "bahasa": {
+    "ms": "Bahasa Melayu",
+    "en": "English",
+    "tukar": "BM"
+  },
+  "tindakan": {
+    "simpan": "Save",
+    "batal": "Cancel",
+    "kembali": "Back"
+  }
+}

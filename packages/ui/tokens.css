@@ -1,0 +1,60 @@
+/**
+ * tokens.css — Rangka design tokens
+ * Sumber tunggal kebenaran / Single source of truth
+ * Lihat docs/REKA.md untuk huraian setiap token.
+ */
+
+:root {
+  /* === Warna / Colour === */
+
+  /** Latar halaman: putih kapur sejuk */
+  --kapur: #F3F5F2;
+
+  /** Hijau papan hitam: kerangka, butang utama, permukaan gelap */
+  --papan: #1F3A33;
+
+  /** Teks utama */
+  --dakwat: #14202B;
+
+  /** Kuning pensel: garis ukur rangka, sorotan, fokus */
+  --pensel: #F2B705;
+
+  /** Merah semak: konflik, ralat, tolak */
+  --semak: #C8372D;
+
+  /** Garis pemisah, sempadan input */
+  --garis: #C9D3CE;
+
+  /** Teks sekunder (kontras ≥ 4.5:1 atas --kapur) */
+  --lembut: #5B6B66;
+
+  /** Berjaya / hadir / diluluskan */
+  --hijau-ok: #2E7D4F;
+
+  /* === Tipografi / Typography === */
+
+  /** Fon tajuk: Bricolage Grotesque, berat 600–800 */
+  --fon-tajuk: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /** Fon badan: Atkinson Hyperlegible — kebolehbacaan tinggi */
+  --fon-badan: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* === Ruang / Spacing (grid 8px) === */
+  --ruang-1: 8px;
+  --ruang-2: 16px;
+  --ruang-3: 24px;
+  --ruang-4: 32px;
+  --ruang-6: 48px;
+  --ruang-8: 64px;
+
+  /* === Jejari / Border radius === */
+  /** Input dan butang */
+  --jejari-kecil: 6px;
+  /** Panel */
+  --jejari-panel: 12px;
+  /** Bar kerangka: tiada jejari */
+  --jejari-bar: 0px;
+
+  /* === Bayang / Shadow (satu sahaja, untuk lapisan terapung) === */
+  --bayang-terapung: 0 12px 32px -12px rgb(20 32 43 / 0.35);
+}

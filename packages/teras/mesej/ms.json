@@ -1,0 +1,16 @@
+{
+  "rangka": {
+    "nama": "Rangka",
+    "slogan": "Asas SaaS dua bahasa untuk sekolah dan PKS Malaysia"
+  },
+  "bahasa": {
+    "ms": "Bahasa Melayu",
+    "en": "English",
+    "tukar": "EN"
+  },
+  "tindakan": {
+    "simpan": "Simpan",
+    "batal": "Batal",
+    "kembali": "Kembali"
+  }
+}

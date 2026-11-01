@@ -10,82 +10,89 @@
  * ------------------------------------------------------------------------- */
 
 .halaman {
-  min-height: 100vh;
-  background-color: var(--kapur);
-  padding: var(--ruang-2);
-  /* Prevent horizontal overflow at 320 px */
-  overflow-x: hidden;
+  padding: var(--ruang-3) var(--ruang-2) var(--ruang-8);
+  max-width: 960px;
+  margin: 0;
   box-sizing: border-box;
 }
 
+@media (min-width: 768px) {
+  .halaman {
+    padding: var(--ruang-6) var(--ruang-4) var(--ruang-8);
+  }
+}
+
 /* ---------------------------------------------------------------------------
- * Signature measuring line — "rangka · tetapan"
- * 1 px --pensel with tick ends via ::before/::after, small lowercase label.
- * Placed just above the page heading.
+ * Signature measuring line — animated SVG with ticks
+ * "rangka · tetapan" in small label below the line
+ * Stroke animation on page load: 600ms ease-out.
  * ------------------------------------------------------------------------- */
 
-.garisan {
-  position: relative;
-  height: 1px;
-  background-color: var(--pensel);
-  margin-bottom: var(--ruang-3);
-  max-width: 960px;
+.garisUkur {
+  display: block;
+  overflow: visible;
+  stroke: var(--pensel);
+  stroke-width: 1;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 0;
+  animation: lukisGaris 600ms ease-out 1 both;
+  margin-bottom: 0;
 }
 
-/* Left tick */
-.garisan::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -4px;
-  width: 1px;
-  height: 9px;
-  background-color: var(--pensel);
+@keyframes lukisGaris {
+  from {
+    stroke-dashoffset: 2400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-/* Right tick */
-.garisan::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -4px;
-  width: 1px;
-  height: 9px;
-  background-color: var(--pensel);
+@media (prefers-reduced-motion: reduce) {
+  .garisUkur {
+    animation: none;
+  }
 }
 
 .garisanLabel {
-  position: absolute;
-  right: var(--ruang-2);
-  top: -10px;
+  position: static;
+  display: block;
+  margin: var(--ruang-1) 0 var(--ruang-3);
   font-family: var(--fon-badan);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1;
-  color: var(--pensel);
-  background-color: var(--kapur);
-  padding: 0 4px;
-  /* No all-caps per REKA.md */
+  color: var(--lembut);
+  background-color: transparent;
+  padding: 0;
   letter-spacing: 0.02em;
-  pointer-events: none;
   white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------------------
- * Page heading
+ * Page headings — org name (h1) + subtitle (p)
+ * h1: clamp size, strong weight, dark colour
+ * p: secondary text, lighter colour
  * ------------------------------------------------------------------------- */
 
-.tajukHalaman {
+.tajukOrg {
   font-family: var(--fon-tajuk);
-  font-size: 25px;
-  font-weight: 700;
-  color: var(--dakwat);
-  line-height: 1.2;
-  margin-bottom: var(--ruang-4);
-  max-width: 960px;
+  font-weight: 800;
+  font-size: clamp(31px, 6vw, 49px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--papan);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.subtajuk {
+  font-family: var(--fon-badan);
+  font-size: 20px;
+  color: var(--lembut);
+  margin: var(--ruang-1) 0 var(--ruang-4);
 }
 
 .kandungan {
-  max-width: 960px;
   display: flex;
   flex-direction: column;
   gap: var(--ruang-4);

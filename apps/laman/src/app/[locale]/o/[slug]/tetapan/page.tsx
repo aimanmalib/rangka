@@ -11,6 +11,7 @@ import type React from "react";
 import { Link } from "@/i18n/navigation";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
 import konfig from "../../../../../../konfig.json" with { type: "json" };
+import BarRangka from "../BarRangka";
 import BorangTetapan from "./BorangTetapan";
 import SenaraiAudit from "./SenaraiAudit";
 import styles from "./tetapan.module.css";
@@ -60,17 +61,23 @@ export default async function TetapanLaman({ params }: Props) {
   if (pengawal.jenis !== "ok") {
     const mesejKunci = pengawal.jenis === "tiada-akses" ? pengawal.kunci : "ralat.tiadaAkses";
     return (
-      <main className={styles.halaman}>
-        <div className={styles.garisan}>
+      <>
+        <BarRangka namaOrg="" logo="" />
+        <main className={styles.halaman}>
+          <svg className={styles.garisUkur} width="100%" height="12" aria-hidden="true" focusable="false">
+            <line x1="0" y1="6" x2="100%" y2="6" />
+            <line x1="0.5" y1="1" x2="0.5" y2="11" />
+            <line x1="100%" y1="1" x2="100%" y2="11" transform="translate(-0.5 0)" />
+          </svg>
           <span className={styles.garisanLabel}>rangka · tetapan</span>
-        </div>
-        <div className={styles.panelTolak} role="alert">
-          <p className={styles.panelTolakTeks}>{tGlobal(mesejKunci)}</p>
-          <Link href={`/${locale}`} className={styles.pautan}>
-            {t("kembali")}
-          </Link>
-        </div>
-      </main>
+          <div className={styles.panelTolak} role="alert">
+            <p className={styles.panelTolakTeks}>{tGlobal(mesejKunci)}</p>
+            <Link href={`/${locale}`} className={styles.pautan}>
+              {t("kembali")}
+            </Link>
+          </div>
+        </main>
+      </>
     );
   }
 
@@ -86,25 +93,29 @@ export default async function TetapanLaman({ params }: Props) {
   } as React.CSSProperties;
 
   return (
-    <main className={styles.halaman} style={pageStyle}>
-      {/* Signature measuring line */}
-      <div className={styles.garisan}>
+    <div style={pageStyle}>
+      <BarRangka namaOrg={pengawal.organisasi.nama} logo={tetapan.logo} />
+      <main className={styles.halaman}>
+        <svg className={styles.garisUkur} width="100%" height="12" aria-hidden="true" focusable="false">
+          <line x1="0" y1="6" x2="100%" y2="6" />
+          <line x1="0.5" y1="1" x2="0.5" y2="11" />
+          <line x1="100%" y1="1" x2="100%" y2="11" transform="translate(-0.5 0)" />
+        </svg>
         <span className={styles.garisanLabel}>rangka · tetapan</span>
-      </div>
 
-      <h1 className={styles.tajukHalaman}>
-        {t("tajuk")} — {pengawal.organisasi.nama}
-      </h1>
+        <h1 className={styles.tajukOrg}>{pengawal.organisasi.nama}</h1>
+        <p className={styles.subtajuk}>{t("tajuk")}</p>
 
-      <div className={styles.kandungan}>
-        <BorangTetapan
-          slug={slug}
-          locale={locale}
-          tetapan={tetapan}
-          senaraiZon={["UTC", ...Intl.supportedValuesOf("timeZone")]}
-        />
-        <SenaraiAudit baris={auditBaris} locale={locale} zonMasa={tetapan.zonMasa} />
-      </div>
-    </main>
+        <div className={styles.kandungan}>
+          <BorangTetapan
+            slug={slug}
+            locale={locale}
+            tetapan={tetapan}
+            senaraiZon={["UTC", ...Intl.supportedValuesOf("timeZone")]}
+          />
+          <SenaraiAudit baris={auditBaris} locale={locale} zonMasa={tetapan.zonMasa} />
+        </div>
+      </main>
+    </div>
   );
 }

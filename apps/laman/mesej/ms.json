@@ -1,7 +1,12 @@
 {
   "laman": {
     "pengenalan": "Rangka ialah asas SaaS dua bahasa untuk sekolah dan perniagaan kecil Malaysia — auth, peranan, tetapan, jejak audit, dan antara muka pengguna dalam satu pakej yang boleh dikembangkan.",
-    "tajukMeta": "Rangka — Asas SaaS Malaysia"
+    "tajukMeta": "Rangka — Asas SaaS Malaysia",
+    "bahasa": "Bahasa",
+    "lokaliti": {
+      "ms": "BM",
+      "en": "EN"
+    }
   },
   "masuk": {
     "tajuk": "Log masuk",

@@ -1,0 +1,93 @@
+/* bar.module.css — Rangka header bar and language toggle
+ * Full-bleed bar at top: logo + org name (left), language toggle (right)
+ * Rendered in front of all content. Zero radius, full-width.
+ * Touch targets ≥ 44 px. Focus: 2 px --pensel outline, 2 px offset.
+ */
+
+.bar {
+  background-color: var(--papan);
+  color: var(--kapur);
+  border-radius: 0;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruang-2);
+  padding: 0 var(--ruang-2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding: 0 var(--ruang-4);
+  }
+}
+
+.sisiKiri {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.logoOrg {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--jejari-kecil);
+  display: block;
+}
+
+.namaOrg {
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--kapur);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Language toggle nav — two inline links */
+.togol {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.togolLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--kapur);
+  border: 1px solid transparent;
+  border-radius: var(--jejari-kecil);
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: none;
+}
+
+.togolLink:hover {
+  color: var(--pensel);
+}
+
+.togolLink[aria-current="page"] {
+  border-color: var(--pensel);
+  color: var(--pensel);
+}
+
+.togolLink:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

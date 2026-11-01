@@ -9,7 +9,11 @@
     "kataLaluan": "Password",
     "hantar": "Sign in",
     "sedang": "Signing in…",
-    "ralat": "Wrong email or password."
+    "ralat": "Wrong email or password.",
+    "ralatEmelKosong": "Enter your e-mail.",
+    "ralatEmelBentuk": "This e-mail looks incomplete — e.g. name@school.edu.my",
+    "ralatKataLaluanKosong": "Enter your password.",
+    "ralatUmum": "Couldn't sign in right now. Please try again shortly."
   },
   "tetapan": {
     "tajuk": "Organisation settings",

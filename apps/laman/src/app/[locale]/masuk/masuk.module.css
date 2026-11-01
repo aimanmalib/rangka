@@ -73,6 +73,18 @@
   composes: input from "../borang.module.css";
 }
 
+.input[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.ralatMedan {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--semak);
+  margin: 0;
+}
+
 
 
 .ralat {

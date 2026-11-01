@@ -7,12 +7,18 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { sasaranSelamat } from "@/lib/sasaran";
+import { semakMasuk } from "@/lib/semakMasuk";
 import styles from "./masuk.module.css";
 
 interface Props {
   locale: string;
+}
+
+interface RalatMedan {
+  emel?: string;
+  kataLaluan?: string;
 }
 
 export default function BorangMasuk({ locale }: Props) {
@@ -24,11 +30,35 @@ export default function BorangMasuk({ locale }: Props) {
   const [kataLaluanNilai, setKataLaluanNilai] = useState("");
   const [sedang, setSedang] = useState(false);
   const [ralat, setRalat] = useState<string | null>(null);
+  const [ralatMedan, setRalatMedan] = useState<RalatMedan>({});
+  const emelRef = useRef<HTMLInputElement>(null);
+  const kataLaluanRef = useRef<HTMLInputElement>(null);
+
+  function teksRalatMedan(kunci: keyof RalatMedan): string | undefined {
+    const nilai = ralatMedan[kunci];
+    if (!nilai) return undefined;
+    return t(nilai);
+  }
 
   async function hantar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSedang(true);
     setRalat(null);
+
+    // Validate fields
+    const ralat = semakMasuk(emelNilai, kataLaluanNilai);
+    setRalatMedan(ralat);
+
+    if (Object.keys(ralat).length > 0) {
+      // Focus the first invalid field
+      if (ralat.emel && emelRef.current) {
+        emelRef.current.focus();
+      } else if (ralat.kataLaluan && kataLaluanRef.current) {
+        kataLaluanRef.current.focus();
+      }
+      return;
+    }
+
+    setSedang(true);
 
     try {
       const response = await fetch("/api/auth/sign-in/email", {
@@ -37,8 +67,13 @@ export default function BorangMasuk({ locale }: Props) {
         body: JSON.stringify({ email: emelNilai, password: kataLaluanNilai }),
       });
 
-      if (!response.ok) {
+      if (response.status === 401 || response.status === 400) {
         setRalat(t("ralat"));
+        return;
+      }
+
+      if (!response.ok) {
+        setRalat(t("ralatUmum"));
         return;
       }
 
@@ -47,7 +82,7 @@ export default function BorangMasuk({ locale }: Props) {
       const sasaran = sasaranSelamat(ke, locale);
       router.push(sasaran);
     } catch {
-      setRalat(t("ralat"));
+      setRalat(t("ralatUmum"));
     } finally {
       setSedang(false);
     }
@@ -61,15 +96,27 @@ export default function BorangMasuk({ locale }: Props) {
         </label>
         <input
           id="emel"
+          ref={emelRef}
           type="email"
           autoComplete="email"
           required
           disabled={sedang}
           value={emelNilai}
-          onChange={(e) => setEmelNilai(e.target.value)}
+          onChange={(e) => {
+            setEmelNilai(e.target.value);
+            if (ralatMedan.emel) {
+              setRalatMedan({ ...ralatMedan, emel: undefined });
+            }
+          }}
           className={styles.input}
-          aria-describedby={ralat ? "masuk-ralat" : undefined}
+          aria-invalid={!!ralatMedan.emel}
+          aria-describedby={ralatMedan.emel ? "masuk-ralat-emel" : undefined}
         />
+        {ralatMedan.emel && (
+          <p id="masuk-ralat-emel" className={styles.ralatMedan}>
+            {teksRalatMedan("emel")}
+          </p>
+        )}
       </div>
 
       <div className={styles.medan}>
@@ -78,15 +125,27 @@ export default function BorangMasuk({ locale }: Props) {
         </label>
         <input
           id="kata-laluan"
+          ref={kataLaluanRef}
           type="password"
           autoComplete="current-password"
           required
           disabled={sedang}
           value={kataLaluanNilai}
-          onChange={(e) => setKataLaluanNilai(e.target.value)}
+          onChange={(e) => {
+            setKataLaluanNilai(e.target.value);
+            if (ralatMedan.kataLaluan) {
+              setRalatMedan({ ...ralatMedan, kataLaluan: undefined });
+            }
+          }}
           className={styles.input}
-          aria-describedby={ralat ? "masuk-ralat" : undefined}
+          aria-invalid={!!ralatMedan.kataLaluan}
+          aria-describedby={ralatMedan.kataLaluan ? "masuk-ralat-kata-laluan" : undefined}
         />
+        {ralatMedan.kataLaluan && (
+          <p id="masuk-ralat-kata-laluan" className={styles.ralatMedan}>
+            {teksRalatMedan("kataLaluan")}
+          </p>
+        )}
       </div>
 
       {ralat && (

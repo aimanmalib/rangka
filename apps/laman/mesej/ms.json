@@ -9,7 +9,11 @@
     "kataLaluan": "Kata laluan",
     "hantar": "Log masuk",
     "sedang": "Sedang log masuk…",
-    "ralat": "E-mel atau kata laluan salah."
+    "ralat": "E-mel atau kata laluan salah.",
+    "ralatEmelKosong": "Masukkan e-mel anda.",
+    "ralatEmelBentuk": "E-mel ini tidak lengkap — contoh: nama@sekolah.edu.my",
+    "ralatKataLaluanKosong": "Masukkan kata laluan.",
+    "ralatUmum": "Tidak dapat log masuk sekarang. Cuba lagi sebentar."
   },
   "tetapan": {
     "tajuk": "Tetapan organisasi",

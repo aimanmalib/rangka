@@ -62,4 +62,4 @@ kedua-duanya masalah sebenar sekolah + SME. K3 Giliran perlukan masa nyata (risi
 yang hampir sama bentuknya (kepelbagaian lemah).
 
 Data dalam lakaran = rekaan (organisasi "SK Taman Seri Cempaka", "Bengkel Jaya Motor" — tiada orang/tempat sebenar).
-Tangkapan: `~/portal/uploads/rangka-konsep-k{1,2,3}-{telefon,desktop}.png` (WebKit iPhone 13 + 1440 px).
+Tangkapan: `~/portal/uploads/rangka-konsep-k{1,2,3}-{telefon,telefon-b,desktop}.png` (WebKit iPhone 13 skrin atas + aplikasi B, 1440 px halaman penuh).

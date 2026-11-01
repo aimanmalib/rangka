@@ -2,7 +2,7 @@
 """Tangkapan skrin + semakan limpahan lakaran konsep (P1).
 
 Guna: python3 scripts/tangkap-konsep.py <k1|k2|k3>... [--keluar DIR]
-- WebKit iPhone 13 (telefon) + WebKit 1440x900 (desktop) + WebKit 320 px (semakan limpahan sahaja).
+- WebKit iPhone 13 (telefon: skrin atas + skrin aplikasi B) + WebKit 1440x900 (desktop) + WebKit 320 px (semakan limpahan sahaja).
 - Tunggu 3 s selepas muat (crash WebKit akibat penapis muncul beberapa saat kemudian — ~/CLAUDE.md).
 - Keluar 1 jika mana-mana halaman melimpah (scrollWidth > clientWidth) atau halaman crash.
 """
@@ -66,10 +66,16 @@ def main():
                     lulus = False
                 else:
                     lulus &= semak(hal, f"{k}/{nama}")
-                    if nama != "320":
+                    if nama == "desktop":
                         hal.screenshot(path=str(keluar / f"rangka-konsep-{k}-{nama}.png"), full_page=True)
+                    elif nama == "telefon":
+                        # skrin sebenar (bukan halaman penuh: unsur `fixed` terlukis di tengah tangkapan penuh)
+                        hal.screenshot(path=str(keluar / f"rangka-konsep-{k}-{nama}.png"))
+                        hal.evaluate("document.querySelectorAll('section.r-panel')[1]?.scrollIntoView()")
+                        hal.wait_for_timeout(300)
+                        hal.screenshot(path=str(keluar / f"rangka-konsep-{k}-{nama}-b.png"))
                     # tatal ke bawah: navigasi bawah mesti kekal dan halaman tidak melimpah selepas tatal
-                    hal.mouse.wheel(0, 1500)
+                    hal.evaluate("window.scrollBy(0, 1500)")
                     hal.wait_for_timeout(400)
                     lulus &= semak(hal, f"{k}/{nama} selepas tatal")
                 ctx.close()

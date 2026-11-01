@@ -6,7 +6,7 @@
 <title>Konsep K3 — Rangka</title>
 <link rel="stylesheet" href="../rangka.css">
 <style>
-/* K3 page-specific styles — max 150 lines */
+/* K3 page-specific styles */
 .k3-intro { margin-block-end: var(--sp-3); }
 .k3-intro h1 { font-size: var(--t-xl); margin-block-end: var(--sp-1); }
 .k3-intro p  { color: var(--lembut); font-size: var(--t-sm); max-width: 64ch; }
@@ -21,15 +21,15 @@
 
 /* Giliran — big number */
 .giliran-sekarang { text-align: center; padding-block: var(--sp-3) var(--sp-2); }
-.giliran-label    { font-size: var(--t-xs); color: var(--lembut); text-transform: none; margin-block-end: var(--sp-1); }
+.giliran-label    { font-size: var(--t-xs); color: var(--lembut); margin-block-end: var(--sp-1); }
 .giliran-nombor   {
   font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
   font-size: clamp(3.5rem, 16vw, 5rem);
   line-height: 1; color: var(--dakwat);
   font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
 }
-.giliran-kaunter  { font-size: var(--t-sm); color: var(--lembut); margin-block-start: var(--sp-1); }
-.giliran-tunggu   { font-size: var(--t-xs); color: var(--lembut); margin-block-start: 4px; }
+.giliran-kaunter { font-size: var(--t-sm); color: var(--lembut); margin-block-start: var(--sp-1); }
+.giliran-tunggu  { font-size: var(--t-xs); color: var(--lembut); margin-block-start: 4px; }
 
 /* Next numbers row */
 .giliran-seterusnya { display: flex; justify-content: center; gap: var(--sp-2); margin-block: var(--sp-2); }
@@ -38,13 +38,19 @@
 .giliran-next__lbl { font-size: var(--t-xs); color: var(--lembut); }
 .giliran-divider   { width: 1px; background: var(--garis); align-self: stretch; }
 
-/* Button row */
 .butang-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-block-start: var(--sp-2); }
 
-/* Temujanji — day selector */
+/* Temujanji — day selector
+   Inactive: outlined (--garis border on --kapur). Active: --papan fill. */
 .hari-strip { display: flex; gap: var(--sp-1); overflow-x: auto; padding-block-end: var(--sp-1); margin-block-end: var(--sp-2); }
 .hari-strip::-webkit-scrollbar { display: none; }
-.hari-item { flex-shrink: 0; padding: 6px 12px; border-radius: var(--r-ctrl); border: 1px solid var(--garis); cursor: pointer; font-family: 'Bricolage Grotesque', sans-serif; font-size: var(--t-xs); font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.hari-item {
+  flex-shrink: 0; padding: 6px 12px; border-radius: var(--r-ctrl);
+  border: 1px solid var(--garis); background: var(--kapur);
+  cursor: pointer; font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: var(--t-xs); font-weight: 600; min-height: 36px;
+  display: flex; align-items: center; color: var(--dakwat);
+}
 .hari-item--aktif { background: var(--papan); color: var(--kapur); border-color: var(--papan); }
 .hari-item:focus-visible { outline: 2px solid var(--pensel); outline-offset: 2px; }
 
@@ -53,7 +59,7 @@
 .tl-slot { display: flex; align-items: stretch; min-height: 52px; gap: var(--sp-2); }
 .tl-masa { flex-shrink: 0; width: 48px; font-size: var(--t-xs); color: var(--lembut); font-variant-numeric: tabular-nums; padding-block-start: 14px; text-align: right; }
 .tl-garis { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; width: 12px; }
-.tl-dot   { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--garis); background: #fff; flex-shrink: 0; margin-block-start: 14px; }
+.tl-dot   { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--garis); background: var(--putih); flex-shrink: 0; margin-block-start: 14px; }
 .tl-dot--tempah { border-color: var(--papan); background: var(--papan); }
 .tl-dot--kosong { border-color: var(--garis); border-style: dashed; }
 .tl-tali  { flex: 1; width: 2px; background: var(--garis); margin-block-start: 4px; }
@@ -71,7 +77,7 @@
 </head>
 <body>
 
-<!-- ═══ TOP BAR (rangka · navigasi) ═══════════════════════════════════════ -->
+<!-- ═══ TOP BAR ════════════════════════════════════════════════════════════ -->
 <header class="r-atas" role="banner">
   <div class="r-atas__logo" aria-hidden="true">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -80,6 +86,7 @@
     </svg>
   </div>
   <span class="r-atas__nama">Bengkel Jaya Motor</span>
+  <span class="r-atas__ukur-label" aria-hidden="true">rangka · organisasi</span>
   <div class="r-togol" role="group" aria-label="Pilih bahasa">
     <button class="r-togol__item r-togol__item--aktif" aria-pressed="true">BM</button>
     <button class="r-togol__item" aria-pressed="false">EN</button>
@@ -88,6 +95,7 @@
 
 <!-- ═══ NAV (bawah / kiri desktop) ════════════════════════════════════════ -->
 <nav class="r-nav" aria-label="Navigasi utama">
+  <span class="r-nav__ukur-label" aria-hidden="true">rangka · navigasi</span>
   <a href="#" class="r-nav__item">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
     Utama
@@ -108,16 +116,6 @@
 
 <!-- ═══ MAIN ════════════════════════════════════════════════════════════════ -->
 <main class="r-isi" id="main">
-
-  <!-- Measuring line: rangka · navigasi -->
-  <div class="r-ukur r-ukur--h" aria-hidden="true">
-    <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
-      <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-      <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <span class="r-ukur__label">rangka · navigasi</span>
-  </div>
 
   <!-- Intro -->
   <div class="k3-intro seksyen-jurang">
@@ -141,7 +139,6 @@
 
       <h2 class="panel-tajuk" id="tajuk-giliran">Nombor Giliran</h2>
 
-      <!-- Current number — largest element on page -->
       <div class="giliran-sekarang">
         <p class="giliran-label">Sekarang dilayan</p>
         <div class="giliran-nombor" aria-label="Nombor giliran semasa: A027">A027</div>
@@ -149,7 +146,6 @@
         <p class="giliran-tunggu">Anggaran masa menunggu: <strong>12 minit</strong></p>
       </div>
 
-      <!-- Next three numbers -->
       <div class="giliran-seterusnya" role="list" aria-label="Nombor seterusnya">
         <div class="giliran-next" role="listitem">
           <span class="giliran-next__num tabnum">A028</span>
@@ -186,7 +182,7 @@
 
       <h2 class="panel-tajuk" id="tajuk-temujanji">Jadual Hari Ini</h2>
 
-      <!-- Day selector -->
+      <!-- Day selector: inactive = outlined on --kapur, active = --papan -->
       <div class="hari-strip" role="group" aria-label="Pilih hari">
         <button class="hari-item">Isnin</button>
         <button class="hari-item">Selasa</button>
@@ -196,10 +192,7 @@
         <button class="hari-item">Sabtu</button>
       </div>
 
-      <!-- Timeline 09:00–13:00 in 30-min slots -->
       <div class="timeline" aria-label="Jadual temujanji">
-
-        <!-- 09:00 — booked -->
         <div class="tl-slot">
           <div class="tl-masa tabnum">09:00</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--tempah"></div><div class="tl-tali"></div></div>
@@ -208,15 +201,11 @@
             <div class="tl-sub">Myvi WXX 1234 (rekaan) · 09:00–09:30</div>
           </div>
         </div>
-
-        <!-- 09:30 — kosong -->
         <div class="tl-slot tl-slot--kosong">
           <div class="tl-masa tabnum">09:30</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--kosong"></div><div class="tl-tali"></div></div>
           <div class="tl-isi"><div class="tl-kosong-baris" aria-label="Slot 09:30 kosong">Kosong</div></div>
         </div>
-
-        <!-- 10:00 — booked -->
         <div class="tl-slot">
           <div class="tl-masa tabnum">10:00</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--tempah"></div><div class="tl-tali"></div></div>
@@ -225,29 +214,21 @@
             <div class="tl-sub">Axia · 10:00–10:30</div>
           </div>
         </div>
-
-        <!-- 10:30 — kosong -->
         <div class="tl-slot tl-slot--kosong">
           <div class="tl-masa tabnum">10:30</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--kosong"></div><div class="tl-tali"></div></div>
           <div class="tl-isi"><div class="tl-kosong-baris" aria-label="Slot 10:30 kosong">Kosong</div></div>
         </div>
-
-        <!-- 11:00 — kosong (target for booking button) -->
         <div class="tl-slot tl-slot--kosong">
           <div class="tl-masa tabnum">11:00</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--kosong"></div><div class="tl-tali"></div></div>
           <div class="tl-isi"><div class="tl-kosong-baris" aria-label="Slot 11:00 kosong — boleh ditempah">Kosong</div></div>
         </div>
-
-        <!-- 11:30 — kosong -->
         <div class="tl-slot tl-slot--kosong">
           <div class="tl-masa tabnum">11:30</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--kosong"></div><div class="tl-tali"></div></div>
           <div class="tl-isi"><div class="tl-kosong-baris" aria-label="Slot 11:30 kosong">Kosong</div></div>
         </div>
-
-        <!-- 12:00 — booked -->
         <div class="tl-slot">
           <div class="tl-masa tabnum">12:00</div>
           <div class="tl-garis"><div class="tl-dot tl-dot--tempah"></div><div class="tl-tali"></div></div>
@@ -256,21 +237,16 @@
             <div class="tl-sub">Bezza · 12:00–13:00</div>
           </div>
         </div>
-
-        <!-- 12:30 — sub-slot (continuation of 12:00 booking, shown without mass label) -->
         <div class="tl-slot">
           <div class="tl-masa tabnum" aria-hidden="true"></div>
           <div class="tl-garis"><div class="tl-dot tl-dot--tempah" style="opacity:.4"></div><div class="tl-tali"></div></div>
           <div class="tl-isi"><div class="tl-sub" style="padding-block-start:12px">(sambungan)</div></div>
         </div>
-
-        <!-- 13:00 end marker -->
         <div class="tl-slot">
           <div class="tl-masa tabnum">13:00</div>
           <div class="tl-garis"><div class="tl-dot"></div></div>
           <div class="tl-isi"></div>
         </div>
-
       </div>
 
       <button class="r-btn r-btn--utama" style="width:100%">Tempah slot 11:30</button>

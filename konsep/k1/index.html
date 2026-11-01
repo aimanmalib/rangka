@@ -6,12 +6,11 @@
 <title>Konsep K1 — Rangka</title>
 <link rel="stylesheet" href="../rangka.css">
 <style>
-/* K1 page-specific styles — max 150 lines */
+/* K1 page-specific styles */
 .k1-intro { margin-block-end: var(--sp-3); }
 .k1-intro h1 { font-size: var(--t-xl); margin-block-end: var(--sp-1); }
 .k1-intro p  { color: var(--lembut); font-size: var(--t-sm); max-width: 64ch; }
 
-/* Desktop: Tempah + Hadir side-by-side, settings below */
 @media (min-width: 1024px) {
   .k1-dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); align-items: start; }
   .k1-dua-panel > * { min-width: 0; }
@@ -20,57 +19,70 @@
 /* Date strip */
 .tarikh-strip { display: flex; gap: var(--sp-1); overflow-x: auto; padding-block-end: var(--sp-1); }
 .tarikh-strip::-webkit-scrollbar { display: none; }
-.tarikh-item { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: var(--sp-1); min-width: 44px; border-radius: var(--r-ctrl); border: 1px solid var(--garis); cursor: pointer; font-family: 'Bricolage Grotesque', sans-serif; }
+.tarikh-item {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: center;
+  padding: var(--sp-1); min-width: 44px; border-radius: var(--r-ctrl);
+  border: 1px solid var(--garis); background: var(--kapur); cursor: pointer;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
 .tarikh-item--aktif { background: var(--papan); color: var(--kapur); border-color: var(--papan); }
-.tarikh-item__hari { font-size: var(--t-xs); color: var(--lembut); }
+.tarikh-item__hari  { font-size: var(--t-xs); color: var(--lembut); }
 .tarikh-item--aktif .tarikh-item__hari { color: var(--garis); }
-.tarikh-item__num  { font-size: var(--t-md); font-weight: 700; }
+.tarikh-item__num   { font-size: var(--t-md); font-weight: 700; }
 
-/* Slot grid */
+/* Slot grid: exactly 1 time col + 3 room cols */
 .slot-wrapper { overflow-x: auto; margin-block: var(--sp-2); }
 .slot-wrapper::-webkit-scrollbar { height: 6px; }
 .slot-wrapper::-webkit-scrollbar-track { background: var(--garis); border-radius: 3px; }
 .slot-wrapper::-webkit-scrollbar-thumb { background: var(--lembut); border-radius: 3px; }
-.slot-grid { display: grid; grid-template-columns: 80px repeat(4, minmax(96px, 1fr)); gap: 2px; min-width: 480px; }
-.slot-hdr   { font-size: var(--t-xs); font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; padding: var(--sp-1); background: var(--kapur); border-radius: 4px; }
-.slot-masa  { font-size: var(--t-xs); color: var(--lembut); display: flex; align-items: center; padding: var(--sp-1); }
-.slot-sel   { font-size: var(--t-xs); padding: 6px 8px; border-radius: 4px; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; border: 2px solid transparent; background: #f0f4f2; }
-.slot-sel--kosong { color: var(--lembut); }
-.slot-sel--tempah { background: #e0ede6; color: var(--hijau-ok); font-weight: 700; }
-.slot-sel--pilih  { border-color: var(--pensel); background: #fffbe6; font-weight: 700; }
-.slot-sel--bertindih { background: #fce8e7; color: var(--semak); font-weight: 700; border-color: var(--semak); font-size: 11px; }
+.slot-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(3, minmax(96px, 1fr));
+  gap: 2px; min-width: 400px;
+}
+.slot-hdr  { font-size: var(--t-xs); font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; padding: var(--sp-1); background: var(--kapur); border-radius: 4px; }
+.slot-masa { font-size: var(--t-xs); color: var(--lembut); display: flex; align-items: center; padding: var(--sp-1); }
+.slot-sel  {
+  font-size: var(--t-xs); padding: 6px 8px; border-radius: 4px;
+  min-height: 44px; display: flex; align-items: center; justify-content: center;
+  text-align: center; border: 2px solid transparent;
+  background: var(--kapur-2);
+}
+.slot-sel--kosong   { color: var(--lembut); }
+.slot-sel--tempah   { background: var(--hijau-ok-tint); color: var(--hijau-ok); font-weight: 700; }
+.slot-sel--pilih    { border-color: var(--pensel); background: var(--pensel-tint); font-weight: 700; }
+.slot-sel--bertindih {
+  background: var(--semak-tint); color: var(--semak); font-weight: 700;
+  border-color: var(--semak); font-size: 11px;
+}
 
 /* Hadir panel */
-.hadir-kod   { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding-block: var(--sp-3); }
-.hadir-angka { font-family: 'Bricolage Grotesque', sans-serif; font-size: var(--t-3xl); font-weight: 800; letter-spacing: 0.1em; color: var(--dakwat); font-variant-numeric: tabular-nums; }
+.hadir-kod      { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding-block: var(--sp-3); }
+.hadir-angka    { font-family: 'Bricolage Grotesque', sans-serif; font-size: var(--t-3xl); font-weight: 800; letter-spacing: 0.1em; color: var(--dakwat); font-variant-numeric: tabular-nums; }
 .hadir-countdown { font-size: var(--t-xs); color: var(--lembut); }
-.hadir-bar-wrap { width: 100%; height: 4px; background: var(--garis); border-radius: 2px; overflow: hidden; }
-.hadir-bar { height: 100%; width: 38%; background: var(--pensel); border-radius: 2px; }
-.hadir-kiraan { font-family: 'Bricolage Grotesque', sans-serif; font-size: var(--t-lg); font-weight: 700; }
-.hadir-senarai { list-style: none; display: flex; flex-direction: column; gap: 2px; margin-block: var(--sp-2); }
-.hadir-org { display: flex; align-items: center; gap: var(--sp-2); padding: 6px var(--sp-1); border-radius: var(--r-ctrl); }
-.hadir-org__nama { flex: 1; font-size: var(--t-sm); }
+.hadir-bar-wrap  { width: 100%; height: 4px; background: var(--garis); border-radius: 2px; overflow: hidden; }
+.hadir-bar       { height: 100%; width: 38%; background: var(--pensel); border-radius: 2px; }
+.hadir-kiraan    { font-family: 'Bricolage Grotesque', sans-serif; font-size: var(--t-lg); font-weight: 700; }
+.hadir-senarai   { list-style: none; display: flex; flex-direction: column; gap: 2px; margin-block: var(--sp-2); }
+.hadir-org       { display: flex; align-items: center; gap: var(--sp-2); padding: 6px var(--sp-1); border-radius: var(--r-ctrl); }
+.hadir-org__nama   { flex: 1; font-size: var(--t-sm); }
 .hadir-org__status { font-size: var(--t-xs); font-weight: 700; padding: 2px 8px; border-radius: 99px; }
-.status-hadir { background: #d6f0e0; color: var(--hijau-ok); }
-.status-lewat { background: #fff3cd; color: #7a5a00; }
-.status-belum { background: #f5f5f5; color: var(--lembut); }
+.status-hadir  { background: var(--hijau-ok-tint); color: var(--hijau-ok); }
+.status-lewat  { background: var(--pensel-tint); color: var(--amber-teks); }
+.status-belum  { background: var(--kapur-2); color: var(--lembut); }
 
 /* Settings panel */
-.tetapan-grid { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline; margin-block: var(--sp-2); }
+.tetapan-grid  { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline; margin-block: var(--sp-2); }
 .tetapan-kunci { font-size: var(--t-xs); color: var(--lembut); }
 .tetapan-nilai { font-size: var(--t-sm); }
 
-/* sticky tempah button */
-.sticky-tempah { position: sticky; bottom: calc(var(--nav-h) + var(--sp-1) + env(safe-area-inset-bottom, 0px)); z-index: 10; display: flex; justify-content: flex-end; padding-block: var(--sp-1); }
-@media (min-width: 1024px) { .sticky-tempah { bottom: var(--sp-2); } }
-
-.panel-tajuk { font-size: var(--t-md); font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; margin-block-end: var(--sp-2); }
+.panel-tajuk   { font-size: var(--t-md); font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; margin-block-end: var(--sp-2); }
 .seksyen-jurang { margin-block: var(--sp-3); }
 </style>
 </head>
 <body>
 
-<!-- ═══ TOP BAR (rangka · navigasi) ═══════════════════════════════════════ -->
+<!-- ═══ TOP BAR ════════════════════════════════════════════════════════════ -->
 <header class="r-atas" role="banner">
   <div class="r-atas__logo" aria-hidden="true">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -79,14 +91,17 @@
     </svg>
   </div>
   <span class="r-atas__nama">SK Taman Seri Cempaka</span>
+  <span class="r-atas__ukur-label" aria-hidden="true">rangka · organisasi</span>
   <div class="r-togol" role="group" aria-label="Pilih bahasa">
     <button class="r-togol__item r-togol__item--aktif" aria-pressed="true">BM</button>
     <button class="r-togol__item" aria-pressed="false">EN</button>
   </div>
 </header>
 
-<!-- ═══ LEFT NAV (desktop) / BOTTOM NAV (phone) ══════════════════════════ -->
+<!-- ═══ NAV (bawah / kiri desktop) ════════════════════════════════════════ -->
 <nav class="r-nav" aria-label="Navigasi utama">
+  <!-- Phone: horizontal measuring line label -->
+  <span class="r-nav__ukur-label" aria-hidden="true">rangka · navigasi</span>
   <a href="#" class="r-nav__item" aria-current="page">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
     Utama
@@ -108,17 +123,6 @@
 <!-- ═══ MAIN CONTENT ═══════════════════════════════════════════════════════ -->
 <main class="r-isi" id="main">
 
-  <!-- Measuring line: rangka · navigasi -->
-  <div class="r-ukur r-ukur--h" aria-hidden="true">
-    <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
-      <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1"
-            vector-effect="non-scaling-stroke"/>
-      <line x1="0" y1="4" x2="0" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-      <line x1="400" y1="4" x2="400" y2="16" stroke="#F2B705" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <span class="r-ukur__label">rangka · navigasi</span>
-  </div>
-
   <!-- ── INTRO ─────────────────────────────────────────────────────────── -->
   <div class="k1-intro seksyen-jurang">
     <h1>Konsep K1: Tempah + Hadir</h1>
@@ -130,7 +134,6 @@
 
     <!-- ── APP A: TEMPAH ────────────────────────────────────────────── -->
     <section class="r-panel" id="tempah" aria-labelledby="tajuk-tempah">
-      <!-- Measuring line: aplikasi A -->
       <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
         <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
           <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -142,7 +145,6 @@
 
       <h2 class="panel-tajuk" id="tajuk-tempah">Tempah Bilik</h2>
 
-      <!-- Date strip -->
       <div class="tarikh-strip" role="group" aria-label="Pilih tarikh">
         <div class="tarikh-item"><span class="tarikh-item__hari">Isn</span><span class="tarikh-item__num">27</span></div>
         <div class="tarikh-item"><span class="tarikh-item__hari">Sel</span><span class="tarikh-item__num">28</span></div>
@@ -153,7 +155,7 @@
         <div class="tarikh-item"><span class="tarikh-item__hari">Ahd</span><span class="tarikh-item__num">2</span></div>
       </div>
 
-      <!-- Slot grid: 3 rooms × 4 time slots -->
+      <!-- Slot grid: 1 time col + 3 room cols -->
       <div class="slot-wrapper" role="region" aria-label="Grid slot bilik">
         <div class="slot-grid" role="grid">
           <!-- Header row -->
@@ -174,7 +176,7 @@
           <!-- 10:00 — conflict + selected -->
           <div class="slot-masa tabnum" role="rowheader">10:00</div>
           <div class="slot-sel slot-sel--pilih" role="gridcell" aria-selected="true">Anda pilih ini</div>
-          <div class="slot-sel slot-sel--bertindih" role="gridcell" aria-label="Bertindih dengan Kelab Robotik">Bertindih dengan Kelab Robotik</div>
+          <div class="slot-sel slot-sel--bertindih" role="gridcell" aria-label="Bertindih dengan Kelab Robotik">Bertindih</div>
           <div class="slot-sel slot-sel--kosong" role="gridcell">Kosong</div>
           <!-- 11:00 -->
           <div class="slot-masa tabnum" role="rowheader">11:00</div>
@@ -184,15 +186,12 @@
         </div>
       </div>
 
-      <!-- Sticky book button -->
-      <div class="sticky-tempah">
-        <button class="r-btn r-btn--utama">Tempah 10:00–11:00</button>
-      </div>
+      <!-- Confirm button: normal full-width at end of panel (no sticky) -->
+      <button class="r-btn r-btn--utama" style="width:100%;margin-block-start:var(--sp-2)">Tempah 10:00–11:00</button>
     </section>
 
     <!-- ── APP B: HADIR ──────────────────────────────────────────────── -->
     <section class="r-panel" id="hadir" aria-labelledby="tajuk-hadir">
-      <!-- Measuring line: aplikasi B -->
       <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
         <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
           <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -204,12 +203,9 @@
 
       <h2 class="panel-tajuk" id="tajuk-hadir">Perhimpunan Pagi · 5 Bestari</h2>
 
-      <!-- Rotating QR code display -->
       <div class="hadir-kod">
-        <!-- Inline SVG QR-like pattern -->
         <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true" role="img">
           <rect width="120" height="120" rx="8" fill="#1F3A33"/>
-          <!-- QR finder patterns -->
           <rect x="8"  y="8"  width="30" height="30" rx="2" fill="#F3F5F2"/>
           <rect x="12" y="12" width="22" height="22" rx="1" fill="#1F3A33"/>
           <rect x="16" y="16" width="14" height="14" rx="1" fill="#F3F5F2"/>
@@ -219,7 +215,6 @@
           <rect x="8"  y="82" width="30" height="30" rx="2" fill="#F3F5F2"/>
           <rect x="12" y="86" width="22" height="22" rx="1" fill="#1F3A33"/>
           <rect x="16" y="90" width="14" height="14" rx="1" fill="#F3F5F2"/>
-          <!-- Data dots -->
           <rect x="46" y="8"  width="6" height="6" fill="#F3F5F2"/><rect x="54" y="8" width="6" height="6" fill="#F2B705"/>
           <rect x="62" y="8"  width="6" height="6" fill="#F3F5F2"/><rect x="70" y="8" width="6" height="6" fill="#F3F5F2"/>
           <rect x="46" y="16" width="6" height="6" fill="#F2B705"/><rect x="54" y="16" width="6" height="6" fill="#F3F5F2"/>
@@ -253,24 +248,11 @@
         <div class="hadir-kiraan tabnum" aria-live="polite" aria-label="27 daripada 31 hadir">27 / 31 hadir</div>
       </div>
 
-      <!-- Attendance list -->
       <ul class="hadir-senarai" aria-label="Senarai kehadiran">
-        <li class="hadir-org">
-          <span class="hadir-org__nama">Aina Sofea</span>
-          <span class="hadir-org__status status-hadir">Hadir</span>
-        </li>
-        <li class="hadir-org">
-          <span class="hadir-org__nama">Daniel Lim</span>
-          <span class="hadir-org__status status-lewat">Lewat</span>
-        </li>
-        <li class="hadir-org">
-          <span class="hadir-org__nama">Mei Ling</span>
-          <span class="hadir-org__status status-hadir">Hadir</span>
-        </li>
-        <li class="hadir-org">
-          <span class="hadir-org__nama">Ravi Kumar</span>
-          <span class="hadir-org__status status-belum">Belum</span>
-        </li>
+        <li class="hadir-org"><span class="hadir-org__nama">Aina Sofea</span><span class="hadir-org__status status-hadir">Hadir</span></li>
+        <li class="hadir-org"><span class="hadir-org__nama">Daniel Lim</span><span class="hadir-org__status status-lewat">Lewat</span></li>
+        <li class="hadir-org"><span class="hadir-org__nama">Mei Ling</span><span class="hadir-org__status status-hadir">Hadir</span></li>
+        <li class="hadir-org"><span class="hadir-org__nama">Ravi Kumar</span><span class="hadir-org__status status-belum">Belum</span></li>
       </ul>
 
       <button class="r-btn r-btn--kedua" style="width:100%">Eksport CSV</button>
@@ -279,7 +261,6 @@
 
   <!-- ── SETTINGS PANEL ─────────────────────────────────────────────────── -->
   <section class="r-panel seksyen-jurang" id="tetapan" aria-labelledby="tajuk-tetapan">
-    <!-- Measuring line: rangka · tetapan organisasi -->
     <div class="r-ukur r-ukur--h" aria-hidden="true" style="margin-block-end:var(--sp-2)">
       <svg class="r-ukur__svg" viewBox="0 0 400 20" preserveAspectRatio="none">
         <line class="r-ukur__line" x1="0" y1="10" x2="400" y2="10" stroke="#F2B705" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -301,7 +282,7 @@
       <span class="tetapan-nilai">sk-cempaka-logo.svg <em style="color:var(--lembut)">(dari tetapan)</em></span>
       <span class="tetapan-kunci">Warna utama</span>
       <span class="tetapan-nilai" style="display:flex;align-items:center;gap:var(--sp-1)">
-        <span style="display:inline-block;width:16px;height:16px;border-radius:3px;background:#1F3A33;border:1px solid var(--garis)"></span>
+        <span style="display:inline-block;width:16px;height:16px;border-radius:3px;background:var(--papan);border:1px solid var(--garis)"></span>
         #1F3A33
       </span>
       <span class="tetapan-kunci">Zon masa</span>
@@ -312,6 +293,5 @@
   </section>
 
 </main>
-
 </body>
 </html>

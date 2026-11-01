@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+state/
+data/
+*.db
+*.db-*
+.DS_Store
+coverage/
+playwright-report/
+test-results/

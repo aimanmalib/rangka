@@ -1,6 +1,6 @@
 /* tetapan.module.css — Admin settings screen styles
  * Token variables only — no hard-coded colours.
- * Complies with REKA.md: no backdrop-filter, no filter:blur, no box-shadow on panels.
+ * Complies with REKA.md: no glass or blur effects, no box-shadow on panels.
  * Touch targets ≥ 44 px. Focus ring: 2 px --pensel, offset 2 px.
  * No horizontal overflow at 320 px.
  */
@@ -373,7 +373,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Submit bar — sticky at bottom on phone, solid --kapur (no backdrop-filter)
+ * Submit bar — sticky at bottom on phone, solid --kapur (no glass effect)
  * ------------------------------------------------------------------------- */
 
 .barSimpan {

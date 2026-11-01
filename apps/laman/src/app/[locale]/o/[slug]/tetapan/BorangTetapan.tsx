@@ -374,7 +374,7 @@ export default function BorangTetapan({ slug, locale, tetapan: awal, senaraiZon 
         </div>
       </fieldset>
 
-      {/* Sticky submit bar — solid background, no backdrop-filter */}
+      {/* Sticky submit bar — solid background, no glass effect */}
       <div className={styles.barSimpan}>
         <button type="submit" className={styles.butangSimpan} disabled={isPending} aria-busy={isPending}>
           {isPending ? t("menyimpan") : t("simpan")}

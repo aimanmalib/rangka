@@ -72,3 +72,13 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
   pada 390 px; jadual sekolah/kedai Malaysia ditulis 24 jam. Fon sebelum ini hanya dinamakan, tidak pernah dimuat.
 - **Ukuran:** WebKit iPhone 13: `08:00`/`12:15` penuh, `25:99` → 2 `aria-invalid` + mesej; `document.fonts` = kedua-dua fon `loaded`.
 - **Undur:** kembalikan `type="time" step={60}` dalam `MedanWaktu.tsx` (skema pelayan tidak berubah).
+
+## D9 — vitest 4.1.12 + override berskop `@esbuild-kit/core-utils>esbuild` 0.25.12 (7 Nov 2026, autopilot rangka-dependabot P1)
+- **Keputusan:** `vitest` dipin `4.0.5` → `4.1.12` di 3 package.json (dalam major 4; `@vitest/mocker` ikut 4.1.12). `pnpm-workspace.yaml`
+  `overrides: "@esbuild-kit/core-utils>esbuild": "0.25.12"` (berskop; esbuild lain tidak disentuh). Ini PENYELENGGARAAN
+  KEBERGANTUNGAN oleh autopilot (projek `rangka-dependabot` #1382), bukan kerja Kiro.
+- **Sebab:** amaran Dependabot GHSA-5xrq-8626-4rwp (kritikal), GHSA-82fw-gwwq-j7x9, GHSA-qxg6 (vitest/mocker < 4.1.12) dan
+  GHSA-67mh-4wv8-2f99 (esbuild 0.18.20 melalui drizzle-kit 0.31.11 → @esbuild-kit, drizzle-kit sudah terbaru). Semua alat dev.
+- **Ukuran:** lock = vitest/@vitest/mocker 4.1.12, esbuild 0.25.12/0.28.2 (`semak-lock.py` rc 0); `scripts/gerbang-ujian.sh` LULUS
+  (16 fail / 135 ujian); `db:jana` = "No schema changes", tiada fail drizzle baharu.
+- **Undur:** `git revert <komit>` → `pnpm install --frozen-lockfile`. Override pecah drizzle-kit kelak = buang blok `overrides` sahaja.

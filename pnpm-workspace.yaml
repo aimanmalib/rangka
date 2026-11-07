@@ -6,3 +6,6 @@ allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
   sharp: true
+overrides:
+  # Dependabot #7 GHSA-67mh-4wv8-2f99 (7 Nov 2026): drizzle-kit 0.31.11 (terbaru) masih membawa esbuild 0.18 melalui @esbuild-kit; dev sahaja (D9)
+  "@esbuild-kit/core-utils>esbuild": "0.25.12"

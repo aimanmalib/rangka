@@ -82,3 +82,4 @@ Format: **keputusan** · sebab · ukuran · Undur. Sumber asal: PRD §4.2 (`docs
 - **Ukuran:** lock = vitest/@vitest/mocker 4.1.12, esbuild 0.25.12/0.28.2 (`semak-lock.py` rc 0); `scripts/gerbang-ujian.sh` LULUS
   (16 fail / 135 ujian); `db:jana` = "No schema changes", tiada fail drizzle baharu.
 - **Undur:** `git revert <komit>` → `pnpm install --frozen-lockfile`. Override pecah drizzle-kit kelak = buang blok `overrides` sahaja.
+- **Hasil (P2, 7 Nov 05:40 UTC):** Dependabot menandakan 11/11 amaran `fixed` (05:37:50–52Z); `state=open` 0, `state=dismissed` 0.

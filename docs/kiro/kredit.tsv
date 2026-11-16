@@ -6,3 +6,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-01	P3-baiki	2.68	0.89	kiro-cli /usage	baiki semakan P3 (haiku): fon/waktu/audit 0.55 + borang masuk 0.77 + rupa tetapan 0.99 + waktu 24j 0.16 + ralat waktu 0.21 (46.43 → 49.11 daripada 50); baki < 1 = P4 TERSEKAT sehingga kredit Kiroween ditebus (D4)
 2026-11-01	P3-baiki2	0.60	0.29	kiro-cli /usage	baiki semakan P3 (5) haiku: masuk bar+togol, GarisUkur dikongsi, jurang legend (49.11 → 49.71 daripada 50); baki 0.29 = P4 TERSEKAT sehingga kredit Kiroween ditebus (D4)
 2026-11-16	P3b	0.00	4000.00	kiro-cli /usage	baki bonus kiroween-26 (0.00/4000 dipakai, luput 45 hari); pelan FREE 49.71/50; tiada sesi kod (dokumen sahaja)
+2026-11-16	P3c	2.42	3997.58	kiro-cli /usage	kiroween-26 0.00 → 2.42/4000: sesi P3c-1 (auto) + P3c-2 (auto) + P3c-3 (haiku); pecahan setiap sesi tidak dipapar --no-interactive

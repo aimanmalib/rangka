@@ -1,5 +1,7 @@
 {
   "audit": {
     "had": 10
-  }
+  },
+  "lokaliti": { "lalai": "en" },
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" }
 }

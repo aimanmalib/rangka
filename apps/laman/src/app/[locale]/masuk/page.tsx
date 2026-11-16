@@ -5,6 +5,7 @@
 import { isLokaliti } from "@rangka/teras";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import GarisUkur from "../GarisUkur";
 import BarRangka from "../o/[slug]/BarRangka";
 import BorangMasuk from "./BorangMasuk";
@@ -34,7 +35,9 @@ export default async function MasukLaman({ params }: Props) {
           {t("tajuk")}
         </h1>
         <section className={styles.kotak} aria-labelledby="tajuk-masuk">
-          <BorangMasuk locale={locale} />
+          <Suspense fallback={null}>
+            <BorangMasuk locale={locale} />
+          </Suspense>
         </section>
       </main>
     </div>

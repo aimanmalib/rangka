@@ -8,6 +8,9 @@
 
 ## Edited by Claude Code (orchestrator)
 - `deploy/deploy.sh`: `docker rm -f` → `docker rm -fv` for the app container and the stopped rollback-holder container (the image declares `VOLUME /data`; without `-v` every replaced container leaves an orphan anonymous volume — the named data volume is not affected by `-v`). Deploy log line appended (`>>`) instead of overwritten.
+- `deploy/deploy.sh`: first real deploy ended with `tmp: unbound variable` — the EXIT trap referenced variables declared `local` inside
+  `do_deploy`, gone by the time the trap ran, so the build folder leaked in `/tmp` (removed by hand). `tmp`/`fail` are now global and the
+  trap uses `${tmp:-}`/`${fail:-}`.
 - `chmod +x deploy/deploy.sh`; `shellcheck deploy/deploy.sh` clean.
 
 ## Kiro's own report (kept)
@@ -37,3 +40,10 @@ Task P3c-2 for the Rangka pnpm monorepo (pnpm 12.9.1, Node 22, Next.js 16 app ap
 6. `deploy/urls.txt` — header comment lines only (`# URLs that are LIVE and answer 200 with X-Robots-Tag: noindex — one per line; the deploy step adds a line only after the public check passes`). Do NOT add a URL yet.
 7. `deploy/README.md` — short English doc: what each file does, first-time steps (DNS record must answer `dig +short` before the route is installed), deploy, rollback, where state/secrets live (outside the repo), and that `X-Robots-Tag: noindex` comes from apps/laman/konfig.json `pengepala.noindex` until launch.
 ```
+
+## First deploy (host, 16 Nov 2026 19:29 UTC)
+- `df -h /`: 64 GB free. Image `rangka-laman:553531e` built through Depot from a `git archive HEAD` export; `semak-alias`: 0 new findings.
+- Container `rangka-laman` healthy on the first try; inside it: `/` + `Accept-Language: en-GB` → 307 `/en`; `/en` 200 with
+  `X-Robots-Tag: noindex, nofollow` and `Cache-Control: private, no-cache, no-transform`; migrations created `/data/rangka.db` in volume
+  `rangka-laman-data`.
+- Route NOT installed: `dig +short rangka.sasateguh.com` is empty (DNS record not created yet) — the script skipped it as designed.

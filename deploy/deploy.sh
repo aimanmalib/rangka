@@ -118,7 +118,7 @@ do_status() {
 }
 
 do_deploy() {
-  local sha prev="-" tmp fail avail dir_rahsia
+  local sha prev="-" avail dir_rahsia
   cd "$ROOT"
   [[ -z "$(git status --porcelain)" ]] || die "working tree not clean"
   [[ "$(git rev-parse --abbrev-ref HEAD)" == "$CABANG" ]] || die "not on branch $CABANG"
@@ -133,8 +133,9 @@ do_deploy() {
   fi
 
   sha="$(git rev-parse --short HEAD)"
+  # global (not local): the EXIT trap runs after this function returns / trap EXIT berjalan selepas fungsi tamat
   tmp="$(mktemp -d)"; fail="$(mktemp)"
-  trap 'rm -rf "$tmp" "$fail"' EXIT
+  trap 'rm -rf "${tmp:-}" "${fail:-}"' EXIT
   git archive HEAD | tar -x -C "$tmp"
   "$BINA" -t "$IMEJ:$sha" --build-arg "APP=$APL" "$tmp"
 

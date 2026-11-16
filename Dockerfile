@@ -1,0 +1,47 @@
+# Rangka — multi-stage image, reusable for any app: --build-arg APP=<nama>
+# Imej berbilang peringkat; guna semula untuk apl lain dengan ARG APP.
+
+ARG APP=laman
+
+# ---- base: Node + pnpm ----
+FROM node:22-bookworm-slim AS base
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm i -g pnpm@12.9.1
+
+# ---- build: install deps + build the app (context = clean git archive) ----
+FROM base AS build
+ARG APP
+WORKDIR /src
+COPY . .
+RUN pnpm install --frozen-lockfile
+# mkdir keeps the later COPY of public/ valid when the app has none
+RUN mkdir -p "apps/${APP}/public" && pnpm --filter "@rangka/${APP}" build
+
+# ---- runtime: standalone server only, non-root ----
+FROM node:22-bookworm-slim AS runtime
+ARG APP
+ENV APP=${APP} \
+    NEXT_TELEMETRY_DISABLED=1 \
+    NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0 \
+    RANGKA_MIGRASI_DIR=/app/migrasi \
+    RANGKA_DB_URL=file:/data/rangka.db
+
+WORKDIR /app
+COPY --from=build --chown=node:node /src/apps/${APP}/.next/standalone/ /app/
+COPY --from=build --chown=node:node /src/apps/${APP}/.next/static /app/apps/${APP}/.next/static
+COPY --from=build --chown=node:node /src/apps/${APP}/public /app/apps/${APP}/public
+COPY --from=build --chown=node:node /src/packages/teras/drizzle /app/migrasi
+
+RUN mkdir /data && chown node:node /data
+VOLUME /data
+USER node
+EXPOSE 3000
+
+# slim image has no curl/wget: use node's global fetch
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/en').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"]
+
+# standalone server lives at /app/apps/<APP>/server.js (not WORKDIR-relative)
+CMD ["sh", "-c", "exec node /app/apps/$APP/server.js"]

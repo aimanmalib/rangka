@@ -100,3 +100,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `kiroween-26: 0.00/4000 credits used, expires in 45 days`. `git ls-files docs/PELAN-* docs/PRD-*` = empty.
 - **Rollback:** upgrade = `bash install.sh --version <v> --force` recorded as D-new; return = `--version 2.37.0 --force`. Agent configs
   can be converted with `kiro-cli agent upgrade` (universal format both engines load).
+
+## D11: Early live URL — one container per app behind the shared traefik, English default for non-Malay visitors (16 Nov 2026, P3c)
+- **Decision:** each app runs as its own container (`rangka-<app>`, prefixed name on the shared `coolify` network, named data volume
+  `rangka-<app>-data`, `--cpus 1 --memory 768m`) built from one root `Dockerfile` (`--build-arg APP=<app>`, Next `output: "standalone"`)
+  out of a clean `git archive HEAD` export through `~/bin/bina-imej.sh`. Each host name gets its **own** traefik dynamic file
+  (`deploy/route.traefik.tmpl.yaml`, `/api` without compression), installed only when `dig +short` answers. The visitor language on `/`
+  follows `Accept-Language` (next-intl negotiation); anything that is not Malay lands on `/en` (`apps/laman/konfig.json`
+  `lokaliti.lalai`). `X-Robots-Tag: noindex, nofollow` on every response and `Cache-Control: private, no-cache, no-transform` on HTML
+  come from `konfig.json` `pengepala` (flip `noindex` at launch, P18).
+- **Why:** judges arrive with English browsers; one router per name keeps a failing HTTP-01 challenge from blocking the other names;
+  Cloudflare rewrites HTML that lacks `no-transform`, and traefik `compress` restores compression at the origin. A stopped holder
+  container `rangka-<app>-undur` keeps the rollback image alive through the host's periodic image pruning.
+- **Measured:** `next build` passes after wrapping the sign-in form in `<Suspense>` (pre-existing build break). Standalone server:
+  `/` + `Accept-Language: en-US` → 307 `/en`, `ms-MY` → `/ms`, `fr-FR` → `/en`; `/en` 200 with both headers.
+- **Rollback:** `deploy/deploy.sh --rollback` (image `rangka-<app>:undur`); remove the route = delete `/traefik/dynamic/rangka-<app>.yaml`
+  in `coolify-proxy` (name → 503); default locale back to Malay = `"lalai": "ms"` in `konfig.json`.

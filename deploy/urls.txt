@@ -1,0 +1,1 @@
+# URLs that are LIVE and answer 200 with X-Robots-Tag: noindex — one per line; the deploy step adds a line only after the public check passes

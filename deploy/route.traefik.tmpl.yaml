@@ -1,0 +1,38 @@
+# Traefik v3 dynamic config, ONE file per host name.
+# Separate files so one failing name (HTTP-01) never blocks another name's certificate.
+# Placeholders: __RID__ (router id), __HOS__ (host), __KONTENA__ (container name).
+http:
+  routers:
+    __RID__:
+      entryPoints: [https]
+      rule: "Host(`__HOS__`)"
+      middlewares: [__RID__-compress]
+      service: __RID__-svc
+      priority: 100
+      tls:
+        certResolver: letsencrypt
+    # /api: no compression (BREACH: auth responses carry tokens)
+    __RID__-api:
+      entryPoints: [https]
+      rule: "Host(`__HOS__`) && PathPrefix(`/api`)"
+      service: __RID__-svc
+      priority: 110
+      tls:
+        certResolver: letsencrypt
+    __RID__-http:
+      entryPoints: [http]
+      rule: "Host(`__HOS__`)"
+      middlewares: [__RID__-https]
+      service: __RID__-svc
+  middlewares:
+    __RID__-compress:
+      compress: {}
+    __RID__-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    __RID__-svc:
+      loadBalancer:
+        servers:
+          - url: "http://__KONTENA__:3000"

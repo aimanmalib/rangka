@@ -1,0 +1,29 @@
+# Secrets / rahsia
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime state and data
+state/
+data/
+*.db
+*.sqlite
+
+# Build output and deps (rebuilt inside the image)
+**/node_modules
+**/.next
+
+# VCS and tooling
+.git
+.kiro/
+.pagar/
+
+# Not needed in the image
+docs/
+e2e/
+konsep/
+test-results/
+playwright-report/

@@ -31,4 +31,5 @@ Installed CLI: `kiro-cli 2.37.0` (`kiro-cli --version`). The version decision is
 ## What we do not claim
 
 - No property-based test in this repo was produced by the IDE's PBT runner unless a session log says so.
-- Hooks only count as "used" when a session log quotes their output.
+- Hooks only count as "used" when a session log quotes their output (from P4-3 on, every log quotes `KAIT_LOG`).
+- `agentSpawn` is configured but never fired in a headless 2.37.0 session (D12). We do not claim it as used.

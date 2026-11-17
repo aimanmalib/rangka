@@ -116,3 +116,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `/` + `Accept-Language: en-US` → 307 `/en`, `ms-MY` → `/ms`, `fr-FR` → `/en`; `/en` 200 with both headers.
 - **Rollback:** `deploy/deploy.sh --rollback` (image `rangka-<app>:undur`); remove the route = delete `/traefik/dynamic/rangka-<app>.yaml`
   in `coolify-proxy` (name → 503); default locale back to Malay = `"lalai": "ms"` in `konfig.json`.
+
+## D12: One hook script for CLI and IDE; what the headless 2.37 hooks actually do (17 Nov 2026, P4)
+- **Decision:** the custom agent `rangka` (`.kiro/agents/rangka.json`, written by Kiro in P4-1) embeds 2.x object-form hooks (`agentSpawn`,
+  `postToolUse` on `fs_write`, `stop`). The IDE v1 files in `.kiro/hooks/*.json` (`PostFileSave`) call the same script,
+  `scripts/kait/kait.mjs`, so both surfaces run identical checks. Its commands and path patterns live in `scripts/kait/konfig.json`.
+  The script never blocks a write: it exits 0 and only reports. Every session sets `KAIT_LOG`, so the session log quotes the hook output.
+  Every code session from P4-2 on runs with `--agent rangka`.
+- **Why:** judges ask for hooks that are really used, not just present. A V2 headless session does not feed `postToolUse` output back
+  into the model's context, so without a file log there is no proof that a hook ran.
+- **Measured (P4-3 … P4-6, `KAIT_LOG`):** `postToolUse` fired on every write (40 in P4-3). The i18n check caught a key that existed in
+  `ms.json` but not yet in `en.json`, in the middle of an edit (P4-4). `stop` fired at the end of every session; in P4-3 and P4-4 it
+  reported real `tsc` errors (TS2739, TS2322), and the next sessions fixed them (`typecheck: OK` in P4-5). **`agentSpawn` never fired
+  in `--no-interactive` 2.37.0** (0 runs in 4 sessions). Three parallel `vitest packages/teras` runs from one burst of writes caused
+  one 5 s test timeout; the full suite then passed 193/193.
+- **Rollback:** remove `hooks` from `.kiro/agents/rangka.json` (the agent still works without them), or run sessions without `--agent`.
+  If the hook load hurts, narrow `pakej` in `scripts/kait/konfig.json`. The V3 move (`kiro-cli agent upgrade`) converts the object-form
+  hooks to the array form.

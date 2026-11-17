@@ -1,6 +1,5 @@
 import { tarikhDiZon } from "@rangka/teras";
-import { bacaTetapan, organisasiIkutSlug } from "@rangka/teras/pelayan";
-import { BarRangka, GarisUkur, KerangkaAplikasi } from "@rangka/ui/kerangka";
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { KeadaanKosong, KeadaanRalat } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -18,11 +17,10 @@ import {
 } from "@/domain/paparan";
 import { janaSlot } from "@/domain/slot";
 import { routing } from "@/i18n/routing";
-import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
 import GridSlot from "@/komponen/GridSlot";
 import JaluTarikh from "@/komponen/JaluTarikh";
 import TapisJenis from "@/komponen/TapisJenis";
-import { dapatDb } from "@/lib/pelayan";
+import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { senaraiSumber } from "@/servis/sumber";
 import { senaraiTempahanHari } from "@/servis/tempahanBaca";
 import { bacaTetapanTempah } from "@/servis/tetapan";
@@ -35,7 +33,7 @@ interface Props {
   searchParams: Promise<Record<string, Param>>;
 }
 
-/** Day grid of one organisation (R4, R5, R8). Read only: no session yet, so it shows no booker (decision 3). */
+/** Day grid of one organisation (R4, R5, R8). Booker names stay hidden until task 16 decides who may see them. */
 export default async function PaparanHari({ params, searchParams }: Props) {
   const sekarang = new Date(); // the only clock read of the request
   const { locale, slug } = await params;
@@ -43,15 +41,13 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const q = await searchParams;
 
-  const db = await dapatDb();
-  const org = await organisasiIkutSlug(db, slug);
-  if (org === null) notFound();
+  // The layout redirects or refuses, but it can render at the same time as this page: read nothing unless the member is in.
+  const konteks = await muatKonteksOrg(slug);
+  if (konteks.jenis !== "ok") return null;
+  const { organisasi: org, tetapan } = konteks;
 
-  const [tetapan, tempah, t] = await Promise.all([
-    bacaTetapan(db, org.id),
-    bacaTetapanTempah(db, org.id),
-    getTranslations(),
-  ]);
+  const db = await dapatDb();
+  const [tempah, t] = await Promise.all([bacaTetapanTempah(db, org.id), getTranslations()]);
   const hariIni = tarikhDiZon(sekarang, tetapan.zonMasa);
   const tarikh = tarikhDipilih(q.tarikh, hariIni, tempah.hariKeHadapan);
   const jenis = jenisDipilih(q.jenis, tempah.jenisSumber);
@@ -127,25 +123,16 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   }
 
   return (
-    <KerangkaAplikasi
-      warna={tetapan.warna}
-      bar={
-        <BarRangka namaOrg={tetapan.nama} logo={tetapan.logo}>
-          <TogolBahasaApp />
-        </BarRangka>
-      }
-    >
-      <main className={a.lajur}>
-        <GarisUkur label={t("tempah.garis")} />
-        <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
-        <div className={h.bahagian}>
-          <JaluTarikh label={t("tempah.tarikh.label")} teksHariIni={t("tempah.tarikh.hariIni")} item={item} />
-        </div>
-        <div className={h.bahagian}>
-          <TapisJenis label={t("tempah.tapis.label")} item={itemJenis} />
-        </div>
-        <div className={h.bahagian}>{isi}</div>
-      </main>
-    </KerangkaAplikasi>
+    <main className={a.lajur}>
+      <GarisUkur label={t("tempah.garis")} />
+      <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
+      <div className={h.bahagian}>
+        <JaluTarikh label={t("tempah.tarikh.label")} teksHariIni={t("tempah.tarikh.hariIni")} item={item} />
+      </div>
+      <div className={h.bahagian}>
+        <TapisJenis label={t("tempah.tapis.label")} item={itemJenis} />
+      </div>
+      <div className={h.bahagian}>{isi}</div>
+    </main>
   );
 }

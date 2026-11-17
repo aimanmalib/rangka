@@ -55,6 +55,13 @@
     "tajuk": "Tempah sumber",
     "keterangan": "Pilih hari dan lihat masa yang kosong untuk setiap sumber.",
     "garis": "tempah · paparan hari",
+    "akses": {
+      "garis": "tempah · akses",
+      "pulang": "Kembali ke laman utama"
+    },
+    "masuk": {
+      "pengenalan": "Log masuk untuk menempah bilik, makmal dan peralatan sekolah anda."
+    },
     "grid": {
       "label": "Slot masa mengikut sumber",
       "masa": "Masa",

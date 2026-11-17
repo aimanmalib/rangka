@@ -1,19 +1,24 @@
 "use client";
 
+// packages/aplikasi/src/akaun/MenuAkaunApp.tsx
+// Menu akaun dikongsi semua aplikasi: nama, e-mel, peranan dan log keluar. Teks daripada mesej teras (akaun.*, peranan.*).
+// Account menu shared by every app: name, e-mail, role and sign-out. Text from the core messages (akaun.*, peranan.*).
+
 import { MenuAkaun } from "@rangka/ui/kerangka";
-import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Props {
   nama: string;
   emel: string;
-  /** null when the user is signed in but not a member of this organisation */
+  /** null bila pengguna sudah masuk tetapi bukan ahli organisasi. / null when signed in but not a member. */
   peranan: string | null;
 }
 
-export default function MenuAkaunLaman({ nama, emel, peranan }: Props) {
+export default function MenuAkaunApp({ nama, emel, peranan }: Props) {
   const t = useTranslations("akaun");
   const tPeranan = useTranslations("peranan");
+  const locale = useLocale();
   const router = useRouter();
 
   async function onKeluar(): Promise<boolean> {
@@ -23,7 +28,7 @@ export default function MenuAkaunLaman({ nama, emel, peranan }: Props) {
       body: JSON.stringify({}),
     });
     if (!jawapan.ok) return false;
-    router.replace("/");
+    router.replace(`/${locale}`);
     router.refresh();
     return true;
   }

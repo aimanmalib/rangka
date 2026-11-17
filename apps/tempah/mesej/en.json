@@ -55,6 +55,13 @@
     "tajuk": "Book a resource",
     "keterangan": "Pick a day and see which times are free for each resource.",
     "garis": "tempah · day view",
+    "akses": {
+      "garis": "tempah · access",
+      "pulang": "Back to the home page"
+    },
+    "masuk": {
+      "pengenalan": "Sign in to book your school's rooms, labs and equipment."
+    },
     "grid": {
       "label": "Time slots by resource",
       "masa": "Time",

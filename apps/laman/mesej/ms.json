@@ -165,17 +165,6 @@
     "tetapan": "Tetapan",
     "utama": "Navigasi utama"
   },
-  "akaun": {
-    "menu": "Menu akaun",
-    "keluar": "Log keluar",
-    "keluarSedang": "Sedang log keluar…",
-    "ralatKeluar": "Tidak dapat log keluar sekarang. Cuba lagi."
-  },
-  "peranan": {
-    "pentadbir": "Pentadbir",
-    "staf": "Staf",
-    "pengguna": "Pengguna"
-  },
   "papan": {
     "garis": "rangka · papan pemuka",
     "masukSebagai": "Log masuk sebagai {nama} · {peranan}",

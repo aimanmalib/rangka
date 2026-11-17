@@ -1,0 +1,6 @@
+// Better-auth handler under /api/auth/*. The handler lives in @rangka/aplikasi/auth.
+
+import { pengendaliAuth } from "@rangka/aplikasi/auth";
+import { dapatAuth } from "@/lib/pelayan";
+
+export const { GET, POST } = pengendaliAuth(dapatAuth);

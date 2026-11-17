@@ -1,16 +1,6 @@
-// apps/laman/src/app/api/auth/[...all]/route.ts
-// Handles all better-auth API routes under /api/auth/*.
-// Lazily resolves the auth singleton per request.
+// Handles all better-auth API routes under /api/auth/*. The handler lives in @rangka/aplikasi/auth.
 
-import { toNextJsHandler } from "better-auth/next-js";
+import { pengendaliAuth } from "@rangka/aplikasi/auth";
 import { dapatAuth } from "@/lib/pelayan";
 
-export async function GET(request: Request) {
-  const auth = await dapatAuth();
-  return toNextJsHandler(auth).GET(request);
-}
-
-export async function POST(request: Request) {
-  const auth = await dapatAuth();
-  return toNextJsHandler(auth).POST(request);
-}
+export const { GET, POST } = pengendaliAuth(dapatAuth);

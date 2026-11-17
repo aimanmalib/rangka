@@ -26,6 +26,17 @@
     "ralatKataLaluanKosong": "Enter your password.",
     "ralatUmum": "Couldn't sign in right now. Please try again shortly."
   },
+  "akaun": {
+    "menu": "Account menu",
+    "keluar": "Sign out",
+    "keluarSedang": "Signing out…",
+    "ralatKeluar": "Couldn't sign out right now. Please try again."
+  },
+  "peranan": {
+    "pentadbir": "Administrator",
+    "staf": "Staff",
+    "pengguna": "User"
+  },
   "ralat": {
     "tiadaAkses": "You do not have permission to perform this action.",
     "tetapan": {

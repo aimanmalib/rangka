@@ -14,6 +14,7 @@
   },
   "tetapan": {
     "demo": { "slug": "sk-cempaka-biru" },
+    "auth": { "urlAsasLalai": "http://localhost:3101" },
     "tempah": {
       "panjangSlotMinit": 30,
       "panjangMaksMinit": 120,

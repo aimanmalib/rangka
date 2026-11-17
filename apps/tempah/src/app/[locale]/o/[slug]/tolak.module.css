@@ -1,0 +1,29 @@
+/* Refusal panel for a signed-in user who is not a member of the organisation. Tokens only. */
+
+.panel {
+  max-width: 40rem;
+  margin-top: var(--ruang-3);
+  padding: var(--ruang-4);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+.teks {
+  margin: 0 0 var(--ruang-3);
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+}

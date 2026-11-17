@@ -261,3 +261,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   returned 200 and `/ms/o/sk-cempaka-biru` redirected (307) to `/ms/masuk?ke=…`. A sign-in POST returned 200 with the `laman.session_token`
   cookie, and the org page then returned 200.
 - **Rollback:** revert the P7-1 commit. It restores the laman files, and nothing else depends on the new subpaths yet.
+
+## D21: Tempah signs in on its own origin with cookie `tempah`; one layout guards every organisation page (17 Nov 2026, P7-2)
+- **Decision:** Tempah task 15 (Kiro session P7-2). Tempah builds its glue from one `ciptaPelayan({ namaKuki: "tempah", … })` call. It has
+  its own `/[locale]/masuk` page with the shared form, and the auth route uses the shared handler `@rangka/aplikasi/auth` (`pengendaliAuth`).
+  `o/[slug]/layout.tsx` decides once per request through the pure helper `keputusanLayout`:
+  - signed out → redirect to `/<locale>/masuk?ke=…`
+  - unknown organisation → 404
+  - not a member → refusal panel with no organisation data
+  - member → the shell with the organisation colour, the bar and the shared account menu (`@rangka/aplikasi/akaun`, moved from laman).
+
+  The `akaun.*` and `peranan.*` texts moved to the core messages. The dev auth base URL is `tetapan.auth.urlAsasLalai` in
+  `apps/tempah/konfig.json`, and `BETTER_AUTH_URL` wins.
+- **Why:** design decision 6 (separate origins, so separate cookies). One guard in the layout means no organisation page can render data before the check.
+- **Measured:** 37 test files, 360 passed (laman, aplikasi, tempah). On `next dev`, signed-out users are redirected (307), sign-in sets `tempah.session_token`,
+  members get 200, non-members get the refusal panel and an unknown slug gets 404. WebKit iPhone 13, 320 and 1440 px showed no overflow in 12 shots.
+- **Rollback:** revert the P7-2 commit. The grid page then goes back to reading without a session (P6 state, not for public deploy).

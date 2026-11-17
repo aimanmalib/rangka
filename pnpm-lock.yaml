@@ -233,6 +233,9 @@ importers:
       '@rangka/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      better-auth:
+        specifier: 1.7.14
+        version: 1.7.14(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@libsql/client@0.18.0)(kysely@0.29.7))(next@16.4.3(@types/node@22.18.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@4.1.12(@types/node@22.18.0)(vite@7.3.7(@types/node@22.18.0)(tsx@4.23.15)))
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4(@libsql/client@0.18.0)(kysely@0.29.7)
@@ -279,6 +282,9 @@ importers:
       '@rangka/teras':
         specifier: workspace:*
         version: link:../teras
+      '@rangka/ui':
+        specifier: workspace:*
+        version: link:../ui
       better-auth:
         specifier: 1.7.14
         version: 1.7.14(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@libsql/client@0.18.0)(kysely@0.29.7))(next@16.4.3(@types/node@22.18.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(vitest@4.1.12(@types/node@22.18.0)(vite@7.3.7(@types/node@22.18.0)(tsx@4.23.15)))

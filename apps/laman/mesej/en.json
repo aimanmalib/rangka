@@ -165,17 +165,6 @@
     "tetapan": "Settings",
     "utama": "Main navigation"
   },
-  "akaun": {
-    "menu": "Account menu",
-    "keluar": "Sign out",
-    "keluarSedang": "Signing out…",
-    "ralatKeluar": "Couldn't sign out right now. Please try again."
-  },
-  "peranan": {
-    "pentadbir": "Administrator",
-    "staf": "Staff",
-    "pengguna": "User"
-  },
   "papan": {
     "garis": "rangka · dashboard",
     "masukSebagai": "Signed in as {nama} · {peranan}",

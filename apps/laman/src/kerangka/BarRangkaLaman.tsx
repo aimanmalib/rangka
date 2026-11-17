@@ -1,8 +1,8 @@
 // Server-safe: composes the shared bar with the app's client adapters.
 
+import { MenuAkaunApp } from "@rangka/aplikasi/akaun";
 import type { Peranan } from "@rangka/teras";
 import { BarRangka } from "@rangka/ui/kerangka";
-import MenuAkaunLaman from "./MenuAkaunLaman";
 import TogolBahasaLaman from "./TogolBahasaLaman";
 
 interface Props {
@@ -17,7 +17,7 @@ export default function BarRangkaLaman({ namaOrg, logo, pengguna, peranan }: Pro
   return (
     <BarRangka namaOrg={namaOrg} logo={logo}>
       <TogolBahasaLaman />
-      {pengguna && <MenuAkaunLaman nama={pengguna.nama} emel={pengguna.emel} peranan={peranan ?? null} />}
+      {pengguna && <MenuAkaunApp nama={pengguna.nama} emel={pengguna.emel} peranan={peranan ?? null} />}
     </BarRangka>
   );
 }

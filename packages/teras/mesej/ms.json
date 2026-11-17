@@ -26,6 +26,17 @@
     "ralatKataLaluanKosong": "Masukkan kata laluan.",
     "ralatUmum": "Tidak dapat log masuk sekarang. Cuba lagi sebentar."
   },
+  "akaun": {
+    "menu": "Menu akaun",
+    "keluar": "Log keluar",
+    "keluarSedang": "Sedang log keluar…",
+    "ralatKeluar": "Tidak dapat log keluar sekarang. Cuba lagi."
+  },
+  "peranan": {
+    "pentadbir": "Pentadbir",
+    "staf": "Staf",
+    "pengguna": "Pengguna"
+  },
   "ralat": {
     "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
     "tetapan": {

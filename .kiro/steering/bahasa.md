@@ -13,9 +13,9 @@ without a new entry in `docs/02-DECISIONS.md` with a rollback note.
 
 - All UI text lives in message JSON files only. **Never** embed display strings in
   product code (`.tsx`, `.ts`, server actions).
-  - `packages/teras/messages/ms.json` — Bahasa Melayu (default locale)
-  - `packages/teras/messages/en.json` — English
-  - Each app adds its own `messages/ms.json` + `messages/en.json` with the same key
+  - `packages/teras/mesej/ms.json` — Bahasa Melayu (default locale)
+  - `packages/teras/mesej/en.json` — English
+  - Each app adds its own `mesej/ms.json` + `mesej/en.json` with the same key
     structure.
 - **Keys must match exactly** across both files. The `pnpm semak-i18n` hook rejects
   any commit where BM and EN keys differ. This runs as a Kiro hook and a CI gate.

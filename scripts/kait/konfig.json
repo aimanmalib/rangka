@@ -1,0 +1,8 @@
+{
+  "mesej": "(^|/)mesej/[^/]+\\.json$",
+  "pakej": "^packages/[^/]+/src/",
+  "i18nArahan": ["node", "scripts/semak-i18n.mjs"],
+  "typecheckArahan": ["pnpm", "-s", "typecheck"],
+  "vitestArahan": ["pnpm", "-s", "vitest", "run", "--reporter=dot"],
+  "hadBarisOutput": 40
+}

@@ -1,0 +1,29 @@
+{
+  "name": "rangka",
+  "description": "Builds Rangka apps on the shared skeleton. Bilingual (BM + EN) and config-driven, with no hard-coded values.",
+  "prompt": "file://./prompts/rangka.md",
+  "tools": ["fs_read", "fs_write", "execute_bash", "glob", "grep"],
+  "allowedTools": ["fs_read", "glob", "grep"],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": ["apps/**", "packages/**", "konsep/**", "powers/**", ".kiro/specs/**", "scripts/**", "e2e/**"]
+    },
+    "execute_bash": {
+      "allowedCommands": [
+        "pnpm -s vitest run.*",
+        "pnpm -s typecheck",
+        "pnpm -s lint",
+        "node scripts/semak-i18n.mjs",
+        "git status.*",
+        "git diff.*"
+      ]
+    }
+  },
+  "resources": ["file://.kiro/steering/**/*.md", "file://.kiro/specs/**/*.md", "file://docs/REKA.md"],
+  "hooks": {
+    "agentSpawn": [{ "command": "bash scripts/kait/mula.sh" }],
+    "postToolUse": [{ "matcher": "fs_write", "command": "bash scripts/kait/selepas-tulis.sh" }],
+    "stop": [{ "command": "bash scripts/kait/tamat.sh" }]
+  },
+  "includeMcpJson": true
+}

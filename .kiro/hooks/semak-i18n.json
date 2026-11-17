@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "semak-i18n",
+      "trigger": "PostFileSave",
+      "matcher": "mesej/[^/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/kait/kait.mjs fail {{filePath}}"
+      }
+    }
+  ]
+}

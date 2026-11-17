@@ -18,14 +18,14 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - `src/db/sedia.ts` (`sediaDb`, own journal table `__drizzle_migrations_tempah`), `src/db/ujian.ts` (`dbUjianTempah`), `src/lib/pelayan.ts` (`dapatDb`).
   - Tests: both journals coexist and re-running is a no-op; the trigger refuses an overlapping blocking insert and allows a back-to-back one; the composite FK refuses another organisation's sumber.
   - _Requirements: R1, R2, R4, R7_
-- [ ] 4. Tempah settings: schema, defaults, storage
+- [x] 4. Tempah settings: schema, defaults, storage
   - `konfig.json` `tetapan.tempah` defaults; `src/tetapan/skema.ts` (`skemaTetapanTempah`, `tetapanTempahLalai`, parsed at load); `src/konfig.ts` validates it.
   - `src/servis/tetapan.ts`: `bacaTetapanTempah` (defaults when no row or invalid), `simpanTetapanTempah` (pentadbir only, one transaction with audit, no audit when unchanged).
   - _Requirements: R1, R3_
   - _Properties: P11, P12_
-- [ ] 5. Shared test generators and fixtures: `src/ujian/penjana.ts` (`arbZon`, `arbTarikh`, `arbWaktuOperasi`, `arbTetapanTempah`, `arbJulat`, `arbStatus`, `arbOperasi`) and `src/ujian/fixture.ts` (org, users, sumber, settings helpers). Tests never assert default numbers.
+- [x] 5. Shared test generators and fixtures: `src/ujian/penjana.ts` (`arbZon`, `arbTarikh`, `arbWaktuOperasi`, `arbTetapanTempah`, `arbJulat`, `arbStatus`, `arbOperasi`) and `src/ujian/fixture.ts` (org, users, sumber, settings helpers). Tests never assert default numbers.
   - _Requirements: R1, R3_
-- [ ] 6. Pure domain modules (no DB, no clock reads)
+- [x] 6. Pure domain modules (no DB, no clock reads)
   - `waktu.ts` (zone offset, `tempatanKeUtc`, local reading), `slot.ts` (`janaSlot`, `keadaanSlot`), `bertindih.ts` (`bertindih`, `statusMenyekat`, `cariKonflik`), `had.ts` (`semakHad`), `status.ts` (`peralihanSah`, `perluSemakBertindih`).
   - Plain unit tests for edge cases the properties do not cover: a spring-forward gap, a repeated autumn hour, `Australia/Lord_Howe`, a closed weekday.
   - _Requirements: R3, R4, R5, R6, R7, R9_

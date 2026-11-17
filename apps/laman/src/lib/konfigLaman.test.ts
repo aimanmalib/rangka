@@ -1,15 +1,98 @@
 import { describe, expect, it } from "vitest";
-import { type KonfigLaman, lokalitiLalaiLaman, pengepalaLaman } from "./konfigLaman";
+import {
+  type KonfigLaman,
+  konfigLaman,
+  lokalitiLalaiLaman,
+  navigasiUntuk,
+  pengepalaLaman,
+  sahkanKonfigLaman,
+} from "./konfigLaman";
 
 // Fixture sendiri; bukan nilai konfig pemilik.
 // Own fixture; not the owner's config values.
 function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {}): KonfigLaman {
   return {
     audit: { had: 5 },
+    papan: { hadAudit: 3 },
+    navigasi: [
+      { kunci: "satu", laluan: "", ikon: "rumah", peranan: ["pentadbir", "staf", "pengguna"] },
+      { kunci: "dua", laluan: "/dua", ikon: "gear", peranan: ["pentadbir"] },
+    ],
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
   };
 }
+
+// Mentah sah yang boleh diubah satu medan sekali / valid raw input, one field tweaked at a time.
+function mentah(ubah: Record<string, unknown> = {}): Record<string, unknown> {
+  return { ...structuredClone(fixture()), ...ubah };
+}
+
+function navigasi(...item: Record<string, unknown>[]): Record<string, unknown> {
+  return mentah({ navigasi: item });
+}
+
+const itemSah = { kunci: "satu", laluan: "", ikon: "rumah", peranan: ["staf"] };
+
+describe("konfigLaman (the shipped konfig.json)", () => {
+  it("passes its own validation and has at least one navigation item", () => {
+    expect(konfigLaman.navigasi.length).toBeGreaterThan(0);
+    expect(konfigLaman.papan.hadAudit).toBeGreaterThan(0);
+  });
+});
+
+describe("sahkanKonfigLaman: papan.hadAudit", () => {
+  it("accepts a positive integer", () => {
+    expect(sahkanKonfigLaman(mentah({ papan: { hadAudit: 7 } })).papan.hadAudit).toBe(7);
+  });
+  it.each([0, -1, 2.5, "5", null])("rejects %j", (nilai) => {
+    expect(() => sahkanKonfigLaman(mentah({ papan: { hadAudit: nilai } }))).toThrow(/papan\.hadAudit/);
+  });
+  it("rejects a missing papan section", () => {
+    expect(() => sahkanKonfigLaman(mentah({ papan: undefined }))).toThrow(/papan\.hadAudit/);
+  });
+});
+
+describe("sahkanKonfigLaman: navigasi", () => {
+  it("accepts the root path and nested lowercase paths", () => {
+    const hasil = sahkanKonfigLaman(navigasi(itemSah, { ...itemSah, kunci: "dua", laluan: "/a-b/c1" }));
+    expect(hasil.navigasi.map((n) => n.laluan)).toEqual(["", "/a-b/c1"]);
+  });
+  it("rejects a missing or empty list", () => {
+    expect(() => sahkanKonfigLaman(mentah({ navigasi: undefined }))).toThrow(/navigasi/);
+    expect(() => sahkanKonfigLaman(navigasi())).toThrow(/non-empty/);
+  });
+  it("rejects a non-object item", () => {
+    expect(() => sahkanKonfigLaman(mentah({ navigasi: ["tetapan"] }))).toThrow(/navigasi\[0\]/);
+  });
+  it.each(["", "1abc", "a b", "a.b"])("rejects kunci %j", (kunci) => {
+    expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, kunci }))).toThrow(/kunci/);
+  });
+  it("rejects duplicated kunci", () => {
+    expect(() => sahkanKonfigLaman(navigasi(itemSah, { ...itemSah, laluan: "/x" }))).toThrow(/duplicated/);
+  });
+  it.each(["tetapan", "/", "/a/", "//a", "/A", "/a?b=1", "/a#b", "/a b"])("rejects laluan %j", (laluan) => {
+    expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, laluan }))).toThrow(/laluan/);
+  });
+  it("rejects an unknown icon", () => {
+    expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, ikon: "roket" }))).toThrow(/ikon/);
+  });
+  it.each([[[]], [["tuan"]], [["staf", "staf"]], ["staf"]])("rejects peranan %j", (peranan) => {
+    expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, peranan }))).toThrow(/peranan/);
+  });
+});
+
+describe("navigasiUntuk", () => {
+  it("keeps only the items whose roles include the given role, in config order", () => {
+    expect(navigasiUntuk("pentadbir", fixture()).map((n) => n.kunci)).toEqual(["satu", "dua"]);
+    expect(navigasiUntuk("staf", fixture()).map((n) => n.kunci)).toEqual(["satu"]);
+  });
+  it("returns [] when no item allows the role", () => {
+    const k = fixture();
+    k.navigasi = [{ kunci: "dua", laluan: "/dua", ikon: "gear", peranan: ["pentadbir"] }];
+    expect(navigasiUntuk("pengguna", k)).toEqual([]);
+  });
+});
 
 describe("lokalitiLalaiLaman", () => {
   it("returns a supported locale", () => {
@@ -39,7 +122,7 @@ describe("pengepalaLaman", () => {
   it("HTML rule matches pages but not assets or api", () => {
     const r = pengepalaLaman(fixture());
     const rule = r.find((x) => x.headers.some((h) => h.key === "Cache-Control"));
-    const re = new RegExp("^" + (rule?.source ?? "") + "$");
+    const re = new RegExp(`^${rule?.source ?? ""}$`);
     for (const p of ["/", "/en", "/ms/o/demo/tetapan"]) expect(re.test(p)).toBe(true);
     for (const p of ["/_next/static/chunks/a.js", "/favicon.ico", "/api/auth/session"]) {
       expect(re.test(p)).toBe(false);

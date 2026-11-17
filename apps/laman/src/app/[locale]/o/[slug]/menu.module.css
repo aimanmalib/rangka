@@ -1,0 +1,109 @@
+/* menu.module.css — account menu (details/summary) in the top bar
+ * The one floating layer: --bayang-terapung. Solid --kertas, no blur.
+ */
+
+.menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.butang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--jejari-kecil);
+  color: var(--kapur);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* WebKit menunjukkan penanda segi tiga sendiri / WebKit draws its own disclosure marker */
+.butang::-webkit-details-marker {
+  display: none;
+}
+
+.butang:hover {
+  color: var(--pensel);
+}
+
+.menu[open] > .butang {
+  border-color: var(--pensel);
+  color: var(--pensel);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--ruang-1));
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 280px;
+  max-width: calc(100vw - 2 * var(--ruang-2));
+  padding: var(--ruang-2);
+  background-color: var(--kertas);
+  color: var(--dakwat);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  box-shadow: var(--bayang-terapung);
+}
+
+.nama {
+  margin: 0;
+  font-family: var(--fon-tajuk);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.emel {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lembut);
+  overflow-wrap: anywhere;
+}
+
+.peranan {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dakwat);
+}
+
+.keluar {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-1);
+  min-height: 44px;
+  margin-top: var(--ruang-1);
+  padding: 0 var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--papan);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+}
+
+.keluar:hover:not(:disabled) {
+  border-color: var(--papan);
+}
+
+.keluar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ralat {
+  margin: var(--ruang-1) 0 0;
+  padding-left: var(--ruang-1);
+  border-left: 2px solid var(--semak);
+  font-size: 14px;
+  color: var(--semak);
+}

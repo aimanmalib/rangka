@@ -5,10 +5,13 @@
  */
 
 .bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background-color: var(--papan);
   color: var(--kapur);
-  border-radius: 0;
-  min-height: 56px;
+  border-radius: var(--jejari-bar);
+  height: var(--tinggi-bar, 56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,6 +25,13 @@
   .bar {
     padding: 0 var(--ruang-4);
   }
+}
+
+.sisiKanan {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-1);
+  flex-shrink: 0;
 }
 
 .sisiKiri {

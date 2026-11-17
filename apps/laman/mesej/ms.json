@@ -9,6 +9,7 @@
     },
     "masuk": "Log masuk",
     "garis": "rangka · laman",
+    "organisasiAnda": "Organisasi anda",
     "tajuk": "Satu asas untuk sistem kecil sekolah dan kedai",
     "asas": {
       "tajuk": "Apa yang rangka beri kepada setiap aplikasi",
@@ -26,6 +27,34 @@
       }
     }
   },
+  "navigasi": {
+    "papan": "Papan pemuka",
+    "tetapan": "Tetapan",
+    "utama": "Navigasi utama"
+  },
+  "akaun": {
+    "menu": "Menu akaun",
+    "keluar": "Log keluar",
+    "keluarSedang": "Sedang log keluar…",
+    "ralatKeluar": "Tidak dapat log keluar sekarang. Cuba lagi."
+  },
+  "peranan": {
+    "pentadbir": "Pentadbir",
+    "staf": "Staf",
+    "pengguna": "Pengguna"
+  },
+  "papan": {
+    "garis": "rangka · papan pemuka",
+    "masukSebagai": "Log masuk sebagai {nama} · {peranan}",
+    "hariIni": "Hari ini",
+    "tutupHariIni": "Tutup hari ini",
+    "buka": "Buka {dari} hingga {hingga}",
+    "aplikasi": "Aplikasi",
+    "aplikasiKosong": "Aplikasi yang dibina di atas rangka ini akan muncul di sini.",
+    "perubahan": "Perubahan terkini",
+    "perubahanKosong": "Belum ada perubahan.",
+    "keTetapan": "Buka tetapan"
+  },
   "tiada": {
     "garis": "rangka · 404",
     "tajuk": "Halaman tiada di sini",
@@ -35,6 +64,7 @@
     "navigasi": "Pautan seterusnya"
   },
   "masuk": {
+    "garis": "rangka · masuk",
     "tajuk": "Log masuk",
     "emel": "E-mel",
     "kataLaluan": "Kata laluan",
@@ -47,6 +77,7 @@
     "ralatUmum": "Tidak dapat log masuk sekarang. Cuba lagi sebentar."
   },
   "tetapan": {
+    "garis": "rangka · tetapan",
     "tajuk": "Tetapan organisasi",
     "label": {
       "nama": "Nama organisasi",

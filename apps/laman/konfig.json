@@ -2,6 +2,13 @@
   "audit": {
     "had": 10
   },
+  "papan": {
+    "hadAudit": 5
+  },
+  "navigasi": [
+    { "kunci": "papan", "laluan": "", "ikon": "rumah", "peranan": ["pentadbir", "staf", "pengguna"] },
+    { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "peranan": ["pentadbir"] }
+  ],
   "lokaliti": { "lalai": "en" },
   "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" }
 }

@@ -9,6 +9,7 @@
     },
     "masuk": "Sign in",
     "garis": "rangka · laman",
+    "organisasiAnda": "Your organisations",
     "tajuk": "One foundation for small school and shop systems",
     "asas": {
       "tajuk": "What the skeleton gives every app",
@@ -26,6 +27,34 @@
       }
     }
   },
+  "navigasi": {
+    "papan": "Dashboard",
+    "tetapan": "Settings",
+    "utama": "Main navigation"
+  },
+  "akaun": {
+    "menu": "Account menu",
+    "keluar": "Sign out",
+    "keluarSedang": "Signing out…",
+    "ralatKeluar": "Couldn't sign out right now. Please try again."
+  },
+  "peranan": {
+    "pentadbir": "Administrator",
+    "staf": "Staff",
+    "pengguna": "User"
+  },
+  "papan": {
+    "garis": "rangka · dashboard",
+    "masukSebagai": "Signed in as {nama} · {peranan}",
+    "hariIni": "Today",
+    "tutupHariIni": "Closed today",
+    "buka": "Open {dari} – {hingga}",
+    "aplikasi": "Apps",
+    "aplikasiKosong": "Apps built on this skeleton will appear here.",
+    "perubahan": "Recent changes",
+    "perubahanKosong": "No changes yet.",
+    "keTetapan": "Open settings"
+  },
   "tiada": {
     "garis": "rangka · 404",
     "tajuk": "This page isn't here",
@@ -35,6 +64,7 @@
     "navigasi": "Next links"
   },
   "masuk": {
+    "garis": "rangka · masuk",
     "tajuk": "Sign in",
     "emel": "Email",
     "kataLaluan": "Password",
@@ -47,6 +77,7 @@
     "ralatUmum": "Couldn't sign in right now. Please try again shortly."
   },
   "tetapan": {
+    "garis": "rangka · tetapan",
     "tajuk": "Organisation settings",
     "label": {
       "nama": "Organisation name",

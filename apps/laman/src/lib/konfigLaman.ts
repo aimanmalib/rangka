@@ -1,11 +1,24 @@
-import { isLokaliti, type Lokaliti, lokaliti } from "@rangka/teras";
+import { isLokaliti, isPeranan, type Lokaliti, lokaliti, type Peranan } from "@rangka/teras";
 import konfigMentah from "../../konfig.json" with { type: "json" };
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
 // No next/* imports here so next.config.ts can use this file.
 
+// Nama ikon yang ada dalam Ikon.tsx / icon names available in Ikon.tsx.
+export const ikonSah = ["rumah", "gear", "keluar", "orang"] as const;
+export type NamaIkon = (typeof ikonSah)[number];
+
+export type ItemNavigasi = {
+  kunci: string;
+  laluan: string;
+  ikon: NamaIkon;
+  peranan: Peranan[];
+};
+
 export type KonfigLaman = {
   audit: { had: number };
+  papan: { hadAudit: number };
+  navigasi: ItemNavigasi[];
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
 };
@@ -19,14 +32,56 @@ function ialahObjek(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
+function sahkanNavigasi(mentah: unknown): ItemNavigasi[] {
+  if (!Array.isArray(mentah) || mentah.length === 0) {
+    throw new Error("konfig.json: navigasi must be a non-empty array");
+  }
+  const kunciTerpakai = new Set<string>();
+  return mentah.map((item: unknown, i): ItemNavigasi => {
+    const lokasi = `konfig.json: navigasi[${i}]`;
+    if (!ialahObjek(item)) throw new Error(`${lokasi} must be an object`);
+    const { kunci, laluan, ikon, peranan } = item;
+    if (typeof kunci !== "string" || !/^[A-Za-z][A-Za-z0-9]*$/.test(kunci)) {
+      throw new Error(`${lokasi}.kunci must be a message key (letters and digits, starting with a letter)`);
+    }
+    if (kunciTerpakai.has(kunci)) throw new Error(`${lokasi}.kunci "${kunci}" is duplicated`);
+    kunciTerpakai.add(kunci);
+    // "" = akar organisasi; selainnya /segmen/segmen / "" = organisation root; otherwise /segment/segment
+    if (typeof laluan !== "string" || !/^(\/[a-z0-9-]+)*$/.test(laluan)) {
+      throw new Error(`${lokasi}.laluan must be "" or a path like "/tetapan"`);
+    }
+    if (typeof ikon !== "string" || !(ikonSah as readonly string[]).includes(ikon)) {
+      throw new Error(`${lokasi}.ikon must be one of: ${ikonSah.join(", ")}`);
+    }
+    if (
+      !Array.isArray(peranan) ||
+      peranan.length === 0 ||
+      !peranan.every(isPeranan) ||
+      new Set(peranan).size !== peranan.length
+    ) {
+      throw new Error(`${lokasi}.peranan must be a non-empty list of unique roles`);
+    }
+    return { kunci, laluan, ikon: ikon as NamaIkon, peranan: [...peranan] };
+  });
+}
+
 // Semakan manual: zod tidak boleh diresolve dari apps/laman (pnpm ketat).
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, lokaliti: lok, pengepala } = mentah;
+  const { audit, papan, navigasi, lokaliti: lok, pengepala } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
+  if (
+    !ialahObjek(papan) ||
+    typeof papan.hadAudit !== "number" ||
+    !Number.isInteger(papan.hadAudit) ||
+    papan.hadAudit <= 0
+  ) {
+    throw new Error("konfig.json: papan.hadAudit must be a positive integer");
+  }
+  const navigasiSah = sahkanNavigasi(navigasi);
   if (!ialahObjek(lok) || typeof lok.lalai !== "string") {
     throw new Error("konfig.json: lokaliti.lalai must be a string");
   }
@@ -40,12 +95,20 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   }
   return {
     audit: { had: audit.had },
+    papan: { hadAudit: papan.hadAudit },
+    navigasi: navigasiSah,
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
   };
 }
 
 export const konfigLaman: KonfigLaman = sahkanKonfigLaman(konfigMentah);
+
+// Item navigasi yang boleh dilihat oleh peranan ini, ikut susunan konfig.
+// Navigation items the role may see, in config order.
+export function navigasiUntuk(peranan: Peranan, konfig: KonfigLaman = konfigLaman): ItemNavigasi[] {
+  return konfig.navigasi.filter((item) => item.peranan.includes(peranan));
+}
 
 export function lokalitiLalaiLaman(konfig: KonfigLaman = konfigLaman): Lokaliti {
   const lalai = konfig.lokaliti.lalai;

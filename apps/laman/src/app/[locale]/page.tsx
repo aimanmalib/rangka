@@ -1,7 +1,9 @@
 import { isLokaliti, lokaliti } from "@rangka/teras";
+import { organisasiPengguna } from "@rangka/teras/pelayan";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { dapatDb, sesiSemasa } from "@/lib/pelayan";
 import GarisUkur from "./GarisUkur";
 import s from "./laman.module.css";
 import TogolBahasa from "./o/[slug]/TogolBahasa";
@@ -28,27 +30,51 @@ export default async function LamanUtama({ params }: Props) {
 
   const t = await getTranslations();
 
+  const pengguna = await sesiSemasa();
+  const organisasi = pengguna === null ? [] : await organisasiPengguna(await dapatDb(), pengguna.id);
+
   return (
     <div>
       <header className={s.bar}>
         <span className={s.nama}>{t("rangka.nama")}</span>
         <div className={s.kanan}>
           <TogolBahasa />
-          <Link href="/masuk" className={s.masukBar}>
-            {t("laman.masuk")}
-          </Link>
+          {pengguna === null && (
+            <Link href="/masuk" className={s.masukBar}>
+              {t("laman.masuk")}
+            </Link>
+          )}
         </div>
       </header>
       <main className={s.lajur}>
+        {organisasi.length > 0 && (
+          <section className={s.organisasi} aria-labelledby="tajuk-organisasi">
+            <h2 id="tajuk-organisasi" className={s.tajukPanel}>
+              {t("laman.organisasiAnda")}
+            </h2>
+            <ul className={s.senaraiOrg}>
+              {organisasi.map((o) => (
+                <li key={o.slug}>
+                  <Link href={`/o/${o.slug}`} className={s.pautanOrg}>
+                    <span className={s.namaOrg}>{o.nama}</span>
+                    <span className={s.peranOrg}>{t(`peranan.${o.peranan}`)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className={s.hero} aria-labelledby="tajuk-laman">
           <GarisUkur label={t("laman.garis")} />
           <h1 id="tajuk-laman" className={s.tajuk}>
             {t("laman.tajuk")}
           </h1>
           <p className={s.pengenalan}>{t("laman.pengenalan")}</p>
-          <Link href="/masuk" className={s.butangUtama}>
-            {t("laman.masuk")}
-          </Link>
+          {pengguna === null && (
+            <Link href="/masuk" className={s.butangUtama}>
+              {t("laman.masuk")}
+            </Link>
+          )}
         </section>
         <section className={s.asas} aria-labelledby="tajuk-asas">
           <h2 id="tajuk-asas" className={s.tajukAsas}>

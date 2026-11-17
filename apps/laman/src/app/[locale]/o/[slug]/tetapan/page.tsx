@@ -1,18 +1,16 @@
 // apps/laman/src/app/[locale]/o/[slug]/tetapan/page.tsx
 // Admin settings page — server component.
-// Handles auth guard, org lookup, role check; renders form + audit log.
-// The page wrapper sets --papan CSS variable to the org's theme colour.
+// The shell (top bar, navigation, org theme colour) comes from ../layout.tsx.
+// This page keeps its own role guard so only a pentadbir sees the form.
 
 import { isLokaliti } from "@rangka/teras";
 import { bacaTetapan, pengawalPeranan, senaraiAudit } from "@rangka/teras/pelayan";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type React from "react";
 import { Link } from "@/i18n/navigation";
+import { konfigLaman } from "@/lib/konfigLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
-import konfig from "../../../../../../konfig.json" with { type: "json" };
 import GarisUkur from "../../../GarisUkur";
-import BarRangka from "../BarRangka";
 import BorangTetapan from "./BorangTetapan";
 import SenaraiAudit from "./SenaraiAudit";
 import styles from "./tetapan.module.css";
@@ -62,51 +60,40 @@ export default async function TetapanLaman({ params }: Props) {
   if (pengawal.jenis !== "ok") {
     const mesejKunci = pengawal.jenis === "tiada-akses" ? pengawal.kunci : "ralat.tiadaAkses";
     return (
-      <>
-        <BarRangka namaOrg="" logo="" />
-        <main className={styles.halaman}>
-          <GarisUkur label="rangka · tetapan" />
-          <div className={styles.panelTolak} role="alert">
-            <p className={styles.panelTolakTeks}>{tGlobal(mesejKunci)}</p>
-            <Link href={`/${locale}`} className={styles.pautan}>
-              {t("kembali")}
-            </Link>
-          </div>
-        </main>
-      </>
+      <main className={styles.halaman}>
+        <GarisUkur label={t("garis")} />
+        <div className={styles.panelTolak} role="alert">
+          <p className={styles.panelTolakTeks}>{tGlobal(mesejKunci)}</p>
+          <Link href="/" className={styles.pautan}>
+            {t("kembali")}
+          </Link>
+        </div>
+      </main>
     );
   }
 
   // Fetch settings + audit in parallel
   const [tetapan, auditBaris] = await Promise.all([
     bacaTetapan(db, pengawal.organisasi.id),
-    senaraiAudit(db, pengawal.organisasi.id, konfig.audit.had),
+    senaraiAudit(db, pengawal.organisasi.id, konfigLaman.audit.had),
   ]);
 
-  // CSS variable cast — org colour themes the page via --papan override
-  const pageStyle = {
-    ["--papan" as string]: tetapan.warna,
-  } as React.CSSProperties;
-
   return (
-    <div style={pageStyle}>
-      <BarRangka namaOrg={pengawal.organisasi.nama} logo={tetapan.logo} />
-      <main className={styles.halaman}>
-        <GarisUkur label="rangka · tetapan" />
+    <main className={styles.halaman}>
+      <GarisUkur label={t("garis")} />
 
-        <h1 className={styles.tajukOrg}>{pengawal.organisasi.nama}</h1>
-        <p className={styles.subtajuk}>{t("tajuk")}</p>
+      <h1 className={styles.tajukOrg}>{pengawal.organisasi.nama}</h1>
+      <p className={styles.subtajuk}>{t("tajuk")}</p>
 
-        <div className={styles.kandungan}>
-          <BorangTetapan
-            slug={slug}
-            locale={locale}
-            tetapan={tetapan}
-            senaraiZon={["UTC", ...Intl.supportedValuesOf("timeZone")]}
-          />
-          <SenaraiAudit baris={auditBaris} locale={locale} zonMasa={tetapan.zonMasa} />
-        </div>
-      </main>
-    </div>
+      <div className={styles.kandungan}>
+        <BorangTetapan
+          slug={slug}
+          locale={locale}
+          tetapan={tetapan}
+          senaraiZon={["UTC", ...Intl.supportedValuesOf("timeZone")]}
+        />
+        <SenaraiAudit baris={auditBaris} locale={locale} zonMasa={tetapan.zonMasa} />
+      </div>
+    </main>
   );
 }

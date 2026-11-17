@@ -1,0 +1,135 @@
+/* nav.module.css — skeleton navigation
+ * Phone: fixed bottom bar, 64 px + safe area. Desktop (≥ 1024 px): left rail, 240 px.
+ * Tokens only. No shadows, no blur. Touch targets ≥ 44 px.
+ * Focus ring is drawn inside the item (negative offset) so the viewport edge cannot clip it.
+ */
+
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  height: calc(var(--tinggi-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--kertas);
+  border-top: 1px solid var(--garis);
+  border-radius: var(--jejari-bar);
+}
+
+.senarai {
+  display: flex;
+  height: var(--tinggi-nav);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.butir {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pautan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--lembut);
+  text-decoration: none;
+}
+
+.pautan:hover {
+  color: var(--papan);
+}
+
+.pautan:focus-visible {
+  outline-offset: -4px;
+}
+
+.pautan[data-aktif="ya"] {
+  color: var(--papan);
+}
+
+/* Penanda aktif: 3 px --pensel di atas (telefon) / active marker: 3 px --pensel on top (phone) */
+.pautan[data-aktif="ya"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--pensel);
+}
+
+.ikon {
+  flex-shrink: 0;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.pautan[data-aktif="ya"] .label {
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    position: sticky;
+    top: var(--tinggi-bar);
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    align-self: start;
+    width: 240px;
+    height: calc(100dvh - var(--tinggi-bar));
+    padding: var(--ruang-2) var(--ruang-1);
+    border-top: none;
+    border-right: 1px solid var(--garis);
+  }
+
+  .senarai {
+    flex-direction: column;
+    height: auto;
+    gap: 4px;
+  }
+
+  .butir {
+    flex: none;
+  }
+
+  .pautan {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--ruang-2);
+    height: auto;
+    min-height: 44px;
+    padding: 0 var(--ruang-2);
+    border-radius: var(--jejari-kecil);
+  }
+
+  .pautan[data-aktif="ya"]::before {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .label {
+    font-size: 16px;
+  }
+}

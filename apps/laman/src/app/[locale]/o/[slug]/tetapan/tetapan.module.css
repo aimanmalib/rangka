@@ -339,11 +339,13 @@
 
 /* ---------------------------------------------------------------------------
  * Submit bar — sticky at bottom on phone, solid --kapur (no glass effect)
+ * On phone: positioned above nav using --tinggi-nav token + safe area
+ * On desktop: positioned at bottom (no bottom nav there)
  * ------------------------------------------------------------------------- */
 
 .barSimpan {
   position: sticky;
-  bottom: 0;
+  bottom: calc(var(--tinggi-nav) + env(safe-area-inset-bottom));
   background-color: var(--kapur);
   border-top: 1px solid var(--garis);
   padding: var(--ruang-2);
@@ -352,6 +354,12 @@
   justify-content: flex-end;
   gap: var(--ruang-2);
   z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .barSimpan {
+    bottom: 0;
+  }
 }
 
 .butangSimpan {

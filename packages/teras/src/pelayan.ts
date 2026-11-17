@@ -42,5 +42,7 @@ export { ciptaAuth } from "./auth/ciptaAuth";
 // Role guard
 // ---------------------------------------------------------------------------
 
+export type { OrganisasiPengguna } from "./auth/organisasiPengguna";
+export { organisasiPengguna } from "./auth/organisasiPengguna";
 export type { HasilPengawal } from "./auth/pengawal";
 export { organisasiIkutSlug, pengawalPeranan } from "./auth/pengawal";

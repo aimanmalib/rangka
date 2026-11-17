@@ -120,6 +120,51 @@
   color: var(--dakwat);
 }
 
+/* Panel "Organisasi anda" (hanya bila log masuk) / "Your organisations" panel (signed in only) */
+.organisasi {
+  margin-bottom: var(--ruang-6);
+  padding: var(--ruang-3);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+.senaraiOrg {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pautanOrg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruang-2);
+  min-height: 44px;
+  padding: var(--ruang-1) 0;
+  border-top: 1px solid var(--garis);
+  color: var(--dakwat);
+  text-decoration: none;
+}
+
+.pautanOrg:hover .namaOrg {
+  text-decoration: underline;
+}
+
+.namaOrg {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.peranOrg {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--lembut);
+}
+
 .teksPanel {
   margin: 0;
   font-size: 16px;

@@ -30,7 +30,7 @@ export default async function MasukLaman({ params }: Props) {
     <div>
       <BarRangka namaOrg="" logo="" />
       <main className={styles.halaman}>
-        <GarisUkur label="rangka · masuk" />
+        <GarisUkur label={t("garis")} />
         <h1 id="tajuk-masuk" className={styles.tajuk}>
           {t("tajuk")}
         </h1>

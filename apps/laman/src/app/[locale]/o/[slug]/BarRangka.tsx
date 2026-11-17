@@ -1,12 +1,17 @@
+import type { Peranan } from "@rangka/teras";
 import s from "./bar.module.css";
+import MenuAkaun from "./MenuAkaun";
 import TogolBahasa from "./TogolBahasa";
 
 interface Props {
   namaOrg: string;
   logo: string;
+  pengguna?: { nama: string; emel: string };
+  /** null = signed in but not a member of the organisation */
+  peranan?: Peranan | null;
 }
 
-export default function BarRangka({ namaOrg, logo }: Props) {
+export default function BarRangka({ namaOrg, logo, pengguna, peranan }: Props) {
   return (
     <header className={s.bar}>
       <div className={s.sisiKiri}>
@@ -14,7 +19,10 @@ export default function BarRangka({ namaOrg, logo }: Props) {
         {logo && <img src={logo} alt="" width={32} height={32} className={s.logoOrg} />}
         {namaOrg && <span className={s.namaOrg}>{namaOrg}</span>}
       </div>
-      <TogolBahasa />
+      <div className={s.sisiKanan}>
+        <TogolBahasa />
+        {pengguna && <MenuAkaun nama={pengguna.nama} emel={pengguna.emel} peranan={peranan ?? null} />}
+      </div>
     </header>
   );
 }

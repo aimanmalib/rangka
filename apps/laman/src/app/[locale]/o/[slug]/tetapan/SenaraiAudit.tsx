@@ -23,6 +23,9 @@ interface Props {
   baris: BarisAudit[];
   locale: string;
   zonMasa: Tetapan["zonMasa"];
+  /** Optional overrides (dashboard uses its own heading and empty text) */
+  tajuk?: string;
+  kosong?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -55,8 +58,9 @@ function tindakanKunci(tindakan: string): string {
 // SenaraiAudit
 // ---------------------------------------------------------------------------
 
-export default async function SenaraiAudit({ baris, locale, zonMasa }: Props) {
+export default async function SenaraiAudit({ baris, locale, zonMasa, tajuk, kosong }: Props) {
   const t = await getTranslations({ locale, namespace: "tetapan.audit" });
+  const tajukTeks = tajuk ?? t("tajuk");
 
   const pemformat = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -67,13 +71,13 @@ export default async function SenaraiAudit({ baris, locale, zonMasa }: Props) {
   return (
     <section className={styles.panelAudit} aria-labelledby="tajuk-audit">
       <h2 id="tajuk-audit" className={styles.tajukAudit}>
-        {t("tajuk")}
+        {tajukTeks}
       </h2>
 
       {baris.length === 0 ? (
-        <p className={styles.auditKosong}>{t("kosong")}</p>
+        <p className={styles.auditKosong}>{kosong ?? t("kosong")}</p>
       ) : (
-        <ol className={styles.senaraiAudit} aria-label={t("tajuk")}>
+        <ol className={styles.senaraiAudit} aria-label={tajukTeks}>
           {baris.map((b) => {
             // Try to find a translated label; fall back to raw tindakan
             const kunci = tindakanKunci(b.tindakan);

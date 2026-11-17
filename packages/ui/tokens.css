@@ -50,6 +50,10 @@
   --ruang-6: 48px;
   --ruang-8: 64px;
 
+  /* === Dimensi / Dimensions === */
+  /** Tinggi navigasi bawah telefon / Bottom nav height on phone */
+  --tinggi-nav: 64px;
+
   /* === Jejari / Border radius === */
   /** Input dan butang */
   --jejari-kecil: 6px;

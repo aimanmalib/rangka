@@ -10,6 +10,26 @@
       "en": "EN"
     }
   },
+  "ralat": {
+    "tempah": {
+      "tarikhTidakSah": "The date is not valid.",
+      "julatSongsang": "The end time must be after the start time.",
+      "hariTutup": "Bookings are not possible on this day because it is closed.",
+      "luarWaktuOperasi": "The chosen time is outside opening hours.",
+      "sempadanSlot": "The start and end times must fall on slot boundaries.",
+      "masaLepas": "The start time has already passed.",
+      "hariKeHadapan": "Bookings can be made up to {had} days ahead.",
+      "panjangMaks": "A booking cannot be longer than {had} minutes.",
+      "tetapan": {
+        "umum": "The booking settings are not valid.",
+        "panjangSlot": "Slot length must be a positive whole number that divides 60 or is a multiple of 60 minutes.",
+        "panjangMaks": "Maximum booking length must be a positive multiple of the slot length.",
+        "hariKeHadapan": "Days ahead must be a whole number, 0 or more.",
+        "perluKelulusan": "Choose whether approval is required.",
+        "jenis": "The list of resource types cannot be empty. Each type needs a unique key (lowercase letters, digits, hyphens) and a BM and an EN label."
+      }
+    }
+  },
   "tiada": {
     "tajuk": "Page not found",
     "penerangan": "This link does not exist or has been moved.",

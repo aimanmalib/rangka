@@ -12,5 +12,18 @@
     "warnaTema": "#1F3A33",
     "warnaLatar": "#F3F5F2"
   },
-  "tetapan": {}
+  "tetapan": {
+    "tempah": {
+      "panjangSlotMinit": 30,
+      "panjangMaksMinit": 120,
+      "hariKeHadapan": 30,
+      "perluKelulusan": true,
+      "jenisSumber": [
+        { "kunci": "bilik", "label": { "ms": "Bilik", "en": "Room" } },
+        { "kunci": "makmal", "label": { "ms": "Makmal", "en": "Lab" } },
+        { "kunci": "dewan", "label": { "ms": "Dewan", "en": "Hall" } },
+        { "kunci": "peralatan", "label": { "ms": "Peralatan", "en": "Equipment" } }
+      ]
+    }
+  }
 }

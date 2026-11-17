@@ -10,6 +10,26 @@
       "en": "EN"
     }
   },
+  "ralat": {
+    "tempah": {
+      "tarikhTidakSah": "Tarikh tidak sah.",
+      "julatSongsang": "Masa tamat mesti selepas masa mula.",
+      "hariTutup": "Tiada tempahan pada hari ini kerana tempat ditutup.",
+      "luarWaktuOperasi": "Masa yang dipilih berada di luar waktu operasi.",
+      "sempadanSlot": "Masa mula dan tamat mesti bermula pada sempadan slot.",
+      "masaLepas": "Masa mula sudah berlalu.",
+      "hariKeHadapan": "Tempahan hanya boleh dibuat sehingga {had} hari ke hadapan.",
+      "panjangMaks": "Satu tempahan tidak boleh melebihi {had} minit.",
+      "tetapan": {
+        "umum": "Tetapan tempahan tidak sah.",
+        "panjangSlot": "Panjang slot mestilah nombor bulat positif yang membahagi 60 atau gandaan 60 minit.",
+        "panjangMaks": "Panjang maksimum tempahan mestilah gandaan positif bagi panjang slot.",
+        "hariKeHadapan": "Hari ke hadapan mestilah nombor bulat sekurang-kurangnya 0.",
+        "perluKelulusan": "Pilih sama ada kelulusan diperlukan.",
+        "jenis": "Senarai jenis sumber tidak boleh kosong. Setiap jenis perlu kunci unik (huruf kecil, nombor, sengkang) dan label BM serta EN."
+      }
+    }
+  },
   "tiada": {
     "tajuk": "Halaman tidak dijumpai",
     "penerangan": "Pautan ini tidak wujud atau sudah dialihkan.",

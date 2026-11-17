@@ -1,0 +1,24 @@
+{
+  "name": "@rangka/aplikasi",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./next": "./src/next.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rangka/teras": "workspace:*",
+    "next-intl": "4.14.9",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "next": "16.4.3",
+    "react": "19.2.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

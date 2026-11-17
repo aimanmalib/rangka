@@ -1,0 +1,7 @@
+// Bebas next/*: selamat untuk next.config.ts dan kod pelayan. Pembantu next-intl ada di "@rangka/aplikasi/next".
+// Free of next/*: safe for next.config.ts and server code. next-intl helpers live in "@rangka/aplikasi/next".
+
+export type { KonfigAplikasi, ManifestAplikasi, PeraturanPengepala } from "./konfig";
+export { manifestDari, muatKonfig, pengepalaHttp, skemaKonfigAplikasi, sumberHtml } from "./konfig";
+export type { PokokMesej } from "./mesej";
+export { gabungMesej } from "./mesej";

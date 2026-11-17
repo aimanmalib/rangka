@@ -1,0 +1,20 @@
+{
+  "guna": "Usage: rangka baharu <name> [--tajuk-ms \"…\"] [--tajuk-en \"…\"] [--kering]",
+  "ralat": {
+    "nama": "The name \"{nama}\" is not valid. Use lowercase letters, digits and hyphens, starting with a letter. Pattern: {corak}",
+    "terpelihara": "The name \"{nama}\" is reserved for another part of the skeleton. Choose a different name.",
+    "wujud": "The app \"{nama}\" already exists in apps/. Nothing was written.",
+    "perintah": "Unknown command. Only \"baharu\" is supported.",
+    "pilihan": "Unknown or incomplete option."
+  },
+  "kering": {
+    "tajuk": "Dry run, no files written. Files that would be created:"
+  },
+  "siap": "Created {bilangan} files in apps/{nama}.",
+  "langkah": {
+    "tajuk": "Next steps:",
+    "pasang": "pnpm install",
+    "jalan": "pnpm --filter @rangka/{nama} dev",
+    "port": "Open http://localhost:{port}/en"
+  }
+}

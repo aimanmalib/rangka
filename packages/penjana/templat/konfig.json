@@ -1,0 +1,16 @@
+{
+  "nama": "__NAMA__",
+  "lokaliti": { "lalai": "ms" },
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pwa": {
+    "nama": "__TAJUK_MS__",
+    "namaPendek": "__TAJUK_MS__",
+    "keterangan": {
+      "ms": "__TAJUK_MS__ di atas rangka.",
+      "en": "__TAJUK_EN__ on the Rangka skeleton."
+    },
+    "warnaTema": "#1F3A33",
+    "warnaLatar": "#F3F5F2"
+  },
+  "tetapan": {}
+}

@@ -1,0 +1,20 @@
+{
+  "guna": "Guna: rangka baharu <nama> [--tajuk-ms \"…\"] [--tajuk-en \"…\"] [--kering]",
+  "ralat": {
+    "nama": "Nama \"{nama}\" tidak sah. Guna huruf kecil, nombor dan sempang, mula dengan huruf. Corak: {corak}",
+    "terpelihara": "Nama \"{nama}\" dikhaskan untuk bahagian lain dalam rangka. Pilih nama lain.",
+    "wujud": "Aplikasi \"{nama}\" sudah wujud dalam apps/. Tiada apa-apa ditulis.",
+    "perintah": "Perintah tidak dikenali. Hanya \"baharu\" disokong.",
+    "pilihan": "Pilihan tidak dikenali atau tidak lengkap."
+  },
+  "kering": {
+    "tajuk": "Larian kering, tiada fail ditulis. Fail yang akan dicipta:"
+  },
+  "siap": "Dicipta {bilangan} fail dalam apps/{nama}.",
+  "langkah": {
+    "tajuk": "Langkah seterusnya:",
+    "pasang": "pnpm install",
+    "jalan": "pnpm --filter @rangka/{nama} dev",
+    "port": "Buka http://localhost:{port}/ms"
+  }
+}

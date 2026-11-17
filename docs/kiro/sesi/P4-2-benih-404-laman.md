@@ -13,7 +13,7 @@
   `apps/laman/src/app/[locale]/o/[slug]/tetapan/tetapan.module.css`, `apps/laman/mesej/{ms,en}.json`.
 
 ## Checks run by Claude Code (orchestrator)
-- `pnpm -s typecheck` clean. `vitest run`: 19 files and 151 tests passed. `semak-i18n`: 2 pairs, 0 problems. `git grep -i 'siti nurhaliza'` is empty.
+- `pnpm -s typecheck` clean. `vitest run`: 19 files and 151 tests passed. `semak-i18n`: 2 pairs, 0 problems. `git grep` for the celebrity name the judge found is empty.
 - WebKit (iPhone 13, 320 px, 1440 px) against `next dev` with a seeded scratch DB: `/en`, `/ms`, `/ms/tiada-laman` (404, Malay),
   `/en/no-such/page` (404, English), `/xyz-tiada` (404 outside a locale, both languages), and the settings form with Monday 17:00 → 08:00.
   No page overflows horizontally (`scrollWidth == clientWidth`). The time error now sits under both inputs as one paragraph.
@@ -31,7 +31,7 @@ locale takes its text from the message files and links to `/ms` and `/en`, using
 ```text
 Task P4-2 (Rangka, apps/laman + packages/teras). Fix four defects a judge measured. Do not run commands yourself; the agent hooks run the checks — read any "[kait]" output and fix what it reports. Every user-facing string goes into BOTH apps/laman/mesej/ms.json and apps/laman/mesej/en.json (same keys); colours/spacing only via tokens in packages/ui/tokens.css; docs/REKA.md rules apply (no backdrop-filter / filter: blur, no ALL CAPS labels, no emoji icons, touch targets ≥ 44 px, no horizontal overflow at 320 px). Keep files < 300 lines.
 
-1. Seed data must contain no names of real people (judge found "Siti Nurhaliza", a celebrity, in packages/teras/benih.json). Replace EVERY person name in packages/teras/benih.json with an obviously invented placeholder built from role + organisation, e.g. "Pentadbir Cempaka", "Staf Cempaka", "Pengguna Cempaka", "Pentadbir Seri Jati", "Staf Seri Jati", "Pengguna Seri Jati". Keep e-mails, slugs, roles, settings and "Demo Juri" unchanged. If any test asserts the old names, change it to assert the shape instead.
+1. Seed data must contain no names of real people (judge found a celebrity's name in packages/teras/benih.json) [name removed from this log copy of the prompt; the prompt sent to Kiro quoted it]. Replace EVERY person name in packages/teras/benih.json with an obviously invented placeholder built from role + organisation, e.g. "Pentadbir Cempaka", "Staf Cempaka", "Pengguna Cempaka", "Pentadbir Seri Jati", "Staf Seri Jati", "Pengguna Seri Jati". Keep e-mails, slugs, roles, settings and "Demo Juri" unchanged. If any test asserts the old names, change it to assert the shape instead.
 
 2. Branded, bilingual 404. Today an unknown path such as /ms/tiada-laman shows the default English Next.js 404.
    - Add `apps/laman/src/app/[locale]/[...lain]/page.tsx` that only calls `notFound()` so every unknown path under a locale reaches the locale's not-found.

@@ -222,3 +222,28 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** P10 passes (exactly one `ok`, one blocking row); laman and teras suites pass on the shared change; `libsqlKunci.test.ts`
   pins the driver behaviour.
 - **Rollback:** revert `sambung.ts` to a plain `createClient({ url })` and delete `kunciTulis.ts`; P10 will fail again.
+
+## D19: grid state colours carry meaning; tint and type-scale tokens join `@rangka/ui` (17 Nov 2026, P6-9…P6-12)
+- **Decision:** in the Tempah day grid:
+  - Free = `--lembut` on `--kapur-2`.
+  - Approved = `--papan` on `--hijau-ok-tint` with a 4 px `--hijau-ok` stripe.
+  - Pending = `--dakwat` on `--pensel-tint` with a 4 px `--pensel` stripe.
+  - Not bookable = muted text with no background.
+
+  Colour sits on the table cell through `:has()`. A multi-slot booking renders as one block: title once, shared row border hidden. `packages/ui/tokens.css` gains `--kapur-2`, `--hijau-ok-tint`, `--pensel-tint`, `--semak-tint` and `--saiz-xs…--saiz-lg` (values from concept `konsep/rangka.css`). `Jadual` gets an optional `kelas` prop, a `sembunyiLabel` column option and first-column width custom properties (old values as fallback). Written by Kiro.
+- **Why:** the design review rejected P6-8:
+  - Free cells were green, the colour of "approved", and pending and approved looked the same.
+  - Only one of six columns was visible on iPhone 13.
+  - Titles repeated on every row.
+  - The CSS had a raw `13px`.
+
+  The concept's own `--hijau-ok` text on `--hijau-ok-tint` measures 4.18:1, under WCAG AA for 13 px text, so approved text uses `--papan`.
+- **Measured:** WebKit at iPhone 13, 320 px and 1440 px:
+  - No page overflow in 18 shots.
+  - Time column 56 px.
+  - 390 px shows 2 full sumber columns and part of a 3rd.
+  - 1440 px shows all 6.
+  - The selected date is in view in the strip.
+
+  Details are in `docs/kiro/sesi/P6-11-grid-desktop.md`.
+- **Rollback:** revert the P6-9…P6-12 commit. The new tokens are unused elsewhere, and `Jadual`'s new props are optional.

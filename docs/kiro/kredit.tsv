@@ -28,3 +28,7 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P6-6	38.37	3843.58	kiro-cli /usage	tempah tugas 7–9: servis sumber, tempahan atomik, ubah status, mesej + sifat P2/P5/P6/P9 (auto, --agent rangka; hos sarat); 118.05 → 156.42/4000
 2026-11-17	P6-7	28.70	3814.88	kiro-cli /usage	tempah tugas 10–11: benih rekaan + sifat P1/P8/P10/P12; P10 menemui pepijat kunci libsql (dibaiki dalam teras); auto, --agent rangka; 156.42 → 185.12/4000
 2026-11-17	P6-8	12.46	3802.42	kiro-cli /usage	tempah tugas 12: grid hari baca sahaja /[locale]/o/[slug] (auto, --agent rangka V2; V3 ditolak: ejen perlu upgrade); 185.12 → 197.58/4000
+2026-11-17	P6-9	7.40	3795.02	kiro-cli /usage	tempah grid: pembaikan semakan reka (warna makna, muat telefon, satu blok setiap tempahan, token tint + skala taip, jalur tarikh); 197.58 → 204.98/4000 (auto, --agent rangka V2)
+2026-11-17	P6-10	2.30	3792.72	kiro-cli /usage	tempah grid: warna pada sel td (:has), kontras diluluskan, lebar lajur, jalur tarikh skrol semula; 204.98 → 207.28/4000 (auto, --agent rangka V2)
+2026-11-17	P6-11	0.49	3792.23	kiro-cli /usage	tempah grid: 6 lajur muat 960 px desktop; 207.28 → 207.77/4000 (auto, --agent rangka V2)
+2026-11-17	P6-12	1.43	3790.80	kiro-cli /usage	pagar pendua: komponen TeksTersembunyi dikongsi (auto, --agent rangka V2); 207.77 → 209.20/4000

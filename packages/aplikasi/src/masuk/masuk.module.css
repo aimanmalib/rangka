@@ -1,0 +1,78 @@
+/* masuk.module.css: gaya borang log masuk (halaman/tajuk/kotak kekal dalam aplikasi).
+ * Sign-in form styles (the page wrapper .halaman/.tajuk/.kotak stays in the app). */
+
+.borang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-3);
+}
+
+.medan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+}
+
+.label {
+  composes: label from "./borang.module.css";
+}
+
+.input {
+  composes: input from "./borang.module.css";
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.ralatMedan {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--semak);
+  margin: 0;
+}
+
+.ralat {
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  color: var(--semak);
+  line-height: 1.5;
+  padding-left: var(--ruang-2);
+  border-left: 2px solid var(--semak);
+  margin-top: calc(var(--ruang-1) * -1);
+}
+
+.butang {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--kapur);
+  background-color: var(--papan);
+  border: none;
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+  line-height: 1.5;
+  margin-top: var(--ruang-2);
+}
+
+.butang:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.butang:not(:disabled):hover {
+  background-color: #2a5249;
+}
+
+.butang:not(:disabled):active {
+  background-color: #1a2a25;
+}
+
+.butang:focus {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

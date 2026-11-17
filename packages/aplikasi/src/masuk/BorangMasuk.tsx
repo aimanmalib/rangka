@@ -1,16 +1,17 @@
 "use client";
 
-// apps/laman/src/app/[locale]/masuk/BorangMasuk.tsx
-// Client-side sign-in form.
-// Posts credentials to /api/auth/sign-in/email and redirects on success.
-// All display text comes from next-intl messages (masuk.*).
+// packages/aplikasi/src/masuk/BorangMasuk.tsx
+// Borang log masuk sebelah pelanggan, dikongsi semua aplikasi. Hantar ke /api/auth/sign-in/email lalu ubah hala.
+// Semua teks daripada mesej next-intl (masuk.*, dalam mesej teras). Tiada import daripada aplikasi.
+// Client-side sign-in form shared by every app. Posts to /api/auth/sign-in/email and redirects on success.
+// All text comes from next-intl messages (masuk.*, in the core messages). Nothing is imported from an app.
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
-import { sasaranSelamat } from "@/lib/sasaran";
-import { semakMasuk } from "@/lib/semakMasuk";
 import styles from "./masuk.module.css";
+import { sasaranSelamat } from "./sasaran";
+import { semakMasuk } from "./semakMasuk";
 
 interface Props {
   locale: string;
@@ -44,12 +45,12 @@ export default function BorangMasuk({ locale }: Props) {
     e.preventDefault();
     setRalat(null);
 
-    // Validate fields
+    // Semak medan. / Validate fields.
     const ralat = semakMasuk(emelNilai, kataLaluanNilai);
     setRalatMedan(ralat);
 
     if (Object.keys(ralat).length > 0) {
-      // Focus the first invalid field
+      // Fokus medan tidak sah yang pertama. / Focus the first invalid field.
       if (ralat.emel && emelRef.current) {
         emelRef.current.focus();
       } else if (ralat.kataLaluan && kataLaluanRef.current) {
@@ -77,7 +78,7 @@ export default function BorangMasuk({ locale }: Props) {
         return;
       }
 
-      // Redirect: honour ?ke= query param if it starts with "/"
+      // Ubah hala: ikut ?ke= jika ia laluan dalam tapak. / Redirect: honour ?ke= when it is a same-site path.
       const ke = searchParams.get("ke");
       const sasaran = sasaranSelamat(ke, locale);
       router.push(sasaran);

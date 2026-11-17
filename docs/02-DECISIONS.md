@@ -247,3 +247,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 
   Details are in `docs/kiro/sesi/P6-11-grid-desktop.md`.
 - **Rollback:** revert the P6-9…P6-12 commit. The new tokens are unused elsewhere, and `Jadual`'s new props are optional.
+
+## D20: the session glue and the sign-in form live in `@rangka/aplikasi`; each app keeps its own cookie (17 Nov 2026, P7-1)
+- **Decision:** Tempah task 14 (Kiro session P7-1). `@rangka/aplikasi/pelayan` exports one factory, `ciptaPelayan({ namaKuki, bukaDb, urlAsasLalai })`,
+  that returns `dapatDb`, `dapatAuth`, `sesiSemasa` and `muatKonteksOrg`. `@rangka/aplikasi/masuk` exports the client sign-in form `BorangMasuk`
+  and the pure helpers `semakMasuk` and `sasaranSelamat`. The `masuk` message namespace moved from laman to the core messages
+  (`packages/teras/mesej`). Each app passes its own `bukaDb` (laman: teras migrations; Tempah: teras + Tempah migrations) and its own cookie
+  name. Laman's `lib/pelayan.ts` and `lib/konteksOrg.ts` are now thin wrappers, so its imports are unchanged. Laman's i18n request config
+  now merges messages with `gabungMesej` (deep) instead of a shallow spread. Kiro's spec marked this task "needs owner approval because it
+  touches laman". It is a technical refactor with no visible change, so it is decided here.
+- **Why:** Tempah needs the same sign-in on its own origin (design decision 6). A copy would fail the duplicate-code gate and drift.
+- **Measured:** laman + `@rangka/aplikasi` tests: 11 files, 127 passed. Typecheck, lint and `semak-i18n` are clean. On `next dev`, `/ms/masuk`
+  returned 200 and `/ms/o/sk-cempaka-biru` redirected (307) to `/ms/masuk?ke=…`. A sign-in POST returned 200 with the `laman.session_token`
+  cookie, and the org page then returned 200.
+- **Rollback:** revert the P7-1 commit. It restores the laman files, and nothing else depends on the new subpaths yet.

@@ -2,13 +2,13 @@
 // Sign-in page — server component wrapper.
 // Left-aligned layout with org bar and measuring line above login form.
 
+import { BorangMasuk } from "@rangka/aplikasi/masuk";
 import { isLokaliti } from "@rangka/teras";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import BarRangkaLaman from "@/kerangka/BarRangkaLaman";
-import BorangMasuk from "./BorangMasuk";
 import styles from "./masuk.module.css";
 
 interface Props {

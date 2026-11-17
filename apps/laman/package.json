@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@rangka/aplikasi": "workspace:*",
     "@rangka/teras": "workspace:*",
     "@rangka/ui": "workspace:*",
     "better-auth": "1.7.14",

@@ -127,7 +127,7 @@
 }
 
 .label {
-  composes: label from "../../../borang.module.css";
+  composes: label from "@rangka/aplikasi/masuk/borang.module.css";
 }
 
 .bantuan {
@@ -143,7 +143,7 @@
  * ------------------------------------------------------------------------- */
 
 .input {
-  composes: input from "../../../borang.module.css";
+  composes: input from "@rangka/aplikasi/masuk/borang.module.css";
 }
 
 

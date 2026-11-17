@@ -1,6 +1,6 @@
 /*
- * borang.module.css — shared form field styles for apps/laman screens (sign-in, settings).
- * Screen modules reuse these with `composes`; moves to packages/ui in P4.
+ * borang.module.css: gaya medan borang yang dikongsi (log masuk, tetapan laman).
+ * Shared form field styles (sign-in, laman settings). Screen modules reuse these with `composes`.
  */
 
 .label {

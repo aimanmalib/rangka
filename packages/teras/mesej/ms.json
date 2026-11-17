@@ -13,6 +13,19 @@
     "batal": "Batal",
     "kembali": "Kembali"
   },
+  "masuk": {
+    "garis": "rangka · masuk",
+    "tajuk": "Log masuk",
+    "emel": "E-mel",
+    "kataLaluan": "Kata laluan",
+    "hantar": "Log masuk",
+    "sedang": "Sedang log masuk…",
+    "ralat": "E-mel atau kata laluan salah.",
+    "ralatEmelKosong": "Masukkan e-mel anda.",
+    "ralatEmelBentuk": "E-mel ini tidak lengkap — contoh: nama@sekolah.edu.my",
+    "ralatKataLaluanKosong": "Masukkan kata laluan.",
+    "ralatUmum": "Tidak dapat log masuk sekarang. Cuba lagi sebentar."
+  },
   "ralat": {
     "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
     "tetapan": {

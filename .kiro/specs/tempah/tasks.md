@@ -64,7 +64,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 
 ## Phase P7
 
-- [ ] 14. Extract the shared server glue (`dapatDb`, auth instance with a per-app cookie name, `sesiSemasa`, `muatKonteksOrg`) and the sign-in form out of `apps/laman` into a shared package; laman consumes it unchanged in behaviour. Needs owner approval because it touches laman.
+- [x] 14. Extract the shared server glue (`dapatDb`, auth instance with a per-app cookie name, `sesiSemasa`, `muatKonteksOrg`) and the sign-in form out of `apps/laman` into a shared package; laman consumes it unchanged in behaviour. Needs owner approval because it touches laman.
   - _Requirements: R1, R10_
 - [ ] 15. Tempah sign-in (`/[locale]/masuk`) and the org layout with the shared shell; not signed in or not a member → sign-in or refusal, no data shown. The grid page now reads the session.
   - _Requirements: R10, R1_

@@ -6,7 +6,7 @@ import { pengepalaLaman } from "./src/lib/konfigLaman";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@rangka/teras", "@rangka/ui"],
+  transpilePackages: ["@rangka/aplikasi", "@rangka/teras", "@rangka/ui"],
   output: "standalone",
   // Akar monorepo supaya standalone menjejak pakej workspace.
   // Monorepo root so standalone tracing includes workspace packages.

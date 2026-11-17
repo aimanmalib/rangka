@@ -13,6 +13,19 @@
     "batal": "Cancel",
     "kembali": "Back"
   },
+  "masuk": {
+    "garis": "rangka · masuk",
+    "tajuk": "Sign in",
+    "emel": "Email",
+    "kataLaluan": "Password",
+    "hantar": "Sign in",
+    "sedang": "Signing in…",
+    "ralat": "Wrong email or password.",
+    "ralatEmelKosong": "Enter your e-mail.",
+    "ralatEmelBentuk": "This e-mail looks incomplete — e.g. name@school.edu.my",
+    "ralatKataLaluanKosong": "Enter your password.",
+    "ralatUmum": "Couldn't sign in right now. Please try again shortly."
+  },
   "ralat": {
     "tiadaAkses": "You do not have permission to perform this action.",
     "tetapan": {

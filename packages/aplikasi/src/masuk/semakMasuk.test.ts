@@ -1,4 +1,4 @@
-// apps/laman/src/lib/semakMasuk.test.ts
+// packages/aplikasi/src/masuk/semakMasuk.test.ts
 import { describe, expect, it } from "vitest";
 import { semakMasuk } from "./semakMasuk";
 

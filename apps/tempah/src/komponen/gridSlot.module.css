@@ -51,6 +51,11 @@
   border-bottom-style: hidden;
 }
 
+/* Widths below 1024 px: the cell is border-box, so its inline padding (2 x --sel-lapik, plus 4px for the status
+ * stripe) is taken out of max-width. The max-width therefore adds that padding to 13ch, which leaves 13ch of text
+ * room: a whole 12-letter bold word (e.g. "Jawatankuasa") fits and overflow-wrap only splits longer words.
+ * At 390 px this still shows the time column, two full sumber columns and part of the third, which hints that the
+ * grid scrolls sideways inside its own container (the page itself does not overflow at 320 px). */
 .sel {
   position: relative;
   box-sizing: border-box;
@@ -58,7 +63,7 @@
   flex-direction: column;
   justify-content: center;
   min-width: 9ch;
-  max-width: 11ch;
+  max-width: calc(13ch + 2 * var(--sel-lapik) + 4px);
   min-height: 44px;
   margin: calc(-1 * var(--ruang-1)) calc(-1 * var(--sel-lapik));
   padding: 0 var(--sel-lapik);

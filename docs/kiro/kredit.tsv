@@ -40,3 +40,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P7-6	1.28	3731.94	kiro-cli /usage	semakan tugas 17: butang kosongkan satu baris, julat masa tidak dipecah, bar lebih padat (auto, --agent rangka V2); 266.78 → 268.06/4000
 2026-11-17	P7-7	4.40	3727.54	kiro-cli /usage	semakan tugas 17: bar rapat ke bawah skrin (--ofset-bawah kerangka), notis dalam panel, sel pilihan/bertindih ditatal ke atas bar (auto, --agent rangka V2); 268.06 → 272.46/4000
 2026-11-17	P7-8	1.26	3726.28	kiro-cli /usage	semakan tugas 17: baris seterusnya kelihatan selepas ketuk (gabungKawasan) (auto, --agent rangka V2); 272.46 → 273.72/4000
+2026-11-17	P7-9	0.52	3725.76	kiro-cli /usage	semakan tugas 17: sel grid 13ch di telefon supaya perkataan tajuk tidak dipecah (auto, --agent rangka V2); 273.72 → 274.24/4000

@@ -40,13 +40,13 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - _Properties: P1, P2, P5, P6, P8, P9, P10_
 - [x] 9. Messages: `mesej/{ms,en}.json` for `tempah.*`, `status.*` and every `ralat.tempah.*` key in the design; `pnpm semak-i18n` passes.
   - _Requirements: R1_
-- [ ] 10. Fictional seed data
+- [x] 10. Fictional seed data
   - `benih.json`: one organisation already created by the teras seed (slug `sk-cempaka-biru`), 5 to 6 sumber across several types (both languages), and tempahan on the next few days in all four statuses, booked through the service with an injected `sekarang`.
   - `src/benih/benih.ts` (`semaiTempah`, idempotent), `src/benih/jalan.ts`; root `seed` runs teras then Tempah. Fails with a clear message if the organisation or its users are missing.
   - Tests: second run adds nothing; seeded tempahan contain no overlap.
   - _Requirements: R1, R2_
   - _Properties: P1_
-- [ ] 11. Property tests, one file per group, shared generators
+- [x] 11. Property tests, one file per group, shared generators
   - `src/domain/bertindih.property.test.ts` (P3), `slot.property.test.ts` (P4), `waktu.property.test.ts` (P7).
   - `src/servis/tempahan.property.test.ts` (P1, P2, P5, P6), `status.property.test.ts` (P9), `isolasi.property.test.ts` (P8), `serentak.property.test.ts` (P10, file DB in a temp folder, two connections).
   - `src/tetapan/skema.property.test.ts` (P11), `src/servis/tetapan.property.test.ts` (P12).

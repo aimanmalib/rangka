@@ -1,0 +1,150 @@
+{
+  "organisasi": "sk-cempaka-biru",
+  "pengguna": {
+    "pentadbir": "pentadbir@sk-cempaka-biru.contoh.test",
+    "staf": "staf@sk-cempaka-biru.contoh.test"
+  },
+  "sumber": [
+    { "kunci": "makmal-sains", "namaMs": "Makmal Sains", "namaEn": "Science Lab", "jenis": "makmal", "kapasiti": 30 },
+    {
+      "kunci": "makmal-komputer",
+      "namaMs": "Makmal Komputer",
+      "namaEn": "Computer Lab",
+      "jenis": "makmal",
+      "kapasiti": 36
+    },
+    {
+      "kunci": "dewan-utama",
+      "namaMs": "Dewan Serbaguna",
+      "namaEn": "Multipurpose Hall",
+      "jenis": "dewan",
+      "kapasiti": 300
+    },
+    {
+      "kunci": "bilik-mesyuarat",
+      "namaMs": "Bilik Mesyuarat",
+      "namaEn": "Meeting Room",
+      "jenis": "bilik",
+      "kapasiti": 14
+    },
+    { "kunci": "bilik-seni", "namaMs": "Bilik Seni", "namaEn": "Art Room", "jenis": "bilik", "kapasiti": 30 },
+    {
+      "kunci": "set-projektor",
+      "namaMs": "Set Projektor",
+      "namaEn": "Projector Set",
+      "jenis": "peralatan",
+      "kapasiti": null
+    }
+  ],
+  "tempahan": [
+    {
+      "sumber": "makmal-sains",
+      "hari": 1,
+      "mula": "09:00",
+      "tamat": "10:00",
+      "tajuk": "Amali Sains Tahun 5 Bestari",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "makmal-sains",
+      "hari": 1,
+      "mula": "10:00",
+      "tamat": "11:00",
+      "tajuk": "Eksperimen Tahun 6 Dedaun",
+      "oleh": "staf",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "makmal-sains",
+      "hari": 2,
+      "mula": "09:00",
+      "tamat": "10:30",
+      "tajuk": "Ujian Amali Tahun 4 Melur",
+      "oleh": "staf",
+      "status": "ditolak",
+      "sebab": "Makmal digunakan untuk pemeriksaan peralatan."
+    },
+    {
+      "sumber": "makmal-sains",
+      "hari": 2,
+      "mula": "09:00",
+      "tamat": "10:30",
+      "tajuk": "Amali Ulangan Tahun 4 Melur",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "makmal-komputer",
+      "hari": 1,
+      "mula": "08:30",
+      "tamat": "10:00",
+      "tajuk": "Kelas Pengaturcaraan Asas",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "makmal-komputer",
+      "hari": 3,
+      "mula": "10:00",
+      "tamat": "11:30",
+      "tajuk": "Latihan Kemahiran Digital",
+      "oleh": "staf",
+      "status": "dibatalkan"
+    },
+    {
+      "sumber": "dewan-utama",
+      "hari": 2,
+      "mula": "10:00",
+      "tamat": "12:00",
+      "tajuk": "Latihan Perhimpunan Mingguan",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "dewan-utama",
+      "hari": 4,
+      "mula": "08:00",
+      "tamat": "10:00",
+      "tajuk": "Taklimat Ibu Bapa Tahun 1",
+      "oleh": "pentadbir",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "bilik-mesyuarat",
+      "hari": 1,
+      "mula": "11:00",
+      "tamat": "12:00",
+      "tajuk": "Mesyuarat Panitia Bahasa",
+      "oleh": "staf",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "bilik-mesyuarat",
+      "hari": 3,
+      "mula": "09:00",
+      "tamat": "10:00",
+      "tajuk": "Mesyuarat Jawatankuasa Kokurikulum",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "bilik-seni",
+      "hari": 2,
+      "mula": "08:30",
+      "tamat": "10:00",
+      "tajuk": "Kelas Lukisan Tahun 3",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "set-projektor",
+      "hari": 1,
+      "mula": "09:00",
+      "tamat": "11:00",
+      "tajuk": "Taklimat Panitia Sains",
+      "oleh": "staf",
+      "status": "menunggu"
+    }
+  ]
+}

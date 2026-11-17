@@ -10,7 +10,7 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "vitest run",
     "semak-i18n": "node scripts/semak-i18n.mjs",
-    "seed": "pnpm --filter @rangka/teras seed",
+    "seed": "pnpm --filter @rangka/teras seed && pnpm --filter @rangka/tempah seed",
     "rangka": "node packages/penjana/bin/rangka.mjs"
   },
   "devDependencies": {

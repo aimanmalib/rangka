@@ -1,12 +1,10 @@
 import { isLokaliti, isPeranan, type Lokaliti, lokaliti, type Peranan } from "@rangka/teras";
+import { type NamaIkon, namaIkon } from "@rangka/ui";
 import konfigMentah from "../../konfig.json" with { type: "json" };
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
 // No next/* imports here so next.config.ts can use this file.
-
-// Nama ikon yang ada dalam Ikon.tsx / icon names available in Ikon.tsx.
-export const ikonSah = ["rumah", "gear", "keluar", "orang"] as const;
-export type NamaIkon = (typeof ikonSah)[number];
+// Senarai ikon datang dari @rangka/ui (fail tanpa JSX/CSS) / icon list comes from @rangka/ui (no JSX/CSS).
 
 export type ItemNavigasi = {
   kunci: string;
@@ -50,8 +48,8 @@ function sahkanNavigasi(mentah: unknown): ItemNavigasi[] {
     if (typeof laluan !== "string" || !/^(\/[a-z0-9-]+)*$/.test(laluan)) {
       throw new Error(`${lokasi}.laluan must be "" or a path like "/tetapan"`);
     }
-    if (typeof ikon !== "string" || !(ikonSah as readonly string[]).includes(ikon)) {
-      throw new Error(`${lokasi}.ikon must be one of: ${ikonSah.join(", ")}`);
+    if (typeof ikon !== "string" || !(namaIkon as readonly string[]).includes(ikon)) {
+      throw new Error(`${lokasi}.ikon must be one of: ${namaIkon.join(", ")}`);
     }
     if (
       !Array.isArray(peranan) ||

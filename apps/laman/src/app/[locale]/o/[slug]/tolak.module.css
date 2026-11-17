@@ -1,0 +1,19 @@
+/* tolak.module.css — refusal panel for a signed-in user who is not a member (layout.tsx).
+ * Same look as the settings page, so it reuses those rules.
+ */
+
+.halaman {
+  composes: halaman from "./tetapan/tetapan.module.css";
+}
+
+.panel {
+  composes: panelTolak from "./tetapan/tetapan.module.css";
+}
+
+.teks {
+  composes: panelTolakTeks from "./tetapan/tetapan.module.css";
+}
+
+.pautan {
+  composes: pautan from "./tetapan/tetapan.module.css";
+}

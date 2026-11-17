@@ -1,4 +1,4 @@
-/* kerangka.module.css — shell around every page under /[locale]/o/[slug]
+/* kerangka.module.css — shell around an app's pages
  * Phone: content above a fixed 64 px bottom bar (+ safe area).
  * Desktop ≥ 1024 px: 240 px left rail, content max 960 px, left-aligned.
  */
@@ -25,21 +25,4 @@
     grid-template-columns: 240px minmax(0, 1fr);
     padding-bottom: 0;
   }
-}
-
-/* Panel penolakan bukan-ahli: gaya sama dengan tetapan / non-member refusal, same look as settings */
-.halamanTolak {
-  composes: halaman from "./tetapan/tetapan.module.css";
-}
-
-.panelTolak {
-  composes: panelTolak from "./tetapan/tetapan.module.css";
-}
-
-.panelTolakTeks {
-  composes: panelTolakTeks from "./tetapan/tetapan.module.css";
-}
-
-.pautan {
-  composes: pautan from "./tetapan/tetapan.module.css";
 }

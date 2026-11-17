@@ -1,0 +1,35 @@
+// NavRangka.tsx — skeleton navigation: bottom bar on phone, left rail on desktop.
+// Items arrive already filtered, translated and marked active by the app.
+
+import Ikon from "./Ikon";
+import type { ItemNavRangka, KomponenPautan } from "./jenis";
+import s from "./nav.module.css";
+
+interface Props {
+  /** aria-label of the <nav> */
+  label: string;
+  item: ItemNavRangka[];
+  Pautan: KomponenPautan;
+}
+
+export default function NavRangka({ label, item, Pautan }: Props) {
+  return (
+    <nav aria-label={label} className={s.nav}>
+      <ul className={s.senarai}>
+        {item.map((i) => (
+          <li key={i.kunci} className={s.butir}>
+            <Pautan
+              href={i.href}
+              className={s.pautan}
+              aria-current={i.semasa ? "page" : undefined}
+              data-aktif={i.semasa ? "ya" : undefined}
+            >
+              <Ikon nama={i.ikon} className={s.ikon} />
+              <span className={s.label}>{i.label}</span>
+            </Pautan>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

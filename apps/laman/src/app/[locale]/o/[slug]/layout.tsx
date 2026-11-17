@@ -1,18 +1,19 @@
 // apps/laman/src/app/[locale]/o/[slug]/layout.tsx
 // Shared shell for every page under /[locale]/o/<slug>: session + membership guard,
 // org theme colour, sticky top bar, navigation (bottom bar on phone, rail on desktop).
+// The shell itself lives in packages/ui (@rangka/ui/kerangka); this file only feeds it.
 
 import { isLokaliti } from "@rangka/teras";
+import { GarisUkur, KerangkaAplikasi } from "@rangka/ui/kerangka";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import BarRangkaLaman from "@/kerangka/BarRangkaLaman";
+import NavRangkaLaman from "@/kerangka/NavRangkaLaman";
 import { navigasiUntuk } from "@/lib/konfigLaman";
 import { muatKonteksOrg } from "@/lib/konteksOrg";
-import GarisUkur from "../../GarisUkur";
-import BarRangka from "./BarRangka";
-import s from "./kerangka.module.css";
-import NavRangka from "./NavRangka";
+import s from "./tolak.module.css";
 
 interface Props {
   children: ReactNode;
@@ -37,23 +38,26 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
   if (konteks.jenis === "tiada-akses") {
     const t = await getTranslations({ locale });
     return (
-      <div className={s.kerangka}>
-        <BarRangka
-          namaOrg=""
-          logo=""
-          pengguna={{ nama: konteks.pengguna.name, emel: konteks.pengguna.email }}
-          peranan={null}
-        />
-        <main className={s.halamanTolak}>
+      <KerangkaAplikasi
+        bar={
+          <BarRangkaLaman
+            namaOrg=""
+            logo=""
+            pengguna={{ nama: konteks.pengguna.name, emel: konteks.pengguna.email }}
+            peranan={null}
+          />
+        }
+      >
+        <main className={s.halaman}>
           <GarisUkur label={t("papan.garis")} />
-          <div className={s.panelTolak} role="alert">
-            <p className={s.panelTolakTeks}>{t("ralat.tiadaAkses")}</p>
+          <div className={s.panel} role="alert">
+            <p className={s.teks}>{t("ralat.tiadaAkses")}</p>
             <Link href="/" className={s.pautan}>
               {t("tetapan.kembali")}
             </Link>
           </div>
         </main>
-      </div>
+      </KerangkaAplikasi>
     );
   }
 
@@ -61,20 +65,20 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
   const item = navigasiUntuk(peranan).map(({ kunci, laluan, ikon }) => ({ kunci, laluan, ikon }));
 
   // Warna organisasi menukar --papan untuk seluruh kerangka / org colour overrides --papan for the whole shell
-  const gaya = { ["--papan" as string]: tetapan.warna } as CSSProperties;
-
   return (
-    <div className={s.kerangka} style={gaya}>
-      <BarRangka
-        namaOrg={organisasi.nama}
-        logo={tetapan.logo}
-        pengguna={{ nama: pengguna.name, emel: pengguna.email }}
-        peranan={peranan}
-      />
-      <div className={s.badan}>
-        <NavRangka slug={slug} item={item} />
-        <div className={s.kandungan}>{children}</div>
-      </div>
-    </div>
+    <KerangkaAplikasi
+      warna={tetapan.warna}
+      bar={
+        <BarRangkaLaman
+          namaOrg={organisasi.nama}
+          logo={tetapan.logo}
+          pengguna={{ nama: pengguna.name, emel: pengguna.email }}
+          peranan={peranan}
+        />
+      }
+      nav={<NavRangkaLaman slug={slug} item={item} />}
+    >
+      {children}
+    </KerangkaAplikasi>
   );
 }

@@ -2,24 +2,30 @@
 
 // MenuAkaun.tsx — account menu in the top bar: user, e-mail, role, sign out.
 // <details>-based so it works without script; script only adds close on Escape / outside click.
+// Text arrives as props; the app supplies the sign-out action.
 
-import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
 import Ikon from "./Ikon";
 import s from "./menu.module.css";
+
+export interface TeksMenuAkaun {
+  menu: string;
+  keluar: string;
+  keluarSedang: string;
+  ralatKeluar: string;
+}
 
 interface Props {
   nama: string;
   emel: string;
-  /** null when the user is signed in but not a member of this organisation */
-  peranan: string | null;
+  /** Already translated role label; omit when the user has no role here */
+  labelPeranan?: string;
+  teks: TeksMenuAkaun;
+  /** Resolve true when signed out; false (or a throw) shows the error line */
+  onKeluar: () => Promise<boolean>;
 }
 
-export default function MenuAkaun({ nama, emel, peranan }: Props) {
-  const t = useTranslations("akaun");
-  const tPeranan = useTranslations("peranan");
-  const router = useRouter();
+export default function MenuAkaun({ nama, emel, labelPeranan, teks, onKeluar }: Props) {
   const butirRef = useRef<HTMLDetailsElement>(null);
   const [sedang, setSedang] = useState(false);
   const [ralat, setRalat] = useState(false);
@@ -47,17 +53,7 @@ export default function MenuAkaun({ nama, emel, peranan }: Props) {
     setSedang(true);
     setRalat(false);
     try {
-      const jawapan = await fetch("/api/auth/sign-out", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({}),
-      });
-      if (!jawapan.ok) {
-        setRalat(true);
-        return;
-      }
-      router.replace("/");
-      router.refresh();
+      if (!(await onKeluar())) setRalat(true);
     } catch {
       setRalat(true);
     } finally {
@@ -67,20 +63,20 @@ export default function MenuAkaun({ nama, emel, peranan }: Props) {
 
   return (
     <details ref={butirRef} className={s.menu}>
-      <summary className={s.butang} aria-label={t("menu")} data-ujian="menu-buka">
+      <summary className={s.butang} aria-label={teks.menu} data-ujian="menu-buka">
         <Ikon nama="orang" />
       </summary>
       <div className={s.panel}>
         <p className={s.nama}>{nama}</p>
         <p className={s.emel}>{emel}</p>
-        {peranan !== null && <p className={s.peranan}>{tPeranan(peranan)}</p>}
+        {labelPeranan !== undefined && <p className={s.peranan}>{labelPeranan}</p>}
         <button type="button" className={s.keluar} onClick={keluar} disabled={sedang} aria-busy={sedang}>
           <Ikon nama="keluar" />
-          <span>{sedang ? t("keluarSedang") : t("keluar")}</span>
+          <span>{sedang ? teks.keluarSedang : teks.keluar}</span>
         </button>
         {ralat && (
           <p role="alert" className={s.ralat}>
-            {t("ralatKeluar")}
+            {teks.ralatKeluar}
           </p>
         )}
       </div>

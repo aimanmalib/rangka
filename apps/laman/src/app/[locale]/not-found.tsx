@@ -1,6 +1,6 @@
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import GarisUkur from "./GarisUkur";
 import s from "./tiada.module.css";
 
 export default function TiadaLaman() {

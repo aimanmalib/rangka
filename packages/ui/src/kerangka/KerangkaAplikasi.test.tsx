@@ -1,0 +1,35 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import KerangkaAplikasi from "./KerangkaAplikasi";
+
+function render(warna?: string, nav?: string) {
+  return renderToStaticMarkup(
+    <KerangkaAplikasi
+      warna={warna}
+      bar={<header>Bar-Ujian</header>}
+      nav={nav === undefined ? undefined : <nav>{nav}</nav>}
+    >
+      <main>Isi-Ujian</main>
+    </KerangkaAplikasi>,
+  );
+}
+
+describe("KerangkaAplikasi", () => {
+  it("sets --papan for a valid colour", () => {
+    expect(render("#336699")).toMatch(/style="[^"]*--papan:\s*#336699/);
+  });
+
+  it.each(["red", "#12", "url(x)", "#fff;background:red"])("sets no style for %j", (w) => {
+    const html = render(w);
+    expect(html).not.toContain("--papan");
+    expect(html).not.toContain("style=");
+  });
+
+  it("renders bar and children, with nav only when given", () => {
+    const tanpaNav = render();
+    expect(tanpaNav).toContain("Bar-Ujian");
+    expect(tanpaNav).toContain("Isi-Ujian");
+    expect(tanpaNav).not.toContain("<nav");
+    expect(render(undefined, "Nav-Ujian")).toContain("Nav-Ujian");
+  });
+});

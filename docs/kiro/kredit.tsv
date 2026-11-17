@@ -11,3 +11,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P4-2	3.25	3993.27	kiro-cli /usage	benih rekaan + 404 BM/EN + laman + ralat waktu (auto, --agent rangka); 3.48 → 6.73/4000
 2026-11-17	P4-3	10.83	3982.44	kiro-cli /usage	kerangka log masuk + papan pemuka (auto, --agent rangka); 6.73 → 17.56/4000
 2026-11-17	P4-4..6	0.76	3981.68	kiro-cli /usage	baiki semakan haiku: P4-4 0.51 + P4-5 0.06 + P4-6 0.19 (17.56 → 18.32/4000)
+2026-11-17	P4b-1	8.03	3973.65	kiro-cli /usage	kerangka dikongsi ke packages/ui (auto, --agent rangka); 18.32 → 26.35/4000

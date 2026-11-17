@@ -3,6 +3,7 @@
 
 import { isLokaliti } from "@rangka/teras";
 import { senaraiAudit } from "@rangka/teras/pelayan";
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -10,7 +11,6 @@ import { waktuHariIni } from "@/lib/hariIni";
 import { konfigLaman } from "@/lib/konfigLaman";
 import { muatKonteksOrg } from "@/lib/konteksOrg";
 import { dapatDb } from "@/lib/pelayan";
-import GarisUkur from "../../GarisUkur";
 import s from "./papan.module.css";
 import SenaraiAudit from "./tetapan/SenaraiAudit";
 

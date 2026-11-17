@@ -4,13 +4,22 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./kerangka": "./src/kerangka/index.ts",
     "./tokens.css": "./tokens.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "typescript": "5.9.3",
     "vitest": "4.1.12"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }

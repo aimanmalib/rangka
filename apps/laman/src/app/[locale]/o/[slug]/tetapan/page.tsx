@@ -5,12 +5,12 @@
 
 import { isLokaliti } from "@rangka/teras";
 import { bacaTetapan, pengawalPeranan, senaraiAudit } from "@rangka/teras/pelayan";
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { konfigLaman } from "@/lib/konfigLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
-import GarisUkur from "../../../GarisUkur";
 import BorangTetapan from "./BorangTetapan";
 import SenaraiAudit from "./SenaraiAudit";
 import styles from "./tetapan.module.css";

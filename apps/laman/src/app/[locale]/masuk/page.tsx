@@ -3,11 +3,11 @@
 // Left-aligned layout with org bar and measuring line above login form.
 
 import { isLokaliti } from "@rangka/teras";
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import GarisUkur from "../GarisUkur";
-import BarRangka from "../o/[slug]/BarRangka";
+import BarRangkaLaman from "@/kerangka/BarRangkaLaman";
 import BorangMasuk from "./BorangMasuk";
 import styles from "./masuk.module.css";
 
@@ -28,7 +28,7 @@ export default async function MasukLaman({ params }: Props) {
 
   return (
     <div>
-      <BarRangka namaOrg="" logo="" />
+      <BarRangkaLaman namaOrg="" logo="" />
       <main className={styles.halaman}>
         <GarisUkur label={t("garis")} />
         <h1 id="tajuk-masuk" className={styles.tajuk}>

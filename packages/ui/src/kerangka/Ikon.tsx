@@ -1,8 +1,9 @@
 // Ikon.tsx — SVG line icons, 24 px, stroke currentColor 1.75, decorative (aria-hidden).
-// Names are validated in konfigLaman.ts (ikonSah).
 
 import type { ReactElement } from "react";
-import type { NamaIkon } from "@/lib/konfigLaman";
+import { type NamaIkon, namaIkon } from "./namaIkon";
+
+export { type NamaIkon, namaIkon };
 
 const bentuk: Record<NamaIkon, ReactElement> = {
   rumah: (

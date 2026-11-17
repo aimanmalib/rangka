@@ -28,3 +28,7 @@ export const namaToken = [
 ] as const satisfies readonly string[];
 
 export type NamaToken = (typeof namaToken)[number];
+
+// Icon names only (no JSX/CSS), safe for config code such as next.config.ts.
+// Components live in "@rangka/ui/kerangka".
+export { type NamaIkon, namaIkon } from "./kerangka/namaIkon";

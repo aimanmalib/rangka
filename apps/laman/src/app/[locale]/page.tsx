@@ -1,12 +1,12 @@
 import { isLokaliti, lokaliti } from "@rangka/teras";
 import { organisasiPengguna } from "@rangka/teras/pelayan";
+import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import TogolBahasaLaman from "@/kerangka/TogolBahasaLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
-import GarisUkur from "./GarisUkur";
 import s from "./laman.module.css";
-import TogolBahasa from "./o/[slug]/TogolBahasa";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -38,7 +38,7 @@ export default async function LamanUtama({ params }: Props) {
       <header className={s.bar}>
         <span className={s.nama}>{t("rangka.nama")}</span>
         <div className={s.kanan}>
-          <TogolBahasa />
+          <TogolBahasaLaman />
           {pengguna === null && (
             <Link href="/masuk" className={s.masukBar}>
               {t("laman.masuk")}

@@ -305,3 +305,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   0 booking buttons; no overflow at 320, 390 and 1440 px.
 - **Rollback:** revert the P7-5/P7-6 commit; the grid page goes back to the read-only `GridSlot` and no booking can be made from the UI
   (the service and its tests are unchanged).
+
+## D24: The shell publishes `--ofset-bawah`; the booking bar is one panel that keeps the chosen cell in view (17 Nov 2026, P7-7…P7-9)
+- **Decision:** Review fixes for D23 (Kiro sessions P7-7, P7-8, P7-9). `KerangkaAplikasi` sets `--ofset-bawah` (0 on the shell, the
+  nav height inside `.badan`, 0 again from 1024 px), so a sticky/fixed bottom element sits on the screen edge when the shell has no
+  bottom nav (Tempah's organisation layout) and above the nav when it has one. The booking bar is one bordered panel, shown only with
+  a selection or a message; the result line sits inside it, the conflict hint only when there is no message. After a tap or a clash a
+  `useEffect` scrolls the window so the target cell (first clashing cell, else the tapped cell plus the cell below it) sits between
+  the top bar (`--tinggi-bar`) and the panel top, through pure helpers in `komponen/tatal.ts` (`jarakTatal`, `gabungKawasan`) — JS
+  because WebKit ignores `scroll-margin` here. Grid cells below 1024 px are 13ch of text wide and wrap with `overflow-wrap: break-word`.
+- **Why:** the previous bar assumed a 64 px nav that the Tempah layout never renders (rows showed under a floating bar), and the
+  separate notice + bar covered half an iPhone 13 screen and hid the clash cell (review of P7-5/P7-6).
+- **Measured:** WebKit (`state/tangkap/p77.py`): iPhone 13 bar bottom 664/664 (was 599/664); clash cell 309–406 px with the panel top
+  at 444; 320×640 next cell 398–442 with the panel at 450, extended in two taps without scrolling; "Jawatankuasa" whole; no overflow
+  at 320/390/1440. `tatal.test.ts` covers below / above / visible / too tall and the union with and without a next cell.
+- **Rollback:** revert the P7-7…P7-9 commit; the bar goes back to the D23 layout (shell variable unused elsewhere).

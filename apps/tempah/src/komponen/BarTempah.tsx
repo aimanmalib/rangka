@@ -2,7 +2,7 @@
 
 import { Butang, Input, Medan } from "@rangka/ui/komponen";
 import { useTranslations } from "next-intl";
-import { useId } from "react";
+import { type RefObject, useId } from "react";
 import s from "./barTempah.module.css";
 
 interface Props {
@@ -16,6 +16,8 @@ interface Props {
   konflik: boolean;
   /** Result message (notice or error) shown above the form, in a live region. */
   mesej: { jenis: "ok" | "ralat"; teks: string } | null;
+  /** Ref to the sticky wrapper, so the grid can scroll a cell clear of the bar. */
+  rujukan?: RefObject<HTMLDivElement | null>;
   onTajuk: (nilai: string) => void;
   onSahkan: () => void;
   onKosongkan: () => void;
@@ -41,7 +43,7 @@ export default function BarTempah(p: Props) {
         });
 
   return (
-    <div className={s.lekat}>
+    <div ref={p.rujukan} className={p.julat !== null || p.mesej !== null ? `${s.lekat} ${s.panel}` : s.lekat}>
       <div aria-live="polite" className={s.siaran}>
         {p.mesej !== null && <p className={p.mesej.jenis === "ok" ? s.berjaya : s.ralat}>{p.mesej.teks}</p>}
       </div>
@@ -57,7 +59,7 @@ export default function BarTempah(p: Props) {
           <p id={idRingkas} className={s.ringkas}>
             {ringkas}
           </p>
-          {p.konflik && <p className={s.petunjuk}>{t("konflikPetunjuk")}</p>}
+          {p.konflik && p.mesej === null && <p className={s.petunjuk}>{t("konflikPetunjuk")}</p>}
           <Medan id={idTajuk} label={t("tajuk")}>
             {(atribut) => (
               <Input

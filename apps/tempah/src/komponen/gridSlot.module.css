@@ -23,7 +23,7 @@
 .grid table th {
   vertical-align: bottom;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Time column keeps its min/max width; spare table width goes to the sumber columns. */
@@ -62,7 +62,7 @@
   min-height: 44px;
   margin: calc(-1 * var(--ruang-1)) calc(-1 * var(--sel-lapik));
   padding: 0 var(--sel-lapik);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Desktop: the table fills the content column (the shared Jadual is max-content) and titles wrap at 18ch,

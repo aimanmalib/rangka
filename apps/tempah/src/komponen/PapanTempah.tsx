@@ -4,13 +4,14 @@
 // The rules live in `domain/pilihan.ts`; the booking itself is the server action passed in as `tempah`.
 
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Julat } from "@/domain/bertindih";
 import type { BarisGrid } from "@/domain/paparan";
 import { julatPilihan, keadaanPilihan, ketuk as ketukPilihan, type Pilihan } from "@/domain/pilihan";
 import type { HasilTempah } from "@/servis/tempahanBorang";
 import BarTempah from "./BarTempah";
 import GridSlot, { type Interaksi } from "./GridSlot";
+import { gabungKawasan, JARAK_LALAI, jarakTatal, panjangPx } from "./tatal";
 import { teksGrid } from "./teksGrid";
 
 interface Props {
@@ -41,9 +42,12 @@ export default function PapanTempah({ slug, tarikh, sumber, baris, lihatNama, pa
     [baris, kolom],
   );
   const keadaan = (id: string, i: number) => keadaanPilihan(pilihan, id, i, baris, bebas, bertembung);
+  const rujukanBar = useRef<HTMLDivElement | null>(null);
+  const ketukTerakhir = useRef<string | null>(null);
 
   function ketuk(id: string, i: number) {
     if (sedang) return;
+    ketukTerakhir.current = `${id}:${i}`;
     setMesej(null);
     setBertembung(null);
     setPilihan(ketukPilihan(pilihan, id, i, baris, bebas));
@@ -62,6 +66,50 @@ export default function PapanTempah({ slug, tarikh, sumber, baris, lihatNama, pa
     Array.from({ length: pilihan.hingga - pilihan.dari + 1 }, (_, n) => pilihan.dari + n).some(
       (i) => keadaan(pilihan.sumberId, i) === "konflik",
     );
+
+  // Keep the chosen cell clear of the sticky bar. The bar grows when a selection appears, so measure after render.
+  // The target is the first clashing cell for a clash, else the cell tapped last.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: baris and bebas change on refresh by design
+  useEffect(() => {
+    const bar = rujukanBar.current;
+    if (bar === null || (pilihan === null && bertembung === null)) return;
+    let sasaran = ketukTerakhir.current;
+    let kenaKonflik = false;
+    if (pilihan !== null && bertembung !== null) {
+      for (let i = pilihan.dari; i <= pilihan.hingga; i++) {
+        if (keadaanPilihan(pilihan, pilihan.sumberId, i, baris, bebas, bertembung) === "konflik") {
+          sasaran = `${pilihan.sumberId}:${i}`;
+          kenaKonflik = true;
+          break;
+        }
+      }
+    }
+    if (sasaran === null) return;
+    const semuaSel = Array.from(document.querySelectorAll<HTMLElement>("[data-sel]"));
+    const cariSel = (kunci: string) => semuaSel.find((e) => e.dataset.sel === kunci);
+    const sel = cariSel(sasaran);
+    if (sel === undefined) return;
+    // The last tapped cell: also keep the cell below it visible, so the selection can be extended without scrolling.
+    let bawahnya: HTMLElement | undefined;
+    if (!kenaKonflik) {
+      const pisah = sasaran.lastIndexOf(":");
+      const indeks = Number(sasaran.slice(pisah + 1));
+      bawahnya = cariSel(`${sasaran.slice(0, pisah)}:${indeks + 1}`);
+    }
+    const atasBar = panjangPx(getComputedStyle(bar).getPropertyValue("--tinggi-bar"), 0);
+    const jarak = panjangPx(getComputedStyle(document.documentElement).getPropertyValue("--ruang-1"), JARAK_LALAI);
+    const k = sel.getBoundingClientRect();
+    const kb = bawahnya?.getBoundingClientRect();
+    const jauh = jarakTatal(
+      gabungKawasan({ atas: k.top, bawah: k.bottom }, kb === undefined ? null : { atas: kb.top, bawah: kb.bottom }),
+      { atas: atasBar, bawah: Math.min(window.innerHeight, bar.getBoundingClientRect().top) },
+      jarak,
+    );
+    if (jauh === 0) return;
+    const kurangGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: jauh, behavior: kurangGerak ? "auto" : "smooth" });
+    // Only a new selection or a new clash moves the page; a refresh of the grid must not (see the ignore above).
+  }, [pilihan, bertembung]);
 
   async function sahkan() {
     if (pilihan === null || julat === null || sedang) return;
@@ -123,6 +171,7 @@ export default function PapanTempah({ slug, tarikh, sumber, baris, lihatNama, pa
         sedang={sedang}
         konflik={konflik}
         mesej={mesej}
+        rujukan={rujukanBar}
         onTajuk={setTajuk}
         onSahkan={sahkan}
         onKosongkan={kosongkan}

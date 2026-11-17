@@ -64,9 +64,16 @@ function teksBebas(keadaan: KeadaanPilihan | null, kosong: string, interaksi: In
 function Sel({ sel, nama, masa, indeks, bersambung, teks, lihatNama, interaksi }: PropsSel) {
   const keadaan = interaksi?.keadaan(sel.sumberId, indeks) ?? null;
   const bentrok = keadaan === "konflik" ? s.bentrok : "";
+  const dataSel = `${sel.sumberId}:${indeks}`;
 
   if (sel.keadaan === "bebas") {
-    if (interaksi === undefined) return <span className={`${s.sel} ${s.bebas}`}>{teks.kosong}</span>;
+    if (interaksi === undefined) {
+      return (
+        <span data-sel={dataSel} className={`${s.sel} ${s.bebas}`}>
+          {teks.kosong}
+        </span>
+      );
+    }
     const kata = teksBebas(keadaan, teks.kosong, interaksi);
     const kelas = [s.sel, s.bebas, s.butang, keadaan === "terpilih" ? s.terpilih : "", bentrok]
       .filter(Boolean)
@@ -74,6 +81,7 @@ function Sel({ sel, nama, masa, indeks, bersambung, teks, lihatNama, interaksi }
     return (
       <button
         type="button"
+        data-sel={dataSel}
         className={kelas}
         aria-pressed={keadaan !== null}
         aria-label={interaksi.label(nama, masa, kata)}
@@ -85,7 +93,7 @@ function Sel({ sel, nama, masa, indeks, bersambung, teks, lihatNama, interaksi }
   }
   if (sel.keadaan === "tidakBoleh") {
     return (
-      <span className={`${s.sel} ${s.tidakBoleh} ${bentrok}`}>
+      <span data-sel={dataSel} className={`${s.sel} ${s.tidakBoleh} ${bentrok}`}>
         {teks.tidakBoleh}
         <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
       </span>
@@ -97,14 +105,14 @@ function Sel({ sel, nama, masa, indeks, bersambung, teks, lihatNama, interaksi }
     .join(" ");
   if (sel.sambungan) {
     return (
-      <span className={kelas}>
+      <span data-sel={dataSel} className={kelas}>
         <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
         <TeksTersembunyi>{teks.sambungan(tajuk)}</TeksTersembunyi>
       </span>
     );
   }
   return (
-    <span className={kelas}>
+    <span data-sel={dataSel} className={kelas}>
       <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
       <span className={s.tajuk}>{tajuk}</span>
       {lihatNama && sel.penempah !== undefined && <span className={s.penempah}>{sel.penempah}</span>}

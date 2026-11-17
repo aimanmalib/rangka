@@ -5,11 +5,17 @@
 
 .kerangka {
   --tinggi-bar: 56px;
+  /* Jarak dari bawah skrin yang ditempati bar tetap (navigasi bawah). Apa-apa yang `fixed`/`sticky` di bawah
+   * halaman memakai `bottom: calc(var(--ofset-bawah, 0px) + env(safe-area-inset-bottom))`.
+   * Offset from the viewport bottom taken by a fixed bar (the bottom navigation); 0 when the shell has none. */
+  --ofset-bawah: 0px;
   min-height: 100dvh;
   background-color: var(--kapur);
 }
 
 .badan {
+  /* Hanya wujud bila ada navigasi bawah / only set where the bottom navigation exists */
+  --ofset-bawah: var(--tinggi-nav);
   /* Ruang untuk bar navigasi bawah supaya tiada kandungan tersembunyi / room for the fixed bottom bar */
   padding-bottom: calc(var(--tinggi-nav) + env(safe-area-inset-bottom));
 }
@@ -24,5 +30,7 @@
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
     padding-bottom: 0;
+    /* Lajur kiri, tiada bar bawah / left rail, no bottom bar */
+    --ofset-bawah: 0px;
   }
 }

@@ -1,9 +1,10 @@
 // Sumber service (R2): the list of things that can be booked. Every function takes `organisasiId` and puts it in
 // every WHERE clause, so a sumber id from another organisation behaves as not found. Sumber are deactivated, never deleted.
 
-import { catatAudit, type Db, pastikanPeranan } from "@rangka/teras/pelayan";
+import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, asc, eq } from "drizzle-orm";
 import { sumber } from "../db/skema";
+import { pastikanIzin } from "./akses";
 import { type Gagal, gagal } from "./hasil";
 import { bacaTetapanTempah } from "./tetapan";
 
@@ -13,11 +14,13 @@ export type HasilSumber = { ok: true; sumber: RekodSumber } | Gagal;
 /** Longest sumber name. A structural limit of the column use, like the teras organisation name. */
 const panjangNamaMaks = 80;
 
-/** Sumber of an organisation, by Malay name. Active ones only unless `termasukTidakAktif`; optionally one type. */
+/** Sumber of an organisation, by Malay name. Active ones only unless `termasukTidakAktif`; optionally one type.
+ * With `aktorId` the actor must be a member (`RalatAkses` otherwise); without it the caller (seed, tests) has checked. */
 export async function senaraiSumber(
   db: Pick<Db, "select">,
-  params: { organisasiId: string; jenis?: string; termasukTidakAktif?: boolean },
+  params: { organisasiId: string; aktorId?: string; jenis?: string; termasukTidakAktif?: boolean },
 ): Promise<RekodSumber[]> {
+  if (params.aktorId !== undefined) await pastikanIzin(db, params.organisasiId, params.aktorId, "lihatGrid");
   const syarat = [eq(sumber.organisasi_id, params.organisasiId)];
   if (params.termasukTidakAktif !== true) syarat.push(eq(sumber.aktif, true));
   if (params.jenis !== undefined) syarat.push(eq(sumber.jenis, params.jenis));
@@ -56,7 +59,7 @@ export async function ciptaSumber(
     sekarang?: Date;
   },
 ): Promise<HasilSumber> {
-  await pastikanPeranan(db, params.organisasiId, params.aktorId, ["pentadbir"]);
+  await pastikanIzin(db, params.organisasiId, params.aktorId, "urusTetapan");
 
   const namaMs = semakNama(params.namaMs);
   const namaEn = semakNama(params.namaEn);
@@ -114,7 +117,7 @@ export async function kemaskiniSumber(
     sekarang?: Date;
   },
 ): Promise<HasilSumber> {
-  await pastikanPeranan(db, params.organisasiId, params.aktorId, ["pentadbir"]);
+  await pastikanIzin(db, params.organisasiId, params.aktorId, "urusTetapan");
 
   const baris = await db
     .select()

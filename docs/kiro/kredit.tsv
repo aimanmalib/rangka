@@ -35,3 +35,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P7-1	9.67	3781.13	kiro-cli /usage	tempah tugas 14: glue sesi + borang log masuk ke @rangka/aplikasi (auto, --agent rangka V2); 209.20 → 218.87/4000
 2026-11-17	P7-2	9.48	3771.65	kiro-cli /usage	tempah tugas 15: /masuk Tempah + layout org berpengawal + menu akaun dikongsi (auto, --agent rangka V2); 218.87 → 228.35/4000
 2026-11-17	P7-3	1.43	3770.22	kiro-cli /usage	semakan tugas 15: nama aplikasi pada bar /masuk + tolak, garis tempah · masuk, tajuk + teks tolak bukan-ahli (auto, --agent rangka V2); 228.35 → 229.78/4000
+2026-11-17	P7-4	13.68	3756.54	kiro-cli /usage	tempah tugas 16: matriks izin R10 + RalatAkses semua servis + nama penempah ikut peranan (auto, --agent rangka V2); 229.78 → 243.46/4000

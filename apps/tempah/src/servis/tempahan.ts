@@ -6,13 +6,15 @@
 // is in the same transaction. The overlap triggers of migration 0001 are a second layer; their error maps to the same result.
 // Inside a transaction only `tx` is used: an in-memory libsql client has one connection and the transaction holds it.
 
-import { bacaTetapan, catatAudit, type Db, pastikanPeranan, RalatAkses } from "@rangka/teras/pelayan";
+import { bacaTetapan, catatAudit, type Db, RalatAkses } from "@rangka/teras/pelayan";
 import { and, asc, eq, gt, inArray, lt, ne, sql } from "drizzle-orm";
 import { type StatusTempahan, sumber, tempahan } from "../db/skema";
 import { statusMenyekat } from "../domain/bertindih";
 import { semakHad } from "../domain/had";
+import { bolehUbahStatus } from "../domain/izin";
 import { peralihanSah, perluSemakBertindih } from "../domain/status";
 import { tarikhSah, tempatanKeUtc } from "../domain/waktu";
+import { pastikanIzin, perananDiperlukan } from "./akses";
 import { adalahRalatBertindih, adalahRalatSibuk, type Gagal, gagal } from "./hasil";
 import { bacaTetapanTempah } from "./tetapan";
 
@@ -79,7 +81,7 @@ export interface ParamBuat {
  * refusal and writes nothing then. Starts as `menunggu` when approval is required, otherwise `diluluskan`.
  */
 export async function buatTempahan(db: Db, p: ParamBuat): Promise<HasilBuat> {
-  await pastikanPeranan(db, p.organisasiId, p.aktorId, ["pentadbir", "staf"]);
+  await pastikanIzin(db, p.organisasiId, p.aktorId, "buatTempahan");
 
   const tetapanOrg = await bacaTetapan(db, p.organisasiId);
   const tetapan = await bacaTetapanTempah(db, p.organisasiId);
@@ -193,16 +195,17 @@ async function bacaSatu(db: Pick<Db, "select">, organisasiId: string, id: string
  * Move a tempahan along a legal edge (`menunggu` → any other, `diluluskan` → `dibatalkan`). The UPDATE is conditional on
  * the status read and on the start being in the future, so a concurrent change gives `status.sudahBerubah` and nothing
  * is written. Audit entry (old and new status) in the same transaction.
- * Access: pentadbir may do every edge; staf may only cancel their own tempahan (`RalatAkses` otherwise).
- * The full permission matrix lives in `domain/izin.ts` (phase P7).
+ * Access (R10, `domain/izin.ts`): pentadbir may do every edge; staf may only cancel their own tempahan; pengguna and
+ * non-members nothing. Anything else is `RalatAkses`.
  */
 export async function ubahStatus(db: Db, p: ParamUbah): Promise<HasilUbah> {
-  const peranan = await pastikanPeranan(db, p.organisasiId, p.aktorId, ["pentadbir", "staf"]);
-  if (peranan !== "pentadbir" && p.ke !== "dibatalkan") throw new RalatAkses();
+  // Before reading the row: a role that could never do this change learns nothing about the id (no `tidakDijumpai`).
+  const peranan = await perananDiperlukan(db, p.organisasiId, p.aktorId);
+  if (!bolehUbahStatus(peranan, p.ke, { pemilik: true })) throw new RalatAkses();
 
   const lama = await bacaSatu(db, p.organisasiId, p.id);
   if (lama === undefined) return gagal("ralat.tempah.tidakDijumpai");
-  if (peranan !== "pentadbir" && lama.pengguna_id !== p.aktorId) throw new RalatAkses();
+  if (!bolehUbahStatus(peranan, p.ke, { pemilik: lama.pengguna_id === p.aktorId })) throw new RalatAkses();
 
   const now = p.sekarang.getTime();
   if (!peralihanSah(lama.status, p.ke)) return gagal("ralat.tempah.status.tidakSah");

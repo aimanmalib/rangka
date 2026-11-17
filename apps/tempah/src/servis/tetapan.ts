@@ -1,9 +1,10 @@
 // Tempah settings service. Stored in `tetapan_tempah` (not in teras `tetapan`, which would strip unknown keys on save).
 
-import { catatAudit, type Db, pastikanPeranan, type RalatMedan } from "@rangka/teras/pelayan";
+import { catatAudit, type Db, type RalatMedan } from "@rangka/teras/pelayan";
 import { eq } from "drizzle-orm";
 import { tetapanTempah } from "../db/skema";
 import { skemaTetapanTempah, type TetapanTempah, tetapanTempahLalai } from "../tetapan/skema";
+import { pastikanIzin } from "./akses";
 
 export type HasilSimpanTempah = { ok: true; tetapan: TetapanTempah } | { ok: false; ralat: RalatMedan[] };
 
@@ -36,7 +37,7 @@ export async function simpanTetapanTempah(
   db: Db,
   params: { organisasiId: string; aktorId: string; data: unknown; sekarang?: Date },
 ): Promise<HasilSimpanTempah> {
-  await pastikanPeranan(db, params.organisasiId, params.aktorId, ["pentadbir"]);
+  await pastikanIzin(db, params.organisasiId, params.aktorId, "urusTetapan");
 
   const pengesahan = skemaTetapanTempah.safeParse(params.data);
   if (!pengesahan.success) {

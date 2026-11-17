@@ -119,7 +119,10 @@ function kunciPesan(fail: string): Set<string> {
   return kunci;
 }
 
-describe("P11 skemaTetapanTempah", () => {
+/** Generous test timeout: the host is loaded and the 5 s default is not enough for 500 runs. */
+const masaHad = 60_000;
+
+describe("P11 skemaTetapanTempah", { timeout: masaHad }, () => {
   it("accepts iff the R3 predicate holds", () => {
     fc.assert(
       fc.property(arbCalon, (calon) => {

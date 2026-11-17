@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import {
   binaGrid,
   jenisDipilih,
@@ -33,7 +34,7 @@ interface Props {
   searchParams: Promise<Record<string, Param>>;
 }
 
-/** Day grid of one organisation (R4, R5, R8). Booker names stay hidden until task 16 decides who may see them. */
+/** Day grid of one organisation (R4, R5, R8). Booker names come from the service only for pentadbir and staf (R10). */
 export default async function PaparanHari({ params, searchParams }: Props) {
   const sekarang = new Date(); // the only clock read of the request
   const { locale, slug } = await params;
@@ -44,7 +45,8 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   // The layout redirects or refuses, but it can render at the same time as this page: read nothing unless the member is in.
   const konteks = await muatKonteksOrg(slug);
   if (konteks.jenis !== "ok") return null;
-  const { organisasi: org, tetapan } = konteks;
+  const { organisasi: org, tetapan, peranan } = konteks;
+  const kebenaran = kebenaranUntuk(peranan);
 
   const db = await dapatDb();
   const [tempah, t] = await Promise.all([bacaTetapanTempah(db, org.id), getTranslations()]);
@@ -52,7 +54,7 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   const tarikh = tarikhDipilih(q.tarikh, hariIni, tempah.hariKeHadapan);
   const jenis = jenisDipilih(q.jenis, tempah.jenisSumber);
 
-  const sumberJenis = await senaraiSumber(db, { organisasiId: org.id, jenis });
+  const sumberJenis = await senaraiSumber(db, { organisasiId: org.id, aktorId: konteks.pengguna.id, jenis });
   const sumberId = sumberJenis.find((r) => r.id === satuNilai(q.sumber))?.id;
   const sumber = sumberId === undefined ? sumberJenis : sumberJenis.filter((r) => r.id === sumberId);
 
@@ -64,7 +66,7 @@ export default async function PaparanHari({ params, searchParams }: Props) {
     hariKeHadapan: tempah.hariKeHadapan,
     sekarang,
   });
-  const hari = await senaraiTempahanHari(db, { organisasiId: org.id, tarikh, jenis });
+  const hari = await senaraiTempahanHari(db, { organisasiId: org.id, aktorId: konteks.pengguna.id, tarikh, jenis });
 
   const pilih = { jenis, sumber: sumberId };
   const item = senaraiTarikh(hariIni, tempah.hariKeHadapan).map((d) => ({
@@ -107,6 +109,7 @@ export default async function PaparanHari({ params, searchParams }: Props) {
           hari.tempahan,
         )}
         kosong={null}
+        kebenaran={kebenaran}
         teks={{
           kapsyen: t("tempah.grid.label"),
           masa: t("tempah.grid.masa"),

@@ -80,6 +80,8 @@ export interface SelGrid {
   menunggu: boolean;
   /** Id of the blocking tempahan; `null` when the cell is not taken. */
   tempahanId: string | null;
+  /** Booker's name. Present only when the service sent one (pentadbir and staf); the key is absent otherwise. */
+  penempah?: string;
   /** True when the cell above (previous slot, same sumber) is taken by the same tempahan. */
   sambungan: boolean;
 }
@@ -100,6 +102,7 @@ export interface TempahanGrid {
   tamat: number;
   tajuk: string | null;
   status: string;
+  penempah?: string;
 }
 
 /** Rows = slots, cells = sumber in the given order. `tempahan` holds blocking rows only. */
@@ -130,6 +133,7 @@ export function binaGrid(
         menunggu: ambil?.status === "menunggu",
         tempahanId,
         sambungan,
+        ...(ambil?.penempah === undefined ? {} : { penempah: ambil.penempah }),
       };
     }),
   }));

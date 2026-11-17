@@ -120,6 +120,13 @@
   display: block;
 }
 
+.penempah {
+  display: block;
+  font-size: var(--saiz-xs);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
 .status {
   display: block;
   font-size: var(--saiz-xs);

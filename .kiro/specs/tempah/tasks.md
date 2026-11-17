@@ -68,7 +68,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - _Requirements: R1, R10_
 - [x] 15. Tempah sign-in (`/[locale]/masuk`) and the org layout with the shared shell; not signed in or not a member → sign-in or refusal, no data shown. The grid page now reads the session.
   - _Requirements: R10, R1_
-- [ ] 16. `domain/izin.ts` permission matrix; every service entry point enforces it with `RalatAkses`; UI hides controls the role cannot use; booker names only for pentadbir and staf.
+- [x] 16. `domain/izin.ts` permission matrix; every service entry point enforces it with `RalatAkses`; UI hides controls the role cannot use; booker names only for pentadbir and staf.
   - _Requirements: R10_
   - _Properties: P13_
 - [ ] 17. Booking flow on the grid: select a free range, one confirm action labelled with the range in local time, server action calling `buatTempahan`, conflict shown with `--semak` and a text label.

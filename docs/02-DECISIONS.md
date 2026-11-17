@@ -277,3 +277,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** 37 test files, 360 passed (laman, aplikasi, tempah). On `next dev`, signed-out users are redirected (307), sign-in sets `tempah.session_token`,
   members get 200, non-members get the refusal panel and an unknown slug gets 404. WebKit iPhone 13, 320 and 1440 px showed no overflow in 12 shots.
 - **Rollback:** revert the P7-2 commit. The grid page then goes back to reading without a session (P6 state, not for public deploy).
+
+## D22: Tempah permissions live in one R10 table, `domain/izin.ts`; services enforce it, pages only hide (17 Nov 2026, P7-4)
+- **Decision:** Tempah task 16 (Kiro session P7-4). `matriks` maps each core role to seven actions (view grid, book, cancel own, manage
+  any, see booker name, edit settings/sumber, view report). `boleh(peranan, tindakan, { pemilik })` is the only reader; `servis/akses.ts`
+  `pastikanIzin` looks up the member's role and throws `RalatAkses` (non-members too). `buatTempahan`, `ubahStatus`, `ciptaSumber`,
+  `kemaskiniSumber` and `simpanTetapanTempah` no longer carry their own role arrays. The read functions take an optional `aktorId`;
+  with it, non-members are refused and `senaraiTempahanHari` adds `penempah` only for pentadbir and staf (the name is never selected
+  for a pengguna). Pages compute a boolean `kebenaran` object for later controls (tasks 17–19).
+- **Why:** R10 says hiding is not enforcement; one table keeps server and UI from drifting, and P13 can test the table against an oracle.
+- **Measured:** `@rangka/tempah` 29 files, 265 tests passed (P13 property test + per-service refusal tests with row/audit counts unchanged).
+  WebKit on `next dev`: staf and pentadbir see 5 booker-name labels on 18 Nov, pengguna 0; no overflow at 320, 390 and 1440 px.
+- **Rollback:** revert the P7-4 commit; the services go back to their inline role arrays and the grid shows no names.

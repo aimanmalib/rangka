@@ -36,12 +36,26 @@ describe("senaraiTempahanHari", () => {
     expect(hasil).toEqual({
       ok: true,
       tempahan: [
-        { id: pagi.id, sumber_id: sumberA, mula: pagi.mula, tamat: pagi.tamat, tajuk: "Pagi" },
-        { id: petang.id, sumber_id: sumberA, mula: petang.mula, tamat: petang.tamat, tajuk: "Petang" },
+        { id: pagi.id, sumber_id: sumberA, mula: pagi.mula, tamat: pagi.tamat, tajuk: "Pagi", status: pagi.status },
+        {
+          id: petang.id,
+          sumber_id: sumberA,
+          mula: petang.mula,
+          tamat: petang.tamat,
+          tajuk: "Petang",
+          status: petang.status,
+        },
       ],
     });
     if (hasil.ok)
-      expect(Object.keys(hasil.tempahan[0] ?? {}).sort()).toEqual(["id", "mula", "sumber_id", "tajuk", "tamat"]);
+      expect(Object.keys(hasil.tempahan[0] ?? {}).sort()).toEqual([
+        "id",
+        "mula",
+        "status",
+        "sumber_id",
+        "tajuk",
+        "tamat",
+      ]);
   });
 
   it("decides the day by the organisation's zone, not by UTC", async () => {

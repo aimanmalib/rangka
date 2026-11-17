@@ -1,0 +1,51 @@
+/* Date strip. Tokens only. The strip scrolls inside itself; padding keeps the focus ring from being clipped. */
+
+.jalur {
+  max-width: 100%;
+  padding: var(--ruang-1);
+  margin: calc(-1 * var(--ruang-1));
+  overflow-x: auto;
+}
+
+.senarai {
+  display: flex;
+  gap: var(--ruang-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hari {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 56px;
+  padding: 0 var(--ruang-1);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.semasa {
+  background: var(--papan);
+  border-color: var(--papan);
+  color: var(--kapur);
+}
+
+.nama {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.nombor {
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}

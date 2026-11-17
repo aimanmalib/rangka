@@ -14,6 +14,8 @@ export interface BarisHari {
   mula: number;
   tamat: number;
   tajuk: string | null;
+  /** Always a blocking status (`menunggu` or `diluluskan`). */
+  status: StatusTempahan;
 }
 
 /**
@@ -35,6 +37,7 @@ export async function senaraiTempahanHari(
       mula: tempahan.mula,
       tamat: tempahan.tamat,
       tajuk: tempahan.tajuk,
+      status: tempahan.status,
     })
     .from(tempahan)
     .innerJoin(sumber, and(eq(sumber.organisasi_id, tempahan.organisasi_id), eq(sumber.id, tempahan.sumber_id)))

@@ -1,0 +1,30 @@
+/* Type filter chips. Tokens only. */
+
+.senarai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.semasa {
+  background: var(--papan);
+  border-color: var(--papan);
+  color: var(--kapur);
+  font-weight: 700;
+}

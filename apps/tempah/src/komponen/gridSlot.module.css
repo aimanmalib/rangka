@@ -1,0 +1,44 @@
+/* Slot grid cells. Tokens only; the state is always written as text, colour only supports it.
+ * The cell cancels the table cell padding of the shared Jadual (--ruang-1 block, --ruang-2 inline) so a row is
+ * exactly one 44 px touch target tall and the state fills the whole cell. */
+
+.sel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 14ch;
+  min-height: 44px;
+  margin: calc(-1 * var(--ruang-1)) calc(-1 * var(--ruang-2));
+  padding: 0 var(--ruang-2);
+}
+
+.masa {
+  min-width: 0;
+  align-items: flex-end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bebas {
+  color: var(--hijau-ok);
+}
+
+.diambil {
+  background: var(--papan);
+  color: var(--kapur);
+}
+
+.tidakBoleh {
+  background: var(--kapur);
+  color: var(--lembut);
+}
+
+.tajuk {
+  max-width: 22ch;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-size: 13px;
+  line-height: 1.2;
+}

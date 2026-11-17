@@ -2,26 +2,32 @@ import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pautanHari } from "@/domain/paparan";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
+import { tetapanDemo } from "@/konfig";
 import s from "./aplikasi.module.css";
 
 export default async function LamanUtama({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("aplikasi");
+  const t = await getTranslations();
 
   return (
     <>
       <header className={s.bar}>
-        <span className={s.nama}>{t("nama")}</span>
+        <span className={s.nama}>{t("aplikasi.nama")}</span>
         <TogolBahasaApp />
       </header>
       <main className={s.lajur}>
-        <GarisUkur label={t("garis")} />
-        <h1 className={s.tajuk}>{t("tajuk")}</h1>
-        <p className={s.teks}>{t("pengenalan")}</p>
+        <GarisUkur label={t("tempah.garis")} />
+        <h1 className={s.tajuk}>{t("tempah.tajuk")}</h1>
+        <p className={s.teks}>{t("tempah.utama.pengenalan")}</p>
+        <Link href={pautanHari(tetapanDemo.slug, {})} className={s.pautan}>
+          {t("tempah.utama.pautan")}
+        </Link>
       </main>
     </>
   );

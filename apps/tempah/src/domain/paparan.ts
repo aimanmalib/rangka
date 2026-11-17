@@ -1,0 +1,120 @@
+// View model of the day grid page (R5, R8). Pure: no DB, no React, no clock reads (today is a parameter).
+
+import { tambahHari } from "@rangka/teras";
+import { bertindih } from "./bertindih";
+import { type KeadaanSlot, keadaanSlot, type Slot } from "./slot";
+import { tarikhSah } from "./waktu";
+
+/** A search parameter as Next gives it: absent, one value, or repeated. The first value wins. */
+export function satuNilai(nilai: string | string[] | undefined): string | undefined {
+  return Array.isArray(nilai) ? nilai[0] : nilai;
+}
+
+/** `?tarikh` if it is a real date within today … today + `hariKeHadapan`, otherwise today. */
+export function tarikhDipilih(param: string | string[] | undefined, hariIni: string, hariKeHadapan: number): string {
+  const nilai = satuNilai(param);
+  if (nilai === undefined || !tarikhSah(nilai)) return hariIni;
+  if (nilai < hariIni || nilai > tambahHari(hariIni, hariKeHadapan)) return hariIni;
+  return nilai;
+}
+
+/** Every bookable date for the strip: today, then one per day up to the days-ahead setting. */
+export function senaraiTarikh(hariIni: string, hariKeHadapan: number): string[] {
+  return Array.from({ length: hariKeHadapan + 1 }, (_, i) => tambahHari(hariIni, i));
+}
+
+/** `?jenis` if it names a type from the settings, otherwise `undefined` (no filter). */
+export function jenisDipilih(
+  param: string | string[] | undefined,
+  jenisSumber: readonly { kunci: string }[],
+): string | undefined {
+  const nilai = satuNilai(param);
+  return jenisSumber.some((j) => j.kunci === nilai) ? nilai : undefined;
+}
+
+/** Path of a day view inside one organisation. The locale prefix is added by the router link. */
+export function pautanHari(slug: string, pilihan: { tarikh?: string; jenis?: string; sumber?: string }): string {
+  const q = new URLSearchParams();
+  if (pilihan.tarikh !== undefined) q.set("tarikh", pilihan.tarikh);
+  if (pilihan.jenis !== undefined) q.set("jenis", pilihan.jenis);
+  if (pilihan.sumber !== undefined) q.set("sumber", pilihan.sumber);
+  const hujung = q.toString();
+  return `/o/${encodeURIComponent(slug)}${hujung === "" ? "" : `?${hujung}`}`;
+}
+
+/** "HH:MM" of minutes since local midnight. */
+export function formatMinit(minit: number): string {
+  const dua = (n: number) => String(n).padStart(2, "0");
+  return `${dua(Math.floor(minit / 60) % 24)}:${dua(minit % 60)}`;
+}
+
+function msTarikh(tarikh: string): number {
+  return Date.parse(`${tarikh}T00:00:00Z`);
+}
+
+/** Long date in the user's locale. A calendar date has no zone, so the format uses UTC. */
+export function tarikhPanjang(locale: string, tarikh: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(msTarikh(tarikh));
+}
+
+/** Short weekday and day number for a date strip item. */
+export function tarikhRingkas(locale: string, tarikh: string): { hari: string; nombor: string } {
+  const f = (pilihan: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { ...pilihan, timeZone: "UTC" }).format(msTarikh(tarikh));
+  return { hari: f({ weekday: "short" }), nombor: f({ day: "numeric" }) };
+}
+
+/** One grid cell: a slot of one sumber. */
+export interface SelGrid {
+  sumberId: string;
+  keadaan: KeadaanSlot;
+  /** Title of the blocking tempahan, only when taken; `null` when it has none (or the cell is not taken). */
+  tajuk: string | null;
+  /** True when the blocking tempahan is still waiting for approval. */
+  menunggu: boolean;
+}
+
+export interface BarisGrid {
+  /** Slot start as a UTC instant: stable and unique within the day. */
+  kunci: string;
+  /** Local start time, "HH:MM". */
+  masa: string;
+  sel: SelGrid[];
+}
+
+/** The part of a blocking tempahan the grid needs. */
+export interface TempahanGrid {
+  sumber_id: string;
+  mula: number;
+  tamat: number;
+  tajuk: string | null;
+  status: string;
+}
+
+/** Rows = slots, cells = sumber in the given order. `tempahan` holds blocking rows only. */
+export function binaGrid(
+  slot: readonly Slot[],
+  sumberIds: readonly string[],
+  tempahan: readonly TempahanGrid[],
+): BarisGrid[] {
+  const ikutSumber = new Map<string, TempahanGrid[]>(sumberIds.map((id) => [id, []]));
+  for (const t of tempahan) ikutSumber.get(t.sumber_id)?.push(t);
+
+  return slot.map((sl) => ({
+    kunci: String(sl.mula),
+    masa: formatMinit(sl.mulaMinit),
+    sel: sumberIds.map((sumberId): SelGrid => {
+      const senarai = ikutSumber.get(sumberId) ?? [];
+      const keadaan = keadaanSlot(sl, senarai);
+      const ambil = keadaan === "diambil" ? senarai.find((t) => bertindih(sl, t)) : undefined;
+      const tajuk = ambil?.tajuk?.trim() ?? "";
+      return { sumberId, keadaan, tajuk: tajuk === "" ? null : tajuk, menunggu: ambil?.status === "menunggu" };
+    }),
+  }));
+}

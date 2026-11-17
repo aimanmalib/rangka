@@ -54,14 +54,21 @@
   "tempah": {
     "tajuk": "Tempah sumber",
     "keterangan": "Pilih hari dan lihat masa yang kosong untuk setiap sumber.",
+    "garis": "tempah · paparan hari",
     "grid": {
       "label": "Slot masa mengikut sumber",
-      "bebas": "Kosong",
-      "diambil": "Ditempah",
-      "tidakBoleh": "Tidak boleh ditempah",
-      "hariTutup": "Tutup pada hari ini",
+      "masa": "Masa",
+      "skrol": "Jadual slot, leret ke tepi untuk melihat sumber lain",
+      "petunjuk": "Leret ke tepi untuk melihat sumber lain.",
+      "hariTutup": "Tutup pada tarikh ini",
       "hariTutupKeterangan": "Tiada slot untuk dipilih pada tarikh ini. Pilih hari lain.",
-      "tiadaSumber": "Tiada sumber untuk dipaparkan"
+      "tiadaSumber": "Tiada sumber untuk dipaparkan",
+      "tiadaSumberKeterangan": "Tiada sumber aktif untuk jenis ini. Pilih jenis lain."
+    },
+    "slot": {
+      "kosong": "Kosong",
+      "ditempah": "Ditempah",
+      "tidakBoleh": "Tidak boleh ditempah"
     },
     "tarikh": {
       "label": "Pilih tarikh",
@@ -70,6 +77,10 @@
     "tapis": {
       "label": "Jenis sumber",
       "semua": "Semua jenis"
+    },
+    "utama": {
+      "pengenalan": "Lihat bilik, makmal dan peralatan yang masih kosong hari ini, tanpa perlu tanya sesiapa.",
+      "pautan": "Buka jadual tempahan"
     }
   },
   "tiada": {

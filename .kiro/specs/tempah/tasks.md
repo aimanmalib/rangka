@@ -53,7 +53,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - Each file states in a comment which property and requirements it validates.
   - _Requirements: R3, R4, R5, R6, R7, R9, R1_
   - _Properties: P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12_
-- [ ] 12. Read-only day grid `/[locale]/o/[slug]`
+- [x] 12. Read-only day grid `/[locale]/o/[slug]`
   - `page.tsx` per the design (slug → org, settings, active sumber, `janaSlot`, `senaraiTempahanHari`, `keadaanSlot`); `?tarikh`, `?jenis`, `?sumber`.
   - `src/komponen/GridSlot.tsx`, `JaluTarikh.tsx`, `TapisJenis.tsx` with CSS modules using tokens only; states have text labels; the grid scrolls inside its own container; closed day shows `KeadaanKosong`; unknown slug shows not-found.
   - Shows no booker names. Not deployable publicly until P7 sign-in exists (decision 3).

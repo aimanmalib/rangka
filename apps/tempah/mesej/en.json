@@ -54,14 +54,21 @@
   "tempah": {
     "tajuk": "Book a resource",
     "keterangan": "Pick a day and see which times are free for each resource.",
+    "garis": "tempah · day view",
     "grid": {
       "label": "Time slots by resource",
-      "bebas": "Free",
-      "diambil": "Booked",
-      "tidakBoleh": "Not bookable",
-      "hariTutup": "Closed today",
+      "masa": "Time",
+      "skrol": "Slot table, swipe sideways to see other resources",
+      "petunjuk": "Swipe sideways to see other resources.",
+      "hariTutup": "Closed on this date",
       "hariTutupKeterangan": "There are no slots to pick on this date. Choose another day.",
-      "tiadaSumber": "No resources to show"
+      "tiadaSumber": "No resources to show",
+      "tiadaSumberKeterangan": "There are no active resources of this type. Choose another type."
+    },
+    "slot": {
+      "kosong": "Free",
+      "ditempah": "Booked",
+      "tidakBoleh": "Not bookable"
     },
     "tarikh": {
       "label": "Pick a date",
@@ -70,6 +77,10 @@
     "tapis": {
       "label": "Resource type",
       "semua": "All types"
+    },
+    "utama": {
+      "pengenalan": "See which rooms, labs and equipment are free today, without asking anyone.",
+      "pautan": "Open the booking grid"
     }
   },
   "tiada": {

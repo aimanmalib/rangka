@@ -13,6 +13,7 @@
     "warnaLatar": "#F3F5F2"
   },
   "tetapan": {
+    "demo": { "slug": "sk-cempaka-biru" },
     "tempah": {
       "panjangSlotMinit": 30,
       "panjangMaksMinit": 120,

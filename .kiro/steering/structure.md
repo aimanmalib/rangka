@@ -10,7 +10,9 @@ inclusion: always
 rangka/
 ├── packages/
 │   ├── teras/          # shared skeleton: auth, settings, audit, i18n helpers, DB schema
-│   ├── ui/             # design tokens + shadcn components (copied, MIT)
+│   ├── ui/             # design tokens + presentational components, app shell
+│   ├── aplikasi/       # glue every app imports: konfig.json schema, headers, manifest, i18n routing
+│   ├── penjana/        # `pnpm rangka baharu <nama>` generator + the app template (templat/)
 │   └── mcp-rangka/     # MCP server exposing Rangka context to Kiro
 ├── apps/
 │   ├── laman/          # rangka homepage + live demo (rangka.sasateguh.com)
@@ -51,8 +53,10 @@ rangka/
 - Never copy-paste between `apps/`. Import instead.
 - `packages/ui` contains only presentational components and design tokens.
   Business logic stays in `packages/teras`.
-- `packages/mcp-rangka` exposes read-only context (schema, settings shape, routes)
-  to the Kiro MCP server. No write operations.
+- A new app starts with `pnpm rangka baharu <nama>`, never by copying another app.
+- `packages/mcp-rangka` (MCP server `rangka`, `.kiro/settings/mcp.json`) gives Kiro the skeleton's context:
+  `senarai_modul`, `skema_tetapan`, `keperluan_spec` are read-only; `cipta_skrin` is the one write tool and only
+  adds a new screen + its BM/EN message keys to a generated app (it refuses to overwrite anything).
 
 ## Specs per module
 

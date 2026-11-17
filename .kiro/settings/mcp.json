@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rangka": {
+      "command": "pnpm",
+      "args": ["--silent", "-C", "packages/mcp-rangka", "mula"],
+      "env": {},
+      "disabled": false
+    }
+  }
+}

@@ -11,15 +11,62 @@
     "garis": "rangka · laman",
     "organisasiAnda": "Your organisations",
     "tajuk": "One foundation for small school and shop systems",
+    "rajah": {
+      "tajuk": "One skeleton, many apps",
+      "pengenalan": "The parts every app needs are written once, in the skeleton. Each app adds only what is specific to it.",
+      "labelRajah": "Diagram: two apps on top of one shared skeleton",
+      "garisRangka": "rangka · shared",
+      "garisTempah": "aplikasi · tempah",
+      "garisHadir": "aplikasi · hadir",
+      "rangkaTajuk": "The shared skeleton",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Book rooms and equipment by time slot."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Class attendance with a rotating code."
+      },
+      "pakej": {
+        "teras": "Sign-in, roles, organisation settings, audit log and the database.",
+        "ui": "Design tokens, form and table components, and the app bar and navigation.",
+        "aplikasi": "Glue code every app imports: config, headers, manifest and language routing.",
+        "penjana": "The command that creates a new app from the skeleton template.",
+        "mcpRangka": "An MCP server so a Kiro agent can ask the skeleton questions and generate screens."
+      }
+    },
+    "mula": {
+      "tajuk": "How to start a new app",
+      "nama": "<nama>",
+      "langkah1": "Run <kod>{perintah}</kod>. It creates <kod>{laluan}</kod> with the bars and navigation, BM and EN messages, and its settings entry.",
+      "perintah": "pnpm rangka baharu <nama>",
+      "laluan": "apps/<nama>",
+      "langkah2": "Write the app's spec in <kod>{spec}</kod>, then build it with the Kiro agent <kod>rangka</kod>. The agent can ask the skeleton through the MCP server, which has four tools: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> and <kod>cipta_skrin</kod>.",
+      "spec": ".kiro/specs/<nama>/",
+      "langkah3": "The organisation's admin changes names, hours and colours from the Settings screen, without code."
+    },
+    "demo": {
+      "tajuk": "Try the demos",
+      "belumSedia": "Being built",
+      "buka": "Open demo",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Book rooms and equipment at your school or shop."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Mark class attendance with a rotating code."
+      }
+    },
     "asas": {
-      "tajuk": "What the skeleton gives every app",
+      "tajuk": "What every app gets",
       "peranan": {
         "tajuk": "Sign-in and roles",
         "teks": "Every organisation has managers, staff and users, each with their own permissions."
       },
       "tetapan": {
         "tajuk": "Settings without code",
-        "teks": "A manager changes the name, colours and opening hours from one screen, and every change is kept in an audit log."
+        "teks": "An admin changes the name, logo, colour, time zone, opening hours and page titles on one screen. Every change is kept in the audit log."
       },
       "dwibahasa": {
         "tajuk": "Two languages",

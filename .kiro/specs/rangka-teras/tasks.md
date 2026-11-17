@@ -16,6 +16,6 @@
 - [x] 7. Seed fictional demo data (P3) — _R9_
 - [ ] 8. `packages/ui` components + app shell + PWA (P4) — _R7_
 - [ ] 9. Kiro hooks + custom agent (P4) — _R1, R2_
-- [ ] 10. Generator `pnpm rangka baharu` (P5) — _R8_
-- [ ] 11. MCP server `packages/mcp-rangka` (P5) — _R8_
-- [ ] 12. `apps/laman` content: what Rangka is, how to use, links to both demos (P5) — _R7_
+- [x] 10. Generator `pnpm rangka baharu` (P5) — _R8_
+- [x] 11. MCP server `packages/mcp-rangka` (P5) — _R8_
+- [x] 12. `apps/laman` content: what Rangka is, how to use, links to both demos (P5) — _R7_

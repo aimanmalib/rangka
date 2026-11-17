@@ -113,30 +113,6 @@
   border-color: var(--papan);
 }
 
-.tajukAsas {
-  margin: 0 0 var(--ruang-3);
-  font-size: 25px;
-  line-height: 1.2;
-  color: var(--dakwat);
-}
-
-.senarai {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--ruang-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.panel {
-  min-width: 0;
-  padding: var(--ruang-3);
-  background-color: var(--kertas);
-  border: 1px solid var(--garis);
-  border-radius: var(--jejari-panel);
-}
-
 .tajukPanel {
   margin: 0 0 var(--ruang-1);
   font-size: 20px;
@@ -189,13 +165,6 @@
   color: var(--lembut);
 }
 
-.teksPanel {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--lembut);
-}
-
 @media (max-width: 479.98px) {
   .pautanHero {
     flex-direction: column;
@@ -225,11 +194,5 @@
 
   .tajuk {
     font-size: 39px;
-  }
-}
-
-@media (min-width: 900px) {
-  .senarai {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

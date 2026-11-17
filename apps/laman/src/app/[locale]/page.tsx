@@ -6,13 +6,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import TogolBahasaLaman from "@/kerangka/TogolBahasaLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
+import ApaDapat from "./_laman/ApaDapat";
+import CaraMula from "./_laman/CaraMula";
+import CubaDemo from "./_laman/CubaDemo";
+import Rajah from "./_laman/Rajah";
 import s from "./laman.module.css";
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
-
-const KUNCI_ASAS = ["peranan", "tetapan", "dwibahasa"] as const;
 
 export function generateStaticParams() {
   return lokaliti.map((locale) => ({ locale }));
@@ -81,19 +83,10 @@ export default async function LamanUtama({ params }: Props) {
             </Link>
           </div>
         </section>
-        <section className={s.asas} aria-labelledby="tajuk-asas">
-          <h2 id="tajuk-asas" className={s.tajukAsas}>
-            {t("laman.asas.tajuk")}
-          </h2>
-          <ul className={s.senarai}>
-            {KUNCI_ASAS.map((k) => (
-              <li key={k} className={s.panel}>
-                <h3 className={s.tajukPanel}>{t(`laman.asas.${k}.tajuk`)}</h3>
-                <p className={s.teksPanel}>{t(`laman.asas.${k}.teks`)}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Rajah />
+        <ApaDapat />
+        <CaraMula />
+        <CubaDemo />
       </main>
     </div>
   );

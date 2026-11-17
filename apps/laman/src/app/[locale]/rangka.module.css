@@ -1,0 +1,235 @@
+/* rangka.module.css — bahagian baharu laman utama (rajah, apa dapat, cara mula, demo).
+ * Hanya token dari packages/ui/tokens.css. Tiada bayang, gradien atau penapis kabur.
+ * Home page sections: diagram, what apps get, how to start, demos. Tokens only. */
+
+.bahagian {
+  margin-bottom: var(--ruang-8);
+}
+
+.tajukBahagian {
+  margin: 0 0 var(--ruang-2);
+  font-family: var(--fon-tajuk);
+  font-size: 25px;
+  line-height: 1.2;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.pengenalan {
+  margin: 0 0 var(--ruang-3);
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tajukKecil {
+  margin: 0 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--dakwat);
+}
+
+.teks {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--lembut);
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  min-width: 0;
+  padding: var(--ruang-3);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+/* Token monospace / monospace tokens */
+.token,
+.kod {
+  font-family: var(--fon-kod);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.token {
+  font-weight: 700;
+  color: var(--dakwat);
+}
+
+.kod {
+  padding: 2px 6px;
+  background-color: var(--kapur);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+}
+
+/* --- (a) Rajah: aplikasi di atas, rangka di bawah / apps on top, skeleton below --- */
+
+.rajah {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.barisAplikasi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sempadan {
+  padding: var(--ruang-2) 0;
+}
+
+/* Label GarisUkur: rapatkan jarak bawah / tighten the label's bottom margin */
+.garis > span {
+  margin-bottom: var(--ruang-2);
+}
+
+.sempadan > .garis > span {
+  margin-bottom: 0;
+}
+
+/* Skeleton panel: dark background with yellow and kapur text */
+.panelRangka {
+  min-width: 0;
+  padding: var(--ruang-3);
+  background-color: var(--papan);
+  border-radius: var(--jejari-panel);
+}
+
+.panelRangka .tajukKecil {
+  color: var(--kapur);
+}
+
+.panelRangka .token {
+  color: var(--pensel);
+}
+
+.panelRangka .teks {
+  color: var(--kapur);
+}
+
+.pakej {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pakej li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* --- (b) Apa setiap aplikasi dapat --- */
+
+.senarai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- (c) Cara memulakan / how to start --- */
+
+.langkah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-2);
+  margin: 0;
+  padding: 0 0 0 var(--ruang-3);
+  max-width: 72ch;
+  list-style: decimal;
+}
+
+.langkah li {
+  min-width: 0;
+  padding-left: var(--ruang-1);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* --- (d) Demo --- */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+  height: 100%;
+}
+
+.pautanDemo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: var(--ruang-1);
+  padding: 0 var(--ruang-3);
+  border-radius: var(--jejari-kecil);
+  background-color: var(--papan);
+  color: var(--kapur);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pautanDemo:hover {
+  color: var(--kapur);
+  text-decoration: underline;
+}
+
+.belumSedia {
+  margin: var(--ruang-1) 0 0;
+  font-size: 14px;
+  color: var(--lembut);
+}
+
+@media (max-width: 479.98px) {
+  .pautanDemo {
+    align-self: stretch;
+  }
+}
+
+@media (min-width: 640px) {
+  .senarai {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .senarai {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .barisAplikasi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pakej {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pakej li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

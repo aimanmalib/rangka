@@ -1,6 +1,7 @@
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import {
+  demoUntukLaman,
   type KonfigLaman,
   konfigLaman,
   lokalitiLalaiLaman,
@@ -18,6 +19,10 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
     navigasi: [
       { kunci: "satu", laluan: "", ikon: "rumah", peranan: ["pentadbir", "staf", "pengguna"] },
       { kunci: "dua", laluan: "/dua", ikon: "gear", peranan: ["pentadbir"] },
+    ],
+    demo: [
+      { kunci: "ujianA", url: "https://a.example.test/en", sedia: true },
+      { kunci: "ujianB", url: "https://b.example.test/en", sedia: false },
     ],
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
@@ -96,6 +101,44 @@ describe("sahkanKonfigLaman: navigasi", () => {
   });
   it.each([[[]], [["tuan"]], [["staf", "staf"]], ["staf"]])("rejects peranan %j", (peranan) => {
     expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, peranan }))).toThrow(/peranan/);
+  });
+});
+
+const demoSah = { kunci: "ujianA", url: "https://a.example.test/en", sedia: true };
+
+function demo(...item: unknown[]): Record<string, unknown> {
+  return mentah({ demo: item });
+}
+
+describe("sahkanKonfigLaman: demo", () => {
+  it("accepts valid entries and keeps their order", () => {
+    const hasil = sahkanKonfigLaman(demo(demoSah, { ...demoSah, kunci: "ujianB", sedia: false }));
+    expect(hasil.demo).toEqual([demoSah, { ...demoSah, kunci: "ujianB", sedia: false }]);
+  });
+  it("rejects a missing or empty list", () => {
+    expect(() => sahkanKonfigLaman(mentah({ demo: undefined }))).toThrow(/demo/);
+    expect(() => sahkanKonfigLaman(demo())).toThrow(/non-empty/);
+  });
+  it("rejects a non-object item", () => {
+    expect(() => sahkanKonfigLaman(demo("x"))).toThrow(/demo\[0\]/);
+  });
+  it.each(["", "1abc", "a b", "a.b", 3])("rejects kunci %j", (kunci) => {
+    expect(() => sahkanKonfigLaman(demo({ ...demoSah, kunci }))).toThrow(/kunci/);
+  });
+  it("rejects duplicated kunci", () => {
+    expect(() => sahkanKonfigLaman(demo(demoSah, { ...demoSah, url: "https://b.example.test" }))).toThrow(/duplicated/);
+  });
+  it.each(["http://a.example.test", "a.example.test", "https://", "ftp://a.example.test", "", 5, null])(
+    "rejects url %j",
+    (url) => {
+      expect(() => sahkanKonfigLaman(demo({ ...demoSah, url }))).toThrow(/url/);
+    },
+  );
+  it.each(["true", 1, null, undefined])("rejects sedia %j", (sedia) => {
+    expect(() => sahkanKonfigLaman(demo({ ...demoSah, sedia }))).toThrow(/sedia/);
+  });
+  it("demoUntukLaman returns the entries of the given config", () => {
+    expect(demoUntukLaman(fixture()).map((d) => d.kunci)).toEqual(["ujianA", "ujianB"]);
   });
 });
 

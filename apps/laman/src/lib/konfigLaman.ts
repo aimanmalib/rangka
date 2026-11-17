@@ -21,10 +21,17 @@ export type PwaLaman = {
   warnaLatar: string;
 };
 
+export type DemoLaman = {
+  kunci: string;
+  url: string;
+  sedia: boolean;
+};
+
 export type KonfigLaman = {
   audit: { had: number };
   papan: { hadAudit: number };
   navigasi: ItemNavigasi[];
+  demo: DemoLaman[];
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
   pwa: PwaLaman;
@@ -72,6 +79,35 @@ function sahkanNavigasi(mentah: unknown): ItemNavigasi[] {
   });
 }
 
+function urlHttps(nilai: unknown): nilai is string {
+  if (typeof nilai !== "string" || !nilai.startsWith("https://")) return false;
+  try {
+    return new URL(nilai).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function sahkanDemo(mentah: unknown): DemoLaman[] {
+  if (!Array.isArray(mentah) || mentah.length === 0) {
+    throw new Error("konfig.json: demo must be a non-empty array");
+  }
+  const kunciTerpakai = new Set<string>();
+  return mentah.map((item: unknown, i): DemoLaman => {
+    const lokasi = `konfig.json: demo[${i}]`;
+    if (!ialahObjek(item)) throw new Error(`${lokasi} must be an object`);
+    const { kunci, url, sedia } = item;
+    if (typeof kunci !== "string" || !/^[A-Za-z][A-Za-z0-9]*$/.test(kunci)) {
+      throw new Error(`${lokasi}.kunci must be a message key (letters and digits, starting with a letter)`);
+    }
+    if (kunciTerpakai.has(kunci)) throw new Error(`${lokasi}.kunci "${kunci}" is duplicated`);
+    kunciTerpakai.add(kunci);
+    if (!urlHttps(url)) throw new Error(`${lokasi}.url must be a valid URL starting with https://`);
+    if (typeof sedia !== "boolean") throw new Error(`${lokasi}.sedia must be a boolean`);
+    return { kunci, url, sedia };
+  });
+}
+
 function teksTidakKosong(nilai: unknown, lokasi: string): string {
   if (typeof nilai !== "string" || nilai.trim() === "") {
     throw new Error(`konfig.json: ${lokasi} must be a non-empty string`);
@@ -105,7 +141,7 @@ function sahkanPwa(mentah: unknown): PwaLaman {
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, lokaliti: lok, pengepala, pwa } = mentah;
+  const { audit, papan, navigasi, demo, lokaliti: lok, pengepala, pwa } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -133,6 +169,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     audit: { had: audit.had },
     papan: { hadAudit: papan.hadAudit },
     navigasi: navigasiSah,
+    demo: sahkanDemo(demo),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
     pwa: sahkanPwa(pwa),
@@ -145,6 +182,12 @@ export const konfigLaman: KonfigLaman = sahkanKonfigLaman(konfigMentah);
 // Navigation items the role may see, in config order.
 export function navigasiUntuk(peranan: Peranan, konfig: KonfigLaman = konfigLaman): ItemNavigasi[] {
   return konfig.navigasi.filter((item) => item.peranan.includes(peranan));
+}
+
+// Senarai demo untuk laman utama, ikut susunan konfig.
+// Demo list for the home page, in config order.
+export function demoUntukLaman(konfig: KonfigLaman = konfigLaman): DemoLaman[] {
+  return konfig.demo;
 }
 
 export function lokalitiLalaiLaman(konfig: KonfigLaman = konfigLaman): Lokaliti {

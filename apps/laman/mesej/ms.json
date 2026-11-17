@@ -11,15 +11,62 @@
     "garis": "rangka · laman",
     "organisasiAnda": "Organisasi anda",
     "tajuk": "Satu asas untuk sistem kecil sekolah dan kedai",
+    "rajah": {
+      "tajuk": "Satu rangka, banyak aplikasi",
+      "pengenalan": "Bahagian yang sama untuk semua aplikasi ditulis sekali dalam rangka. Setiap aplikasi hanya menambah apa yang khusus untuknya.",
+      "labelRajah": "Rajah: dua aplikasi di atas satu rangka yang dikongsi",
+      "garisRangka": "rangka · dikongsi",
+      "garisTempah": "aplikasi · tempah",
+      "garisHadir": "aplikasi · hadir",
+      "rangkaTajuk": "Rangka yang dikongsi",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Tempah bilik dan peralatan mengikut masa."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Kehadiran kelas dengan kod yang berputar."
+      },
+      "pakej": {
+        "teras": "Log masuk, peranan, tetapan organisasi, log audit dan pangkalan data.",
+        "ui": "Token reka bentuk, komponen borang dan jadual, serta bar dan navigasi aplikasi.",
+        "aplikasi": "Kod penyambung yang diimport setiap aplikasi: konfigurasi, pengepala, manifes dan laluan bahasa.",
+        "penjana": "Perintah yang mencipta aplikasi baharu daripada templat rangka.",
+        "mcpRangka": "Pelayan MCP supaya ejen Kiro boleh bertanya kepada rangka dan menjana skrin."
+      }
+    },
+    "mula": {
+      "tajuk": "Cara memulakan aplikasi baharu",
+      "nama": "<nama>",
+      "langkah1": "Jalankan <kod>{perintah}</kod>. Ia mencipta <kod>{laluan}</kod> dengan bar dan navigasi, mesej BM dan EN, serta entri tetapannya.",
+      "perintah": "pnpm rangka baharu <nama>",
+      "laluan": "apps/<nama>",
+      "langkah2": "Tulis spec aplikasi dalam <kod>{spec}</kod>, kemudian bina bersama ejen Kiro <kod>rangka</kod>. Ejen boleh bertanya kepada rangka melalui pelayan MCP dengan empat alat: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> dan <kod>cipta_skrin</kod>.",
+      "spec": ".kiro/specs/<nama>/",
+      "langkah3": "Pentadbir organisasi menukar nama, waktu dan warna dari skrin Tetapan, tanpa kod."
+    },
+    "demo": {
+      "tajuk": "Cuba demo",
+      "belumSedia": "Sedang dibina",
+      "buka": "Buka demo",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Tempah bilik dan peralatan sekolah atau kedai anda."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Tanda kehadiran kelas dengan kod yang berputar."
+      }
+    },
     "asas": {
-      "tajuk": "Apa yang rangka beri kepada setiap aplikasi",
+      "tajuk": "Apa setiap aplikasi dapat",
       "peranan": {
         "tajuk": "Log masuk dan peranan",
         "teks": "Setiap organisasi mempunyai pentadbir, staf dan pengguna dengan kebenaran masing-masing."
       },
       "tetapan": {
         "tajuk": "Tetapan tanpa kod",
-        "teks": "Pengurus menukar nama, warna dan waktu operasi dari satu skrin, dan setiap perubahan direkod dalam log audit."
+        "teks": "Pentadbir menukar nama, logo, warna, zon masa, waktu operasi dan tajuk halaman pada satu skrin. Setiap perubahan direkod dalam log audit."
       },
       "dwibahasa": {
         "tajuk": "Dua bahasa",

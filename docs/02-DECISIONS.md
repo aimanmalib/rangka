@@ -162,3 +162,24 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   region, the hint is visible, and each first-column cell is one line (about 41 px). At 1440 px the region does not overflow and the hint
   stays hidden. Captures: `P4b-10-jadual-*` in the evidence folder.
 - **Rollback:** revert the P4b-10 commit. The old `<caption>` layout comes back, and callers drop the `petunjukSkrol` prop.
+
+## D15: generated apps stay thin; the generator and MCP server are plain workspace packages (17 Nov 2026, P5)
+- **Decision:** `pnpm rangka baharu <nama>` (`packages/penjana`, plain ESM JavaScript, no build step) copies a 21-file template
+  (`packages/penjana/templat/`, real `.ts`/`.tsx`/`.json` files so lint and the code gate see them) into `apps/<nama>`. It replaces
+  `__NAMA__`/`__TAJUK_MS__`/`__TAJUK_EN__`/`__PORT__` and picks the next free dev port. Names, the reserved list and the start port come
+  from `packages/penjana/konfig.json`. The template files are a few lines each and import their logic from a new package,
+  `@rangka/aplikasi`: the `konfig.json` schema (the app's settings entry is `tetapan`), HTTP headers, manifest, message merge and next-intl
+  routing. That way Tempah and Hadir will not repeat code. The template has no sign-in or organisation pages yet; P6 adds them when
+  Tempah needs them, and moves any shared part into packages. `apps/laman` keeps its own `konfigLaman.ts` for now.
+  The MCP server `packages/mcp-rangka` (TypeScript run by `tsx`, `@modelcontextprotocol/sdk` 1.32.2, MIT) is registered in
+  `.kiro/settings/mcp.json` and reached by the `rangka` agent through `includeMcpJson` + `@rangka` in `tools`/`allowedTools`. It has
+  three read-only tools (`senarai_modul`, `skema_tetapan`, `keperluan_spec`) and one write tool, `cipta_skrin`, which only adds a new
+  screen and its BM/EN keys to a generated app and refuses to overwrite.
+- **Why:** spec R8; jury gap §5 no. 5 (Kiro used in depth). A thin template keeps the duplicate-code gate (`pagar`) green when a second
+  and third app are generated. The site's demo links come from `konfig.json` with `sedia: false` until P12 puts Tempah and Hadir online,
+  so the page never links to an address that is not live.
+- **Measured:** `pnpm rangka baharu cuba` → 21 files, `tsc --noEmit` passed in `apps/cuba`, `next dev` served `/ms` and `/en` (200), and
+  an unknown path gave 404 with `X-Robots-Tag: noindex`; `apps/cuba` was then deleted. Reserved and invalid names exit 1. MCP stdio
+  handshake + `tools/call` answered. In session P5-3 Kiro called `@rangka/senarai_modul`, `@rangka/keperluan_spec` (twice) and
+  `@rangka/skema_tetapan` before writing the site. P5 sessions used 19.05 credits (`kredit.tsv`).
+- **Rollback:** revert the P5 commits; remove `.kiro/settings/mcp.json` and `@rangka` from the agent to detach the server.

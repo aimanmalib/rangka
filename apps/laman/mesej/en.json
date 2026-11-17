@@ -27,6 +27,91 @@
       }
     }
   },
+  "komponen": {
+    "tajukMeta": "Skeleton components — Rangka",
+    "garis": "rangka · components",
+    "tajuk": "Components every app receives",
+    "pengenalan": "Every app built on the skeleton uses the components below without rewriting them, and all of them are shown here live.",
+    "pautan": "See the skeleton components",
+    "butang": {
+      "tajuk": "Buttons",
+      "utama": "Book room",
+      "kedua": "Cancel",
+      "bahaya": "Delete booking",
+      "sedang": "Save booking",
+      "labelSedang": "Saving…"
+    },
+    "borang": {
+      "tajuk": "Field, input and select",
+      "tujuan": {
+        "label": "Booking purpose",
+        "petunjuk": "Example: extra Year 5 Science class."
+      },
+      "masa": {
+        "label": "Start time",
+        "ralat": "Start time must be within opening hours."
+      },
+      "bilik": {
+        "label": "Room",
+        "pilihan": {
+          "sains": "Science Room 2",
+          "komputer": "Computer Lab 1",
+          "dewan": "Small Hall"
+        }
+      },
+      "kumpulan": {
+        "label": "Group name",
+        "tanda": "(required)"
+      }
+    },
+    "jadual": {
+      "tajuk": "Table",
+      "kapsyen": "Room bookings this week",
+      "labelSkrol": "Booking table, scrollable",
+      "lajur": {
+        "bilik": "Room",
+        "tarikh": "Date",
+        "masa": "Time",
+        "kerusi": "Seats"
+      },
+      "baris": {
+        "b1": { "bilik": "Science Room 2", "masa": "08:00 – 09:00" },
+        "b2": { "bilik": "Computer Lab 1", "masa": "09:30 – 10:30" },
+        "b3": { "bilik": "Small Hall", "masa": "14:00 – 16:00" },
+        "b4": { "bilik": "Art Room 3", "masa": "10:30 – 11:30" }
+      },
+      "kapsyenKosong": "Today's bookings",
+      "kosongTajuk": "No bookings today",
+      "kosongTeks": "Booked slots will appear here."
+    },
+    "kalendar": {
+      "tajuk": "Month calendar",
+      "dipilih": "selected",
+      "hariIni": "today"
+    },
+    "kosong": {
+      "tajuk": "Empty state",
+      "kepala": "No bookings yet",
+      "teks": "Pick a slot to make the first booking.",
+      "tindakan": "Pick a slot"
+    },
+    "ralat": {
+      "tajuk": "Error state",
+      "kepala": "The booking couldn't be saved",
+      "teks": "This slot is already taken. Pick another time."
+    },
+    "memuat": {
+      "tajuk": "Loading",
+      "label": "Loading the booking list…"
+    },
+    "kerangka": {
+      "tajuk": "Shell parts",
+      "teks": "The top bar and language switch on this page come from the same package as the account menu and organisation navigation, which appear in every app after sign-in."
+    }
+  },
+  "umum": {
+    "memuat": "Loading…"
+  },
   "navigasi": {
     "papan": "Dashboard",
     "tetapan": "Settings",
@@ -50,6 +135,7 @@
     "tutupHariIni": "Closed today",
     "buka": "Open {dari} – {hingga}",
     "aplikasi": "Apps",
+    "aplikasiKosongTajuk": "No apps yet",
     "aplikasiKosong": "Apps built on this skeleton will appear here.",
     "perubahan": "Recent changes",
     "perubahanKosong": "No changes yet.",

@@ -70,11 +70,16 @@ export default async function LamanUtama({ params }: Props) {
             {t("laman.tajuk")}
           </h1>
           <p className={s.pengenalan}>{t("laman.pengenalan")}</p>
-          {pengguna === null && (
-            <Link href="/masuk" className={s.butangUtama}>
-              {t("laman.masuk")}
+          <div className={s.pautanHero}>
+            {pengguna === null && (
+              <Link href="/masuk" className={s.butangUtama}>
+                {t("laman.masuk")}
+              </Link>
+            )}
+            <Link href="/komponen" className={s.butangKedua}>
+              {t("komponen.pautan")}
             </Link>
-          )}
+          </div>
         </section>
         <section className={s.asas} aria-labelledby="tajuk-asas">
           <h2 id="tajuk-asas" className={s.tajukAsas}>

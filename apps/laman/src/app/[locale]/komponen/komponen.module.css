@@ -1,0 +1,85 @@
+/* komponen.module.css — halaman /komponen. Hanya token dari packages/ui/tokens.css.
+ * Padding dan lebar maksimum sama dengan laman utama (composes dari laman.module.css).
+ * Tiada bayang, tiada penapis kabur, tiada gradien. */
+
+.lajur {
+  composes: lajur from "../laman.module.css";
+}
+
+.tajuk {
+  composes: tajuk from "../laman.module.css";
+}
+
+.pengenalan {
+  composes: pengenalan from "../laman.module.css";
+}
+
+.bahagian {
+  margin-top: var(--ruang-6);
+  min-width: 0;
+}
+
+.kepala {
+  margin-bottom: var(--ruang-2);
+}
+
+.tajukBahagian {
+  composes: tajukAsas from "../laman.module.css";
+}
+
+/* Dua kelas menang atas margin tajukAsas tanpa bergantung pada susunan CSS. */
+.kepala .tajukBahagian {
+  margin-bottom: 0;
+}
+
+/* Laluan modul, bukan teks terjemahan / module path, not translated text */
+.modul {
+  margin: var(--ruang-1) 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: smaller;
+  line-height: 1.5;
+  color: var(--lembut);
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  min-width: 0;
+  padding: var(--ruang-2);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+.baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruang-2);
+}
+
+.borang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-3);
+  margin: 0;
+}
+
+.susun {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-4);
+}
+
+.kalendar {
+  max-width: calc(var(--ruang-8) * 6);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: var(--ruang-3);
+  }
+
+  .borang {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

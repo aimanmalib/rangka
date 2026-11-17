@@ -1,5 +1,5 @@
 import { isLokaliti, isPeranan, type Lokaliti, lokaliti, type Peranan } from "@rangka/teras";
-import { type NamaIkon, namaIkon } from "@rangka/ui";
+import { type NamaIkon, namaIkon, warnaSah } from "@rangka/ui";
 import konfigMentah from "../../konfig.json" with { type: "json" };
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
@@ -13,12 +13,21 @@ export type ItemNavigasi = {
   peranan: Peranan[];
 };
 
+export type PwaLaman = {
+  nama: string;
+  namaPendek: string;
+  keterangan: Record<Lokaliti, string>;
+  warnaTema: string;
+  warnaLatar: string;
+};
+
 export type KonfigLaman = {
   audit: { had: number };
   papan: { hadAudit: number };
   navigasi: ItemNavigasi[];
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
+  pwa: PwaLaman;
 };
 
 export type PengepalaRule = {
@@ -63,11 +72,40 @@ function sahkanNavigasi(mentah: unknown): ItemNavigasi[] {
   });
 }
 
+function teksTidakKosong(nilai: unknown, lokasi: string): string {
+  if (typeof nilai !== "string" || nilai.trim() === "") {
+    throw new Error(`konfig.json: ${lokasi} must be a non-empty string`);
+  }
+  return nilai;
+}
+
+function warnaPwa(nilai: unknown, lokasi: string): string {
+  if (typeof nilai !== "string" || !warnaSah(nilai)) {
+    throw new Error(`konfig.json: ${lokasi} must be a hex colour like #1F3A33`);
+  }
+  return nilai;
+}
+
+function sahkanPwa(mentah: unknown): PwaLaman {
+  if (!ialahObjek(mentah)) throw new Error("konfig.json: pwa must be an object");
+  const { nama, namaPendek, keterangan, warnaTema, warnaLatar } = mentah;
+  if (!ialahObjek(keterangan)) throw new Error("konfig.json: pwa.keterangan must be an object with every locale");
+  const perLokaliti = {} as Record<Lokaliti, string>;
+  for (const l of lokaliti) perLokaliti[l] = teksTidakKosong(keterangan[l], `pwa.keterangan.${l}`);
+  return {
+    nama: teksTidakKosong(nama, "pwa.nama"),
+    namaPendek: teksTidakKosong(namaPendek, "pwa.namaPendek"),
+    keterangan: perLokaliti,
+    warnaTema: warnaPwa(warnaTema, "pwa.warnaTema"),
+    warnaLatar: warnaPwa(warnaLatar, "pwa.warnaLatar"),
+  };
+}
+
 // Semakan manual: zod tidak boleh diresolve dari apps/laman (pnpm ketat).
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, lokaliti: lok, pengepala } = mentah;
+  const { audit, papan, navigasi, lokaliti: lok, pengepala, pwa } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -97,6 +135,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     navigasi: navigasiSah,
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
+    pwa: sahkanPwa(pwa),
   };
 }
 

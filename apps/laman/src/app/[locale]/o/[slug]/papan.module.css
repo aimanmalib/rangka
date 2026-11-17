@@ -61,14 +61,6 @@
   overflow-wrap: anywhere;
 }
 
-.kosong {
-  margin: 0;
-  max-width: 72ch;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--lembut);
-}
-
 .lajurAudit {
   display: flex;
   flex-direction: column;

@@ -133,3 +133,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** remove `hooks` from `.kiro/agents/rangka.json` (the agent still works without them), or run sessions without `--agent`.
   If the hook load hurts, narrow `pakej` in `scripts/kait/konfig.json`. The V3 move (`kiro-cli agent upgrade`) converts the object-form
   hooks to the array form.
+
+## D13: `packages/ui` is framework-light and text-free; PWA without a service worker (17 Nov 2026, P4b)
+- **Decision:** the shared shell (`@rangka/ui/kerangka`: bar, language switch, account menu, navigation, ruler line, icons, shell wrapper)
+  and the basic components (`@rangka/ui/komponen`: button, field/input/select, table, month calendar, empty, error and loading states)
+  import neither `next` nor `next-intl`, and contain no user-facing text. Apps pass translated strings as props, and their own link
+  component through `Pautan` (type `KomponenPautan`). Each app keeps thin client adapters (`apps/laman/src/kerangka/`). The org colour
+  reaches the `style` attribute only through `warnaSah` (plain `#rgb`/`#rrggbb`). The PWA is a manifest (`app/manifest.ts`, values in
+  `konfig.json` `pwa`) plus PNG icons rendered by `scripts/ikon-pwa.mjs`. There is **no service worker**.
+- **Why:** Tempah and Hadir must reuse the shell without copying it, and every app keeps its own message files (fixed value 1). A service
+  worker adds cache bugs (Cloudflare already caches `.js` for 4 h) and the demo does not need offline use.
+- **Measured:** `vitest` grew from 193 to 318 tests (`packages/ui` from 7 tests to 98). At 320 px the month calendar's seven
+  columns are about 41 px wide but 44 px tall. They reach 44 × 44 from about 340 px, which includes the iPhone 13 at 390 px. We accept
+  this at 320 px rather than scroll a calendar sideways. In 2.37 headless, a `stop` hook can finish minutes after its session ends.
+  The P4b-3 stop line was written at 07:05Z, seven minutes after exit, and reported a file from the next session (log P4b-3).
+- **Rollback:** the components are additive; an app can keep local copies by importing nothing from `@rangka/ui/komponen`. Revert the
+  P4b commits to get the shell files back inside `apps/laman`. Delete `app/manifest.ts` and the icon metadata to remove the PWA.

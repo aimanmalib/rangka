@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <!-- Rangka mark: the papan green field, an open skeleton frame and a measuring line with end ticks, all in the pencil yellow. -->
+  <rect width="512" height="512" rx="96" fill="#1F3A33"/>
+  <g stroke="#F2B705" stroke-width="28" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- open frame: the top side is left open where the measuring line sits -->
+    <path d="M152 172V420H360V172"/>
+    <path d="M152 296H360"/>
+  </g>
+  <g stroke="#F2B705" stroke-width="20" stroke-linecap="butt">
+    <!-- measuring line above the frame, with end ticks -->
+    <path d="M152 116H360"/>
+    <path d="M152 92V140"/>
+    <path d="M360 92V140"/>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import {
   type KonfigLaman,
@@ -20,7 +21,23 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
     ],
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
+    pwa: pwaFixture(),
   };
+}
+
+function pwaFixture(): KonfigLaman["pwa"] {
+  return {
+    nama: "Nama-Ujian",
+    namaPendek: "Pendek-Ujian",
+    keterangan: { ms: "Keterangan-ms", en: "Description-en" },
+    warnaTema: "#102030",
+    warnaLatar: "#fafafa",
+  };
+}
+
+// Mentah dengan bahagian pwa diubah / raw input with the pwa section changed.
+function pwa(ubah: Record<string, unknown>): Record<string, unknown> {
+  return mentah({ pwa: { ...pwaFixture(), ...ubah } });
 }
 
 // Mentah sah yang boleh diubah satu medan sekali / valid raw input, one field tweaked at a time.
@@ -79,6 +96,41 @@ describe("sahkanKonfigLaman: navigasi", () => {
   });
   it.each([[[]], [["tuan"]], [["staf", "staf"]], ["staf"]])("rejects peranan %j", (peranan) => {
     expect(() => sahkanKonfigLaman(navigasi({ ...itemSah, peranan }))).toThrow(/peranan/);
+  });
+});
+
+describe("sahkanKonfigLaman: pwa", () => {
+  it("accepts a complete section and returns it unchanged", () => {
+    expect(sahkanKonfigLaman(mentah()).pwa).toEqual(pwaFixture());
+  });
+  it("accepts 3- and 6-digit hex colours", () => {
+    expect(sahkanKonfigLaman(pwa({ warnaTema: "#abc", warnaLatar: "#AABBCC" })).pwa.warnaTema).toBe("#abc");
+  });
+  it.each(["red", "#12", "#12345g", "#fff;background:red", "rgb(0,0,0)", "", 5, null])(
+    "rejects warnaTema %j",
+    (warnaTema) => {
+      expect(() => sahkanKonfigLaman(pwa({ warnaTema }))).toThrow(/pwa\.warnaTema/);
+    },
+  );
+  it("rejects a bad warnaLatar", () => {
+    expect(() => sahkanKonfigLaman(pwa({ warnaLatar: "kapur" }))).toThrow(/pwa\.warnaLatar/);
+  });
+  it("rejects a missing locale in keterangan", () => {
+    for (const lok of lokaliti) {
+      const lain = { ...pwaFixture().keterangan, [lok]: undefined };
+      expect(() => sahkanKonfigLaman(pwa({ keterangan: lain }))).toThrow(new RegExp(`pwa\\.keterangan\\.${lok}`));
+    }
+  });
+  it("rejects an empty keterangan text and a non-object keterangan", () => {
+    expect(() => sahkanKonfigLaman(pwa({ keterangan: { ms: "  ", en: "x" } }))).toThrow(/pwa\.keterangan\.ms/);
+    expect(() => sahkanKonfigLaman(pwa({ keterangan: "x" }))).toThrow(/pwa\.keterangan/);
+  });
+  it.each(["nama", "namaPendek"])("rejects an empty or non-string %s", (medan) => {
+    expect(() => sahkanKonfigLaman(pwa({ [medan]: "" }))).toThrow(new RegExp(`pwa\\.${medan}`));
+    expect(() => sahkanKonfigLaman(pwa({ [medan]: 3 }))).toThrow(new RegExp(`pwa\\.${medan}`));
+  });
+  it("rejects a missing pwa section", () => {
+    expect(() => sahkanKonfigLaman(mentah({ pwa: undefined }))).toThrow(/pwa/);
   });
 });
 

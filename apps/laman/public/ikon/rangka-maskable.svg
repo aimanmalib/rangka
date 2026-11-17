@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <!-- Maskable variant: full-bleed the papan green background; the mark sits inside the central 80 percent safe zone (51 to 461). -->
+  <rect width="512" height="512" fill="#1F3A33"/>
+  <g transform="translate(256 256) scale(0.8) translate(-256 -256)">
+    <g stroke="#F2B705" stroke-width="28" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M152 172V420H360V172"/>
+      <path d="M152 296H360"/>
+    </g>
+    <g stroke="#F2B705" stroke-width="20" stroke-linecap="butt">
+      <path d="M152 116H360"/>
+      <path d="M152 92V140"/>
+      <path d="M360 92V140"/>
+    </g>
+  </g>
+</svg>

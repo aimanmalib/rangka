@@ -10,5 +10,15 @@
     { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "peranan": ["pentadbir"] }
   ],
   "lokaliti": { "lalai": "en" },
-  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" }
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pwa": {
+    "nama": "Rangka",
+    "namaPendek": "Rangka",
+    "keterangan": {
+      "ms": "Rangka SaaS dwibahasa untuk sekolah dan perniagaan kecil.",
+      "en": "A bilingual SaaS skeleton for schools and small businesses."
+    },
+    "warnaTema": "#1F3A33",
+    "warnaLatar": "#F3F5F2"
+  }
 }

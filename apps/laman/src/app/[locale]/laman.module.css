@@ -72,6 +72,12 @@
   line-height: 1.5;
 }
 
+.pautanHero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+}
+
 .butangUtama {
   display: inline-flex;
   align-items: center;
@@ -87,6 +93,24 @@
 
 .butangUtama:hover {
   color: var(--kapur);
+}
+
+.butangKedua {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--ruang-3);
+  border-radius: var(--jejari-kecil);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  color: var(--dakwat);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.butangKedua:hover {
+  border-color: var(--papan);
 }
 
 .tajukAsas {
@@ -170,6 +194,23 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--lembut);
+}
+
+@media (max-width: 479.98px) {
+  .pautanHero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .butangUtama {
+    text-align: center;
+    padding-block: var(--ruang-1);
+  }
+
+  .butangKedua {
+    text-align: center;
+    padding-block: var(--ruang-1);
+  }
 }
 
 @media (min-width: 768px) {

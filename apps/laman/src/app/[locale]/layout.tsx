@@ -1,10 +1,12 @@
 import { isLokaliti, lokaliti } from "@rangka/teras";
 import "@rangka/ui/tokens.css";
+import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Bricolage_Grotesque } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { konfigLaman } from "@/lib/konfigLaman";
 import "./global.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -30,11 +32,20 @@ export function generateStaticParams() {
   return lokaliti.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  return { title: t("laman.tajukMeta") };
+  return {
+    title: t("laman.tajukMeta"),
+    manifest: "/manifest.webmanifest",
+    icons: { icon: "/ikon/rangka.svg", apple: "/ikon/apple-touch-icon.png" },
+    appleWebApp: { capable: true, title: konfigLaman.pwa.namaPendek, statusBarStyle: "default" },
+  };
 }
+
+export const viewport: Viewport = {
+  themeColor: konfigLaman.pwa.warnaTema,
+};
 
 export default async function LokalLayout({ children, params }: Props) {
   const { locale } = await params;

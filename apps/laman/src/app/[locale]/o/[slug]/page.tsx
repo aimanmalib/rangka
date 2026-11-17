@@ -4,6 +4,7 @@
 import { isLokaliti } from "@rangka/teras";
 import { senaraiAudit } from "@rangka/teras/pelayan";
 import { GarisUkur } from "@rangka/ui/kerangka";
+import { KeadaanKosong } from "@rangka/ui/komponen";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -66,7 +67,7 @@ export default async function PapanPemuka({ params }: Props) {
           <h2 id="tajuk-aplikasi" className={s.tajukPanel}>
             {t("papan.aplikasi")}
           </h2>
-          <p className={s.kosong}>{t("papan.aplikasiKosong")}</p>
+          <KeadaanKosong tajuk={t("papan.aplikasiKosongTajuk")} teks={t("papan.aplikasiKosong")} ikon="rumah" />
         </section>
 
         {adaTetapan && (

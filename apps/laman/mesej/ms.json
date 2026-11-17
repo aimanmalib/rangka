@@ -27,6 +27,91 @@
       }
     }
   },
+  "komponen": {
+    "tajukMeta": "Komponen rangka — Rangka",
+    "garis": "rangka · komponen",
+    "tajuk": "Komponen yang diterima setiap aplikasi",
+    "pengenalan": "Setiap aplikasi di atas rangka menggunakan komponen di bawah tanpa menulisnya semula, dan semuanya dipaparkan di sini secara langsung.",
+    "pautan": "Lihat komponen rangka",
+    "butang": {
+      "tajuk": "Butang",
+      "utama": "Tempah bilik",
+      "kedua": "Batal",
+      "bahaya": "Padam tempahan",
+      "sedang": "Simpan tempahan",
+      "labelSedang": "Sedang menyimpan…"
+    },
+    "borang": {
+      "tajuk": "Medan, input dan pilihan",
+      "tujuan": {
+        "label": "Tujuan tempahan",
+        "petunjuk": "Contoh: kelas tambahan Sains Tahun 5."
+      },
+      "masa": {
+        "label": "Masa mula",
+        "ralat": "Masa mula mesti dalam waktu operasi."
+      },
+      "bilik": {
+        "label": "Bilik",
+        "pilihan": {
+          "sains": "Bilik Sains 2",
+          "komputer": "Makmal Komputer 1",
+          "dewan": "Dewan Kecil"
+        }
+      },
+      "kumpulan": {
+        "label": "Nama kumpulan",
+        "tanda": "(wajib)"
+      }
+    },
+    "jadual": {
+      "tajuk": "Jadual",
+      "kapsyen": "Tempahan bilik minggu ini",
+      "labelSkrol": "Jadual tempahan, boleh digulung",
+      "lajur": {
+        "bilik": "Bilik",
+        "tarikh": "Tarikh",
+        "masa": "Masa",
+        "kerusi": "Kerusi"
+      },
+      "baris": {
+        "b1": { "bilik": "Bilik Sains 2", "masa": "08:00 – 09:00" },
+        "b2": { "bilik": "Makmal Komputer 1", "masa": "09:30 – 10:30" },
+        "b3": { "bilik": "Dewan Kecil", "masa": "14:00 – 16:00" },
+        "b4": { "bilik": "Bilik Seni 3", "masa": "10:30 – 11:30" }
+      },
+      "kapsyenKosong": "Tempahan hari ini",
+      "kosongTajuk": "Tiada tempahan hari ini",
+      "kosongTeks": "Slot yang ditempah akan muncul di sini."
+    },
+    "kalendar": {
+      "tajuk": "Kalendar bulan",
+      "dipilih": "dipilih",
+      "hariIni": "hari ini"
+    },
+    "kosong": {
+      "tajuk": "Keadaan kosong",
+      "kepala": "Belum ada tempahan",
+      "teks": "Pilih satu slot untuk membuat tempahan pertama.",
+      "tindakan": "Pilih slot"
+    },
+    "ralat": {
+      "tajuk": "Keadaan ralat",
+      "kepala": "Tempahan tidak dapat disimpan",
+      "teks": "Slot ini sudah diambil. Pilih masa lain."
+    },
+    "memuat": {
+      "tajuk": "Memuat",
+      "label": "Memuatkan senarai tempahan…"
+    },
+    "kerangka": {
+      "tajuk": "Bahagian kerangka",
+      "teks": "Bar atas dan togol bahasa pada halaman ini datang daripada pakej yang sama dengan menu akaun dan navigasi organisasi, yang muncul dalam setiap aplikasi selepas log masuk."
+    }
+  },
+  "umum": {
+    "memuat": "Memuatkan…"
+  },
   "navigasi": {
     "papan": "Papan pemuka",
     "tetapan": "Tetapan",
@@ -50,6 +135,7 @@
     "tutupHariIni": "Tutup hari ini",
     "buka": "Buka {dari} hingga {hingga}",
     "aplikasi": "Aplikasi",
+    "aplikasiKosongTajuk": "Belum ada aplikasi",
     "aplikasiKosong": "Aplikasi yang dibina di atas rangka ini akan muncul di sini.",
     "perubahan": "Perubahan terkini",
     "perubahanKosong": "Belum ada perubahan.",

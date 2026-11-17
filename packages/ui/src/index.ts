@@ -29,6 +29,7 @@ export const namaToken = [
 
 export type NamaToken = (typeof namaToken)[number];
 
-// Icon names only (no JSX/CSS), safe for config code such as next.config.ts.
-// Components live in "@rangka/ui/kerangka".
+// Icon names and theme helpers only (no JSX/CSS), safe for config code such as next.config.ts.
+// Components live in "@rangka/ui/kerangka" and "@rangka/ui/komponen".
 export { type NamaIkon, namaIkon } from "./kerangka/namaIkon";
+export { gayaTema, warnaSah } from "./kerangka/tema";

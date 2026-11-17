@@ -1,0 +1,36 @@
+/* memuat.module.css — loading placeholder
+ * Grey bars in --garis. The pulse changes opacity only (no filter, no blur, no transform)
+ * and runs only when the user has not asked for reduced motion.
+ */
+
+.memuat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+  max-width: 100%;
+}
+
+.bar {
+  height: 16px;
+  background-color: var(--garis);
+  border-radius: var(--jejari-kecil);
+}
+
+.bar:last-child {
+  width: 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: denyut 1400ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes denyut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}

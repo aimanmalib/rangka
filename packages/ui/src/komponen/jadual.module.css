@@ -1,0 +1,55 @@
+/* jadual.module.css — data table
+ * The table scrolls sideways inside its own region, so the page never overflows.
+ * Header: 1 px --garis bottom border. Rows: --garis lines, no zebra. Tokens only.
+ */
+
+.skrol {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.skrol:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.jadual {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dakwat);
+}
+
+.kapsyen {
+  padding: 0 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--dakwat);
+}
+
+.jadual th,
+.jadual td {
+  padding: var(--ruang-1) var(--ruang-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--garis);
+}
+
+.jadual th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jadual .nombor {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.jadual .tidakBalut {
+  white-space: nowrap;
+}

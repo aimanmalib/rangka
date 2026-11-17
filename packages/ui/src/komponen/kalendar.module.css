@@ -1,0 +1,79 @@
+/* kalendar.module.css — month grid for picking a day
+ * Seven equal columns (table-layout: fixed) that fit 320 px without overflow.
+ * Each day is a 44 px high target; its width is its column (about 41 px at 320 px with 16 px page padding).
+ * Tokens only. Today: 1 px --dakwat ring. Picked: --papan fill.
+ */
+
+.kalendar {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--dakwat);
+}
+
+.tajuk {
+  padding: 0 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--dakwat);
+}
+
+.namaHari {
+  padding: 0 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--lembut);
+}
+
+.sel {
+  padding: 0;
+  text-align: center;
+}
+
+.hari {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  color: var(--dakwat);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--jejari-kecil);
+}
+
+.hari:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.hari:is(a):hover {
+  background-color: var(--garis);
+}
+
+.ini .hari {
+  border-color: var(--dakwat);
+}
+
+.luar .hari,
+.luar .hari:hover {
+  color: var(--lembut);
+}
+
+.pilih .hari,
+.pilih .hari:hover {
+  color: var(--kapur);
+  background-color: var(--papan);
+  border-color: var(--papan);
+}

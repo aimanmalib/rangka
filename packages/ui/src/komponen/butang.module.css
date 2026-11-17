@@ -1,0 +1,73 @@
+/* butang.module.css — button
+ * utama = --papan fill, kedua = --kertas with --garis border, bahaya = --semak outline.
+ * Tokens only. Touch target ≥ 44 px. One focus layer: a 2 px --pensel outline.
+ */
+
+.butang {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+}
+
+.butang:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.utama {
+  background-color: var(--papan);
+  border-color: var(--papan);
+  color: var(--kapur);
+}
+
+.kedua {
+  background-color: var(--kertas);
+  border-color: var(--garis);
+  color: var(--dakwat);
+}
+
+.bahaya {
+  background-color: var(--kertas);
+  border-color: var(--semak);
+  color: var(--semak);
+}
+
+/* Disabled looks grey, except while busy: then the button keeps its look and shows the busy label. */
+.butang:disabled:not([aria-busy="true"]) {
+  background-color: var(--garis);
+  border-color: var(--garis);
+  color: var(--lembut);
+  cursor: not-allowed;
+}
+
+.butang[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* While busy both labels share one grid cell, so the button keeps the width of the longer one. */
+.tindih {
+  display: inline-grid;
+  max-width: 100%;
+}
+
+.tindih > * {
+  grid-area: 1 / 1;
+}
+
+.asal {
+  visibility: hidden;
+}

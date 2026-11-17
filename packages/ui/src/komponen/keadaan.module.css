@@ -1,0 +1,55 @@
+/* keadaan.module.css — empty state (dashed) and error state (4 px --semak left border)
+ * Left-aligned panels, tokens only, no shadow.
+ */
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ruang-1);
+  max-width: 100%;
+  padding: var(--ruang-3);
+  text-align: left;
+  border-radius: var(--jejari-panel);
+}
+
+.kosong {
+  background-color: transparent;
+  border: 1px dashed var(--garis);
+}
+
+.ralat {
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--semak);
+}
+
+.ikon {
+  color: var(--lembut);
+}
+
+.tajuk {
+  margin: 0;
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.teks {
+  margin: 0;
+  max-width: 72ch;
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--lembut);
+  overflow-wrap: anywhere;
+}
+
+.tindakan {
+  margin-top: var(--ruang-1);
+  max-width: 100%;
+}

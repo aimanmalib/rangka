@@ -1,0 +1,77 @@
+/* medan.module.css — form field (label, control, hint, error) and the shared look of Input and Pilih.
+ * Tokens only. --semak is used for the error only. Controls are 44 px high and never wider than their container.
+ */
+
+.medan {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.tanda {
+  margin-left: 4px;
+}
+
+.petunjuk,
+.ralat {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.petunjuk {
+  color: var(--lembut);
+}
+
+.ralat {
+  color: var(--semak);
+}
+
+.kawalan {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--dakwat);
+  background-color: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+}
+
+.kawalan[type="number"] {
+  text-align: right;
+}
+
+.kawalan[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.kawalan:disabled {
+  color: var(--lembut);
+  background-color: var(--kapur);
+}
+
+.kawalan:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

@@ -5,6 +5,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./kerangka": "./src/kerangka/index.ts",
+    "./komponen": "./src/komponen/index.ts",
     "./tokens.css": "./tokens.css"
   },
   "scripts": {

@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import JalurSkrol from "./JalurSkrol";
 import s from "./jaluTarikh.module.css";
 
 export interface ItemTarikh {
@@ -17,10 +18,10 @@ interface Props {
   item: readonly ItemTarikh[];
 }
 
-/** Date strip: one link per bookable date. The strip scrolls sideways inside itself. */
+/** Date strip: one link per bookable date. The strip scrolls sideways inside itself and shows the chosen date. */
 export default function JaluTarikh({ label, teksHariIni, item }: Props) {
   return (
-    <nav aria-label={label} className={s.jalur}>
+    <JalurSkrol label={label} className={s.jalur} tarikh={item.find((i) => i.semasa)?.tarikh ?? ""}>
       <ul className={s.senarai}>
         {item.map((i) => (
           <li key={i.tarikh}>
@@ -35,6 +36,6 @@ export default function JaluTarikh({ label, teksHariIni, item }: Props) {
           </li>
         ))}
       </ul>
-    </nav>
+    </JalurSkrol>
   );
 }

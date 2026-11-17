@@ -68,7 +68,8 @@
     "slot": {
       "kosong": "Kosong",
       "ditempah": "Ditempah",
-      "tidakBoleh": "Tidak boleh ditempah"
+      "tidakBoleh": "Tidak boleh ditempah",
+      "sambungan": "Sambungan: {tajuk}"
     },
     "tarikh": {
       "label": "Pilih tarikh",

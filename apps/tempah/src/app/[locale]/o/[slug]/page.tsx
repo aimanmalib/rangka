@@ -120,6 +120,7 @@ export default async function PaparanHari({ params, searchParams }: Props) {
           ditempah: t("tempah.slot.ditempah"),
           tidakBoleh: t("tempah.slot.tidakBoleh"),
           menunggu: t("status.menunggu"),
+          sambungan: (tajuk) => t("tempah.slot.sambungan", { tajuk }),
         }}
       />
     );

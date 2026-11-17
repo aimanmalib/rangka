@@ -1,44 +1,129 @@
-/* Slot grid cells. Tokens only; the state is always written as text, colour only supports it.
- * The cell cancels the table cell padding of the shared Jadual (--ruang-1 block, --ruang-2 inline) so a row is
- * exactly one 44 px touch target tall and the state fills the whole cell. */
+/* Slot grid cells, after konsep/k1 (.slot-sel--kosong / --tempah). Tokens only; every state is also written as text.
+ * Meaning of colour: free = muted on neutral, approved = green tint + green stripe, pending = yellow tint + yellow stripe.
+ * Colour is set on the td with :has(), so it fills the whole cell whatever the row height; the span keeps text and a 44 px minimum height. */
+
+/* Wrapper class passed to the shared Jadual: narrow time column, compact cells, headers may wrap. */
+.grid {
+  --jadual-lajur-1-min: 56px;
+  --jadual-lajur-1-max: 64px;
+  --sel-lapik: var(--ruang-1);
+}
+
+.grid table {
+  font-size: var(--saiz-xs);
+  line-height: 1.3;
+}
+
+.grid table th,
+.grid table td {
+  padding-block: var(--ruang-1);
+  padding-inline: var(--sel-lapik);
+}
+
+.grid table th {
+  vertical-align: bottom;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Time column keeps its min/max width; spare table width goes to the sumber columns. */
+.grid table th:first-child,
+.grid table td:first-child {
+  width: 1%;
+}
+
+.grid table td:has(> .bebas) {
+  background: var(--kapur-2);
+}
+
+.grid table td:has(> .setuju) {
+  background: var(--hijau-ok-tint);
+  box-shadow: inset 4px 0 0 var(--hijau-ok);
+}
+
+.grid table td:has(> .tunggu) {
+  background: var(--pensel-tint);
+  box-shadow: inset 4px 0 0 var(--pensel);
+}
+
+/* The booking goes on in the next row: hide the shared row border so the block has no seam. */
+.grid table td:has(> .bersambung) {
+  border-bottom-style: hidden;
+}
 
 .sel {
+  position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 14ch;
+  min-width: 9ch;
+  max-width: 11ch;
   min-height: 44px;
-  margin: calc(-1 * var(--ruang-1)) calc(-1 * var(--ruang-2));
-  padding: 0 var(--ruang-2);
+  margin: calc(-1 * var(--ruang-1)) calc(-1 * var(--sel-lapik));
+  padding: 0 var(--sel-lapik);
+  overflow-wrap: anywhere;
+}
+
+/* Desktop: the table fills the content column (the shared Jadual is max-content) and titles wrap at 18ch,
+ * so all sumber columns fit inside the column. The time column keeps its 1% width from above. */
+@media (min-width: 1024px) {
+  .grid table {
+    width: 100%;
+  }
+
+  .sel {
+    max-width: 18ch;
+  }
 }
 
 .masa {
   min-width: 0;
+  max-width: none;
   align-items: flex-end;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
+/* Free: muted text, normal weight. */
 .bebas {
-  color: var(--hijau-ok);
-}
-
-.diambil {
-  background: var(--papan);
-  color: var(--kapur);
-}
-
-.tidakBoleh {
-  background: var(--kapur);
   color: var(--lembut);
+  font-weight: 400;
+}
+
+/* Not bookable (past or out of range): no cell background, lighter weight. */
+.tidakBoleh {
+  color: var(--lembut);
+  font-weight: 300;
+}
+
+/* Approved: --papan on green tint (AA contrast), bold, green stripe on the td. */
+.setuju {
+  color: var(--papan);
+  font-weight: 700;
+  padding-inline-start: calc(var(--sel-lapik) + 4px);
+}
+
+/* Pending: dark text on yellow tint, bold, pencil stripe on the td. */
+.tunggu {
+  color: var(--dakwat);
+  font-weight: 700;
+  padding-inline-start: calc(var(--sel-lapik) + 4px);
+}
+
+/* Marker class: the td reads it (`:has`) to hide the shared row border. */
+.bersambung {
+  position: relative;
 }
 
 .tajuk {
-  max-width: 22ch;
-  overflow-wrap: anywhere;
+  display: block;
 }
 
 .status {
-  font-size: 13px;
+  display: block;
+  font-size: var(--saiz-xs);
+  font-weight: 400;
   line-height: 1.2;
 }
+

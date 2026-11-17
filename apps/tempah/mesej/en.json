@@ -68,7 +68,8 @@
     "slot": {
       "kosong": "Free",
       "ditempah": "Booked",
-      "tidakBoleh": "Not bookable"
+      "tidakBoleh": "Not bookable",
+      "sambungan": "Continued: {tajuk}"
     },
     "tarikh": {
       "label": "Pick a date",

@@ -78,6 +78,10 @@ export interface SelGrid {
   tajuk: string | null;
   /** True when the blocking tempahan is still waiting for approval. */
   menunggu: boolean;
+  /** Id of the blocking tempahan; `null` when the cell is not taken. */
+  tempahanId: string | null;
+  /** True when the cell above (previous slot, same sumber) is taken by the same tempahan. */
+  sambungan: boolean;
 }
 
 export interface BarisGrid {
@@ -90,6 +94,7 @@ export interface BarisGrid {
 
 /** The part of a blocking tempahan the grid needs. */
 export interface TempahanGrid {
+  id: string;
   sumber_id: string;
   mula: number;
   tamat: number;
@@ -106,7 +111,7 @@ export function binaGrid(
   const ikutSumber = new Map<string, TempahanGrid[]>(sumberIds.map((id) => [id, []]));
   for (const t of tempahan) ikutSumber.get(t.sumber_id)?.push(t);
 
-  return slot.map((sl) => ({
+  return slot.map((sl, i) => ({
     kunci: String(sl.mula),
     masa: formatMinit(sl.mulaMinit),
     sel: sumberIds.map((sumberId): SelGrid => {
@@ -114,7 +119,18 @@ export function binaGrid(
       const keadaan = keadaanSlot(sl, senarai);
       const ambil = keadaan === "diambil" ? senarai.find((t) => bertindih(sl, t)) : undefined;
       const tajuk = ambil?.tajuk?.trim() ?? "";
-      return { sumberId, keadaan, tajuk: tajuk === "" ? null : tajuk, menunggu: ambil?.status === "menunggu" };
+      const tempahanId = ambil?.id ?? null;
+      const atas = i === 0 ? undefined : slot[i - 1];
+      const sambungan =
+        tempahanId !== null && atas !== undefined && senarai.some((t) => t.id === tempahanId && bertindih(atas, t));
+      return {
+        sumberId,
+        keadaan,
+        tajuk: tajuk === "" ? null : tajuk,
+        menunggu: ambil?.status === "menunggu",
+        tempahanId,
+        sambungan,
+      };
     }),
   }));
 }

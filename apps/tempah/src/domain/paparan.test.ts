@@ -112,7 +112,14 @@ describe("binaGrid", () => {
 
   it("marks only the covered slots of the right sumber as taken, with the title", () => {
     const g = binaGrid(slot, dua, [
-      { sumber_id: "s2", mula: utc(SELASA, 8), tamat: utc(SELASA, 9), tajuk: " Mesyuarat ", status: "diluluskan" },
+      {
+        id: "t1",
+        sumber_id: "s2",
+        mula: utc(SELASA, 8),
+        tamat: utc(SELASA, 9),
+        tajuk: " Mesyuarat ",
+        status: "diluluskan",
+      },
     ]);
     const s2 = g.map((r) => r.sel[1]);
     const ambil = (slotMasa: string) => g.findIndex((r) => r.masa === slotMasa);
@@ -124,9 +131,16 @@ describe("binaGrid", () => {
 
   it("flags a pending tempahan and treats a blank title as no title", () => {
     const g = binaGrid(slot, dua, [
-      { sumber_id: "s1", mula: utc(SELASA, 8), tamat: utc(SELASA, 8, 30), tajuk: "  ", status: "menunggu" },
+      { id: "t1", sumber_id: "s1", mula: utc(SELASA, 8), tamat: utc(SELASA, 8, 30), tajuk: "  ", status: "menunggu" },
     ]);
-    expect(g[0]?.sel[0]).toEqual({ sumberId: "s1", keadaan: "diambil", tajuk: null, menunggu: true });
+    expect(g[0]?.sel[0]).toEqual({
+      sumberId: "s1",
+      keadaan: "diambil",
+      tajuk: null,
+      menunggu: true,
+      tempahanId: "t1",
+      sambungan: false,
+    });
   });
 
   it("shows past slots as not bookable and keeps a taken past slot as taken", () => {
@@ -141,7 +155,7 @@ describe("binaGrid", () => {
     const g = binaGrid(
       hariIni,
       ["s1"],
-      [{ sumber_id: "s1", mula: utc(ISNIN, 8), tamat: utc(ISNIN, 8, 30), tajuk: null, status: "diluluskan" }],
+      [{ id: "t1", sumber_id: "s1", mula: utc(ISNIN, 8), tamat: utc(ISNIN, 8, 30), tajuk: null, status: "diluluskan" }],
     );
     expect(g[0]?.sel[0]?.keadaan).toBe("diambil");
     expect(g[1]?.sel[0]?.keadaan).toBe("tidakBoleh");
@@ -152,9 +166,72 @@ describe("binaGrid", () => {
     const g = binaGrid(
       slot,
       ["s1"],
-      [{ sumber_id: "lain", mula: utc(SELASA, 8), tamat: utc(SELASA, 9), tajuk: "x", status: "diluluskan" }],
+      [{ id: "t1", sumber_id: "lain", mula: utc(SELASA, 8), tamat: utc(SELASA, 9), tajuk: "x", status: "diluluskan" }],
     );
     expect(g.every((r) => r.sel[0]?.keadaan === "bebas")).toBe(true);
+  });
+
+  describe("sambungan", () => {
+    const kol = (g: ReturnType<typeof binaGrid>, i: number) => g.map((r) => r.sel[i]);
+
+    it("is false in the first cell of a tempahan and true in the cells that follow it", () => {
+      const g = binaGrid(slot, dua, [
+        {
+          id: "t1",
+          sumber_id: "s1",
+          mula: utc(SELASA, 8),
+          tamat: utc(SELASA, 9, 30),
+          tajuk: "A",
+          status: "diluluskan",
+        },
+      ]);
+      const s1 = kol(g, 0);
+      expect(s1.slice(0, 3).map((c) => c?.sambungan)).toEqual([false, true, true]);
+      expect(s1.slice(0, 3).every((c) => c?.tempahanId === "t1")).toBe(true);
+      expect(s1[3]).toMatchObject({ keadaan: "bebas", sambungan: false, tempahanId: null });
+      expect(kol(g, 1).every((c) => !c?.sambungan)).toBe(true);
+    });
+
+    it("is false for a different tempahan right after one", () => {
+      const g = binaGrid(slot, dua, [
+        { id: "t1", sumber_id: "s1", mula: utc(SELASA, 8), tamat: utc(SELASA, 9), tajuk: "A", status: "diluluskan" },
+        { id: "t2", sumber_id: "s1", mula: utc(SELASA, 9), tamat: utc(SELASA, 10), tajuk: "B", status: "menunggu" },
+      ]);
+      expect(
+        kol(g, 0)
+          .slice(0, 4)
+          .map((c) => [c?.tempahanId, c?.sambungan]),
+      ).toEqual([
+        ["t1", false],
+        ["t1", true],
+        ["t2", false],
+        ["t2", true],
+      ]);
+    });
+
+    it("is broken by a free gap between two tempahan", () => {
+      const g = binaGrid(slot, dua, [
+        {
+          id: "t1",
+          sumber_id: "s1",
+          mula: utc(SELASA, 8),
+          tamat: utc(SELASA, 8, 30),
+          tajuk: "A",
+          status: "diluluskan",
+        },
+        {
+          id: "t2",
+          sumber_id: "s1",
+          mula: utc(SELASA, 9),
+          tamat: utc(SELASA, 9, 30),
+          tajuk: "A",
+          status: "diluluskan",
+        },
+      ]);
+      const s1 = kol(g, 0);
+      expect(s1[1]?.keadaan).toBe("bebas");
+      expect(s1[2]).toMatchObject({ tempahanId: "t2", sambungan: false });
+    });
   });
 
   it("gives no rows for a closed day", () => {

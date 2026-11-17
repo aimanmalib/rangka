@@ -41,6 +41,11 @@ Run from the repository root. Never copy another app; always generate.
 
 ## Files the generator writes (apps/<name>/)
 
+The template in `packages/penjana/templat/` holds only `*.templat` files (for example
+`package.json.templat`); the generator drops the suffix. Lint and typecheck do not check the
+template. They check the generated apps, which are the proof that the template works. Never
+edit a generated app and expect the template to change: edit the `.templat` file instead.
+
 `konfig.json`, `package.json`, `tsconfig.json`, `next.config.ts`, `next-env.d.ts`,
 `mesej/{ms,en}.json`, `public/ikon/`, `src/konfig.ts`, `src/proxy.ts`,
 `src/i18n/{routing,request,navigation}.ts`, `src/kerangka/{Pautan,TogolBahasaApp}.tsx`,

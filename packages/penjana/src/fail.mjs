@@ -9,7 +9,7 @@ export const folderPenjana = fileURLToPath(new URL("..", import.meta.url));
 export const akarRepo = resolve(folderPenjana, "..", "..");
 
 /**
- * @typedef {{ namaTerpelihara: string[], portMula: number, corakNama: string, templat: string }} KonfigPenjana
+ * @typedef {{ namaTerpelihara: string[], portMula: number, corakNama: string, templat: string, akhiranTemplat: string }} KonfigPenjana
  */
 
 /** @returns {Promise<KonfigPenjana>} */
@@ -18,13 +18,34 @@ export async function bacaKonfig() {
 }
 
 /**
- * Baca folder templat secara rekursif. Laluan guna "/" dan disusun.
- * Read the template folder recursively. Paths use "/" and are sorted.
+ * Ralat: fail dalam folder templat tanpa akhiran. `fail` ialah laluan relatif fail itu.
+ * Error: a file in the template folder lacks the suffix. `fail` is its relative path.
+ */
+export class RalatAkhiranTemplat extends Error {
+  /**
+   * @param {string} fail
+   * @param {string} akhiran
+   */
+  constructor(fail, akhiran) {
+    super(`Template file without the "${akhiran}" suffix: ${fail}`);
+    this.name = "RalatAkhiranTemplat";
+    this.fail = fail;
+    this.akhiran = akhiran;
+  }
+}
+
+/**
+ * Baca folder templat secara rekursif. Hanya fail berakhiran `akhiran` diambil dan akhiran
+ * dibuang daripada laluan (`page.tsx.templat` jadi `page.tsx`). Fail tanpa akhiran = RalatAkhiranTemplat.
+ * Laluan guna "/" dan disusun.
+ * Read the template folder recursively. Only files ending with `akhiran` are taken and the suffix is
+ * dropped from the path. A file without the suffix throws RalatAkhiranTemplat. Paths use "/" and are sorted.
  *
  * @param {string} akar
+ * @param {string} akhiran
  * @returns {Promise<{ laluan: string, kandungan: string }[]>}
  */
-export async function bacaTemplat(akar) {
+export async function bacaTemplat(akar, akhiran) {
   /** @type {{ laluan: string, kandungan: string }[]} */
   const hasil = [];
   /** @param {string} folder */
@@ -34,7 +55,11 @@ export async function bacaTemplat(akar) {
       if (entri.isDirectory()) {
         await jelajah(penuh);
       } else if (entri.isFile()) {
-        hasil.push({ laluan: relative(akar, penuh).split(sep).join("/"), kandungan: await readFile(penuh, "utf8") });
+        const laluan = relative(akar, penuh).split(sep).join("/");
+        if (!laluan.endsWith(akhiran) || laluan.length === akhiran.length) {
+          throw new RalatAkhiranTemplat(laluan, akhiran);
+        }
+        hasil.push({ laluan: laluan.slice(0, -akhiran.length), kandungan: await readFile(penuh, "utf8") });
       }
     }
   }

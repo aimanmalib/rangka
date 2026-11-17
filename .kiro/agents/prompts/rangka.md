@@ -52,6 +52,11 @@ Malaysian schools and SMEs. Work like a careful senior engineer and keep changes
 - Hooks never block a write. A clean run prints OK, so a missing report is not proof
   that nothing ran. Re-run the named command if unsure.
 
+## Shell
+
+- Only the commands on the agent's allow-list run, matched against the WHOLE command line. Run one command
+  per call: no `;`, `&&`, pipes or redirects, or the call is refused.
+
 ## Scope
 
 - Write only inside the allowed paths. Never touch `.env`, `state/`, `deploy/` or `.git`.

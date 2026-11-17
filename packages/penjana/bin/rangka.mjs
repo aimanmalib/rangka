@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // rangka.mjs: `rangka baharu <nama> [--tajuk-ms "…"] [--tajuk-en "…"] [--kering]`
-// Mencipta apps/<nama> daripada packages/penjana/templat. / Creates apps/<name> from packages/penjana/templat.
+// Mencipta apps/<nama> daripada packages/penjana/templat (fail *.templat, akhiran dibuang).
+// Creates apps/<name> from packages/penjana/templat (*.templat files, suffix dropped).
+// Templat disahkan oleh aplikasi yang dijana, bukan oleh lint/typecheck. / The template is verified by the generated apps, not by lint/typecheck.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,6 +13,7 @@ import {
   bacaPortSedia,
   bacaTemplat,
   folderPenjana,
+  RalatAkhiranTemplat,
   senaraiApp,
   tulisPelan,
 } from "../src/fail.mjs";
@@ -58,7 +61,15 @@ if (kunciRalat !== null) gagal(kunciRalat, { nama, corak: konfig.corakNama });
 const port = portSeterusnya(await bacaPortSedia(folderApps), konfig.portMula);
 const tajukMs = typeof hurai.values["tajuk-ms"] === "string" ? hurai.values["tajuk-ms"] : tajukLalai(nama);
 const tajukEn = typeof hurai.values["tajuk-en"] === "string" ? hurai.values["tajuk-en"] : tajukLalai(nama);
-const pelan = rancangFail(await bacaTemplat(join(folderPenjana, konfig.templat)), {
+/** @type {Awaited<ReturnType<typeof bacaTemplat>>} */
+let senaraiTemplat;
+try {
+  senaraiTemplat = await bacaTemplat(join(folderPenjana, konfig.templat), konfig.akhiranTemplat);
+} catch (ralat) {
+  if (ralat instanceof RalatAkhiranTemplat) gagal("ralat.tanpaAkhiran", { fail: ralat.fail, akhiran: ralat.akhiran });
+  throw ralat;
+}
+const pelan = rancangFail(senaraiTemplat, {
   NAMA: nama,
   TAJUK_MS: tajukMs,
   TAJUK_EN: tajukEn,

@@ -34,4 +34,11 @@ describe("CLI rangka baharu", () => {
     expect(hasil.stdout).toContain(`apps/${nama}/package.json`);
     expect(existsSync(join(akarRepo, "apps", nama))).toBe(false);
   });
+
+  it("--kering: tiada laluan berakhir .templat dan fail wajib dirancang", () => {
+    const hasil = jalan(["baharu", "ujian-kering-penjana", "--kering"], "en");
+    expect(hasil.status).toBe(0);
+    expect(hasil.stdout).not.toContain(".templat");
+    expect(hasil.stdout).toContain("src/app/[locale]/page.tsx");
+  });
 });

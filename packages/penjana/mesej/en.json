@@ -5,7 +5,8 @@
     "terpelihara": "The name \"{nama}\" is reserved for another part of the skeleton. Choose a different name.",
     "wujud": "The app \"{nama}\" already exists in apps/. Nothing was written.",
     "perintah": "Unknown command. Only \"baharu\" is supported.",
-    "pilihan": "Unknown or incomplete option."
+    "pilihan": "Unknown or incomplete option.",
+    "tanpaAkhiran": "The template file \"{fail}\" does not end with \"{akhiran}\". Rename it. Nothing was written."
   },
   "kering": {
     "tajuk": "Dry run, no files written. Files that would be created:"

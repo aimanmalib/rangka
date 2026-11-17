@@ -5,7 +5,8 @@
     "terpelihara": "Nama \"{nama}\" dikhaskan untuk bahagian lain dalam rangka. Pilih nama lain.",
     "wujud": "Aplikasi \"{nama}\" sudah wujud dalam apps/. Tiada apa-apa ditulis.",
     "perintah": "Perintah tidak dikenali. Hanya \"baharu\" disokong.",
-    "pilihan": "Pilihan tidak dikenali atau tidak lengkap."
+    "pilihan": "Pilihan tidak dikenali atau tidak lengkap.",
+    "tanpaAkhiran": "Fail templat \"{fail}\" tiada akhiran \"{akhiran}\". Namakan semula fail itu. Tiada apa-apa ditulis."
   },
   "kering": {
     "tajuk": "Larian kering, tiada fail ditulis. Fail yang akan dicipta:"

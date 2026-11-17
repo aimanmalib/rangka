@@ -2,5 +2,6 @@
   "namaTerpelihara": ["laman", "ui", "teras", "aplikasi", "penjana", "mcp-rangka", "api", "admin", "rangka"],
   "portMula": 3101,
   "corakNama": "^[a-z][a-z0-9-]{1,29}$",
-  "templat": "templat"
+  "templat": "templat",
+  "akhiranTemplat": ".templat"
 }

@@ -1,7 +1,15 @@
-import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { bacaKonfig, bacaTemplat, folderPenjana } from "./fail.mjs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { bacaKonfig, bacaTemplat, folderPenjana, RalatAkhiranTemplat } from "./fail.mjs";
 import { isiMesej, isiTemplat, portSeterusnya, rancangFail, semakNama, tajukLalai } from "./penjana.mjs";
+
+/** @type {string[]} */
+const sementara = [];
+afterEach(async () => {
+  while (sementara.length) await rm(/** @type {string} */ (sementara.pop()), { recursive: true, force: true });
+});
 
 const pilihan = {
   corakNama: "^[a-z][a-z0-9-]{1,29}$",
@@ -87,12 +95,55 @@ describe("isiTemplat dan rancangFail", () => {
   });
 });
 
+describe("bacaTemplat (akhiran)", () => {
+  /** @param {Record<string, string>} fail */
+  async function folderUjian(fail) {
+    const akar = await mkdtemp(join(tmpdir(), "penjana-templat-"));
+    sementara.push(akar);
+    for (const [laluan, kandungan] of Object.entries(fail)) {
+      await mkdir(dirname(join(akar, laluan)), { recursive: true });
+      await writeFile(join(akar, laluan), kandungan, "utf8");
+    }
+    return akar;
+  }
+
+  it("membuang akhiran daripada laluan, termasuk folder [locale] bersarang", async () => {
+    const akar = await folderUjian({
+      "package.json.templat": "{}",
+      "src/app/[locale]/page.tsx.templat": "x",
+      "src/app/[locale]/layout.tsx.templat": "y",
+    });
+    const hasil = await bacaTemplat(akar, ".templat");
+    expect(hasil.map((f) => f.laluan)).toEqual([
+      "package.json",
+      "src/app/[locale]/layout.tsx",
+      "src/app/[locale]/page.tsx",
+    ]);
+    expect(hasil[1]?.kandungan).toBe("y");
+  });
+
+  it("menolak fail tanpa akhiran dan menamakan fail itu", async () => {
+    const akar = await folderUjian({ "a.txt.templat": "a", "src/app/[locale]/lupa.tsx": "b" });
+    const ralat = await bacaTemplat(akar, ".templat").catch((e) => e);
+    expect(ralat).toBeInstanceOf(RalatAkhiranTemplat);
+    expect(ralat.fail).toBe("src/app/[locale]/lupa.tsx");
+    expect(ralat.message).toContain("src/app/[locale]/lupa.tsx");
+  });
+});
+
 describe("templat sebenar", () => {
   async function pelanContoh() {
     const konfig = await bacaKonfig();
-    const templat = await bacaTemplat(join(folderPenjana, konfig.templat));
+    const templat = await bacaTemplat(join(folderPenjana, konfig.templat), konfig.akhiranTemplat);
     return rancangFail(templat, ganti);
   }
+
+  it("tiada laluan terancang berakhir dengan akhiran templat", async () => {
+    const { akhiranTemplat } = await bacaKonfig();
+    const laluan = (await pelanContoh()).map((f) => f.laluan);
+    expect(laluan.length).toBeGreaterThan(0);
+    for (const l of laluan) expect(l.endsWith(akhiranTemplat), l).toBe(false);
+  });
 
   it("tiada token __ tertinggal dalam laluan atau kandungan", async () => {
     for (const { laluan, kandungan } of await pelanContoh()) {

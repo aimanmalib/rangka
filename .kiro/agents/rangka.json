@@ -38,5 +38,6 @@
       }
     ]
   },
-  "includeMcpJson": true
+  "includeMcpJson": true,
+  "includePowers": true
 }

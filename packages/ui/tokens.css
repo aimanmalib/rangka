@@ -34,7 +34,31 @@
   /** Permukaan panel dan input (atas --kapur) */
   --kertas: #FFFFFF;
 
+  /** Sel / baris neutral (konsep rangka.css) */
+  --kapur-2: #EBF0E8;
+
+  /** Latar tint berjaya / diluluskan */
+  --hijau-ok-tint: #D6F0E0;
+
+  /** Latar tint dipilih / menunggu */
+  --pensel-tint: #FFFBE6;
+
+  /** Latar tint konflik / ralat */
+  --semak-tint: #FCE8E7;
+
   /* === Tipografi / Typography === */
+
+  /** Skala taip: kecil tambahan (13px) */
+  --saiz-xs: 0.8125rem;
+
+  /** Skala taip: kecil / badan (16px) */
+  --saiz-sm: 1rem;
+
+  /** Skala taip: sederhana (20px) */
+  --saiz-md: 1.25rem;
+
+  /** Skala taip: besar (25px) */
+  --saiz-lg: 1.5625rem;
 
   /** Fon tajuk: Bricolage Grotesque, berat 600–800 */
   --fon-tajuk: var(--fon-tajuk-muat, "Bricolage Grotesque"), system-ui, sans-serif;

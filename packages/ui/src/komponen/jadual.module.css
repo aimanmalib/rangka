@@ -56,8 +56,8 @@
   z-index: 1;
   background: var(--jadual-latar, var(--kertas));
   border-right: 1px solid var(--garis);
-  min-width: 12ch;
-  max-width: 18ch;
+  min-width: var(--jadual-lajur-1-min, 12ch);
+  max-width: var(--jadual-lajur-1-max, 18ch);
 }
 
 .jadual th {

@@ -9,3 +9,4 @@ export { gridBulan, type HariKalendar, type HariMula, namaHari, tajukBulan } fro
 export { default as Medan } from "./Medan";
 export { default as Memuat } from "./Memuat";
 export { default as Pilih } from "./Pilih";
+export { default as TeksTersembunyi } from "./TeksTersembunyi";

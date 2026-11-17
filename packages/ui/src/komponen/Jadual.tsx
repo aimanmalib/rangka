@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useId } from "react";
 import s from "./jadual.module.css";
 import PetunjukSkrol from "./PetunjukSkrol";
+import TeksTersembunyi from "./TeksTersembunyi";
 
 export interface LajurJadual {
   kunci: string;
@@ -12,6 +13,8 @@ export interface LajurJadual {
   nombor?: boolean;
   /** Prevent text wrapping: white-space: nowrap. Applied to th and td. */
   tidakBalut?: boolean;
+  /** Keep the header text for screen readers only (visually hidden). */
+  sembunyiLabel?: boolean;
 }
 
 export interface BarisJadual {
@@ -30,6 +33,8 @@ interface Props {
   labelSkrol: string;
   /** Hint text shown when the table overflows. */
   petunjukSkrol: string;
+  /** Extra class on the outer wrapper, e.g. to set `--jadual-lajur-1-min` / `--jadual-lajur-1-max`. */
+  kelas?: string;
 }
 
 // `data-nombor` and `data-tidak-balut` mirror the classes so tests do not depend on CSS-module class names.
@@ -54,14 +59,14 @@ function ciriNombor(lajur: LajurJadual) {
   return attrs;
 }
 
-export default function Jadual({ kapsyen, lajur, baris, kosong, labelSkrol, petunjukSkrol }: Props) {
+export default function Jadual({ kapsyen, lajur, baris, kosong, labelSkrol, petunjukSkrol, kelas }: Props) {
   const idKapsyen = useId();
   const idKawasan = useId();
 
   if (baris.length === 0) return <>{kosong}</>;
 
   return (
-    <div className={s.bungkus}>
+    <div className={kelas === undefined || kelas === "" ? s.bungkus : `${s.bungkus} ${kelas}`}>
       <p id={idKapsyen} className={s.kapsyen}>
         {kapsyen}
       </p>
@@ -73,7 +78,7 @@ export default function Jadual({ kapsyen, lajur, baris, kosong, labelSkrol, petu
             <tr>
               {lajur.map((l) => (
                 <th key={l.kunci} scope="col" {...ciriNombor(l)}>
-                  {l.label}
+                  {l.sembunyiLabel === true ? <TeksTersembunyi>{l.label}</TeksTersembunyi> : l.label}
                 </th>
               ))}
             </tr>

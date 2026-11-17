@@ -93,6 +93,36 @@ describe("Jadual", () => {
     expect(sel.filter((tag) => /data-nombor="ya"/.test(tag))).toHaveLength(bilNombor * (baris.length + 1));
   });
 
+  it("adds the optional kelas to the outer wrapper and leaves it out otherwise", () => {
+    const dengan = renderToStaticMarkup(
+      <Jadual
+        kapsyen="Ujian"
+        lajur={lajur}
+        baris={baris}
+        kosong={null}
+        labelSkrol="Skrol"
+        petunjukSkrol="Leret"
+        kelas="kelas-luar"
+      />,
+    );
+    expect(dengan).toMatch(/^<div class="[^"]*\bkelas-luar\b[^"]*">/);
+    expect(render(baris)).not.toContain("kelas-luar");
+  });
+
+  it("keeps a visually hidden header label for screen readers when sembunyiLabel is set", () => {
+    const html = renderToStaticMarkup(
+      <Jadual
+        kapsyen="Ujian"
+        lajur={[{ kunci: "a", label: "Label-Senyap", sembunyiLabel: true }]}
+        baris={[{ kunci: "1", sel: { a: "A1" } }]}
+        kosong={null}
+        labelSkrol="Skrol"
+        petunjukSkrol="Leret"
+      />,
+    );
+    expect(html).toMatch(/<th [^>]*><span class="[^"]*">Label-Senyap<\/span><\/th>/);
+  });
+
   it("marks tidakBalut columns with data-tidak-balut and applies nowrap", () => {
     const lajurKasusUji: LajurJadual[] = [
       { kunci: "a", label: "Biasa" },

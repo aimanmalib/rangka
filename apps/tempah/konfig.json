@@ -1,0 +1,16 @@
+{
+  "nama": "tempah",
+  "lokaliti": { "lalai": "ms" },
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pwa": {
+    "nama": "Tempah",
+    "namaPendek": "Tempah",
+    "keterangan": {
+      "ms": "Tempah di atas rangka.",
+      "en": "Tempah on the Rangka skeleton."
+    },
+    "warnaTema": "#1F3A33",
+    "warnaLatar": "#F3F5F2"
+  },
+  "tetapan": {}
+}

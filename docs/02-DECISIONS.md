@@ -183,3 +183,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   handshake + `tools/call` answered. In session P5-3 Kiro called `@rangka/senarai_modul`, `@rangka/keperluan_spec` (twice) and
   `@rangka/skema_tetapan` before writing the site. P5 sessions used 19.05 credits (`kredit.tsv`).
 - **Rollback:** revert the P5 commits; remove `.kiro/settings/mcp.json` and `@rangka` from the agent to detach the server.
+
+## D16: the Kiro power `rangka`; sessions that need it run on the V3 engine of the same CLI (17 Nov 2026, P5b)
+- **Decision:** `powers/rangka/` is a power in the Agent Plugins format (`plugin.json`, `mcp.json` pointing at our own
+  `packages/mcp-rangka`, skills `new-app` and `screen-from-spec`). It is installed with `kiro-cli powers install ./powers/rangka`. We stay
+  on `kiro-cli 2.37.0` (no version bump, D10 holds) but a session that must use the power runs with `--agent-engine v3`, the agent
+  `rangka` has `"includePowers": true`, and `kiro_powers` is added to `--trust-tools`. Ordinary code sessions stay on V2 (default).
+- **Why:** jury gap §5 no. 5 (Kiro used in depth). A power lets any Kiro user in a Rangka checkout get the skeleton's tools and the two
+  workflows by keyword, without copying our agent file.
+- **Measured:** under V2 neither our agent nor the default agent sees an installed power; under V3 the default agent lists it, and our
+  agent gets the `kiro_powers` tool only with `includePowers`. Non-interactive V3 denies `kiro_powers` unless it is trusted by that id
+  (`power`/`skill` do not work). In P5b-2 Kiro activated the power, loaded both skills, called three of its MCP tools and corrected the
+  skills against the real generator template. Under V3 the `agentSpawn` and `postToolUse` hooks ran; the `stop` hook did not.
+  P5b used 4.76 credits (`kredit.tsv`).
+- **Rollback:** `kiro-cli powers uninstall rangka`; remove `includePowers` from `.kiro/agents/rangka.json`; delete `powers/rangka/`.
+  The workspace MCP server keeps working without the power.

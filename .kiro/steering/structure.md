@@ -19,6 +19,8 @@ rangka/
 │   ├── tempah/         # App A — facility booking (tempah-rangka.sasateguh.com)
 │   └── hadir/          # App B — QR attendance (hadir-rangka.sasateguh.com)
 ├── konsep/             # static concept sketches (K1/K2/K3) — not deployed
+├── powers/
+│   └── rangka/         # Kiro power (Agent Plugins): plugin.json, mcp.json → mcp-rangka, skills new-app + screen-from-spec
 │   ├── k1/
 │   ├── k2/
 │   └── k3/

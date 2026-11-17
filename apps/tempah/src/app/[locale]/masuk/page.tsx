@@ -19,9 +19,9 @@ export default async function MasukTempah({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <BarRangkaTempah />
+      <BarRangkaTempah namaOrg={t("aplikasi.nama")} />
       <main className={a.lajur}>
-        <GarisUkur label={t("masuk.garis")} />
+        <GarisUkur label={t("tempah.masuk.garis")} />
         <h1 id="tajuk-masuk" className={a.tajuk}>
           {t("masuk.tajuk")}
         </h1>

@@ -57,9 +57,12 @@
     "garis": "tempah · paparan hari",
     "akses": {
       "garis": "tempah · akses",
+      "tajuk": "Bukan ahli organisasi ini",
+      "teks": "Akaun anda tidak berdaftar dengan organisasi ini, jadi jadual dan tempahannya tidak dipaparkan. Minta pentadbir organisasi menambah anda, atau log masuk dengan akaun lain.",
       "pulang": "Kembali ke laman utama"
     },
     "masuk": {
+      "garis": "tempah · masuk",
       "pengenalan": "Log masuk untuk menempah bilik, makmal dan peralatan sekolah anda."
     },
     "grid": {

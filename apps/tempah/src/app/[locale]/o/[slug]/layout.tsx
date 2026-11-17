@@ -35,12 +35,20 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
     const t = await getTranslations();
     return (
       <KerangkaAplikasi
-        bar={<BarRangkaTempah pengguna={{ nama: konteks.pengguna.name, emel: konteks.pengguna.email }} />}
+        bar={
+          <BarRangkaTempah
+            namaOrg={t("aplikasi.nama")}
+            pengguna={{ nama: konteks.pengguna.name, emel: konteks.pengguna.email }}
+          />
+        }
       >
         <main className={a.lajur}>
           <GarisUkur label={t("tempah.akses.garis")} />
-          <div className={s.panel} role="alert">
-            <p className={s.teks}>{t("ralat.tiadaAkses")}</p>
+          <h1 id="tajuk-akses" className={a.tajuk}>
+            {t("tempah.akses.tajuk")}
+          </h1>
+          <div className={s.panel} role="alert" aria-labelledby="tajuk-akses">
+            <p className={s.teks}>{t("tempah.akses.teks")}</p>
             <Link href="/" className={s.pautan}>
               {t("tempah.akses.pulang")}
             </Link>

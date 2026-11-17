@@ -57,9 +57,12 @@
     "garis": "tempah · day view",
     "akses": {
       "garis": "tempah · access",
+      "tajuk": "Not a member of this organisation",
+      "teks": "Your account is not registered with this organisation, so its schedule and bookings are not shown. Ask the organisation's administrator to add you, or sign in with another account.",
       "pulang": "Back to the home page"
     },
     "masuk": {
+      "garis": "tempah · sign in",
       "pengenalan": "Sign in to book your school's rooms, labs and equipment."
     },
     "grid": {

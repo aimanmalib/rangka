@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import TogolBahasaApp from "./TogolBahasaApp";
 
 interface Props {
-  /** Empty while no organisation data may be shown (sign-in, refusal). */
+  /** Organisation name. The sign-in page and the refusal panel may show no organisation data, so they pass the app name instead. */
   namaOrg?: string;
   logo?: string;
   pengguna?: { nama: string; emel: string };

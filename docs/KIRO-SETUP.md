@@ -29,6 +29,7 @@ cd ~/rangka
 - Satu tugasan spec setiap panggilan; prompt merujuk `.kiro/specs/<modul>/tasks.md` + steering `.kiro/steering/`.
 - `--trust-tools` disenarai sempit (bukan `--trust-all-tools`). Tambah `--agent rangka` selepas P4 (ejen `.kiro/agents/rangka.json`).
 - Setiap sesi dilog: `docs/kiro/sesi/<P>-<n>-<topik>.md` (prompt penuh, ringkasan output, fail disentuh, masa mula/tamat).
+- ID sesi dalam log = `scripts/kiro-sesi.sh "Task <P>-<n>"` SEBELUM `/usage` (panggilan `/usage` mencipta stub `subagent` kosong 0 bait yang lebih baharu — jangan petik stub itu).
 - Kredit: `docs/kiro/kredit.tsv` — satu baris setiap potongan (tarikh, potongan, kredit dipakai, baki; dari `/usage` atau papan Kiro).
 
 ## Larangan

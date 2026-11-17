@@ -1,7 +1,12 @@
 /* jadual.module.css — data table
  * The table scrolls sideways inside its own region, so the page never overflows.
  * Header: 1 px --garis bottom border. Rows: --garis lines, no zebra. Tokens only.
+ * The first column is sticky to stay visible during scroll.
  */
+
+.bungkus {
+  /* Wrapper for caption (outside scroll), scroll region, and hint. */
+}
 
 .skrol {
   max-width: 100%;
@@ -14,7 +19,9 @@
 }
 
 .jadual {
-  width: 100%;
+  /* Natural column width, overflows its container instead of squeezing. */
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   font-family: var(--fon-badan);
   font-size: 16px;
@@ -23,13 +30,14 @@
 }
 
 .kapsyen {
-  padding: 0 0 var(--ruang-1);
+  margin: 0 0 var(--ruang-1);
   font-family: var(--fon-tajuk);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
   text-align: left;
   color: var(--dakwat);
+  overflow-wrap: anywhere;
 }
 
 .jadual th,
@@ -38,6 +46,18 @@
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--garis);
+}
+
+/* First column: sticky, stays visible during horizontal scroll. */
+.jadual th:first-child,
+.jadual td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--jadual-latar, var(--kertas));
+  border-right: 1px solid var(--garis);
+  min-width: 12ch;
+  max-width: 18ch;
 }
 
 .jadual th {
@@ -52,4 +72,16 @@
 
 .jadual .tidakBalut {
   white-space: nowrap;
+}
+
+.petunjuk {
+  margin: var(--ruang-1) 0 0;
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lembut);
+}
+
+.petunjuk[hidden] {
+  display: none;
 }

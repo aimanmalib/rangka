@@ -149,3 +149,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   The P4b-3 stop line was written at 07:05Z, seven minutes after exit, and reported a file from the next session (log P4b-3).
 - **Rollback:** the components are additive; an app can keep local copies by importing nothing from `@rangka/ui/komponen`. Revert the
   P4b commits to get the shell files back inside `apps/laman`. Delete `app/manifest.ts` and the icon metadata to remove the PWA.
+
+## D14: tables on phones keep their title outside the scroll region and pin the first column (17 Nov 2026, P4b-10)
+- **Decision:** `Jadual` renders its title as a `<p>` above the scroll region (the table points to it with `aria-labelledby`) instead
+  of a `<caption>`. The table takes its natural width (`width: max-content; min-width: 100%`). The first column is sticky with a
+  `--garis` right border, and is 12–18ch wide. A hint ("swipe sideways…") appears under the table only when the region really overflows.
+  A small client component measures `scrollWidth > clientWidth` and updates through a `ResizeObserver`. The hint text is a required prop
+  that comes from each app's message files. There is no gradient or blur.
+- **Why:** a P4b review found that at 320 px the caption was cut mid-word inside the scroll region. At 390 px, the last column was fully
+  off-screen with no sign that the table scrolls, and room names broke onto three lines.
+- **Measured:** WebKit at 390 px and 320 px, BM and EN, on `/komponen`: the page `scrollWidth == clientWidth`, the title is outside the
+  region, the hint is visible, and each first-column cell is one line (about 41 px). At 1440 px the region does not overflow and the hint
+  stays hidden. Captures: `P4b-10-jadual-*` in the evidence folder.
+- **Rollback:** revert the P4b-10 commit. The old `<caption>` layout comes back, and callers drop the `petunjukSkrol` prop.

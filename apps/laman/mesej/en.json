@@ -68,6 +68,7 @@
       "tajuk": "Table",
       "kapsyen": "Room bookings this week",
       "labelSkrol": "Booking table, scrollable",
+      "petunjukSkrol": "Swipe sideways to see every column",
       "lajur": {
         "bilik": "Room",
         "tarikh": "Date",

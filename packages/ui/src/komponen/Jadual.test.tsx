@@ -15,7 +15,14 @@ const baris: BarisJadual[] = [
 
 function render(b: BarisJadual[]) {
   return renderToStaticMarkup(
-    <Jadual kapsyen="Kapsyen-Ujian" lajur={lajur} baris={b} kosong={<p>Kosong-Ujian</p>} labelSkrol="Skrol-Ujian" />,
+    <Jadual
+      kapsyen="Kapsyen-Ujian"
+      lajur={lajur}
+      baris={b}
+      kosong={<p>Kosong-Ujian</p>}
+      labelSkrol="Skrol-Ujian"
+      petunjukSkrol="Leret ke kanan"
+    />,
   );
 }
 
@@ -27,14 +34,48 @@ describe("Jadual", () => {
     expect(html).not.toContain("Kapsyen-Ujian");
   });
 
-  it("renders the caption, a scrollable labelled region and a <th scope=col> per column", () => {
+  it("renders the caption as a <p> outside the scroll region, with id that table references", () => {
     const html = render(baris);
-    expect(html).toContain("<caption");
-    expect(html).toContain("Kapsyen-Ujian");
-    expect(html).toMatch(/<section tabindex="0" aria-label="Skrol-Ujian"/);
+    // Caption is rendered as a p with an id
+    expect(html).toMatch(/<p id="[^"]+" class="[^"]*"[^>]*>Kapsyen-Ujian<\/p>/);
+    // No <caption> element
+    expect(html).not.toContain("<caption");
+    // Table has aria-labelledby pointing to the caption
+    const captionIdMatch = html.match(/<p id="([^"]+)"[^>]*>Kapsyen-Ujian<\/p>/);
+    expect(captionIdMatch).toBeTruthy();
+    if (captionIdMatch) {
+      const captionId = captionIdMatch[1];
+      expect(html).toContain(`aria-labelledby="${captionId}"`);
+    }
+  });
+
+  it("renders caption before the scroll section, not inside it", () => {
+    const html = render(baris);
+    const captionIndex = html.indexOf("Kapsyen-Ujian");
+    const sectionIndex = html.indexOf("<section");
+    const sectionEndIndex = html.indexOf("</section>");
+
+    // Caption appears before section starts
+    expect(captionIndex).toBeLessThan(sectionIndex);
+    // Caption does not appear inside the section
+    expect(captionIndex).toBeLessThan(sectionIndex);
+    const captionInSection = html.slice(sectionIndex, sectionEndIndex).includes("Kapsyen-Ujian");
+    expect(captionInSection).toBe(false);
+  });
+
+  it("renders a scrollable labelled region with an id, and a <th scope=col> per column", () => {
+    const html = render(baris);
+    expect(html).toMatch(/<section id="[^"]+" tabindex="0" aria-label="Skrol-Ujian"/);
     expect(html.match(/<th /g)).toHaveLength(lajur.length);
     expect(html.match(/scope="col"/g)).toHaveLength(lajur.length);
     expect(html).not.toContain("Kosong-Ujian");
+  });
+
+  it("renders the hint text with hidden attribute in server markup", () => {
+    const html = render(baris);
+    expect(html).toContain("Leret ke kanan");
+    // The hint p has the hidden attribute
+    expect(html).toMatch(/<p [^>]*hidden[^>]*>Leret ke kanan<\/p>/);
   });
 
   it("renders every cell value", () => {
@@ -60,7 +101,14 @@ describe("Jadual", () => {
     ];
     const barisKasusUji: BarisJadual[] = [{ kunci: "1", sel: { a: "A1", b: "B1", c: "C1" } }];
     const html = renderToStaticMarkup(
-      <Jadual kapsyen="Ujian" lajur={lajurKasusUji} baris={barisKasusUji} kosong={null} labelSkrol="Skrol" />,
+      <Jadual
+        kapsyen="Ujian"
+        lajur={lajurKasusUji}
+        baris={barisKasusUji}
+        kosong={null}
+        labelSkrol="Skrol"
+        petunjukSkrol="Leret"
+      />,
     );
     const sel = html.match(/<t[hd](?=[\s>])[^>]*>/g) ?? [];
     expect(sel).toHaveLength(6); // 3 headers + 3 data cells

@@ -131,6 +131,7 @@ export default async function LamanKomponen({ params }: Props) {
               baris={baris}
               kosong={null}
               labelSkrol={t("jadual.labelSkrol")}
+              petunjukSkrol={t("jadual.petunjukSkrol")}
             />
             <Jadual
               kapsyen={t("jadual.kapsyenKosong")}
@@ -138,6 +139,7 @@ export default async function LamanKomponen({ params }: Props) {
               baris={[]}
               kosong={<KeadaanKosong tajuk={t("jadual.kosongTajuk")} teks={t("jadual.kosongTeks")} />}
               labelSkrol={t("jadual.labelSkrol")}
+              petunjukSkrol={t("jadual.petunjukSkrol")}
             />
           </div>
         </Bahagian>

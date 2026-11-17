@@ -16,3 +16,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P4b-3..5	0.67	3959.99	kiro-cli /usage	baiki haiku: P4b-3 0.18 + P4b-4 0.30 + P4b-5 0.19 (39.34 → 40.01/4000)
 2026-11-17	P4b-6	7.36	3952.63	kiro-cli /usage	halaman pameran komponen (auto, --agent rangka); 40.01 → 47.37/4000
 2026-11-17	P4b-7..9	1.69	3950.94	kiro-cli /usage	baiki rupa + jenis haiku: P4b-7 1.52 + P4b-8 0.09 + P4b-9 0.08 (47.37 → 49.06/4000)
+2026-11-17	P4b-10	3.27	3947.67	kiro-cli /usage	jadual telefon: kapsyen luar skrol + lajur pertama melekat + petunjuk (sonnet-4.5, --agent rangka); 49.06 → 52.33/4000

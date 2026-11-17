@@ -21,3 +21,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P5-2..3	8.74	3930.33	kiro-cli /usage	pelayan MCP mcp-rangka + laman rangka (Kiro memanggil 4 alat MCP); auto, --agent rangka; 60.93 → 69.67/4000
 2026-11-17	P5-4	1.71	3928.62	kiro-cli /usage	gilap laman: blok rangka gelap + token --fon-kod (sonnet-4.5, --agent rangka); 69.67 → 71.38/4000
 2026-11-17	P5b	4.76	3923.86	kiro-cli /usage	power rangka (P5b-1 V2 auto) + 7 probe haiku + P5b-2 V3 memakai power (auto, --agent rangka); 71.38 → 76.14/4000
+2026-11-17	P6-1..2	9.61	3914.25	kiro-cli /usage	spec tempah: requirements → design (Correctness properties P1–P16) → tasks, oleh Kiro (auto, --agent rangka, MCP @rangka); 76.14 → 85.75/4000

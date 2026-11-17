@@ -198,3 +198,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   P5b used 4.76 credits (`kredit.tsv`).
 - **Rollback:** `kiro-cli powers uninstall rangka`; remove `includePowers` from `.kiro/agents/rangka.json`; delete `powers/rangka/`.
   The workspace MCP server keeps working without the power.
+
+## D17: Tempah data lives in its own tables and migrations; the P6 grid is read-only (17 Nov 2026, P6)
+- **Decision:** following Kiro's design (`.kiro/specs/tempah/design.md`): `apps/tempah` owns `sumber`, `tempahan` and `tetapan_tempah`
+  in `apps/tempah/src/db/skema.ts`, with its own Drizzle folder `apps/tempah/drizzle` applied after the teras migrations on the same
+  database and journalled in `__drizzle_migrations_tempah`. Bookings are created by one `INSERT … SELECT … WHERE NOT EXISTS (overlap)`
+  inside a write transaction (audit row in the same transaction), with SQLite triggers as a backstop. Defaults for Tempah settings live
+  in `apps/tempah/konfig.json` (`tetapan.tempah`). In P6 the day grid is read-only and shows no booker names; selecting, booking,
+  sign-in and roles come in P7. Kiro's "ask the owner" items are technical and decided here: deploy plumbing (task 13) moves to P12;
+  extracting laman's sign-in glue into a package (task 14) stays in P7.
+- **Why:** teras `simpanTetapan` strips unknown keys, so Tempah settings inside `tetapan.data` would vanish on the next skeleton save; one
+  journal table for two migration folders lets drizzle skip a folder's older files. SQLite allows one writer, so the conditional insert
+  in a write transaction cannot interleave with another booking.
+- **Measured:** spec written by Kiro in sessions P6-1 and P6-2 (9.61 credits). Implementation results are in the P6 session logs.
+- **Rollback:** drop the three Tempah tables and `__drizzle_migrations_tempah`; delete `apps/tempah`; teras is unchanged.

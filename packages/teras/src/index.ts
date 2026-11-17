@@ -23,3 +23,9 @@ export { isPeranan, peranan, slugSah } from "./peranan";
 
 export type { HariMinggu, Tetapan } from "./tetapan/skema";
 export { hariMinggu, skemaTetapan, tetapanLalai } from "./tetapan/skema";
+
+// ---------------------------------------------------------------------------
+// Dates (pure, zone-aware helpers shared by laman and Tempah)
+// ---------------------------------------------------------------------------
+
+export { tahunBulan, tambahHari, tarikhDiZon, tarikhPendek } from "./waktu/tarikh";

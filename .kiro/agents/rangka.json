@@ -15,7 +15,9 @@
         "pnpm -s lint",
         "node scripts/semak-i18n.mjs",
         "git status.*",
-        "git diff.*"
+        "git diff.*",
+        "pnpm install",
+        "pnpm -s --filter @rangka/[a-z-]+ db:jana.*"
       ]
     }
   },

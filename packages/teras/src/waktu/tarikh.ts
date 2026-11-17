@@ -1,5 +1,5 @@
 // tarikh.ts — pure date helpers on YYYY-MM-DD strings. Arithmetic runs in UTC so the server's
-// local time zone never shifts a day.
+// local time zone never shifts a day. Browser-safe: Intl only, no DB.
 
 const BENTUK_ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MS_SEHARI = 24 * 60 * 60 * 1000;

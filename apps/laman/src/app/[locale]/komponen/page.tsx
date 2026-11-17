@@ -1,7 +1,7 @@
 // Public showcase of the shared skeleton components (/[locale]/komponen).
 // Server component. Demo data is invented; "today" comes from the default time zone, never a fixed date.
 
-import { isLokaliti, tetapanLalai } from "@rangka/teras";
+import { isLokaliti, tahunBulan, tambahHari, tarikhDiZon, tarikhPendek, tetapanLalai } from "@rangka/teras";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import {
   Butang,
@@ -18,7 +18,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import BarRangkaLaman from "@/kerangka/BarRangkaLaman";
-import { tahunBulan, tambahHari, tarikhDiZon, tarikhPendek } from "@/lib/tarikh";
 import Bahagian from "./Bahagian";
 import s from "./komponen.module.css";
 

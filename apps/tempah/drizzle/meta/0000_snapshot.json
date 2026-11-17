@@ -1,0 +1,339 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "71a19526-a444-4a8c-881e-f74f84ed4764",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "sumber": {
+      "name": "sumber",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama_ms": {
+          "name": "nama_ms",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nama_en": {
+          "name": "nama_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kapasiti": {
+          "name": "kapasiti",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "aktif": {
+          "name": "aktif",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dicipta_pada": {
+          "name": "dicipta_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dikemas_kini_pada": {
+          "name": "dikemas_kini_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "sumber_org_id_uq": {
+          "name": "sumber_org_id_uq",
+          "columns": [
+            "organisasi_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "sumber_org_aktif_idx": {
+          "name": "sumber_org_aktif_idx",
+          "columns": [
+            "organisasi_id",
+            "aktif"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "sumber_organisasi_id_organisasi_id_fk": {
+          "name": "sumber_organisasi_id_organisasi_id_fk",
+          "tableFrom": "sumber",
+          "tableTo": "organisasi",
+          "columnsFrom": [
+            "organisasi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "sumber_kapasiti_ck": {
+          "name": "sumber_kapasiti_ck",
+          "value": "\"sumber\".\"kapasiti\" IS NULL OR \"sumber\".\"kapasiti\" > 0"
+        }
+      }
+    },
+    "tempahan": {
+      "name": "tempahan",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sumber_id": {
+          "name": "sumber_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pengguna_id": {
+          "name": "pengguna_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mula": {
+          "name": "mula",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tamat": {
+          "name": "tamat",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tajuk": {
+          "name": "tajuk",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "catatan": {
+          "name": "catatan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sebab_tolak": {
+          "name": "sebab_tolak",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "diputuskan_oleh": {
+          "name": "diputuskan_oleh",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "dicipta_pada": {
+          "name": "dicipta_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dikemas_kini_pada": {
+          "name": "dikemas_kini_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "tempahan_sumber_mula_idx": {
+          "name": "tempahan_sumber_mula_idx",
+          "columns": [
+            "organisasi_id",
+            "sumber_id",
+            "mula"
+          ],
+          "isUnique": false
+        },
+        "tempahan_pengguna_mula_idx": {
+          "name": "tempahan_pengguna_mula_idx",
+          "columns": [
+            "organisasi_id",
+            "pengguna_id",
+            "mula"
+          ],
+          "isUnique": false
+        },
+        "tempahan_status_mula_idx": {
+          "name": "tempahan_status_mula_idx",
+          "columns": [
+            "organisasi_id",
+            "status",
+            "mula"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "tempahan_pengguna_id_pengguna_id_fk": {
+          "name": "tempahan_pengguna_id_pengguna_id_fk",
+          "tableFrom": "tempahan",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pengguna_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "tempahan_sumber_fk": {
+          "name": "tempahan_sumber_fk",
+          "tableFrom": "tempahan",
+          "tableTo": "sumber",
+          "columnsFrom": [
+            "organisasi_id",
+            "sumber_id"
+          ],
+          "columnsTo": [
+            "organisasi_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "tempahan_masa_ck": {
+          "name": "tempahan_masa_ck",
+          "value": "\"tempahan\".\"tamat\" > \"tempahan\".\"mula\""
+        },
+        "tempahan_status_ck": {
+          "name": "tempahan_status_ck",
+          "value": "\"tempahan\".\"status\" IN ('menunggu', 'diluluskan', 'ditolak', 'dibatalkan')"
+        }
+      }
+    },
+    "tetapan_tempah": {
+      "name": "tetapan_tempah",
+      "columns": {
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dikemas_kini_pada": {
+          "name": "dikemas_kini_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tetapan_tempah_organisasi_id_organisasi_id_fk": {
+          "name": "tetapan_tempah_organisasi_id_organisasi_id_fk",
+          "tableFrom": "tetapan_tempah",
+          "tableTo": "organisasi",
+          "columnsFrom": [
+            "organisasi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

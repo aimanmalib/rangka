@@ -11,7 +11,8 @@
       "!**/.next",
       "!**/dist",
       "!**/coverage",
-      "!konsep"
+      "!konsep",
+      "!**/drizzle/meta"
     ]
   },
   "formatter": {

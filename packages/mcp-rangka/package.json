@@ -1,0 +1,21 @@
+{
+  "name": "@rangka/mcp-rangka",
+  "private": true,
+  "type": "module",
+  "description": "MCP server that lets a Kiro agent query the Rangka skeleton and scaffold screens from the spec.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "mula": "tsx src/pelayan.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@rangka/teras": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

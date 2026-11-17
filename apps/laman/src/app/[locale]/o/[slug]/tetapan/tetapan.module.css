@@ -258,6 +258,13 @@
   min-width: 0;
 }
 
+/* Ralat waktu mengambil satu baris penuh grid, bukan lajur pertama yang sempit */
+.masaHari .inputRalat {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .inputMasa {
   width: 100%;
   min-width: 0;

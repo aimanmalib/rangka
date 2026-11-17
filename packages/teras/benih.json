@@ -18,17 +18,17 @@
       },
       "ahli": [
         {
-          "nama": "Razuan Harun",
+          "nama": "Pentadbir Cempaka",
           "emel": "pentadbir@sk-cempaka-biru.contoh.test",
           "peranan": "pentadbir"
         },
         {
-          "nama": "Siti Nurhaliza",
+          "nama": "Staf Cempaka",
           "emel": "staf@sk-cempaka-biru.contoh.test",
           "peranan": "staf"
         },
         {
-          "nama": "Muhammad Fariq",
+          "nama": "Pengguna Cempaka",
           "emel": "pengguna@sk-cempaka-biru.contoh.test",
           "peranan": "pengguna"
         }
@@ -51,17 +51,17 @@
       },
       "ahli": [
         {
-          "nama": "Ahmad Rezza",
+          "nama": "Pentadbir Seri Jati",
           "emel": "pentadbir@bengkel-seri-jati.contoh.test",
           "peranan": "pentadbir"
         },
         {
-          "nama": "Noraini Dahlan",
+          "nama": "Staf Seri Jati",
           "emel": "staf@bengkel-seri-jati.contoh.test",
           "peranan": "staf"
         },
         {
-          "nama": "Lim Wei Chen",
+          "nama": "Pengguna Seri Jati",
           "emel": "pengguna@bengkel-seri-jati.contoh.test",
           "peranan": "pengguna"
         }

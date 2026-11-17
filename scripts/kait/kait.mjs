@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Hook helper for the Rangka agent (CLI) and IDE hooks. Never blocks a write.
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -53,8 +53,12 @@ function jalan(argv) {
 }
 
 const potong = (teks, had) => teks.split("\n").slice(-had).join("\n");
-const cetak = (teks) => {
-  for (const baris of teks.split("\n")) console.log(`[kait] ${baris}`);
+// KAIT_LOG (optional): also append every line to this file, so a session log can quote proof that the hook ran.
+const cetak = (teks, mod = "") => {
+  const baris = teks.split("\n").map((b) => `[kait] ${b}`);
+  for (const b of baris) console.log(b);
+  const log = process.env.KAIT_LOG;
+  if (log) appendFileSync(log, `${new Date().toISOString()} ${mod} ${baris.join("\n")}\n`);
 };
 
 const semakI18n = (konfig) => {
@@ -81,15 +85,21 @@ function selepasTulis(laluan, konfig) {
       r.ok ? `vitest ${folder.join(" ")}: OK` : `vitest ${folder.join(" ")}: problems\n${potong(r.teks, had)}`,
     );
   }
-  if (hasil.length) cetak(hasil.join("\n"));
+  if (hasil.length) cetak(hasil.join("\n"), `selepas-tulis ${laluan.join(" ")}`);
+  else if (process.env.KAIT_LOG) {
+    appendFileSync(
+      process.env.KAIT_LOG,
+      `${new Date().toISOString()} selepas-tulis ${laluan.join(" ")} [kait] no check applies\n`,
+    );
+  }
 }
 
 function main(argv) {
   const konfig = JSON.parse(readFileSync(resolve(dirname(fail), "konfig.json"), "utf8"));
   const [mod, arg] = argv;
-  if (mod === "mula") return cetak(semakI18n(konfig));
+  if (mod === "mula") return cetak(semakI18n(konfig), "mula");
   if (mod === "tamat") {
-    return cetak(`${semakI18n(konfig)}\n${semakTaip(konfig)}`);
+    return cetak(`${semakI18n(konfig)}\n${semakTaip(konfig)}`, "tamat");
   }
   if (mod === "selepas-tulis") {
     return selepasTulis(laluanDariAcara(readFileSync(0, "utf8"), akar), konfig);

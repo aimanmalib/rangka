@@ -6,7 +6,33 @@
     "lokaliti": {
       "ms": "BM",
       "en": "EN"
+    },
+    "masuk": "Sign in",
+    "garis": "rangka · laman",
+    "tajuk": "One foundation for small school and shop systems",
+    "asas": {
+      "tajuk": "What the skeleton gives every app",
+      "peranan": {
+        "tajuk": "Sign-in and roles",
+        "teks": "Every organisation has managers, staff and users, each with their own permissions."
+      },
+      "tetapan": {
+        "tajuk": "Settings without code",
+        "teks": "A manager changes the name, colours and opening hours from one screen, and every change is kept in an audit log."
+      },
+      "dwibahasa": {
+        "tajuk": "Two languages",
+        "teks": "Bahasa Melayu and English are available on every screen, and the choice is remembered."
+      }
     }
+  },
+  "tiada": {
+    "garis": "rangka · 404",
+    "tajuk": "This page isn't here",
+    "penerangan": "This address doesn't exist or has moved. Go back to the home page or sign in.",
+    "utama": "Home",
+    "masuk": "Sign in",
+    "navigasi": "Next links"
   },
   "masuk": {
     "tajuk": "Sign in",

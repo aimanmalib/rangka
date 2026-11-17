@@ -30,15 +30,15 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - Plain unit tests for edge cases the properties do not cover: a spring-forward gap, a repeated autumn hour, `Australia/Lord_Howe`, a closed weekday.
   - _Requirements: R3, R4, R5, R6, R7, R9_
   - _Properties: P3, P4, P7_
-- [ ] 7. Sumber service: `senaraiSumber`, `ciptaSumber`, `kemaskiniSumber` (rename, type must be in settings, capacity, active flag), each with audit; no hard delete.
+- [x] 7. Sumber service: `senaraiSumber`, `ciptaSumber`, `kemaskiniSumber` (rename, type must be in settings, capacity, active flag), each with audit; no hard delete.
   - _Requirements: R2, R1_
   - _Properties: P8_
-- [ ] 8. Booking service with the atomic overlap check
+- [x] 8. Booking service with the atomic overlap check
   - `buatTempahan`: role check (`pastikanPeranan` pentadbir or staf), sumber lookup, pure checks, one write transaction with `INSERT … SELECT … WHERE NOT EXISTS`, audit in the same transaction, `sibuk` on SQLITE_BUSY, `busy_timeout` set by `sediaDb`.
   - `ubahStatus` (core only: legal edges, conditional `UPDATE`, recheck clause, audit with old and new status), `senaraiTempahanHari`, `senaraiTempahanSaya`. Approval screens and the full permission matrix are P7.
   - _Requirements: R1, R6, R7, R9_
   - _Properties: P1, P2, P5, P6, P8, P9, P10_
-- [ ] 9. Messages: `mesej/{ms,en}.json` for `tempah.*`, `status.*` and every `ralat.tempah.*` key in the design; `pnpm semak-i18n` passes.
+- [x] 9. Messages: `mesej/{ms,en}.json` for `tempah.*`, `status.*` and every `ralat.tempah.*` key in the design; `pnpm semak-i18n` passes.
   - _Requirements: R1_
 - [ ] 10. Fictional seed data
   - `benih.json`: one organisation already created by the teras seed (slug `sk-cempaka-biru`), 5 to 6 sumber across several types (both languages), and tempahan on the next few days in all four statuses, booked through the service with an injected `sekarang`.

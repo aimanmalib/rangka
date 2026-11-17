@@ -12,7 +12,21 @@
   },
   "ralat": {
     "tempah": {
+      "tidakDijumpai": "This resource or booking was not found.",
       "tarikhTidakSah": "The date is not valid.",
+      "masaTidakSah": "This time does not exist on the chosen date because of a clock change.",
+      "bertindih": "This slot is already booked ({mula} to {tamat}). Choose another time.",
+      "sibuk": "The system is busy. Try again in a moment.",
+      "batalSudahMula": "A booking that has already started cannot be cancelled.",
+      "status": {
+        "tidakSah": "This booking cannot be changed to the requested status.",
+        "sudahBerubah": "The status of this booking has just changed. Reload and try again."
+      },
+      "sumber": {
+        "nama": "The resource name must be 1 to 80 characters in both BM and EN.",
+        "jenis": "Choose a resource type from the list of types in settings.",
+        "kapasiti": "Capacity must be a positive whole number, or empty."
+      },
       "julatSongsang": "The end time must be after the start time.",
       "hariTutup": "Bookings are not possible on this day because it is closed.",
       "luarWaktuOperasi": "The chosen time is outside opening hours.",
@@ -26,8 +40,36 @@
         "panjangMaks": "Maximum booking length must be a positive multiple of the slot length.",
         "hariKeHadapan": "Days ahead must be a whole number, 0 or more.",
         "perluKelulusan": "Choose whether approval is required.",
-        "jenis": "The list of resource types cannot be empty. Each type needs a unique key (lowercase letters, digits, hyphens) and a BM and an EN label."
+        "jenis": "The list of resource types cannot be empty. Each type needs a unique key (lowercase letters, digits, hyphens) and a BM and an EN label.",
+        "jenisDiguna": "This type is still used by a resource and cannot be removed."
       }
+    }
+  },
+  "status": {
+    "menunggu": "Waiting for approval",
+    "diluluskan": "Approved",
+    "ditolak": "Rejected",
+    "dibatalkan": "Cancelled"
+  },
+  "tempah": {
+    "tajuk": "Book a resource",
+    "keterangan": "Pick a day and see which times are free for each resource.",
+    "grid": {
+      "label": "Time slots by resource",
+      "bebas": "Free",
+      "diambil": "Booked",
+      "tidakBoleh": "Not bookable",
+      "hariTutup": "Closed today",
+      "hariTutupKeterangan": "There are no slots to pick on this date. Choose another day.",
+      "tiadaSumber": "No resources to show"
+    },
+    "tarikh": {
+      "label": "Pick a date",
+      "hariIni": "Today"
+    },
+    "tapis": {
+      "label": "Resource type",
+      "semua": "All types"
     }
   },
   "tiada": {

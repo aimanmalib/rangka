@@ -12,7 +12,21 @@
   },
   "ralat": {
     "tempah": {
+      "tidakDijumpai": "Sumber atau tempahan ini tidak dijumpai.",
       "tarikhTidakSah": "Tarikh tidak sah.",
+      "masaTidakSah": "Masa ini tidak wujud pada tarikh yang dipilih kerana perubahan jam.",
+      "bertindih": "Slot ini sudah ditempah ({mula} hingga {tamat}). Pilih masa lain.",
+      "sibuk": "Sistem sedang sibuk. Cuba lagi sebentar lagi.",
+      "batalSudahMula": "Tempahan yang sudah bermula tidak boleh dibatalkan.",
+      "status": {
+        "tidakSah": "Status tempahan ini tidak boleh ditukar ke status yang diminta.",
+        "sudahBerubah": "Status tempahan ini baru sahaja berubah. Muat semula dan cuba lagi."
+      },
+      "sumber": {
+        "nama": "Nama sumber mesti 1 hingga 80 aksara dalam BM dan EN.",
+        "jenis": "Pilih jenis sumber daripada senarai jenis dalam tetapan.",
+        "kapasiti": "Kapasiti mestilah nombor bulat positif, atau kosong."
+      },
       "julatSongsang": "Masa tamat mesti selepas masa mula.",
       "hariTutup": "Tiada tempahan pada hari ini kerana tempat ditutup.",
       "luarWaktuOperasi": "Masa yang dipilih berada di luar waktu operasi.",
@@ -26,8 +40,36 @@
         "panjangMaks": "Panjang maksimum tempahan mestilah gandaan positif bagi panjang slot.",
         "hariKeHadapan": "Hari ke hadapan mestilah nombor bulat sekurang-kurangnya 0.",
         "perluKelulusan": "Pilih sama ada kelulusan diperlukan.",
-        "jenis": "Senarai jenis sumber tidak boleh kosong. Setiap jenis perlu kunci unik (huruf kecil, nombor, sengkang) dan label BM serta EN."
+        "jenis": "Senarai jenis sumber tidak boleh kosong. Setiap jenis perlu kunci unik (huruf kecil, nombor, sengkang) dan label BM serta EN.",
+        "jenisDiguna": "Jenis ini masih digunakan oleh sumber dan tidak boleh dibuang."
       }
+    }
+  },
+  "status": {
+    "menunggu": "Menunggu kelulusan",
+    "diluluskan": "Diluluskan",
+    "ditolak": "Ditolak",
+    "dibatalkan": "Dibatalkan"
+  },
+  "tempah": {
+    "tajuk": "Tempah sumber",
+    "keterangan": "Pilih hari dan lihat masa yang kosong untuk setiap sumber.",
+    "grid": {
+      "label": "Slot masa mengikut sumber",
+      "bebas": "Kosong",
+      "diambil": "Ditempah",
+      "tidakBoleh": "Tidak boleh ditempah",
+      "hariTutup": "Tutup pada hari ini",
+      "hariTutupKeterangan": "Tiada slot untuk dipilih pada tarikh ini. Pilih hari lain.",
+      "tiadaSumber": "Tiada sumber untuk dipaparkan"
+    },
+    "tarikh": {
+      "label": "Pilih tarikh",
+      "hariIni": "Hari ini"
+    },
+    "tapis": {
+      "label": "Jenis sumber",
+      "semua": "Semua jenis"
     }
   },
   "tiada": {

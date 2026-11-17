@@ -1,7 +1,7 @@
 import { type BarisJadual, Jadual, type LajurJadual, TeksTersembunyi } from "@rangka/ui/komponen";
 import type { ReactNode } from "react";
-import type { Kebenaran } from "@/domain/izin";
 import type { BarisGrid, SelGrid } from "@/domain/paparan";
+import type { KeadaanPilihan } from "@/domain/pilihan";
 import s from "./gridSlot.module.css";
 
 export interface TeksGrid {
@@ -17,41 +17,95 @@ export interface TeksGrid {
   sambungan: (tajuk: string) => string;
 }
 
+/** Selection layer. Absent for a role that cannot book: the grid then has no buttons at all. */
+export interface Interaksi {
+  /** `null` outside the selection, `terpilih` inside it, `konflik` inside it but taken or clashing. */
+  keadaan: (sumberId: string, indeks: number) => KeadaanPilihan | null;
+  ketuk: (sumberId: string, indeks: number) => void;
+  /** Accessible name of a free cell: resource, local time and the state word shown in the cell. */
+  label: (nama: string, masa: string, teksKeadaan: string) => string;
+  teksTerpilih: string;
+  teksKonflik: string;
+}
+
 interface Props {
   sumber: readonly { id: string; nama: string }[];
   baris: readonly BarisGrid[];
   teks: TeksGrid;
   /** Shown instead of the grid when there are no rows. */
   kosong: ReactNode;
-  /** What the signed-in role may do. The name under a title shows only when `lihatNama` is true. */
-  kebenaran: Kebenaran;
+  /** The name under a title shows only when `lihatNama` is true (R10). */
+  lihatNama: boolean;
+  interaksi?: Interaksi;
 }
 
-/** `bersambung`: the cell below belongs to the same booking, so the td hides the shared row border. */
-function Sel({
-  sel,
-  bersambung,
-  teks,
-  lihatNama,
-}: {
+interface PropsSel {
   sel: SelGrid;
+  nama: string;
+  masa: string;
+  indeks: number;
   bersambung: boolean;
   teks: TeksGrid;
   lihatNama: boolean;
-}) {
-  if (sel.keadaan === "bebas") return <span className={`${s.sel} ${s.bebas}`}>{teks.kosong}</span>;
-  if (sel.keadaan === "tidakBoleh") return <span className={`${s.sel} ${s.tidakBoleh}`}>{teks.tidakBoleh}</span>;
+  interaksi: Interaksi | undefined;
+}
+
+function Penanda({ keadaan, teks }: { keadaan: KeadaanPilihan | null; teks: string }) {
+  return keadaan === "konflik" ? <span className={s.penanda}>{teks}</span> : null;
+}
+
+/** The word shown in a free cell: Free, Selected or Clash. */
+function teksBebas(keadaan: KeadaanPilihan | null, kosong: string, interaksi: Interaksi): string {
+  if (keadaan === "terpilih") return interaksi.teksTerpilih;
+  return keadaan === "konflik" ? interaksi.teksKonflik : kosong;
+}
+
+/** `bersambung`: the cell below belongs to the same booking, so the td hides the shared row border. */
+function Sel({ sel, nama, masa, indeks, bersambung, teks, lihatNama, interaksi }: PropsSel) {
+  const keadaan = interaksi?.keadaan(sel.sumberId, indeks) ?? null;
+  const bentrok = keadaan === "konflik" ? s.bentrok : "";
+
+  if (sel.keadaan === "bebas") {
+    if (interaksi === undefined) return <span className={`${s.sel} ${s.bebas}`}>{teks.kosong}</span>;
+    const kata = teksBebas(keadaan, teks.kosong, interaksi);
+    const kelas = [s.sel, s.bebas, s.butang, keadaan === "terpilih" ? s.terpilih : "", bentrok]
+      .filter(Boolean)
+      .join(" ");
+    return (
+      <button
+        type="button"
+        className={kelas}
+        aria-pressed={keadaan !== null}
+        aria-label={interaksi.label(nama, masa, kata)}
+        onClick={() => interaksi.ketuk(sel.sumberId, indeks)}
+      >
+        {kata}
+      </button>
+    );
+  }
+  if (sel.keadaan === "tidakBoleh") {
+    return (
+      <span className={`${s.sel} ${s.tidakBoleh} ${bentrok}`}>
+        {teks.tidakBoleh}
+        <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
+      </span>
+    );
+  }
   const tajuk = sel.tajuk ?? teks.ditempah;
-  const kelas = [s.sel, sel.menunggu ? s.tunggu : s.setuju, bersambung ? s.bersambung : ""].filter(Boolean).join(" ");
+  const kelas = [s.sel, sel.menunggu ? s.tunggu : s.setuju, bersambung ? s.bersambung : "", bentrok]
+    .filter(Boolean)
+    .join(" ");
   if (sel.sambungan) {
     return (
       <span className={kelas}>
+        <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
         <TeksTersembunyi>{teks.sambungan(tajuk)}</TeksTersembunyi>
       </span>
     );
   }
   return (
     <span className={kelas}>
+      <Penanda keadaan={keadaan} teks={interaksi?.teksKonflik ?? ""} />
       <span className={s.tajuk}>{tajuk}</span>
       {lihatNama && sel.penempah !== undefined && <span className={s.penempah}>{sel.penempah}</span>}
       {sel.menunggu && <span className={s.status}>{teks.menunggu}</span>}
@@ -60,7 +114,7 @@ function Sel({
 }
 
 /** Slot grid: rows = slots, columns = sumber. Built on the shared `Jadual` (sticky first column, own scroll region). */
-export default function GridSlot({ sumber, baris, teks, kosong, kebenaran }: Props) {
+export default function GridSlot({ sumber, baris, teks, kosong, lihatNama, interaksi }: Props) {
   const lajur: LajurJadual[] = [
     { kunci: "masa", label: teks.masa, nombor: true, tidakBalut: true, sembunyiLabel: true },
     ...sumber.map((r) => ({ kunci: `s-${r.id}`, label: r.nama })),
@@ -75,9 +129,13 @@ export default function GridSlot({ sumber, baris, teks, kosong, kebenaran }: Pro
           <Sel
             key={c.sumberId}
             sel={c}
+            nama={sumber[j]?.nama ?? ""}
+            masa={b.masa}
+            indeks={i}
             bersambung={baris[i + 1]?.sel[j]?.sambungan === true}
             teks={teks}
-            lihatNama={kebenaran.lihatNama}
+            lihatNama={lihatNama}
+            interaksi={interaksi}
           />,
         ]),
       ),

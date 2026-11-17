@@ -134,3 +134,61 @@
   line-height: 1.2;
 }
 
+
+/* --- Selection (R8, after konsep/k1 "dipilih") --------------------------------------------------------------------
+ * Free cells of a role that may book are buttons. Selected = solid --pensel fill, dark bold text and the word
+ * "Selected"; it differs from pending (pale tint + stripe). Clash = --semak stripe on --semak-tint and the word
+ * "Clash". Neither state relies on colour alone. */
+
+.butang {
+  width: calc(100% + 2 * var(--sel-lapik));
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The ring is drawn inside the cell: the scroll region would clip an outer ring at its edges. */
+.butang:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: -4px;
+}
+
+.grid table td:has(> .terpilih) {
+  background: var(--pensel);
+}
+
+.terpilih {
+  color: var(--dakwat);
+  font-weight: 700;
+}
+
+/* A --pensel ring would vanish on a --pensel fill. */
+.terpilih:focus-visible {
+  outline-color: var(--dakwat);
+}
+
+.grid table td:has(> .bentrok) {
+  background: var(--semak-tint);
+  box-shadow: inset 4px 0 0 var(--semak);
+}
+
+.bentrok {
+  color: var(--dakwat);
+  font-weight: 700;
+  padding-inline-start: calc(var(--sel-lapik) + 4px);
+}
+
+.penanda {
+  display: block;
+  font-weight: 700;
+}
+
+/* The only motion on the grid: the fill of a cell that is chosen or released. */
+@media (prefers-reduced-motion: no-preference) {
+  .grid table td {
+    transition: background-color 120ms ease-out;
+  }
+}

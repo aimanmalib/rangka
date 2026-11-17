@@ -110,6 +110,16 @@ describe("binaGrid", () => {
     expect(g.flatMap((r) => r.sel).every((c) => c.keadaan === "bebas" && c.tajuk === null)).toBe(true);
   });
 
+  it("carries the slot's instants, local minutes and start and end labels on each row", () => {
+    const g = binaGrid(slot, dua, []);
+    for (const [i, r] of g.entries()) {
+      expect(r).toMatchObject({ mula: slot[i]?.mula, tamat: slot[i]?.tamat });
+      expect(r.tamatMinit - r.mulaMinit).toBe(slotUjian);
+      expect(r.masaTamat).toBe(formatMinit(r.tamatMinit));
+    }
+    expect(g[0]?.masaTamat).toBe(g[1]?.masa); // back-to-back rows: the end label of one is the start label of the next
+  });
+
   it("marks only the covered slots of the right sumber as taken, with the title", () => {
     const g = binaGrid(slot, dua, [
       {

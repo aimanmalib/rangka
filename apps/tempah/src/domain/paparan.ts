@@ -91,6 +91,14 @@ export interface BarisGrid {
   kunci: string;
   /** Local start time, "HH:MM". */
   masa: string;
+  /** Local end time, "HH:MM". */
+  masaTamat: string;
+  /** Slot start and end as UTC instants. */
+  mula: number;
+  tamat: number;
+  /** Local start and end as minutes since local midnight (what a booking request carries). */
+  mulaMinit: number;
+  tamatMinit: number;
   sel: SelGrid[];
 }
 
@@ -117,6 +125,11 @@ export function binaGrid(
   return slot.map((sl, i) => ({
     kunci: String(sl.mula),
     masa: formatMinit(sl.mulaMinit),
+    masaTamat: formatMinit(sl.tamatMinit),
+    mula: sl.mula,
+    tamat: sl.tamat,
+    mulaMinit: sl.mulaMinit,
+    tamatMinit: sl.tamatMinit,
     sel: sumberIds.map((sumberId): SelGrid => {
       const senarai = ikutSumber.get(sumberId) ?? [];
       const keadaan = keadaanSlot(sl, senarai);

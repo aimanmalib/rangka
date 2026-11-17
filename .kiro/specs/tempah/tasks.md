@@ -71,7 +71,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 - [x] 16. `domain/izin.ts` permission matrix; every service entry point enforces it with `RalatAkses`; UI hides controls the role cannot use; booker names only for pentadbir and staf.
   - _Requirements: R10_
   - _Properties: P13_
-- [ ] 17. Booking flow on the grid: select a free range, one confirm action labelled with the range in local time, server action calling `buatTempahan`, conflict shown with `--semak` and a text label.
+- [x] 17. Booking flow on the grid: select a free range, one confirm action labelled with the range in local time, server action calling `buatTempahan`, conflict shown with `--semak` and a text label.
   - _Requirements: R6, R7, R8, R11_
 - [ ] 18. Approval workflow screens: queue for pentadbir (approve, reject with reason), cancel own or any, "my tempahan" list with status and reason.
   - _Requirements: R9, R10_

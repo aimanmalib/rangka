@@ -289,3 +289,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `@rangka/tempah` 29 files, 265 tests passed (P13 property test + per-service refusal tests with row/audit counts unchanged).
   WebKit on `next dev`: staf and pentadbir see 5 booker-name labels on 18 Nov, pengguna 0; no overflow at 320, 390 and 1440 px.
 - **Rollback:** revert the P7-4 commit; the services go back to their inline role arrays and the grid shows no names.
+
+## D23: Booking on the grid = client selection + one server action that reads the session itself (17 Nov 2026, P7-5)
+- **Decision:** Tempah task 17 (Kiro sessions P7-5, P7-6). Selection is pure state in `domain/pilihan.ts` (start, extend in one column,
+  restart elsewhere; always a contiguous run of free slots). Free cells become buttons only when `kebenaran.buatTempahan`; a pengguna
+  gets the same markup as before. One sticky bar holds the range summary, an optional title and the confirm button. The server action
+  `app/[locale]/o/[slug]/tindakan.ts` takes only the body (sumber, date, slot minutes, title), reads role and user with `muatKonteksOrg`,
+  shape-checks the body (`domain/borang.ts`) and calls `buatTempahan` through `servis/tempahanBorang.ts` (testable without Next). A clash
+  returns local times and UTC instants (no booker data) so the client marks the cells with `--semak` + a text label. The title limit
+  lives in `apps/tempah/konfig.json` (`tetapan.borang.panjangTajukMaks`); input `maxLength` and the server check read the same value.
+- **Why:** R10 needs server enforcement whatever the client sends; the atomic overlap check stays in one service (P6); keeping the
+  action thin lets vitest cover refusal, invalid input and clash with a real DB.
+- **Measured:** `@rangka/tempah` 33 files, 302 tests pass (6 new/changed files, 67 tests). WebKit on `next dev` (demo DB): staf books two slots in 3 taps on iPhone 13
+  ("sent for approval"); a slot booked first by pentadbir in another browser comes back as a clash with the cell marked; pengguna sees
+  0 booking buttons; no overflow at 320, 390 and 1440 px.
+- **Rollback:** revert the P7-5/P7-6 commit; the grid page goes back to the read-only `GridSlot` and no booking can be made from the UI
+  (the service and its tests are unchanged).

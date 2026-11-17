@@ -28,6 +28,7 @@
         "kapasiti": "Kapasiti mestilah nombor bulat positif, atau kosong."
       },
       "julatSongsang": "Masa tamat mesti selepas masa mula.",
+      "tajukPanjang": "Tajuk tidak boleh melebihi {had} aksara.",
       "hariTutup": "Tiada tempahan pada hari ini kerana tempat ditutup.",
       "luarWaktuOperasi": "Masa yang dipilih berada di luar waktu operasi.",
       "sempadanSlot": "Masa mula dan tamat mesti bermula pada sempadan slot.",
@@ -80,6 +81,23 @@
       "ditempah": "Ditempah",
       "tidakBoleh": "Tidak boleh ditempah",
       "sambungan": "Sambungan: {tajuk}"
+    },
+    "pilih": {
+      "terpilih": "Dipilih",
+      "konflik": "Bertindih",
+      "labelSel": "{sumber}, {masa}, {keadaan}",
+      "bar": "Tempahan yang dipilih",
+      "ringkas": "Tempah {sumber}, <masa>{mula}–{tamat}</masa>",
+      "tajuk": "Tajuk (pilihan)",
+      "sahkan": "Sahkan tempahan",
+      "sedang": "Menempah…",
+      "kosongkan": "Kosongkan",
+      "konflikPetunjuk": "Sebahagian masa yang dipilih sudah diambil. Kosongkan pilihan dan pilih masa yang kosong.",
+      "gagalUmum": "Tempahan tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
+      "berjaya": {
+        "diluluskan": "Berjaya ditempah.",
+        "menunggu": "Tempahan dihantar untuk kelulusan."
+      }
     },
     "tarikh": {
       "label": "Pilih tarikh",

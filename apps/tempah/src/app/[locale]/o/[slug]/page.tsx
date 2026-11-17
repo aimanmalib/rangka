@@ -20,13 +20,17 @@ import { janaSlot } from "@/domain/slot";
 import { routing } from "@/i18n/routing";
 import GridSlot from "@/komponen/GridSlot";
 import JaluTarikh from "@/komponen/JaluTarikh";
+import PapanTempah from "@/komponen/PapanTempah";
 import TapisJenis from "@/komponen/TapisJenis";
+import { teksGrid } from "@/komponen/teksGrid";
+import { tetapanBorang } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { senaraiSumber } from "@/servis/sumber";
 import { senaraiTempahanHari } from "@/servis/tempahanBaca";
 import { bacaTetapanTempah } from "@/servis/tetapan";
 import a from "../../aplikasi.module.css";
 import h from "./halaman.module.css";
+import { tempahTindakan } from "./tindakan";
 
 type Param = string | string[] | undefined;
 interface Props {
@@ -100,27 +104,31 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   } else if (slot.length === 0) {
     isi = <KeadaanKosong tajuk={t("tempah.grid.hariTutup")} teks={t("tempah.grid.hariTutupKeterangan")} />;
   } else {
-    isi = (
+    const sumberGrid = sumber.map((r) => ({ id: r.id, nama: locale === "en" ? r.nama_en : r.nama_ms }));
+    const barisGrid = binaGrid(
+      slot,
+      sumber.map((r) => r.id),
+      hari.tempahan,
+    );
+    isi = kebenaran.buatTempahan ? (
+      // `key`: another date or filter is another selection.
+      <PapanTempah
+        key={`${tarikh}|${jenis ?? ""}|${sumberId ?? ""}`}
+        slug={slug}
+        tarikh={tarikh}
+        sumber={sumberGrid}
+        baris={barisGrid}
+        lihatNama={kebenaran.lihatNama}
+        panjangTajukMaks={tetapanBorang.panjangTajukMaks}
+        tempah={tempahTindakan}
+      />
+    ) : (
       <GridSlot
-        sumber={sumber.map((r) => ({ id: r.id, nama: locale === "en" ? r.nama_en : r.nama_ms }))}
-        baris={binaGrid(
-          slot,
-          sumber.map((r) => r.id),
-          hari.tempahan,
-        )}
+        sumber={sumberGrid}
+        baris={barisGrid}
         kosong={null}
-        kebenaran={kebenaran}
-        teks={{
-          kapsyen: t("tempah.grid.label"),
-          masa: t("tempah.grid.masa"),
-          labelSkrol: t("tempah.grid.skrol"),
-          petunjukSkrol: t("tempah.grid.petunjuk"),
-          kosong: t("tempah.slot.kosong"),
-          ditempah: t("tempah.slot.ditempah"),
-          tidakBoleh: t("tempah.slot.tidakBoleh"),
-          menunggu: t("status.menunggu"),
-          sambungan: (tajuk) => t("tempah.slot.sambungan", { tajuk }),
-        }}
+        lihatNama={kebenaran.lihatNama}
+        teks={teksGrid(t)}
       />
     );
   }

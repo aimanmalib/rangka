@@ -36,3 +36,5 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-17	P7-2	9.48	3771.65	kiro-cli /usage	tempah tugas 15: /masuk Tempah + layout org berpengawal + menu akaun dikongsi (auto, --agent rangka V2); 218.87 → 228.35/4000
 2026-11-17	P7-3	1.43	3770.22	kiro-cli /usage	semakan tugas 15: nama aplikasi pada bar /masuk + tolak, garis tempah · masuk, tajuk + teks tolak bukan-ahli (auto, --agent rangka V2); 228.35 → 229.78/4000
 2026-11-17	P7-4	13.68	3756.54	kiro-cli /usage	tempah tugas 16: matriks izin R10 + RalatAkses semua servis + nama penempah ikut peranan (auto, --agent rangka V2); 229.78 → 243.46/4000
+2026-11-17	P7-5	23.32	3733.22	kiro-cli /usage	tempah tugas 17: pilih julat di grid + bar sahkan + tindakan pelayan + konflik --semak (auto, --agent rangka V2); 243.46 → 266.78/4000
+2026-11-17	P7-6	1.28	3731.94	kiro-cli /usage	semakan tugas 17: butang kosongkan satu baris, julat masa tidak dipecah, bar lebih padat (auto, --agent rangka V2); 266.78 → 268.06/4000

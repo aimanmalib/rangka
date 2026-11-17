@@ -13,6 +13,11 @@ const skemaDemo = z.object({ slug: z.string().regex(/^[a-z0-9-]{3,40}$/) });
 
 export const tetapanDemo = skemaDemo.parse(konfig.tetapan.demo);
 
+/** Limits of the booking form. The title length is a form limit, not a booking rule, so it lives in config, not in JSX. */
+const skemaBorang = z.object({ panjangTajukMaks: z.number().int().min(1).max(500) });
+
+export const tetapanBorang = skemaBorang.parse(konfig.tetapan.borang);
+
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset: an http(s) URL with no path. */
 export const skemaAuth = z.object({
   urlAsasLalai: z

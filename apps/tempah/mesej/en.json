@@ -28,6 +28,7 @@
         "kapasiti": "Capacity must be a positive whole number, or empty."
       },
       "julatSongsang": "The end time must be after the start time.",
+      "tajukPanjang": "The title can be at most {had} characters.",
       "hariTutup": "Bookings are not possible on this day because it is closed.",
       "luarWaktuOperasi": "The chosen time is outside opening hours.",
       "sempadanSlot": "The start and end times must fall on slot boundaries.",
@@ -80,6 +81,23 @@
       "ditempah": "Booked",
       "tidakBoleh": "Not bookable",
       "sambungan": "Continued: {tajuk}"
+    },
+    "pilih": {
+      "terpilih": "Selected",
+      "konflik": "Clash",
+      "labelSel": "{sumber}, {masa}, {keadaan}",
+      "bar": "Selected booking",
+      "ringkas": "Book {sumber}, <masa>{mula}–{tamat}</masa>",
+      "tajuk": "Title (optional)",
+      "sahkan": "Confirm booking",
+      "sedang": "Booking…",
+      "kosongkan": "Clear",
+      "konflikPetunjuk": "Part of the chosen time is already taken. Clear the selection and choose free times.",
+      "gagalUmum": "The booking could not be sent. Check your connection and try again.",
+      "berjaya": {
+        "diluluskan": "Booked.",
+        "menunggu": "Booking sent for approval."
+      }
     },
     "tarikh": {
       "label": "Pick a date",

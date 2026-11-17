@@ -1,13 +1,12 @@
 import type { Db } from "@rangka/teras/pelayan";
 import { migrasiDb } from "@rangka/teras/pelayan";
-import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
 
 /** Journal table of the Tempah migrations. Teras keeps its own, so neither journal sees the other's files. */
 export const jadualJurnalTempah = "__drizzle_migrations_tempah";
 
-/** How long a writer waits for the SQLite write lock before SQLITE_BUSY (infrastructure, not business config). */
-export const masaTungguSibukMs = 5000;
+// The busy timeout is set by teras `sambungDb` on every pooled connection, not here: a `PRAGMA busy_timeout` run
+// through the client would reach one pooled connection only, and concurrent writers on the others would get SQLITE_BUSY at once.
 
 export interface FolderMigrasi {
   /** Teras migrations (`packages/teras/drizzle`). */
@@ -18,7 +17,6 @@ export interface FolderMigrasi {
 
 /** Apply the Tempah migrations only. Assumes the teras tables already exist. */
 export async function migrasiTempah(db: Db, folderTempah: string): Promise<void> {
-  await db.run(sql.raw(`PRAGMA busy_timeout = ${masaTungguSibukMs}`));
   await migrate(db, { migrationsFolder: folderTempah, migrationsTable: jadualJurnalTempah });
 }
 

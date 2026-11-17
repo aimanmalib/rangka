@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 
 export type { Db } from "./db/sambung";
-export { migrasiDb, sambungDb } from "./db/sambung";
+export { masaTungguSibukMsLalai, migrasiDb, sambungDb } from "./db/sambung";
 export * as skema from "./db/skema";
 
 // ---------------------------------------------------------------------------

@@ -212,3 +212,13 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   in a write transaction cannot interleave with another booking.
 - **Measured:** spec written by Kiro in sessions P6-1 and P6-2 (9.61 credits). Implementation results are in the P6 session logs.
 - **Rollback:** drop the three Tempah tables and `__drizzle_migrations_tempah`; delete `apps/tempah`; teras is unchanged.
+
+## D18: one write queue per database file inside a process, busy timeout on every pooled connection (17 Nov 2026, P6-7)
+- **Decision:** teras `sambungDb` passes the busy timeout to `createClient({ timeout })` and serialises `db.transaction()` per file inside
+  one Node process (`packages/teras/src/db/kunciTulis.ts`). Other processes still rely on the busy timeout. Written by Kiro in P6-7.
+- **Why:** Tempah property P10 (concurrent bookings, two connections, one file) failed: `PRAGMA busy_timeout` reached one pooled connection
+  only, the synchronous libsql driver cannot let two connections in one process wait for each other, and a connection that got
+  `SQLITE_BUSY` kept a lock that blocked every later writer (`docs/kiro/sesi/P6-7-benih-sifat.md`).
+- **Measured:** P10 passes (exactly one `ok`, one blocking row); laman and teras suites pass on the shared change; `libsqlKunci.test.ts`
+  pins the driver behaviour.
+- **Rollback:** revert `sambung.ts` to a plain `createClient({ url })` and delete `kunciTulis.ts`; P10 will fail again.

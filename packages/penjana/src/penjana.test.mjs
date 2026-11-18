@@ -152,6 +152,21 @@ describe("templat sebenar", () => {
     }
   });
 
+  it("memakai kulit dikongsi dan tidak menjana stylesheet sendiri", async () => {
+    const pelan = await pelanContoh();
+    // The stylesheet lives in @rangka/aplikasi now; the old per-app copy must not be generated.
+    expect(pelan.map((f) => f.laluan)).not.toContain("src/app/[locale]/aplikasi.module.css");
+    for (const { laluan, kandungan } of pelan.filter((f) => f.laluan.endsWith(".tsx"))) {
+      expect(kandungan, laluan).not.toMatch(/\.\/(\[locale\]\/)?aplikasi\.module\.css/);
+    }
+    const ambil = (/** @type {string} */ l) => pelan.find((f) => f.laluan === l)?.kandungan ?? "";
+    expect(ambil("src/app/[locale]/page.tsx")).toContain('from "@rangka/aplikasi/kulit.module.css"');
+    expect(ambil("src/app/[locale]/layout.tsx")).toContain('from "@rangka/aplikasi/kulit"');
+    expect(ambil("src/app/[locale]/not-found.tsx")).toContain('from "@rangka/aplikasi/kulit"');
+    expect(ambil("src/app/not-found.tsx")).toContain('from "@rangka/aplikasi/kulit"');
+    expect(ambil("src/kerangka/TogolBahasaApp.tsx")).toContain('from "@rangka/aplikasi/kulit/togol"');
+  });
+
   it("mengandungi fail wajib", async () => {
     const laluan = (await pelanContoh()).map((f) => f.laluan);
     for (const wajib of [

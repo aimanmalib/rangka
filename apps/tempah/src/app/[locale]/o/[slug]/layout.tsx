@@ -2,6 +2,7 @@
 // A non-member sees a refusal panel with no organisation data. Pages below also check the context
 // themselves before reading anything, because a layout and its page can render at the same time.
 
+import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur, KerangkaAplikasi, type LencanaNav } from "@rangka/ui/kerangka";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
@@ -18,7 +19,6 @@ import { tetapanNavigasi } from "@/konfig";
 import { kepalaLaluan, keputusanLayout } from "@/lib/keputusanLayout";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bilMenunggu } from "@/servis/tempahanKelulusan";
-import a from "../../aplikasi.module.css";
 import s from "./tolak.module.css";
 
 /** The navigation item that carries the waiting count. Its permission comes from konfig.json (`perlu`). */

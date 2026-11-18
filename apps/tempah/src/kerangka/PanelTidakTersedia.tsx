@@ -1,5 +1,5 @@
+import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
-import a from "@/app/[locale]/aplikasi.module.css";
 import s from "@/app/[locale]/o/[slug]/tolak.module.css";
 import { Link } from "@/i18n/navigation";
 

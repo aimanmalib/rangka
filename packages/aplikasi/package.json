@@ -8,6 +8,9 @@
     "./pelayan": "./src/pelayan.ts",
     "./akaun": "./src/akaun/index.ts",
     "./auth": "./src/auth.ts",
+    "./kulit": "./src/kulit/index.ts",
+    "./kulit/togol": "./src/kulit/TogolBahasaApp.tsx",
+    "./kulit.module.css": "./src/kulit/kulit.module.css",
     "./masuk": "./src/masuk/index.ts",
     "./masuk/borang.module.css": "./src/masuk/borang.module.css"
   },

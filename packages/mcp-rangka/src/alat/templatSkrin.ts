@@ -13,7 +13,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import s from "../aplikasi.module.css";
+import s from "@rangka/aplikasi/kulit.module.css";
 
 export default async function ${nama}({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -1,3 +1,4 @@
+import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { KeadaanKosong } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
@@ -14,7 +15,6 @@ import TindakanBaris from "@/komponen/TindakanBaris";
 import { tetapanBorang, tetapanSenarai } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { senaraiTempahanSaya } from "@/servis/tempahanBaca";
-import a from "../../../aplikasi.module.css";
 import { ubahStatusTindakan } from "../status/tindakan";
 
 interface Props {

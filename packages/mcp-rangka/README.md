@@ -14,8 +14,8 @@ It runs from source with `tsx`, so there is no build step.
 
 Errors come back as tool results with `isError: true` and a plain message.
 
-`cipta_skrin` is the only tool that writes. The generated page imports `../aplikasi.module.css`, which apps made with
-`pnpm rangka baharu` already have.
+`cipta_skrin` is the only tool that writes. The generated page imports `@rangka/aplikasi/kulit.module.css`, the shared
+shell stylesheet every app can use.
 
 ## Start it from Kiro
 

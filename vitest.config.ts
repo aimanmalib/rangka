@@ -5,8 +5,9 @@ export default defineConfig({
   test: {
     projects: [
       "packages/*",
-      // Tempah keeps its own vitest.config.ts (alias "@" → apps/tempah/src).
+      // Tempah and Hadir keep their own vitest.config.ts (alias "@" → apps/tempah/src).
       "apps/tempah",
+      "apps/hadir",
       {
         // Same "@/" alias as apps/laman/tsconfig.json, so tests can import app modules.
         resolve: { alias: { "@": fileURLToPath(new URL("./apps/laman/src", import.meta.url)) } },

@@ -68,6 +68,8 @@ describe("ciptaSkrin", () => {
     const sumber = await baca(halaman);
     expect(sumber.split("\n")[0]).toBe("// Screen for R7, R8 (spec rangka)");
     expect(sumber).toContain('from "@rangka/ui/kerangka"');
+    expect(sumber).toContain('from "@rangka/aplikasi/kulit.module.css"');
+    expect(sumber).not.toContain("../aplikasi.module.css");
     expect(sumber).toContain("setRequestLocale(locale)");
     expect(sumber).toContain('getTranslations("skrin.jadualMinggu")');
     expect(sumber).not.toContain("Tajuk ujian");

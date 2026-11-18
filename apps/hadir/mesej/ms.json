@@ -1,0 +1,18 @@
+{
+  "aplikasi": {
+    "nama": "Hadir",
+    "tajuk": "Aplikasi baharu anda sudah berjalan",
+    "pengenalan": "Ini aplikasi kosong di atas rangka. Mesej dua bahasa, token reka bentuk dan kerangka dikongsi sudah tersedia. Tambah skrin pertama anda dalam src/app/[locale].",
+    "garis": "rangka · hadir",
+    "bahasa": "Bahasa",
+    "lokaliti": {
+      "ms": "BM",
+      "en": "EN"
+    }
+  },
+  "tiada": {
+    "tajuk": "Halaman tidak dijumpai",
+    "penerangan": "Pautan ini tidak wujud atau sudah dialihkan.",
+    "utama": "Ke halaman utama"
+  }
+}

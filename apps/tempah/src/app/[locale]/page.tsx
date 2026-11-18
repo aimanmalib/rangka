@@ -1,3 +1,4 @@
+import s from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -7,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
 import { tetapanDemo } from "@/konfig";
-import s from "./aplikasi.module.css";
 
 export default async function LamanUtama({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

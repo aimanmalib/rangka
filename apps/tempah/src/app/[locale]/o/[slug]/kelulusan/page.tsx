@@ -1,3 +1,4 @@
+import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -13,7 +14,6 @@ import TindakanBaris, { type Aksi } from "@/komponen/TindakanBaris";
 import { tetapanBorang, tetapanSenarai } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { type BarisKelulusan, senaraiKelulusan } from "@/servis/tempahanKelulusan";
-import a from "../../../aplikasi.module.css";
 import { ubahStatusTindakan } from "../status/tindakan";
 
 interface Props {

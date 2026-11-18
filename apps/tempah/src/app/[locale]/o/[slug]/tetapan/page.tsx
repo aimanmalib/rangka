@@ -1,3 +1,4 @@
+import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -15,7 +16,6 @@ import { tetapanBorang } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { senaraiSumber } from "@/servis/sumber";
 import { bacaTetapanTempah } from "@/servis/tetapan";
-import a from "../../../aplikasi.module.css";
 import { simpanSumberTindakan, simpanTetapanTindakan, togolSumberTindakan } from "./tindakan";
 
 interface Props {

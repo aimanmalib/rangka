@@ -13,7 +13,7 @@ drizzle/                 Tempah migrations: 0000 tables, 0001 overlap triggers (
 mesej/{ms,en}.json       namespaces `tempah.*` (screens), `status.*`, `ralat.tempah.*`
 src/konfig.ts            template: muatKonfig(konfig.json); also parses `tetapan.tempah` with skemaTetapanTempah (fails loudly)
 src/proxy.ts, src/i18n/  template: next-intl routing, request.ts merges teras + app messages
-src/app/[locale]/        template layout.tsx, page.tsx (landing), not-found.tsx, aplikasi.module.css; src/kerangka/ template language toggle
+src/app/[locale]/        thin template layout.tsx, page.tsx (landing), not-found.tsx over @rangka/aplikasi/kulit (styles: kulit.module.css); src/kerangka/ template language toggle
 src/db/skema.ts          Drizzle tables: sumber, tempahan, tetapanTempah
 src/db/sedia.ts          sediaDb(url): sambungDb + teras migrations + Tempah migrations (own journal table)
 src/db/ujian.ts          dbUjianTempah(): dbUjian() from teras + Tempah migrations (tests only)

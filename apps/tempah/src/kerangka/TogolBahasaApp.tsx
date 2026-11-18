@@ -1,27 +1,10 @@
 "use client";
 
-import { TogolBahasa } from "@rangka/ui/kerangka";
-import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "@/i18n/navigation";
+import { TogolBahasaApp as Togol } from "@rangka/aplikasi/kulit/togol";
 import { routing } from "@/i18n/routing";
 import Pautan from "./Pautan";
 
-// usePathname daripada next-intl memulangkan laluan tanpa awalan lokaliti.
+// The shared toggle is a client component, so the function prop `Pautan` must be passed from a client module.
 export default function TogolBahasaApp() {
-  const semasa = useLocale();
-  const laluan = usePathname();
-  const t = useTranslations("aplikasi");
-
-  return (
-    <TogolBahasa
-      label={t("bahasa")}
-      Pautan={Pautan}
-      pilihan={routing.locales.map((l) => ({
-        locale: l,
-        href: laluan,
-        label: t(`lokaliti.${l}`),
-        semasa: l === semasa,
-      }))}
-    />
-  );
+  return <Togol Pautan={Pautan} locales={routing.locales} />;
 }

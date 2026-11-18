@@ -7,10 +7,10 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 
 ## Phase P9
 
-- [ ] 1. Generate the app and wire the workspace
-  - `pnpm rangka baharu hadir --tajuk-ms Hadir --tajuk-en Hadir`; confirm `pnpm typecheck` and `pnpm semak-i18n` pass on the untouched template, and run `pagar semak` to see what the template duplicates.
-  - Add dependencies as in `apps/tempah/package.json` (drizzle-orm, @libsql/client, zod, better-auth, fast-check 4.10.2, drizzle-kit, tsx, csv-parse and jsqr as dev only when P11 needs them). No `uqr` here: it moves to teras in task 3. Add scripts `db:jana`, `seed`; the dev port is the generator's next free one after 3101.
-  - Add the `apps/hadir` project to root `vitest.config.ts` (`@` alias, `src/**/*.test.ts`); root `seed` runs teras, Tempah, then Hadir.
+- [x] 1. Generate the app and wire the workspace
+  - `pnpm rangka baharu hadir --tajuk-ms Hadir --tajuk-en Hadir`; confirm `pnpm typecheck` and `pnpm semak-i18n` pass on the untouched template, and run `pagar semak` to see what the template duplicates. The duplicates (stylesheet, locale layout, both not-found pages, language toggle) moved to `@rangka/aplikasi/kulit`; the app files and the generator templates are thin wrappers.
+  - Add dependencies as in `apps/tempah/package.json` (drizzle-orm, @libsql/client, zod, better-auth, fast-check 4.10.2, drizzle-kit, tsx, vitest; csv-parse and jsqr as dev only when P11 needs them). No `uqr` here: it moves to teras in task 3. Add the script `test`; `db:jana` and `seed` come with tasks 6 and 14, when their files exist. The dev port is the generator's next free one after 3101.
+  - Add the `apps/hadir` project to root `vitest.config.ts` (`@` alias, `src/**/*.test.ts`) with `apps/hadir/vitest.config.ts` and a first test of `src/konfig.ts`. The root `seed` chain (teras, Tempah, then Hadir) is wired in task 14.
   - _Requirements: R1_
 - [ ] 2. Move the service result helpers from `apps/tempah/src/servis/hasil.ts` (`Gagal`, `gagal`, `ParamRalat`, `adalahRalatSibuk`) to `packages/teras/src/hasil.ts`, export from `@rangka/teras`; `adalahRalatBertindih` stays in Tempah and imports the shared helper. Move the matching tests.
   - _Requirements: R1, R14_
@@ -22,7 +22,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Requirements: R1_
 - [ ] 6. Hadir tables, migrations and the test database
   - `src/db/skema.ts`: `sesi_hadir`, `jangkaan`, `kehadiran`, `kod_tetingkap`, `cubaan_kod`, `tetapan_hadir` with the indexes, CHECKs, UNIQUE (sesi_id, pengguna_id) and composite FKs of the design.
-  - `drizzle.config.ts`; generate `drizzle/0000` (tables) and a custom `0001` (kehadiran triggers: no UPDATE, DELETE only when `manual = 1`).
+  - `drizzle.config.ts`; generate `drizzle/0000` (tables) and a custom `0001` (kehadiran triggers: no UPDATE, DELETE only when `manual = 1`). Add the script `db:jana` (`drizzle-kit generate`) to `apps/hadir/package.json`.
   - `src/db/sedia.ts` (journal `__drizzle_migrations_hadir`), `src/db/ujian.ts` (`dbUjianHadir`), `src/lib/pelayan.ts` (`ciptaPelayan({ namaKuki: "hadir", … })`, `RANGKA_MIGRASI_HADIR_DIR`).
   - Tests: the three journals coexist and a second run is a no-op; the unique index refuses a second kehadiran; both triggers fire; the composite FK refuses another organisation's sesi; the CHECKs on status/tamat, grace and digits-only kod hold.
   - _Requirements: R1, R2, R5, R6, R7, R8_
@@ -54,7 +54,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Requirements: R1, R14_
 - [ ] 14. Fictional seed data for `sk-cempaka-biru`
   - `benih.json`: three or four sesi (one `dibuka`, the rest closed), an expected list from roles in one and a chosen subset in another, a dozen invented names already created by the teras seed (no new real-looking people), check-ins through `daftarMasuk` with a fixed `acak` and an injected `sekarang` relative to now, one extra outside the list.
-  - `src/benih/benih.ts` (`semaiHadir`, idempotent), `src/benih/jalan.ts`. Fails with a clear message if the organisation or its users are missing. The seed never prints a kod.
+  - `src/benih/benih.ts` (`semaiHadir`, idempotent), `src/benih/jalan.ts`. Add the script `seed` (`tsx src/benih/jalan.ts`) to `apps/hadir/package.json` and extend the root `seed` chain: teras, Tempah, then Hadir. Fails with a clear message if the organisation or its users are missing. The seed never prints a kod.
   - Tests: a second run adds nothing; no seeded sesi has two kehadiran for one person; the open sesi has a valid kod at the injected time.
   - _Requirements: R1, R2, R5_
   - _Properties: P6_

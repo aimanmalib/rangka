@@ -527,3 +527,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** delete `.kiro/specs/hadir/`; no code depends on it yet. A move to a shared package is reverted by reverting its own
   commit (each move is one commit). Until P10 adds the role table, any signed-in member can read the projector code — do not deploy
   Hadir publicly before P10.
+
+## D37: the generated app shell lives in `@rangka/aplikasi/kulit`; Hadir generated (18 Nov 2026, P9-4, Hadir task 1)
+- **Decision:** `pnpm rangka baharu hadir` generated `apps/hadir` (port 3102). The generator's five shell files were byte-identical
+  in Tempah and Hadir, so Kiro moved them into `packages/aplikasi/src/kulit/`: `LayoutLokaliti` (fonts, html/body, provider),
+  `metadataAplikasi`, `paramLokaliti`, `TiadaLokaliti`, `TiadaAkar`, the stylesheet `kulit.module.css` (moved verbatim, same class
+  names) and a client `TogolBahasaApp` on its own entry `@rangka/aplikasi/kulit/togol` (a client module must not import the server
+  barrel, which pulls in `next/font` and `next-intl/server`). The toggle finds the path without the locale prefix with the pure
+  `laluanTanpaLokaliti` (only a first segment EQUAL to a locale is removed) instead of each app's next-intl `usePathname`. Both apps
+  and the generator templates are now thin wrappers; the generator no longer writes `aplikasi.module.css`. Hadir's `db:jana`, `seed`
+  and the root seed chain move to Hadir tasks 6 and 14, when a schema and a seed file exist (a script that cannot run would break
+  the root `pnpm seed`).
+- **Why:** the duplicate guard (`pagar semak`) failed on the five files (59 + 24 + 17 + 14 + 13 lines); a third app would have
+  copied them again. Keeping fonts in the package works because every app lists `@rangka/aplikasi` in `transpilePackages`.
+- **Measured:** `pagar semak` LULUS (was GAGAL with 10 duplicate entries); vitest Tempah + Laman 715/715, packages + Hadir 344/344
+  (includes `laluan.test.ts` and `apps/hadir/src/konfig.test.ts`); `typecheck`, `biome check apps packages`, `semak-i18n` clean.
+  `next dev`: Hadir and Tempah html carry both font variables; WebKit iPhone 13 and 320 px, Hadir `/ms`, `/en`, 404 and Tempah
+  `/ms|en/masuk`: no overflow, the toggle links `/ms` ↔ `/en` keep the page. Tempah e2e geometry 22/22, `--aliran staf` 12/12.
+  The dev-only hydration warning on the root 404 (`lang`/`className` on Next's default layout) existed before this change.
+- **Rollback:** revert the P9-4 commit; the old per-app files and `aplikasi.module.css.templat` come back with it.

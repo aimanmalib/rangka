@@ -1,3 +1,4 @@
+import a from "@rangka/aplikasi/kulit.module.css";
 import { tarikhDiZon } from "@rangka/teras";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { KeadaanKosong, TeksTersembunyi } from "@rangka/ui/komponen";
@@ -23,7 +24,6 @@ import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
 import { tetapanLaporan } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { laporanPenggunaan } from "@/servis/laporan";
-import a from "../../../aplikasi.module.css";
 import s from "./laporan.module.css";
 
 interface Props {

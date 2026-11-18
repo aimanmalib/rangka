@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Bingkai terbuka dengan garis ukur di atas; garis tetap, bukan currentColor. / Open frame with a measuring line above; fixed strokes. -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#1F3A33"/>
+  <path d="M18 24V50H46V24M18 38H46" stroke="#F2B705" stroke-width="3.5" stroke-linecap="square"/>
+  <path d="M18 14H46M18 10V18M46 10V18" stroke="#F2B705" stroke-width="2.5"/>
+</svg>

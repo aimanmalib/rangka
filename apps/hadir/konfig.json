@@ -1,0 +1,16 @@
+{
+  "nama": "hadir",
+  "lokaliti": { "lalai": "ms" },
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pwa": {
+    "nama": "Hadir",
+    "namaPendek": "Hadir",
+    "keterangan": {
+      "ms": "Hadir di atas rangka.",
+      "en": "Hadir on the Rangka skeleton."
+    },
+    "warnaTema": "#1F3A33",
+    "warnaLatar": "#F3F5F2"
+  },
+  "tetapan": {}
+}

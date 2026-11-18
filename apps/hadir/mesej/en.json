@@ -1,0 +1,18 @@
+{
+  "aplikasi": {
+    "nama": "Hadir",
+    "tajuk": "Your new app is running",
+    "pengenalan": "This is an empty app on the Rangka skeleton. Bilingual messages, design tokens and the shared shell are already in place. Add your first screen in src/app/[locale].",
+    "garis": "rangka · hadir",
+    "bahasa": "Language",
+    "lokaliti": {
+      "ms": "BM",
+      "en": "EN"
+    }
+  },
+  "tiada": {
+    "tajuk": "Page not found",
+    "penerangan": "This link does not exist or has been moved.",
+    "utama": "Go to the home page"
+  }
+}

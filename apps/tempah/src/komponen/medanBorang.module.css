@@ -1,0 +1,88 @@
+/* One field of the settings forms: label above, control, then help and the field's own error. Tokens only.
+ * No shadow, no blur. Controls are at least 44 px high and never wider than their column. */
+
+.medan {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--dakwat);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kawalan {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: border-color 120ms ease;
+}
+
+.kawalan:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.kawalan[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+/* A checkbox or switch: the control and its label on one line, the whole line is the target. */
+.sebaris {
+  display: flex;
+  gap: var(--ruang-1);
+  align-items: center;
+  min-height: 44px;
+}
+
+.kotak {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--papan);
+}
+
+.kotak:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.bantuan {
+  margin: 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.ralat {
+  margin: 0;
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.senaraiRalat {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kawalan {
+    transition: none;
+  }
+}

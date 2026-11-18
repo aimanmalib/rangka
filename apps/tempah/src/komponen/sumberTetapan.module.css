@@ -1,0 +1,72 @@
+/* The sumber list of the settings screen and its forms. Rows reuse the ruled line of `barisTempahan.module.css`;
+ * layout pieces that already exist elsewhere are composed, not repeated. Tokens only. No card, no shadow, no blur. */
+
+.rincian {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--ruang-1) var(--ruang-2);
+  margin: var(--ruang-1) 0 0;
+}
+
+.rincian > div {
+  min-width: 0;
+}
+
+.istilah {
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.nilai {
+  margin: 0;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+/* An inactive sumber reads as set aside: names and details in the secondary text token. The badge text stays. */
+.tidakAktif .nilai {
+  color: var(--lembut);
+}
+
+.nama {
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+
+.aksi {
+  composes: aksi from "./tindakanBaris.module.css";
+  margin-top: var(--ruang-2);
+}
+
+.ralat {
+  composes: ralat from "./tindakanBaris.module.css";
+}
+
+.penjelasan {
+  max-width: 60ch;
+  margin: var(--ruang-2) 0 0;
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--pensel);
+  color: var(--dakwat);
+}
+
+.borang {
+  display: grid;
+  gap: var(--ruang-2);
+  max-width: 40rem;
+  margin-top: var(--ruang-2);
+}
+
+.pasangan {
+  composes: pasangan from "./peraturan.module.css";
+}
+
+.tambah {
+  margin-top: var(--ruang-6);
+}

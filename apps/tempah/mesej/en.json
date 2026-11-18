@@ -42,8 +42,11 @@
         "panjangMaks": "Maximum booking length must be a positive multiple of the slot length.",
         "hariKeHadapan": "Days ahead must be a whole number, 0 or more.",
         "perluKelulusan": "Choose whether approval is required.",
-        "jenis": "The list of resource types cannot be empty. Each type needs a unique key (lowercase letters, digits, hyphens) and a BM and an EN label.",
-        "jenisDiguna": "This type is still used by a resource and cannot be removed."
+        "jenis": "The list of resource types cannot be empty, and each type needs a BM and an EN label.",
+        "jenisDiguna": "This type is still used by a resource and cannot be removed.",
+        "jenisDigunakan": "The type “{label}” is still used by a resource. Change the type of that resource first.",
+        "jenisBanyak": "Too many types. The limit is {had}.",
+        "jenisLabelPanjang": "A type label cannot be longer than {had} characters."
       }
     }
   },
@@ -117,7 +120,8 @@
       "hari": "Day",
       "saya": "My bookings",
       "kelulusan": "Approvals",
-      "kelulusanBil": "Approvals ({bil})"
+      "kelulusanBil": "Approvals ({bil})",
+      "tetapan": "Settings"
     },
     "saya": {
       "garis": "tempah · my bookings",
@@ -139,6 +143,60 @@
       "tiadaAkses": {
         "tajuk": "Administrators only",
         "teks": "Only an administrator can approve, reject or cancel other people's bookings."
+      }
+    },
+    "tetapan": {
+      "garis": "tempah · settings",
+      "tajuk": "Settings",
+      "tiadaAkses": {
+        "tajuk": "Administrators only",
+        "teks": "Only an administrator can change the booking rules and the list of resources."
+      },
+      "peraturan": {
+        "tajuk": "Booking rules",
+        "panjangSlot": "Slot length (minutes)",
+        "panjangMaks": "Maximum booking length (minutes)",
+        "hariKeHadapan": "Days ahead",
+        "perluKelulusan": "Administrator approval required",
+        "jenisTajuk": "Resource types",
+        "jenisBantuan": "Each resource has one type. A type that a resource still uses cannot be removed.",
+        "labelMs": "Label (BM)",
+        "labelEn": "Label (EN)",
+        "buang": "Remove",
+        "buangNama": "Remove type {nama}",
+        "tambahJenis": "Add type",
+        "simpan": "Save",
+        "sedang": "Saving…",
+        "disimpan": "Settings saved.",
+        "gagal": "Settings were not saved. Check the marked fields.",
+        "gagalUmum": "The settings could not be sent. Check your connection and try again.",
+        "catatan": "Changes apply to new bookings only; existing bookings are kept."
+      },
+      "sumber": {
+        "tajuk": "Things to book",
+        "kosong": "There are no resources yet. Add the first one below.",
+        "tambah": "Add resource",
+        "namaMs": "Name (BM)",
+        "namaEn": "Name (EN)",
+        "jenis": "Type",
+        "kapasiti": "Capacity",
+        "kapasitiBantuan": "May be left empty.",
+        "tanpaKapasiti": "Not set",
+        "tidakAktif": "Inactive",
+        "sunting": "Edit",
+        "nyahaktif": "Deactivate",
+        "aktifSemula": "Reactivate",
+        "nyahaktifPenjelasan": "This resource will be hidden from new bookings. Existing bookings and their history are kept.",
+        "sahkanNyahaktif": "Confirm deactivate",
+        "batal": "Cancel",
+        "simpan": "Save",
+        "sedang": "Working…",
+        "ditambah": "Resource added.",
+        "disimpan": "Resource saved.",
+        "diaktifkan": "Resource reactivated.",
+        "dinyahaktifkan": "Resource deactivated.",
+        "gagal": "The resource was not saved. Check the marked fields.",
+        "gagalUmum": "The action could not be sent. Check your connection and try again."
       }
     },
     "tindakan": {

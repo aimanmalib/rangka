@@ -1,5 +1,5 @@
-// Tab row at the top of the organisation pages: day grid, my bookings and (for a role that may decide) approvals with
-// the number of waiting requests as text. A plain row of links; the shell's navigation bar is not used here.
+// Tab row at the top of the organisation pages: day grid, my bookings and, for a role that may use them, approvals
+// (with the number of waiting requests as text) and settings. A plain row of links; the shell's navigation bar is not used here.
 
 import { getTranslations } from "next-intl/server";
 import type { Kebenaran } from "@/domain/izin";
@@ -9,12 +9,12 @@ import { dapatDb } from "@/lib/pelayan";
 import { bilMenunggu } from "@/servis/tempahanKelulusan";
 import s from "./tabOrg.module.css";
 
-export type TabSemasa = "hari" | "saya" | "kelulusan";
+export type TabSemasa = "hari" | "saya" | "kelulusan" | "tetapan";
 
 interface Props {
   slug: string;
   semasa: TabSemasa;
-  kebenaran: Pick<Kebenaran, "urusSemua">;
+  kebenaran: Pick<Kebenaran, "urusSemua" | "urusTetapan">;
   organisasiId: string;
   aktorId: string;
   /** The page's own reading of the clock, so the count and the list agree. */
@@ -37,6 +37,9 @@ export default async function TabOrg({ slug, semasa, kebenaran, organisasiId, ak
             label: bil > 0 ? t("kelulusanBil", { bil }) : t("kelulusan"),
           },
         ]
+      : []),
+    ...(kebenaran.urusTetapan
+      ? [{ kunci: "tetapan" as const, href: pautanOrg(slug, "tetapan"), label: t("tetapan") }]
       : []),
   ];
 

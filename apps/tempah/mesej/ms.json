@@ -42,8 +42,11 @@
         "panjangMaks": "Panjang maksimum tempahan mestilah gandaan positif bagi panjang slot.",
         "hariKeHadapan": "Hari ke hadapan mestilah nombor bulat sekurang-kurangnya 0.",
         "perluKelulusan": "Pilih sama ada kelulusan diperlukan.",
-        "jenis": "Senarai jenis sumber tidak boleh kosong. Setiap jenis perlu kunci unik (huruf kecil, nombor, sengkang) dan label BM serta EN.",
-        "jenisDiguna": "Jenis ini masih digunakan oleh sumber dan tidak boleh dibuang."
+        "jenis": "Senarai jenis sumber tidak boleh kosong, dan setiap jenis perlu label BM dan EN.",
+        "jenisDiguna": "Jenis ini masih digunakan oleh sumber dan tidak boleh dibuang.",
+        "jenisDigunakan": "Jenis “{label}” masih digunakan oleh sumber; tukar jenis sumber itu dahulu.",
+        "jenisBanyak": "Terlalu banyak jenis. Had ialah {had}.",
+        "jenisLabelPanjang": "Label jenis tidak boleh melebihi {had} aksara."
       }
     }
   },
@@ -117,7 +120,8 @@
       "hari": "Hari",
       "saya": "Tempahan saya",
       "kelulusan": "Kelulusan",
-      "kelulusanBil": "Kelulusan ({bil})"
+      "kelulusanBil": "Kelulusan ({bil})",
+      "tetapan": "Tetapan"
     },
     "saya": {
       "garis": "tempah · tempahan saya",
@@ -139,6 +143,60 @@
       "tiadaAkses": {
         "tajuk": "Untuk pentadbir sahaja",
         "teks": "Hanya pentadbir boleh meluluskan, menolak atau membatalkan tempahan orang lain."
+      }
+    },
+    "tetapan": {
+      "garis": "tempah · tetapan",
+      "tajuk": "Tetapan",
+      "tiadaAkses": {
+        "tajuk": "Untuk pentadbir sahaja",
+        "teks": "Hanya pentadbir boleh mengubah peraturan tempahan dan senarai sumber."
+      },
+      "peraturan": {
+        "tajuk": "Peraturan tempahan",
+        "panjangSlot": "Panjang slot (minit)",
+        "panjangMaks": "Tempoh maksimum (minit)",
+        "hariKeHadapan": "Hari ke hadapan",
+        "perluKelulusan": "Perlu kelulusan pentadbir",
+        "jenisTajuk": "Jenis sumber",
+        "jenisBantuan": "Setiap sumber ada satu jenis. Jenis yang masih digunakan oleh sumber tidak boleh dibuang.",
+        "labelMs": "Label BM",
+        "labelEn": "Label EN",
+        "buang": "Buang",
+        "buangNama": "Buang jenis {nama}",
+        "tambahJenis": "Tambah jenis",
+        "simpan": "Simpan",
+        "sedang": "Menyimpan…",
+        "disimpan": "Tetapan disimpan.",
+        "gagal": "Tetapan tidak disimpan. Semak medan yang ditandakan.",
+        "gagalUmum": "Tetapan tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
+        "catatan": "Perubahan hanya untuk tempahan baharu; tempahan sedia ada kekal."
+      },
+      "sumber": {
+        "tajuk": "Sumber",
+        "kosong": "Belum ada sumber. Tambah yang pertama di bawah.",
+        "tambah": "Tambah sumber",
+        "namaMs": "Nama (BM)",
+        "namaEn": "Nama (EN)",
+        "jenis": "Jenis",
+        "kapasiti": "Kapasiti",
+        "kapasitiBantuan": "Boleh dikosongkan.",
+        "tanpaKapasiti": "Tidak ditetapkan",
+        "tidakAktif": "Tidak aktif",
+        "sunting": "Sunting",
+        "nyahaktif": "Nyahaktifkan",
+        "aktifSemula": "Aktifkan semula",
+        "nyahaktifPenjelasan": "Sumber ini akan disembunyikan daripada tempahan baharu. Tempahan sedia ada dan sejarahnya kekal.",
+        "sahkanNyahaktif": "Sahkan nyahaktif",
+        "batal": "Batal",
+        "simpan": "Simpan",
+        "sedang": "Memproses…",
+        "ditambah": "Sumber ditambah.",
+        "disimpan": "Sumber disimpan.",
+        "diaktifkan": "Sumber diaktifkan semula.",
+        "dinyahaktifkan": "Sumber dinyahaktifkan.",
+        "gagal": "Sumber tidak disimpan. Semak medan yang ditandakan.",
+        "gagalUmum": "Tindakan tidak dapat dihantar. Semak sambungan anda dan cuba lagi."
       }
     },
     "tindakan": {

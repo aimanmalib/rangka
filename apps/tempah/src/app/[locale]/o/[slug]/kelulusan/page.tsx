@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { rentangTempatan } from "@/domain/senarai";
 import { routing } from "@/i18n/routing";
+import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
 import TabOrg from "@/kerangka/TabOrg";
 import BahagianSenarai from "@/komponen/BahagianSenarai";
 import BarisTempahan, { idRingkasBaris } from "@/komponen/BarisTempahan";
@@ -15,7 +16,6 @@ import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { type BarisKelulusan, senaraiKelulusan } from "@/servis/tempahanKelulusan";
 import a from "../../../aplikasi.module.css";
 import { ubahStatusTindakan } from "../status/tindakan";
-import s from "../tolak.module.css";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -48,18 +48,7 @@ export default async function Kelulusan({ params }: Props) {
 
   if (!kebenaran.urusSemua) {
     // No query runs for this role (the service would throw anyway).
-    return (
-      <main className={a.lajur}>
-        {tab}
-        <GarisUkur label={t("garis")} />
-        <h1 id="tajuk-tiada-akses" className={a.tajuk}>
-          {t("tiadaAkses.tajuk")}
-        </h1>
-        <div className={s.panel} role="alert" aria-labelledby="tajuk-tiada-akses">
-          <p className={s.teks}>{t("tiadaAkses.teks")}</p>
-        </div>
-      </main>
-    );
+    return <PanelTiadaAkses tab={tab} garis={t("garis")} tajuk={t("tiadaAkses.tajuk")} teks={t("tiadaAkses.teks")} />;
   }
 
   const db = await dapatDb();

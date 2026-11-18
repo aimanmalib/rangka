@@ -1,0 +1,102 @@
+/* The booking rules form: numbers in one measured row, the type list as ruled lines, one save line. Tokens only.
+ * No card, no shadow, no blur. Every grid child may shrink (min-width 0), so nothing widens the page at 320 px. */
+
+.borang {
+  display: grid;
+  gap: var(--ruang-3);
+  max-width: 40rem;
+  margin-top: var(--ruang-2);
+}
+
+.angka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--ruang-2);
+  align-items: end;
+}
+
+/* Numbers are short: on wide screens the input keeps a fixed measure instead of stretching. */
+@media (min-width: 640px) {
+  .angka input {
+    width: 100%;
+    max-width: 12ch;
+  }
+}
+
+.jenis {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jenisTajuk {
+  padding: 0;
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+}
+
+.jenisBantuan {
+  margin: 4px 0 0;
+  color: var(--lembut);
+}
+
+.senaraiJenis {
+  margin: var(--ruang-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barisJenis {
+  display: grid;
+  gap: var(--ruang-1);
+  min-width: 0;
+  padding: var(--ruang-2) 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.pasangan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ruang-1) var(--ruang-2);
+}
+
+.buang {
+  justify-self: start;
+}
+
+/* From 640 px the Remove button joins the two label inputs on one line, on their bottom edge. */
+@media (min-width: 640px) {
+  .barisJenis {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .buang {
+    justify-self: end;
+  }
+}
+
+.ralatSenarai {
+  margin-top: var(--ruang-1);
+}
+
+.tambah {
+  margin-top: var(--ruang-2);
+}
+
+.simpan {
+  display: grid;
+  gap: var(--ruang-1);
+  justify-items: start;
+  padding-top: var(--ruang-2);
+  border-top: 2px solid var(--papan);
+}
+
+.catatan {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--lembut);
+}

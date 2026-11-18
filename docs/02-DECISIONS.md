@@ -622,3 +622,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   bound `- 1`, duplicate-role check removed) stayed green 7/7. It now starts from a valid candidate and changes exactly one field to an
   edge or invalid value, counts both verdicts (each ≥ 20 % of 500 runs), and 18 example tests pin every config edge. Measured: the
   same three sabotages fail 9, 9 and 2 of 25 tests; clean 25/25 (log `P9-12-p13-mutasi-tunggal.md`).
+
+## D44: Hadir model-based test harness; app-independent fixtures in `@rangka/teras/ujian` (18 Nov 2026, P9-13, Hadir task 8)
+- **Decision:** Hadir tests share `apps/hadir/src/ujian/`: fast-check generators from the design, fixtures, a reference model
+  (`ModelHadir`) and a runner (`jalankanOperasi`) that drives any `PelaksanaHadir`. Operations carry symbolic code choices (`semasa`,
+  `sebelum`, `lebihLama`, typed) resolved against the stored code, because codes are random per window. Tasks 10–12 write the
+  `PelaksanaHadir` over the real services; until then an in-memory implementation proves the runner agrees with a correct one and
+  catches two sabotages (second row per person, a code two windows old). `buatOrganisasi`, `buatPengguna`, `buatPenggunaDanAhli`,
+  `tulisTetapanOrg`, `zonUjian` and `hariUbahJamUjian` moved from Tempah to `@rangka/teras/ujian` (plain data; teras stays without fast-check).
+- **Why:** P6, P8, P9, P11, P12, P14, P16 all need the same operation sequences and a model to compare against; a second copy of the
+  Tempah fixtures would be a `pagar` duplicate.
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir + teras + Tempah 79 files 841/841, `legasi semak --lintas`
+  11/11 files LULUS (log `P9-13-penjana-ujian-hadir.md`).
+- **Rollback:** revert the P9-13 commit (no production code uses the harness; Tempah returns to its local fixtures).

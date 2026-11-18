@@ -31,7 +31,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `src/servis/tetapan.ts`: `bacaTetapanHadir` (defaults when no row or invalid), `simpanTetapanHadir` (pentadbir only in P9 via `pastikanPeranan`, refuses removing a type in use, one transaction with audit, no audit when unchanged).
   - _Requirements: R1, R3_
   - _Properties: P13_
-- [ ] 8. Shared test generators and fixtures: `src/ujian/penjana.ts` (`arbSetelan`, `arbMula`, `arbSelang`, `arbZon`, `arbAcak`, `arbAhli`, `arbOperasi`, `arbKodTaip`), `src/ujian/fixture.ts` (organisations, users with roles, sesi helpers), `src/ujian/servis.ts` (run an `arbOperasi` sequence against the services and a reference model). Tests never assert default numbers.
+- [x] 8. Shared test generators and fixtures: `src/ujian/penjana.ts` (`arbSetelan`, `arbMula`, `arbSelang`, `arbZon`, `arbAcak`, `arbAhli`, `arbOperasi`, `arbKodTaip`), `src/ujian/fixture.ts` (organisations, users with roles, sesi helpers), `src/ujian/servis.ts` (run an `arbOperasi` sequence against the services and a reference model). Tests never assert default numbers.
   - _Requirements: R1, R3_
 - [ ] 9. Pure domain modules (no DB, no clock reads, no random source of their own)
   - `tetingkap.ts`, `kod.ts`, `keadaan.ts`, `cubaan.ts`, `status.ts`, `jangkaan.ts`, `kiraan.ts`, `urlDaftar.ts`, `paparan.ts`.

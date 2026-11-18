@@ -1,6 +1,7 @@
 // Utilisation report service (R13). Reads one organisation's sumber, settings and approved tempahan, then hands them to
 // the pure maths in `domain/penggunaan.ts`. Every query is scoped by `organisasiId` (R1). Pentadbir only (`lihatLaporan`).
 
+import { type Gagal, gagal } from "@rangka/teras";
 import { bacaTetapan, catatAudit, type Db, skema } from "@rangka/teras/pelayan";
 import { and, asc, eq, gt, lt } from "drizzle-orm";
 import { type StatusTempahan, sumber, tempahan } from "../db/skema";
@@ -13,7 +14,6 @@ import {
   tempohLaporan,
 } from "../domain/penggunaan";
 import { pastikanIzin } from "./akses";
-import { type Gagal, gagal } from "./hasil";
 import { senaraiSumber } from "./sumber";
 
 /** One row of the report: the sumber as it is listed elsewhere, and its figures for the period. */

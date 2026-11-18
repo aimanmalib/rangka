@@ -25,6 +25,13 @@ export type { HariMinggu, Tetapan } from "./tetapan/skema";
 export { hariMinggu, skemaTetapan, tetapanLalai } from "./tetapan/skema";
 
 // ---------------------------------------------------------------------------
+// Service results (pure: failed-call shape and driver error matchers)
+// ---------------------------------------------------------------------------
+
+export type { Gagal, ParamRalat } from "./hasil";
+export { adalahRalatSibuk, gagal, teksRalat } from "./hasil";
+
+// ---------------------------------------------------------------------------
 // Dates (pure, zone-aware helpers shared by laman and Tempah)
 // ---------------------------------------------------------------------------
 

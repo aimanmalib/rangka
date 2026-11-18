@@ -3,6 +3,7 @@
 // DB and no request. The caller reads the session and passes `aktorId` and `organisasiId`; nothing from the client
 // decides who is acting or in which role. The role is checked before any field hint is given.
 
+import type { Gagal } from "@rangka/teras";
 import { type Db, RalatAkses } from "@rangka/teras/pelayan";
 import {
   bacaBorangSumber,
@@ -13,7 +14,6 @@ import {
 } from "../domain/borangTetapan";
 import { skemaTetapanTempah, type TetapanTempah } from "../tetapan/skema";
 import { pastikanIzin } from "./akses";
-import type { Gagal } from "./hasil";
 import { ciptaSumber, kemaskiniSumber } from "./sumber";
 import { simpanTetapanTempah } from "./tetapan";
 

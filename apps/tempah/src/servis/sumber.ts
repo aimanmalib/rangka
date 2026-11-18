@@ -1,11 +1,11 @@
 // Sumber service (R2): the list of things that can be booked. Every function takes `organisasiId` and puts it in
 // every WHERE clause, so a sumber id from another organisation behaves as not found. Sumber are deactivated, never deleted.
 
+import { type Gagal, gagal } from "@rangka/teras";
 import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, asc, eq } from "drizzle-orm";
 import { sumber } from "../db/skema";
 import { pastikanIzin } from "./akses";
-import { type Gagal, gagal } from "./hasil";
 import { bacaTetapanTempah } from "./tetapan";
 
 export type RekodSumber = typeof sumber.$inferSelect;

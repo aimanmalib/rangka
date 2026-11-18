@@ -546,3 +546,14 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `/ms|en/masuk`: no overflow, the toggle links `/ms` ↔ `/en` keep the page. Tempah e2e geometry 22/22, `--aliran staf` 12/12.
   The dev-only hydration warning on the root 404 (`lang`/`className` on Next's default layout) existed before this change.
 - **Rollback:** revert the P9-4 commit; the old per-app files and `aplikasi.module.css.templat` come back with it.
+
+## D38: service result helpers live in `@rangka/teras` (18 Nov 2026, P9-5, Hadir task 2)
+- **Decision:** `ParamRalat`, `Gagal`, `gagal`, `adalahRalatSibuk` and the cause-walking `teksRalat` moved from
+  `apps/tempah/src/servis/hasil.ts` to `packages/teras/src/hasil.ts` and are exported from `@rangka/teras` (pure, browser-safe).
+  Tempah's `hasil.ts` keeps only `adalahRalatBertindih`, built on the shared `teksRalat`, because the overlap trigger is Tempah's.
+  `packages/mcp-rangka/src/hasil.ts` is a different module and was left alone.
+- **Why:** Hadir services return the same failed-call shape and meet the same SQLite busy error; a copy would be a duplicate (D36).
+- **Measured:** the helpers had no unit tests; Kiro added `packages/teras/src/hasil.test.ts` (gagal with/without param, cause chain,
+  string code only, cycle stop, busy by nested code and by message) and `apps/tempah/src/servis/hasil.test.ts` (overlap matcher).
+  Typecheck rc 0, biome clean, `pagar semak` LULUS, vitest teras + Tempah 71 files 743/743.
+- **Rollback:** revert the P9-5 commit.

@@ -1,5 +1,6 @@
 // Read side of the tempahan service: the day grid and "my tempahan". Re-exported from `tempahan.ts`.
 
+import { type Gagal, gagal } from "@rangka/teras";
 import { bacaTetapan, type Db, skema } from "@rangka/teras/pelayan";
 import { and, asc, desc, eq, gt, inArray, lt } from "drizzle-orm";
 import { type StatusTempahan, sumber, tempahan } from "../db/skema";
@@ -7,7 +8,6 @@ import { statusMenyekat } from "../domain/bertindih";
 import { julatHari } from "../domain/hari";
 import { boleh } from "../domain/izin";
 import { pastikanIzin, perananDiperlukan } from "./akses";
-import { type Gagal, gagal } from "./hasil";
 
 /** A taken slot as the day grid needs it. No note. The booker's name only for a role that may see names (R10). */
 export interface BarisHari {

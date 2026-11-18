@@ -58,3 +58,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-18	P8-9	4.71	3579.26	kiro-cli /usage	kontras bar ikut warna org (WCAG AA) + keadaan ralat/memuat Tempah; P8-10 baiki 2 ujian merah (auto, --agent rangka V2); 416.03 → 420.74/4000
 2026-11-18	P9-1…P9-3	11.15	3568.11	kiro-cli /usage	spec hadir: keperluan R1–R14, reka bentuk + sifat kebetulan P1–P19, tugasan 1–36; P9-3 kemas R3 + keputusan teknikal (auto, --agent rangka V2); 420.74 → 431.89/4000
 2026-11-18	P9-4	14.72	3553.39	kiro-cli /usage	hadir tugas 1: jana apps/hadir + kulit aplikasi dikongsi (@rangka/aplikasi/kulit), templat penjana nipis (auto, --agent rangka V2); 431.89 → 446.61/4000
+2026-11-18	P9-5	2.82	3550.57	kiro-cli /usage	hadir tugas 2: pembantu hasil servis (Gagal, gagal, ParamRalat, adalahRalatSibuk, teksRalat) pindah ke @rangka/teras + ujian unit (auto, --agent rangka V2); 446.61 → 449.43/4000

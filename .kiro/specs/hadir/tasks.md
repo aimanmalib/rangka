@@ -12,7 +12,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - Add dependencies as in `apps/tempah/package.json` (drizzle-orm, @libsql/client, zod, better-auth, fast-check 4.10.2, drizzle-kit, tsx, vitest; csv-parse and jsqr as dev only when P11 needs them). No `uqr` here: it moves to teras in task 3. Add the script `test`; `db:jana` and `seed` come with tasks 6 and 14, when their files exist. The dev port is the generator's next free one after 3101.
   - Add the `apps/hadir` project to root `vitest.config.ts` (`@` alias, `src/**/*.test.ts`) with `apps/hadir/vitest.config.ts` and a first test of `src/konfig.ts`. The root `seed` chain (teras, Tempah, then Hadir) is wired in task 14.
   - _Requirements: R1_
-- [ ] 2. Move the service result helpers from `apps/tempah/src/servis/hasil.ts` (`Gagal`, `gagal`, `ParamRalat`, `adalahRalatSibuk`) to `packages/teras/src/hasil.ts`, export from `@rangka/teras`; `adalahRalatBertindih` stays in Tempah and imports the shared helper. Move the matching tests.
+- [x] 2. Move the service result helpers from `apps/tempah/src/servis/hasil.ts` (`Gagal`, `gagal`, `ParamRalat`, `adalahRalatSibuk`) to `packages/teras/src/hasil.ts`, export from `@rangka/teras`; `adalahRalatBertindih` stays in Tempah and imports the shared helper. Move the matching tests.
   - _Requirements: R1, R14_
 - [ ] 3. Move the QR SVG code from `apps/tempah/src/domain/qr.ts` (`arasEcc`, `matriksQr`, `svgQr`) to `packages/teras/src/qr.ts`, export from `@rangka/teras`; `urlQrSumber` stays in Tempah. The `uqr` dependency moves from `apps/tempah/package.json` to `packages/teras/package.json`. Move `qr.test.ts` and the matrix part of `qr.property.test.ts`; Tempah keeps the URL tests.
   - _Requirements: R1, R9_

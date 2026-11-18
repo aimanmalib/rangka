@@ -53,6 +53,12 @@ const bentuk: Record<NamaIkon, ReactElement> = {
       <path d="m8.5 12.5 2.5 2.5 4.5-5.5" />
     </>
   ),
+  carta: (
+    <>
+      <path d="M3.5 20h17" />
+      <path d="M6.5 20v-7M12 20V5M17.5 20v-10.5" />
+    </>
+  ),
 };
 
 interface Props {

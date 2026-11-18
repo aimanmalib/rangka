@@ -122,6 +122,7 @@
       "kelulusan": "Approvals",
       "kelulusanBil": "Approvals ({bil})",
       "menungguBil": "{bil} waiting",
+      "laporan": "Report",
       "tetapan": "Settings"
     },
     "saya": {
@@ -144,6 +145,38 @@
       "tiadaAkses": {
         "tajuk": "Administrators only",
         "teks": "Only an administrator can approve, reject or cancel other people's bookings."
+      }
+    },
+    "laporan": {
+      "garis": "tempah · report",
+      "tajuk": "Utilisation report",
+      "tempohLabel": "Report period",
+      "minggu": "Week",
+      "bulan": "Month",
+      "sebelum": "Previous",
+      "selepas": "Next",
+      "kapsyen": "Resource utilisation, {tempoh}",
+      "labelSkrol": "Utilisation table, scrolls sideways",
+      "lajur": {
+        "sumber": "Resource",
+        "bil": "Approved bookings",
+        "jamDitempah": "Booked hours",
+        "jamTersedia": "Available hours",
+        "penggunaan": "Utilisation"
+      },
+      "jumlah": "Total",
+      "tidakAktif": "Inactive",
+      "tiadaNilai": "—",
+      "tiadaJam": "No available hours",
+      "kosong": {
+        "tajuk": "No resources yet",
+        "teks": "Add a room, lab or equipment in Settings and its utilisation will show up here.",
+        "pautan": "Open Settings"
+      },
+      "nota": "Only approved bookings count. Closed days add no available hours.",
+      "tiadaAkses": {
+        "tajuk": "Administrators only",
+        "teks": "Only an administrator can view the utilisation report."
       }
     },
     "tetapan": {

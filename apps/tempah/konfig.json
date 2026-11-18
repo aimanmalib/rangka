@@ -21,8 +21,10 @@
       { "kunci": "hari", "laluan": "", "ikon": "kalendar" },
       { "kunci": "saya", "laluan": "/saya", "ikon": "senarai" },
       { "kunci": "kelulusan", "laluan": "/kelulusan", "ikon": "semak", "perlu": "urusSemua" },
+      { "kunci": "laporan", "laluan": "/laporan", "ikon": "carta", "perlu": "lihatLaporan" },
       { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "perlu": "urusTetapan" }
     ],
+    "laporan": { "mulaMinggu": 1, "tempohLalai": "minggu" },
     "tempah": {
       "panjangSlotMinit": 30,
       "panjangMaksMinit": 120,

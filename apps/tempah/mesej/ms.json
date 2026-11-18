@@ -122,6 +122,7 @@
       "kelulusan": "Kelulusan",
       "kelulusanBil": "Kelulusan ({bil})",
       "menungguBil": "{bil} menunggu",
+      "laporan": "Laporan",
       "tetapan": "Tetapan"
     },
     "saya": {
@@ -144,6 +145,38 @@
       "tiadaAkses": {
         "tajuk": "Untuk pentadbir sahaja",
         "teks": "Hanya pentadbir boleh meluluskan, menolak atau membatalkan tempahan orang lain."
+      }
+    },
+    "laporan": {
+      "garis": "tempah · laporan",
+      "tajuk": "Laporan penggunaan",
+      "tempohLabel": "Tempoh laporan",
+      "minggu": "Minggu",
+      "bulan": "Bulan",
+      "sebelum": "Sebelum",
+      "selepas": "Seterusnya",
+      "kapsyen": "Penggunaan sumber, {tempoh}",
+      "labelSkrol": "Jadual penggunaan, boleh ditatal ke tepi",
+      "lajur": {
+        "sumber": "Sumber",
+        "bil": "Tempahan diluluskan",
+        "jamDitempah": "Jam ditempah",
+        "jamTersedia": "Jam tersedia",
+        "penggunaan": "Penggunaan"
+      },
+      "jumlah": "Jumlah",
+      "tidakAktif": "Tidak aktif",
+      "tiadaNilai": "—",
+      "tiadaJam": "Tiada jam tersedia",
+      "kosong": {
+        "tajuk": "Belum ada sumber",
+        "teks": "Tambah bilik, makmal atau peralatan di Tetapan, kemudian penggunaannya akan muncul di sini.",
+        "pautan": "Buka Tetapan"
+      },
+      "nota": "Hanya tempahan yang diluluskan dikira. Hari tutup tidak menambah jam tersedia.",
+      "tiadaAkses": {
+        "tajuk": "Untuk pentadbir sahaja",
+        "teks": "Hanya pentadbir boleh melihat laporan penggunaan."
       }
     },
     "tetapan": {

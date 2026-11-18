@@ -3,7 +3,14 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { muatNavigasi, muatTetapanAuth, tetapanAuth, tetapanNavigasi } from "./konfig";
+import {
+  muatNavigasi,
+  muatTetapanAuth,
+  muatTetapanLaporan,
+  tetapanAuth,
+  tetapanLaporan,
+  tetapanNavigasi,
+} from "./konfig";
 
 describe("muatNavigasi", () => {
   const sah = { kunci: "satu", laluan: "", ikon: "kalendar" };
@@ -29,6 +36,35 @@ describe("muatNavigasi", () => {
 
   it("the shipped list passes the schema", () => {
     expect(tetapanNavigasi.length).toBeGreaterThan(0);
+  });
+});
+
+describe("muatTetapanLaporan", () => {
+  const sah = { mulaMinggu: 1, tempohLalai: "minggu" };
+
+  it("accepts every ISO weekday and every period kind", () => {
+    for (const mulaMinggu of [1, 2, 3, 4, 5, 6, 7]) {
+      expect(muatTetapanLaporan({ ...sah, mulaMinggu }).mulaMinggu).toBe(mulaMinggu);
+    }
+    for (const tempohLalai of ["minggu", "bulan"]) {
+      expect(muatTetapanLaporan({ ...sah, tempohLalai }).tempohLalai).toBe(tempohLalai);
+    }
+  });
+
+  it.each([
+    ["a missing block", undefined, /tetapan\.laporan/],
+    ["weekday 0", { ...sah, mulaMinggu: 0 }, /mulaMinggu/],
+    ["weekday 8", { ...sah, mulaMinggu: 8 }, /mulaMinggu/],
+    ["a fractional weekday", { ...sah, mulaMinggu: 1.5 }, /mulaMinggu/],
+    ["a string weekday", { ...sah, mulaMinggu: "1" }, /mulaMinggu/],
+    ["an unknown period", { ...sah, tempohLalai: "tahun" }, /tempohLalai/],
+    ["a missing period", { mulaMinggu: 1 }, /tempohLalai/],
+  ])("rejects %s", (_nama, nilai, corak) => {
+    expect(() => muatTetapanLaporan(nilai)).toThrow(corak);
+  });
+
+  it("the shipped block passes the schema", () => {
+    expect(tetapanLaporan.mulaMinggu).toBeGreaterThanOrEqual(1);
   });
 });
 

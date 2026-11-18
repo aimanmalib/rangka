@@ -3,6 +3,7 @@ import { namaIkon } from "@rangka/ui";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
+import { jenisTempoh } from "./domain/penggunaan";
 import { skemaTetapanTempah } from "./tetapan/skema";
 
 export const konfig = muatKonfig(konfigMentah);
@@ -62,6 +63,24 @@ export function muatNavigasi(mentah: unknown): ItemNavigasi[] {
 }
 
 export const tetapanNavigasi = muatNavigasi(konfig.tetapan.navigasi);
+
+/** Report defaults: the first weekday of a week (ISO number, 1 = Monday … 7 = Sunday) and the period shown first. */
+const skemaLaporan = z.object({
+  mulaMinggu: z.number().int().min(1).max(7),
+  tempohLalai: z.enum(jenisTempoh),
+});
+
+/** Validate the raw `tetapan.laporan` block; throws a message that names the field. */
+export function muatTetapanLaporan(mentah: unknown): z.infer<typeof skemaLaporan> {
+  const hasil = skemaLaporan.safeParse(mentah);
+  if (hasil.success) return hasil.data;
+  const isu = hasil.error.issues[0];
+  const medan =
+    isu === undefined || isu.path.length === 0 ? "tetapan.laporan" : `tetapan.laporan.${isu.path.join(".")}`;
+  throw new Error(`konfig.json: ${medan}: ${isu?.message ?? "invalid"}`);
+}
+
+export const tetapanLaporan = muatTetapanLaporan(konfig.tetapan.laporan);
 
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset: an http(s) URL with no path. */
 export const skemaAuth = z.object({

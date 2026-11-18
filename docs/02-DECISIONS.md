@@ -469,3 +469,43 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   checked against `/<locale>/o/<slug>` (3 tests red on the old `keputusanLayout.ts`).
 - **Rollback:** revert the P8-8 commits and remove `uqr` and `jsqr` from `apps/tempah/package.json`; no table or migration is
   added. Alternative library if `uqr` ever breaks: `qrcode-generator` (MIT) — only `domain/qr.ts` reads the matrix.
+
+## D34: Tempah decision index; the overlap triggers stay as a backstop (18 Nov 2026, P8-9, task 24)
+- **Decision:** task 24 asks for the Tempah decisions with rollback notes. Each one already has its own entry, so this entry is the
+  index, plus the one decision that had no rollback note of its own: the overlap triggers.
+  - Settings table and own migrations, read-only first grid (phase split P6 → P7): D17.
+  - One write queue per database file: D18. Grid state colours: D19.
+  - Shared session glue and sign-in form in `@rangka/aplikasi`; Tempah's own cookie and layout guard: D20, D21.
+  - Permissions in one R10 table: D22. Booking on the grid and the booking bar: D23, D24, D25.
+  - Approval screens: D26. Clock-change ranges: D27, D32. Settings screen: D28. Shared navigation: D29.
+  - Report, CSV and QR: D30, D31, D33.
+  - Overlap triggers: migration `apps/tempah/drizzle/0001_pemicu-bertindih.sql` adds `BEFORE INSERT` and
+    `BEFORE UPDATE OF status` triggers on `tempahan` that raise `ralat.tempah.bertindih` when a pending or approved booking
+    overlaps another pending or approved booking of the same sumber (half-open `[mula, tamat)`). The service's conditional
+    insert inside a write transaction stays the first layer; the triggers stop any other writer (seed, script, a future bug).
+- **Why:** SQLite has no exclusion constraint. A second layer in the database is the only guard that also covers code that does
+  not go through `buatTempahan`.
+- **Measured:** `apps/tempah/src/db/skema.test.ts` checks that both triggers exist and refuse an overlapping insert and an
+  overlapping status change; property P10 (two connections, one file) ends with exactly one blocking row. The session logs of
+  every Tempah task are in `docs/kiro/sesi/P6-*`, `P7-*` and `P8-*`.
+- **Rollback:** a new migration with `DROP TRIGGER tempahan_bertindih_sisip; DROP TRIGGER tempahan_bertindih_status;` (never
+  edit 0001: its hash is in `__drizzle_migrations_tempah`). The service check still refuses overlaps; only direct writes lose
+  the guard.
+
+## D35: the organisation colour is darkened until the bar text passes WCAG AA; Tempah org pages get error and loading states (18 Nov 2026, P8-9, P8-10)
+- **Decision:** `gayaTema` in `packages/ui/src/kerangka/tema.ts` (written by Kiro) still accepts only hex, but the `--papan` it
+  sets is the stored colour mixed toward black in 1 % steps until both bar foregrounds, `--kapur` and `--pensel`, reach 4.5:1
+  (WCAG 2.x). A colour that already passes is used unchanged. The two foreground values are one exported constant; a test reads
+  `tokens.css` so they cannot drift. Tempah gets `o/[slug]/error.tsx` (`KeadaanRalat`, "Try again" calls `reset()`, never shows
+  `error.message`, shows the Next.js digest as a reference) and `o/[slug]/loading.tsx` (`Memuat`); texts in the `keadaan`
+  namespace. Tempah's vitest config compiles TSX with the automatic JSX runtime so these pages can be rendered in tests.
+- **Why:** Lighthouse mobile accessibility scored every signed-in Tempah page 96: the active language link (`--pensel` on the
+  demo org colour `#2D5A4B`) measured 4.31:1. Any admin can store any colour, so fixing the demo seed alone would leave the
+  next light colour broken. Darkening keeps the org's hue, which a fixed fallback would not.
+- **Measured:** Lighthouse 12 (Chromium, mobile, accessibility only) on 9 Tempah screens, BM and EN, signed in as pentadbir:
+  96 → 100 on the 7 org pages, sign-in pages 100 before and after. `#2D5A4B` becomes `#2C5749` (pensel 4.50:1, kapur 7.46:1).
+  `KerangkaAplikasi.test.tsx` "darkens a colour that fails…" is red on the old `tema.ts` and green after; `tema.test.ts` adds a
+  fast-check property (any hex → passes both ratios, never lighter). Suites: `@rangka/ui` 133/133, Tempah 609/609, Laman 106/106;
+  WebKit `--aliran staf` 12/12; no overflow at iPhone 13 and 320 px.
+- **Rollback:** revert the P8-9 commit; `gayaTema` returns the stored colour as is and the two pages disappear (Next.js falls
+  back to its default error and no loading state). `fast-check` in `packages/ui` devDependencies is only used by the test.

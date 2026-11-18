@@ -16,7 +16,14 @@ function render(warna?: string, nav?: string) {
 
 describe("KerangkaAplikasi", () => {
   it("sets --papan for a valid colour", () => {
-    expect(render("#336699")).toMatch(/style="[^"]*--papan:\s*#336699/);
+    expect(render("#1F3A33")).toMatch(/style="[^"]*--papan:\s*#1F3A33/i);
+  });
+
+  it("darkens a colour that fails the --pensel contrast ratio into a valid --papan", () => {
+    const html = render("#336699");
+    const nilai = /--papan:\s*(#[0-9a-fA-F]{6})(?![0-9a-fA-F])/.exec(html)?.[1];
+    expect(nilai).toBeDefined();
+    expect(nilai?.toLowerCase()).not.toBe("#336699");
   });
 
   it.each(["red", "#12", "url(x)", "#fff;background:red"])("sets no style for %j", (w) => {

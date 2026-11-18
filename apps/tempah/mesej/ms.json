@@ -1,4 +1,11 @@
 {
+  "keadaan": {
+    "ralatTajuk": "Sesuatu tidak berjalan seperti sepatutnya",
+    "ralatTeks": "Halaman ini tidak dapat dimuatkan. Cuba lagi, dan jika masih berlaku, maklumkan kepada pentadbir anda.",
+    "cubaLagi": "Cuba lagi",
+    "rujukan": "Rujukan: {kod}",
+    "memuat": "Sedang memuatkan"
+  },
   "aplikasi": {
     "nama": "Tempah",
     "tajuk": "Aplikasi baharu anda sudah berjalan",

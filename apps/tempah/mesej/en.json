@@ -1,4 +1,11 @@
 {
+  "keadaan": {
+    "ralatTajuk": "Something went wrong",
+    "ralatTeks": "This page could not be loaded. Try again, and if it keeps happening, tell your administrator.",
+    "cubaLagi": "Try again",
+    "rujukan": "Reference: {kod}",
+    "memuat": "Loading"
+  },
   "aplikasi": {
     "nama": "Tempah",
     "tajuk": "Your new app is running",

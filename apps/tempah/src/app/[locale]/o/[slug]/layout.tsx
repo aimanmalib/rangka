@@ -2,18 +2,26 @@
 // A non-member sees a refusal panel with no organisation data. Pages below also check the context
 // themselves before reading anything, because a layout and its page can render at the same time.
 
-import { GarisUkur, KerangkaAplikasi } from "@rangka/ui/kerangka";
+import { GarisUkur, KerangkaAplikasi, type LencanaNav } from "@rangka/ui/kerangka";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { kebenaran } from "@/domain/izin";
+import { navigasiUntuk } from "@/domain/navigasi";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import BarRangkaTempah from "@/kerangka/BarRangkaTempah";
+import NavRangkaTempah from "@/kerangka/NavRangkaTempah";
+import { tetapanNavigasi } from "@/konfig";
 import { keputusanLayout } from "@/lib/keputusanLayout";
-import { muatKonteksOrg } from "@/lib/pelayan";
+import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
+import { bilMenunggu } from "@/servis/tempahanKelulusan";
 import a from "../../aplikasi.module.css";
 import s from "./tolak.module.css";
+
+/** The navigation item that carries the waiting count. Its permission comes from konfig.json (`perlu`). */
+const kunciKelulusan = "kelulusan";
 
 interface Props {
   children: ReactNode;
@@ -61,6 +69,23 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
   if (konteks.jenis !== "ok") notFound(); // unreachable: keputusanLayout covers every other case
 
   const { pengguna, organisasi, peranan, tetapan } = konteks;
+  const izin = kebenaran(peranan);
+  const item = navigasiUntuk(tetapanNavigasi, izin);
+
+  // Waiting count for the approvals badge, only for a role that may decide (the service refuses anyone else).
+  const lencana: Record<string, LencanaNav> = {};
+  if (izin.urusSemua && item.some((i) => i.kunci === kunciKelulusan)) {
+    const bil = await bilMenunggu(await dapatDb(), {
+      organisasiId: organisasi.id,
+      aktorId: pengguna.id,
+      sekarang: new Date(),
+    });
+    if (bil > 0) {
+      const t = await getTranslations("tempah.tab");
+      lencana[kunciKelulusan] = { teks: String(bil), label: t("menungguBil", { bil }) };
+    }
+  }
+
   return (
     <KerangkaAplikasi
       warna={tetapan.warna}
@@ -70,6 +95,13 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
           logo={tetapan.logo}
           pengguna={{ nama: pengguna.name, emel: pengguna.email }}
           peranan={peranan}
+        />
+      }
+      nav={
+        <NavRangkaTempah
+          slug={slug}
+          item={item.map(({ kunci, laluan, ikon }) => ({ kunci, laluan, ikon }))}
+          lencana={lencana}
         />
       }
     >

@@ -121,6 +121,7 @@
       "saya": "My bookings",
       "kelulusan": "Approvals",
       "kelulusanBil": "Approvals ({bil})",
+      "menungguBil": "{bil} waiting",
       "tetapan": "Settings"
     },
     "saya": {

@@ -3,7 +3,34 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { muatTetapanAuth, tetapanAuth } from "./konfig";
+import { muatNavigasi, muatTetapanAuth, tetapanAuth, tetapanNavigasi } from "./konfig";
+
+describe("muatNavigasi", () => {
+  const sah = { kunci: "satu", laluan: "", ikon: "kalendar" };
+
+  it("accepts a valid list and keeps its order", () => {
+    const hasil = muatNavigasi([sah, { kunci: "dua", laluan: "/dua", ikon: "semak", perlu: "urusSemua" }]);
+    expect(hasil.map((i) => i.kunci)).toEqual(["satu", "dua"]);
+    expect(hasil[1]?.perlu).toBe("urusSemua");
+  });
+
+  it.each([
+    ["not an array", undefined],
+    ["an empty list", []],
+    ["a bad key", [{ ...sah, kunci: "1 salah" }]],
+    ["a bad path", [{ ...sah, laluan: "tetapan" }]],
+    ["an unknown icon", [{ ...sah, ikon: "tiada" }]],
+    ["an unknown permission", [{ ...sah, perlu: "tiada" }]],
+    ["a duplicate key", [sah, { ...sah, laluan: "/lain" }]],
+    ["a duplicate path", [sah, { ...sah, kunci: "dua" }]],
+  ])("rejects %s", (_nama, nilai) => {
+    expect(() => muatNavigasi(nilai)).toThrow(/tetapan\.navigasi/);
+  });
+
+  it("the shipped list passes the schema", () => {
+    expect(tetapanNavigasi.length).toBeGreaterThan(0);
+  });
+});
 
 describe("muatTetapanAuth", () => {
   it("rejects a missing block or a missing key", () => {

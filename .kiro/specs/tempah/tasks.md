@@ -79,7 +79,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 - [x] 19. Settings screen `/[locale]/o/[slug]/tetapan` in Tempah: R3 settings and the sumber list (add, rename both languages, change type, deactivate); field errors; refuses removing a type still in use; states that existing tempahan are kept. Laman links to it.
   - _Requirements: R12, R2, R3_
   - _Properties: P11_
-- [ ] 20. Phone layout and e2e: 320 px no overflow, 44 px targets, sticky confirm action, left rail at ≥ 1024 px with content ≤ 960 px. Playwright WebKit iPhone 13: sign in as staf, book, see the conflict on a second attempt, cancel.
+- [x] 20. Phone layout and e2e: 320 px no overflow, 44 px targets, sticky confirm action, left rail at ≥ 1024 px with content ≤ 960 px. Playwright WebKit iPhone 13: sign in as staf, book, see the conflict on a second attempt, cancel.
   - _Requirements: R11_
 
 ## Phase P8

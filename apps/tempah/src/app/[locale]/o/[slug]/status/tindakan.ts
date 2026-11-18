@@ -31,7 +31,8 @@ export async function ubahStatusTindakan(slug: string, locale: string, mentah: u
   const berubah = hasil.ok || hasil.ralat.startsWith("ralat.tempah.");
   if (berubah && typeof locale === "string" && hasLocale(routing.locales, locale)) {
     const asas = `/${locale}/o/${slug}`;
-    revalidatePath(asas);
+    // "layout": the approvals badge in the navigation is read by the layout, so it must render again too.
+    revalidatePath(asas, "layout");
     revalidatePath(`${asas}/saya`);
     revalidatePath(`${asas}/kelulusan`);
   }

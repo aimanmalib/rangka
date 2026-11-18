@@ -121,6 +121,7 @@
       "saya": "Tempahan saya",
       "kelulusan": "Kelulusan",
       "kelulusanBil": "Kelulusan ({bil})",
+      "menungguBil": "{bil} menunggu",
       "tetapan": "Tetapan"
     },
     "saya": {

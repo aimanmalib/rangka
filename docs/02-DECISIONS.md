@@ -394,3 +394,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `--aliran geometri` 22/22 and `--aliran kelulusan` 16/16 with the fourth tab. Vitest Tempah + Laman 453/453. Property P12 had to keep
   the org's in-use types in its generated settings (the new rule refused its first counterexample, which is the rule working).
 - **Rollback:** revert the P7-16/P7-17 commit; settings stay editable only through the service (seed/tests), Laman loses the link.
+
+## D29: Tempah uses the shared skeleton navigation instead of its own tab row (18 Nov 2026, P7-18)
+- **Decision:** task 20 renders `NavRangka` from `@rangka/ui/kerangka` in the Tempah org layout (fixed bottom bar on phone, 240 px sticky
+  left rail at >= 1024 px, content <= 960 px) and removes the P7-13 tab row (`TabOrg`). Items live in `apps/tempah/konfig.json`
+  `tetapan.navigasi` with an optional `perlu` permission flag, filtered by `navigasiUntuk(kebenaran)`. `NavRangka` gains an optional
+  badge (`lencana`) used for the approvals waiting count; Laman passes none and is unchanged. `navAktif` moved from Laman into
+  `@rangka/ui` (one copy). Booking and status actions revalidate the org path with `"layout"` so the badge is fresh after an action.
+- **Why:** R11 (phone first, rail on desktop) and the juri ask that both apps visibly share the skeleton; one navigation component means
+  Hadir gets the same shell for free. The booking bar already sat on `--ofset-bawah`, so no grid or bar code changed.
+- **Measured:** WebKit `--aliran staf` 12/12 (bar bottom = nav top 600/600 iPhone 13, 576/576 at 320; links 64 px; rail 240 px, content
+  960 px at 1440), `--aliran geometri` 22/22 with invariant (b) measured against the nav top, `kelulusan` 16/16, `tetapan` 22/22.
+- **Known gap:** another user's booking updates your badge only on your next navigation that re-renders the layout or a reload.
+- **Rollback:** revert the P7-18 commit; the pages fall back to no section navigation (restore `TabOrg` from `331eeb1` for the tab row).

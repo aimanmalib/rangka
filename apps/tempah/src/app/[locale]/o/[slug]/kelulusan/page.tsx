@@ -6,7 +6,6 @@ import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { rentangTempatan } from "@/domain/senarai";
 import { routing } from "@/i18n/routing";
 import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
-import TabOrg from "@/kerangka/TabOrg";
 import BahagianSenarai from "@/komponen/BahagianSenarai";
 import BarisTempahan, { idRingkasBaris } from "@/komponen/BarisTempahan";
 import PenyediaNotis from "@/komponen/PenyediaNotis";
@@ -35,20 +34,9 @@ export default async function Kelulusan({ params }: Props) {
   const kebenaran = kebenaranUntuk(peranan);
   const t = await getTranslations("tempah.kelulusan");
 
-  const tab = (
-    <TabOrg
-      slug={slug}
-      semasa="kelulusan"
-      kebenaran={kebenaran}
-      organisasiId={org.id}
-      aktorId={pengguna.id}
-      sekarang={sekarang}
-    />
-  );
-
   if (!kebenaran.urusSemua) {
     // No query runs for this role (the service would throw anyway).
-    return <PanelTiadaAkses tab={tab} garis={t("garis")} tajuk={t("tiadaAkses.tajuk")} teks={t("tiadaAkses.teks")} />;
+    return <PanelTiadaAkses garis={t("garis")} tajuk={t("tiadaAkses.tajuk")} teks={t("tiadaAkses.teks")} />;
   }
 
   const db = await dapatDb();
@@ -87,7 +75,6 @@ export default async function Kelulusan({ params }: Props) {
 
   return (
     <main className={a.lajur}>
-      {tab}
       <GarisUkur label={t("garis")} />
       <h1 className={a.tajuk}>{t("tajuk")}</h1>
       <PenyediaNotis>

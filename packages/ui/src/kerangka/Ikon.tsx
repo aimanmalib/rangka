@@ -33,6 +33,26 @@ const bentuk: Record<NamaIkon, ReactElement> = {
       <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" />
     </>
   ),
+  kalendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="1.5" />
+      <path d="M4 10h16" />
+      <path d="M8.5 3.5v4M15.5 3.5v4" />
+      <path d="M8 14h2M14 14h2" />
+    </>
+  ),
+  senarai: (
+    <>
+      <path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20" />
+      <path d="M4 6.5h1.5M4 12h1.5M4 17.5h1.5" />
+    </>
+  ),
+  semak: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="1.5" />
+      <path d="m8.5 12.5 2.5 2.5 4.5-5.5" />
+    </>
+  ),
 };
 
 interface Props {

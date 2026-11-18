@@ -30,7 +30,8 @@ export async function tempahTindakan(slug: string, locale: string, mentah: unkno
   // A new booking, or a clash: either way the grid data changed, so the page renders again with fresh cells.
   const berubah = hasil.ok || hasil.ralat === "ralat.tempah.bertindih";
   if (berubah && typeof locale === "string" && hasLocale(routing.locales, locale)) {
-    revalidatePath(`/${locale}/o/${slug}`);
+    // "layout": a new waiting booking changes the approvals badge, which the layout reads.
+    revalidatePath(`/${locale}/o/${slug}`, "layout");
   }
   return hasil;
 }

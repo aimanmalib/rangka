@@ -17,6 +17,12 @@
     "auth": { "urlAsasLalai": "http://localhost:3101" },
     "borang": { "panjangTajukMaks": 80, "panjangSebabMaks": 200, "panjangLabelJenisMaks": 40, "bilJenisMaks": 20 },
     "senarai": { "hadTempahanSaya": 100, "hadKelulusan": 100 },
+    "navigasi": [
+      { "kunci": "hari", "laluan": "", "ikon": "kalendar" },
+      { "kunci": "saya", "laluan": "/saya", "ikon": "senarai" },
+      { "kunci": "kelulusan", "laluan": "/kelulusan", "ikon": "semak", "perlu": "urusSemua" },
+      { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "perlu": "urusTetapan" }
+    ],
     "tempah": {
       "panjangSlotMinit": 30,
       "panjangMaksMinit": 120,

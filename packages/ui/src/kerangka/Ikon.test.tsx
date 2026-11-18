@@ -12,4 +12,17 @@ describe("Ikon", () => {
     expect(html).toMatch(/^<svg [^>]*aria-hidden="true"/);
     expect(html).toContain('stroke-width="1.75"');
   });
+
+  it.each(["kalendar", "senarai", "semak"] as const)("has the booking icon %s, drawn as stroke only", (nama) => {
+    expect(namaIkon).toContain(nama);
+    const html = renderToStaticMarkup(<Ikon nama={nama} />);
+    expect(html).toContain('viewBox="0 0 24 24"');
+    expect(html).toContain('fill="none"');
+    expect(html).toContain('stroke="currentColor"');
+  });
+
+  it("gives every icon its own drawing", () => {
+    const lukisan = namaIkon.map((n) => renderToStaticMarkup(<Ikon nama={n} />));
+    expect(new Set(lukisan).size).toBe(namaIkon.length);
+  });
 });

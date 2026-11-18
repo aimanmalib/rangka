@@ -7,7 +7,6 @@ import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { bolehBatalBaris, kumpulMasa, pautanOrg, rentangTempatan } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import TabOrg from "@/kerangka/TabOrg";
 import BahagianSenarai from "@/komponen/BahagianSenarai";
 import BarisTempahan, { idRingkasBaris } from "@/komponen/BarisTempahan";
 import PenyediaNotis from "@/komponen/PenyediaNotis";
@@ -79,14 +78,6 @@ export default async function TempahanSaya({ params }: Props) {
 
   return (
     <main className={a.lajur}>
-      <TabOrg
-        slug={slug}
-        semasa="saya"
-        kebenaran={kebenaran}
-        organisasiId={org.id}
-        aktorId={pengguna.id}
-        sekarang={sekarang}
-      />
       <GarisUkur label={t("garis")} />
       <h1 className={a.tajuk}>{t("tajuk")}</h1>
       {baris.length === 0 ? (

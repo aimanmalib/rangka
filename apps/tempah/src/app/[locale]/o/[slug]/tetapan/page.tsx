@@ -5,7 +5,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { routing } from "@/i18n/routing";
 import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
-import TabOrg from "@/kerangka/TabOrg";
 import BahagianSenarai from "@/komponen/BahagianSenarai";
 import BarisSumber from "@/komponen/BarisSumber";
 import BorangPeraturan from "@/komponen/BorangPeraturan";
@@ -25,7 +24,6 @@ interface Props {
 
 /** Booking rules and the sumber list (R3, R2, R12). Pentadbir only (R10): any other role gets a refusal and no data. */
 export default async function Tetapan({ params }: Props) {
-  const sekarang = new Date(); // the only clock read of the request
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -37,20 +35,9 @@ export default async function Tetapan({ params }: Props) {
   const kebenaran = kebenaranUntuk(peranan);
   const t = await getTranslations("tempah.tetapan");
 
-  const tab = (
-    <TabOrg
-      slug={slug}
-      semasa="tetapan"
-      kebenaran={kebenaran}
-      organisasiId={org.id}
-      aktorId={pengguna.id}
-      sekarang={sekarang}
-    />
-  );
-
   if (!kebenaran.urusTetapan) {
     // No query runs for this role (the services would throw anyway).
-    return <PanelTiadaAkses tab={tab} garis={t("garis")} tajuk={t("tiadaAkses.tajuk")} teks={t("tiadaAkses.teks")} />;
+    return <PanelTiadaAkses garis={t("garis")} tajuk={t("tiadaAkses.tajuk")} teks={t("tiadaAkses.teks")} />;
   }
 
   const db = await dapatDb();
@@ -64,7 +51,6 @@ export default async function Tetapan({ params }: Props) {
 
   return (
     <main className={a.lajur}>
-      {tab}
       <GarisUkur label={t("garis")} />
       <h1 className={a.tajuk}>{t("tajuk")}</h1>
       <PenyediaNotis>

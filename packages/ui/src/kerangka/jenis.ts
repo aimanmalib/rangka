@@ -20,10 +20,19 @@ export interface PilihanBahasa {
   semasa: boolean;
 }
 
+/** Small count pill of a navigation item, e.g. the number of requests waiting. */
+export interface LencanaNav {
+  /** Short visible figure ("3"). Hidden from assistive technology. */
+  teks: string;
+  /** Full accessible text ("3 waiting"). Read after the item label. */
+  label: string;
+}
+
 export interface ItemNavRangka {
   kunci: string;
   href: string;
   label: string;
   ikon: NamaIkon;
   semasa: boolean;
+  lencana?: LencanaNav;
 }

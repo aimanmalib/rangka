@@ -85,6 +85,26 @@
   font-weight: 700;
 }
 
+/* Lencana kiraan: pil --pensel dengan teks --dakwat (kontras tinggi). Telefon: di sudut ikon.
+ * Count pill: --pensel with --dakwat text. Phone: at the icon's corner. No shadow, no blur. */
+.lencana {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: var(--pensel);
+  color: var(--dakwat);
+  border-radius: 10px;
+  font-family: var(--fon-badan);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 1024px) {
   .nav {
     position: sticky;
@@ -131,5 +151,11 @@
 
   .label {
     font-size: 16px;
+  }
+
+  /* Di hujung baris / at the end of the row */
+  .lencana {
+    position: static;
+    margin-left: auto;
   }
 }

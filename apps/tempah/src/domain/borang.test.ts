@@ -1,9 +1,10 @@
 // Shape check of a booking request from the browser (R6): bad input is refused with a translated key before any service runs.
 // The title limit is a parameter here; no config value is asserted.
 
+import { panjangAksara } from "@rangka/teras";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { panjangAksara, semakInputTempahan } from "./borang";
+import { semakInputTempahan } from "./borang";
 
 const HAD = 20;
 const sah = { sumberId: "s1", tarikh: "2030-01-07", mulaSlot: 600, tamatSlot: 660, tajuk: "Kelas" };

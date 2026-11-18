@@ -46,6 +46,12 @@ export type { ArasEcc, PilihanQr } from "./qr";
 export { arasEcc, matriksQr, svgQr } from "./qr";
 
 // ---------------------------------------------------------------------------
+// Text helpers (pure; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export { panjangAksara } from "./teks";
+
+// ---------------------------------------------------------------------------
 // URL origin check for absolute links (pure; shared by Tempah and Hadir)
 // ---------------------------------------------------------------------------
 

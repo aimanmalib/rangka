@@ -2,7 +2,7 @@
 // Everything the client sends is untrusted. This checks shape only; the legal edges, the role and the
 // not-started rule stay in `ubahStatus`.
 
-import { panjangAksara } from "./borang";
+import { panjangAksara } from "@rangka/teras";
 
 /** The statuses a user can ask for. `menunggu` is only ever the starting point, so it is not a target. */
 export const sasaranStatus = ["diluluskan", "ditolak", "dibatalkan"] as const;

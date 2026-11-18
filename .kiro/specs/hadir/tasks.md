@@ -38,7 +38,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - Unit tests for the edges the properties do not name: a window edge to the millisecond, `sekarang = mula`, `sekarang < mula`, code length 1 and the maximum, leading zeros, the exact late threshold, an empty expected list.
   - _Requirements: R2, R4, R5, R6, R7, R8_
   - _Properties: P1, P2, P3, P4, P10_
-- [ ] 10. Sesi service
+- [x] 10. Sesi service
   - `bukaSesi` (type from settings, length, expected list by roles or chosen subset, snapshot of the six settings, audit), `tutupSesi` (manual close, deletes codes, audit), `tutupLuput` (lazy auto-close, `tamat = mula + panjang`), `senaraiSesi`, `bacaSesi`. Membership check only; roles come in P10.
   - _Requirements: R1, R2, R3, R5_
   - _Properties: P8, P11, P13, P14_

@@ -647,3 +647,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir + teras 352/352 (domain 78, `url` 8), Tempah `qr` 16/16
   (log `P9-14-domain-hadir.md`).
 - **Rollback:** revert the P9-14 commit (nothing calls the Hadir domain yet; Tempah's `urlQrSumber` returns to its inline check).
+
+## D46: Hadir sesi service; one close helper for manual and lazy close; `panjangAksara` in `@rangka/teras` (18 Nov 2026, P9-15, Hadir task 10)
+- **Decision:** `apps/hadir/src/servis/sesi.ts` opens and closes sesi (`bukaSesi`, `tutupSesi`), `sesiBaca.ts` lists and reads them
+  (`senaraiSesi` sweeps expired sesi first; `bacaSesi` writes nothing), `sesiTutup.ts` holds the one close routine: a guarded
+  `UPDATE … WHERE status = 'dibuka'` + delete of the sesi's codes + one `sesi.tutup` audit, used by the manual close (`tamat =
+  max(sekarang, mula)`), the lazy close of one sesi (`tutupLuputSatu`, `tamat` = planned end, actor none; tasks 11–12 call it) and
+  the organisation sweep `tutupLuput`. `bukaSesi` copies the six settings and stores the expected list in one write transaction with
+  the membership check (P9: membership only, roles in P10). The title limit is config (`apps/hadir/konfig.json`
+  `tetapan.borang.panjangTajukMaks`, value chosen by Kiro, schema range 1–500). `panjangAksara` moved from Tempah to `@rangka/teras`
+  and a private copy in Tempah's `borangTetapan.ts` was removed. Kiro's interpretations (error params, swept sesi read as `manual` in
+  `keadaanBerkesan` while the audit says `tamat`, explicit length bounds only) are in the session log.
+- **Why:** one close routine means the code erase and the single audit entry cannot drift between the three close paths; the guard
+  makes a second closer a no-op instead of a second audit row.
+- **Measured:** typecheck rc 0, biome clean (242 files), `pagar semak` LULUS, vitest Hadir + teras 39 files 400/400, Tempah 54 files
+  575/575, `legasi semak --lintas` LULUS (log `P9-15-sesi-hadir.md`).
+- **Rollback:** revert the P9-15 commit (no screen calls the sesi service yet; Tempah returns to its local `panjangAksara`).

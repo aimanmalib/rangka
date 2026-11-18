@@ -4,10 +4,10 @@
 // Only the controls the page chose to show are rendered; the server checks the role again (R10). The result of a
 // success goes to the shared notice (`PenyediaNotis`); an error stays in the row so it is read where it happened.
 
+import { panjangAksara } from "@rangka/teras";
 import { Butang } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
-import { panjangAksara } from "@/domain/borang";
 import type { SasaranStatus } from "@/domain/keputusan";
 import type { HasilUbahBorang } from "@/servis/statusBorang";
 import { useNotis } from "./PenyediaNotis";

@@ -1,6 +1,7 @@
 // Validation of a booking request coming from the browser (R6). Pure: no DB, no clock reads.
 // Everything the client sends is untrusted. This checks shape only; the rules (hours, limits, overlap) stay in the service.
 
+import { panjangAksara } from "@rangka/teras";
 import { tarikhSah } from "./waktu";
 
 export interface InputTempahan {
@@ -23,11 +24,6 @@ const PANJANG_ID_MAKS = 100;
 
 function minitSah(nilai: unknown): nilai is number {
   return typeof nilai === "number" && Number.isInteger(nilai) && nilai >= 0 && nilai <= MINIT_SEHARI;
-}
-
-/** Number of characters as a person counts them (an emoji or accented letter is one), not UTF-16 units. */
-export function panjangAksara(teks: string): number {
-  return [...teks].length;
 }
 
 /** Shape check of a booking request. `panjangTajukMaks` comes from config, never from the client. */

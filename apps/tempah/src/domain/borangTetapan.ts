@@ -3,6 +3,8 @@
 // clock. Nothing here decides whether a value is allowed by the booking rules: that is the schema and the services.
 // A value that does not parse is kept as it came, so the schema rejects it under the field's own key, never as `NaN`.
 
+import { panjangAksara } from "@rangka/teras";
+
 /** Values that fill the placeholders of an error message. */
 export type NilaiRalat = Readonly<Record<string, string | number>>;
 
@@ -76,10 +78,6 @@ function kotakTanda(nilai: unknown): boolean {
 
 function teksPangkas(nilai: unknown): string {
   return typeof nilai === "string" ? nilai.trim() : "";
-}
-
-function panjangAksara(teks: string): number {
-  return [...teks].length;
 }
 
 // ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 import { semakPortLalaiAuth } from "@rangka/aplikasi/ujian";
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
-import { hadTetapanHadir, konfig, tetapanAuth, tetapanHadirLalai } from "./konfig";
+import { hadTetapanHadir, konfig, tetapanAuth, tetapanBorang, tetapanHadirLalai } from "./konfig";
 import { binaSkemaTetapanHadir, skemaHadTetapanHadir } from "./tetapan/skema";
 
 describe("konfig Hadir", () => {
@@ -25,6 +25,11 @@ describe("konfig Hadir", () => {
   it("parses the Hadir defaults against the config bounds", () => {
     expect(binaSkemaTetapanHadir(hadTetapanHadir).safeParse(tetapanHadirLalai).success).toBe(true);
     expect(skemaHadTetapanHadir.safeParse(konfig.tetapan.hadirHad).success).toBe(true);
+  });
+
+  it("reads the form limits from the config", () => {
+    expect(Number.isInteger(tetapanBorang.panjangTajukMaks)).toBe(true);
+    expect(tetapanBorang.panjangTajukMaks).toBeGreaterThan(0);
   });
 
   it("keeps every code of the maximum length inside the range of randomInt", () => {

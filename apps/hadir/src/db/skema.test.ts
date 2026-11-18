@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { type Db, sambungDb, skema } from "@rangka/teras/pelayan";
+import { type Db, sambungDb } from "@rangka/teras/pelayan";
+import { buatOrganisasi, buatPengguna } from "@rangka/teras/ujian";
 import { eq, sql } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { jadualJurnalHadir, sediaDb } from "./sedia";
@@ -22,21 +23,6 @@ async function semuaMesej(janji: PromiseLike<unknown>): Promise<string> {
     return mesej.join(" | ");
   }
   return "";
-}
-
-async function sediakanOrg(db: Db, id: string): Promise<void> {
-  await db.insert(skema.organisasi).values({ id, slug: `slug-${id}`, nama: `Organisasi ${id}` });
-}
-
-async function sediakanPengguna(db: Db, id: string): Promise<void> {
-  await db.insert(skema.pengguna).values({
-    id,
-    name: `Pengguna Rekaan ${id}`,
-    email: `${id}@contoh.test`,
-    emailVerified: false,
-    createdAt: new Date(asas),
-    updatedAt: new Date(asas),
-  });
 }
 
 type NilaiSesi = typeof sesiHadir.$inferInsert;
@@ -145,10 +131,10 @@ describe("skema Hadir", () => {
 
   beforeEach(async () => {
     db = await dbUjianHadir();
-    await sediakanPengguna(db, "pgn-1");
-    await sediakanPengguna(db, "pgn-2");
-    await sediakanOrg(db, "org-a");
-    await sediakanOrg(db, "org-b");
+    await buatPengguna(db, "pgn-1");
+    await buatPengguna(db, "pgn-2");
+    await buatOrganisasi(db, "org-a");
+    await buatOrganisasi(db, "org-b");
     await db.insert(sesiHadir).values(sesiAsas("org-a", "sesi-a"));
   });
 

@@ -2,6 +2,7 @@
 // with the fixture e-mail addresses. Limits that the seed depends on (approval on) are written into the fixture, not assumed.
 
 import { bacaTetapan, type Db } from "@rangka/teras/pelayan";
+import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
 import { and, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import benihMentah from "../../benih.json" with { type: "json" };
@@ -9,14 +10,7 @@ import { semuaStatus, sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
 import { hariMingguTarikh } from "../domain/waktu";
 import { bacaTetapanTempah } from "../servis/tetapan";
-import {
-  buatOrganisasi,
-  buatPenggunaDanAhli,
-  tetapanOrgContoh,
-  tetapanTempahContoh,
-  tulisTetapanOrg,
-  tulisTetapanTempahMentah,
-} from "../ujian/fixture";
+import { tetapanOrgContoh, tetapanTempahContoh, tulisTetapanTempahMentah } from "../ujian/fixture";
 import { barisAudit } from "../ujian/servis";
 import { type BenihTempah, semaiTempah, skemaBenihTempah } from "./benih";
 

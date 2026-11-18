@@ -2,23 +2,12 @@
 // generated settings. Used by the property tests (P1 … P16 in design.md).
 
 import { type Tetapan, tambahHari } from "@rangka/teras";
+import { hariUbahJamUjian, zonUjian } from "@rangka/teras/ujian";
 import fc from "fast-check";
 import { semuaStatus } from "../db/skema";
 import type { TetapanTempah } from "../tetapan/skema";
 
-/** Zones with no DST, DST with a 1-hour shift, and a 30-minute shift (Lord Howe). */
-export const zonUjian = [
-  "Asia/Kuala_Lumpur",
-  "UTC",
-  "America/New_York",
-  "Europe/London",
-  "Australia/Lord_Howe",
-] as const;
-
 export const arbZon: fc.Arbitrary<string> = fc.constantFrom(...zonUjian);
-
-/** Days on which a clock change happens in the zones above (2030), so they are drawn far more often than by chance. */
-const hariUbahJam = ["2030-03-10", "2030-03-31", "2030-04-07", "2030-10-06", "2030-10-27", "2030-11-03"] as const;
 
 /** Real calendar dates 2024–2035 as YYYY-MM-DD, including DST-change days and their neighbours. */
 export const arbTarikh: fc.Arbitrary<string> = fc.oneof(
@@ -26,7 +15,7 @@ export const arbTarikh: fc.Arbitrary<string> = fc.oneof(
   {
     weight: 2,
     arbitrary: fc
-      .tuple(fc.constantFrom(...hariUbahJam), fc.integer({ min: -1, max: 1 }))
+      .tuple(fc.constantFrom(...hariUbahJamUjian), fc.integer({ min: -1, max: 1 }))
       .map(([hari, ofset]) => tambahHari(hari, ofset)),
   },
 );

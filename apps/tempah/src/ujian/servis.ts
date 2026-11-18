@@ -4,21 +4,14 @@
 
 import { type Tetapan, tambahHari } from "@rangka/teras";
 import { type Db, skema } from "@rangka/teras/pelayan";
+import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
 import { eq } from "drizzle-orm";
 import fc from "fast-check";
 import { type StatusTempahan, tempahan } from "../db/skema";
 import { julatTanpaUbahJam, tempatanKeUtc } from "../domain/waktu";
 import { type ParamBuat, ubahStatus } from "../servis/tempahan";
 import type { TetapanTempah } from "../tetapan/skema";
-import {
-  buatOrganisasi,
-  buatPenggunaDanAhli,
-  buatSumber,
-  tetapanOrgContoh,
-  tetapanTempahContoh,
-  tulisTetapanOrg,
-  tulisTetapanTempahMentah,
-} from "./fixture";
+import { buatSumber, tetapanOrgContoh, tetapanTempahContoh, tulisTetapanTempahMentah } from "./fixture";
 import { arbJulat, arbTarikh, arbTetapanTempah, arbZon, type JulatSlot } from "./penjana";
 
 /** Open from 00:00 to 23:59 every day, so only the settings (not the hours) decide what is bookable. */

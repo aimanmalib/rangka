@@ -1,8 +1,9 @@
 import { RalatAkses, senaraiAudit } from "@rangka/teras/pelayan";
+import { buatOrganisasi, buatPenggunaDanAhli } from "@rangka/teras/ujian";
 import { beforeEach, describe, expect, it } from "vitest";
 import { dbUjianTempah } from "../db/ujian";
 import { type TetapanTempah, tetapanTempahLalai } from "../tetapan/skema";
-import { buatOrganisasi, buatPenggunaDanAhli, tetapanTempahContoh, tulisTetapanTempahMentah } from "../ujian/fixture";
+import { tetapanTempahContoh, tulisTetapanTempahMentah } from "../ujian/fixture";
 import { bacaTetapanTempah, simpanTetapanTempah } from "./tetapan";
 
 const ORG = "org-a";

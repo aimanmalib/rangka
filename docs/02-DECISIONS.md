@@ -591,3 +591,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest aplikasi + Tempah 61 files 648/648; WebKit `--aliran staf`
   12/12, `--aliran qr` 15/15.
 - **Rollback:** revert the P9-9 commit (restores the three Tempah files and the inline nav).
+
+## D42: Hadir tables and migrations; auth config and DB opening shared in `@rangka/aplikasi` (18 Nov 2026, P9-10, Hadir task 6)
+- **Decision:** `apps/hadir/src/db/skema.ts` holds the six tables of the design (`sesi_hadir`, `jangkaan`, `kehadiran`, `kod_tetingkap`,
+  `cubaan_kod`, `tetapan_hadir`); migrations `apps/hadir/drizzle/0000` (generated) and `0001_pemicu-kehadiran` (custom: UPDATE of a
+  kehadiran row always aborts, DELETE only when `manual = 1`), journal `__drizzle_migrations_hadir`. The `sesi_hadir` closed-state CHECK
+  is `status='ditutup' AND tamat IS NOT NULL AND tamat >= mula`: the design's first wording let `tamat NULL` through, because SQLite
+  treats a NULL CHECK as passing (found by Kiro, confirmed with `sqlite3`; `design.md` updated). `skemaAuth`/`muatTetapanAuth` moved
+  from Tempah to `@rangka/aplikasi` (`konfigAuth.ts`), `akarRepoDari`/`bukaDbFail` to `@rangka/aplikasi/pelayan`, and the dev-port test
+  to `@rangka/aplikasi/ujian` (`semakPortLalaiAuth`), so Hadir's `lib/pelayan.ts` and Tempah's share them.
+- **Why:** the check-in guarantees (one row per person, no edit, only manual marks undone) hold even for a writer that skips the
+  services; a copy of Tempah's server glue would be a duplicate (D36).
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest Hadir + aplikasi + Tempah 65 files 689/689 (Hadir `skema.test.ts`
+  covers journals, second run no-op, unique, both triggers, composite FK across organisations, every CHECK).
+- **Rollback:** revert the P9-10 commit (Hadir has no data yet; Tempah's pelayan and konfig return to their inline versions).

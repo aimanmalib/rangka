@@ -66,7 +66,7 @@ The attendance session table is `sesi_hadir`, not `sesi`: teras already owns a t
 `sesi_hadir`: `id` text PK · `organisasi_id` → organisasi RESTRICT · `tajuk` text · `jenis` text (a `kunci` of `jenisSesi`, not a FK) ·
 `pembuka_id` → pengguna · `mula` · `panjang_minit` CHECK > 0 · `status` CHECK in (`dibuka`,`ditutup`) · `tamat` NULL ·
 snapshot of settings: `panjang_kod`, `saat_putaran`, `grace` CHECK in (0,1), `had_salah`, `saat_kunci`, `lewat_minit`, each CHECK > 0 (`lewat_minit` ≥ 0).
-CHECK `(status='dibuka' AND tamat IS NULL) OR (status='ditutup' AND tamat >= mula)`. Indexes: UNIQUE (organisasi_id, id) (target of composite FKs),
+CHECK `(status='dibuka' AND tamat IS NULL) OR (status='ditutup' AND tamat IS NOT NULL AND tamat >= mula)`. Indexes: UNIQUE (organisasi_id, id) (target of composite FKs),
 (organisasi_id, status, mula), (organisasi_id, mula).
 `jangkaan` (the expected-list snapshot, R5): PK (sesi_id, pengguna_id), `organisasi_id`, composite FK (organisasi_id, sesi_id) → sesi_hadir, `pengguna_id` → pengguna.
 `kehadiran`: `id` PK · `organisasi_id`, `sesi_id` (composite FK) · `pengguna_id` → pengguna · `status` CHECK in (`hadir`,`lewat`) · `pada` (check-in instant) ·

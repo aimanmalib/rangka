@@ -20,7 +20,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Requirements: R1, R14_
 - [x] 5. Move the layout and shell glue that Hadir would otherwise copy: `lib/keputusanLayout.ts` (with its test), `BarRangkaTempah.tsx` and `NavRangkaTempah.tsx` to `packages/aplikasi` as `keputusanLayout`, `BarRangkaApp`, `NavRangkaApp`. The i18n namespace, the `Pautan` and the language toggle become props. Do exactly what `pagar semak` flags after task 1; stop and ask if it flags more of Tempah.
   - _Requirements: R1_
-- [ ] 6. Hadir tables, migrations and the test database
+- [x] 6. Hadir tables, migrations and the test database
   - `src/db/skema.ts`: `sesi_hadir`, `jangkaan`, `kehadiran`, `kod_tetingkap`, `cubaan_kod`, `tetapan_hadir` with the indexes, CHECKs, UNIQUE (sesi_id, pengguna_id) and composite FKs of the design.
   - `drizzle.config.ts`; generate `drizzle/0000` (tables) and a custom `0001` (kehadiran triggers: no UPDATE, DELETE only when `manual = 1`). Add the script `db:jana` (`drizzle-kit generate`) to `apps/hadir/package.json`.
   - `src/db/sedia.ts` (journal `__drizzle_migrations_hadir`), `src/db/ujian.ts` (`dbUjianHadir`), `src/lib/pelayan.ts` (`ciptaPelayan({ namaKuki: "hadir", … })`, `RANGKA_MIGRASI_HADIR_DIR`).

@@ -320,3 +320,26 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   at 444; 320×640 next cell 398–442 with the panel at 450, extended in two taps without scrolling; "Jawatankuasa" whole; no overflow
   at 320/390/1440. `tatal.test.ts` covers below / above / visible / too tall and the union with and without a next cell.
 - **Rollback:** revert the P7-7…P7-9 commit; the bar goes back to the D23 layout (shell variable unused elsewhere).
+
+## D25: The grid measures the scroll target after the layout settles; one committed geometry check guards the bar (18 Nov 2026, P7-10…P7-12)
+- **Decision:** Review fix for D24 (Kiro sessions P7-10, P7-11, P7-12). The scroll effect in `PapanTempah.tsx` also depends on the grid rows while
+  a clash is shown (`barisKonflik`; null without a clash, so a plain refresh never moves the page). It measures through a
+  `ResizeObserver` on the target cell, the cell below it and the panel, scrolls to an absolute position (`scrollTo`, so a second
+  measurement during a smooth scroll does not add up), and releases the observer on the user's first `pointerdown`/`wheel`/
+  `touchstart`/`keydown`; resize notifications are coalesced to one measurement per animation frame. The lower edge of the space is
+  the panel's DOCKED top (`atasPanelLekat`: min of its rect top and innerHeight − sticky `bottom` − height), because WebKit reports a
+  stale sticky rect right after the panel grows (475–679 on a 640 px screen). The target lookup is the pure `sasaranTatal` in
+  `komponen/tatal.ts`. `e2e/tempah-bar-geometri.py`
+  (Python Playwright WebKit) is the one geometry check for the bar: invariants (a) no overflow without a bar, (b) first/last row
+  tap with the bar flush to the bottom and the cell + next cell above the panel, (c) clash after a second context books the slot,
+  waited on events (the cell shows the other booking, then its rect is equal over 10 frames), (d) 1440 — iPhone 13 and 320×640,
+  ms and en. It names its bookings `e2e-<run>` and deletes them (and their audit rows) at the end. Task 20 builds on it. It needs a
+  running dev server, so `scripts/gerbang-ujian.sh` keys its Playwright Test step on `playwright.config.ts`, not on the `e2e/` folder.
+- **Why:** the D24 effect measured once, when the clash state committed, while the cell was still the 44 px "selected" cell; the
+  router refresh then made it a 96–113 px booking cell and the panel grew, so the clash cell ended under the panel (review of
+  P7-7…P7-9). The one-off capture scripts only exercised the tap path.
+- **Measured:** `e2e/tempah-bar-geometri.py`, 22 checks: red on `ce45901` (rc 1, 6 failed — iPhone 13 clash cell 08:30 at 393–523 px
+  under a panel at 444; 320 px clash cell bottom 410 vs panel 406; 320 px next cell bottom 468 vs panel 436), green after P7-12 (rc 0;
+  iPhone 13 clash cell 307–437 with the panel at 444). P7-11's own hypothesis (smooth scroll dropped inside a ResizeObserver callback)
+  was wrong; a probe found the stale sticky rect. Quotes in `docs/kiro/sesi/P7-10-*.md`.
+- **Rollback:** revert the P7-10…P7-12 commit; the D24 single measurement comes back (clash cell may sit under the panel on phones).

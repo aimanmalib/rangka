@@ -9,8 +9,10 @@
 - **Edited by Claude Code (orchestrator):** this log, `kredit.tsv`, `docs/02-DECISIONS.md` (D24). No product code.
 
 ## Checks run by Claude Code (orchestrator)
-- WebKit iPhone 13, 20 Nov: "Mesyuarat Jawatankuasa Kokurikulum" wraps at word boundaries; header columns at 72–203, 203–333,
+- WebKit iPhone 13, 17 Nov: "Mesyuarat Jawatankuasa Kokurikulum" wraps at word boundaries; header columns at 72–203, 203–333,
   333–458 px, so two resource columns are whole and the third is partly visible (sideways scroll hint); page width 390 = 390.
+
+- Erratum (P7-10, by Claude Code): the prompt below says "on 20 Nov"; the measurement was taken on 17 Nov. The prompt is kept as sent.
 
 ## Prompt
 

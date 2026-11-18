@@ -11,7 +11,7 @@ import { julatPilihan, keadaanPilihan, ketuk as ketukPilihan, type Pilihan } fro
 import type { HasilTempah } from "@/servis/tempahanBorang";
 import BarTempah from "./BarTempah";
 import GridSlot, { type Interaksi } from "./GridSlot";
-import { gabungKawasan, JARAK_LALAI, jarakTatal, panjangPx } from "./tatal";
+import { atasPanelLekat, gabungKawasan, JARAK_LALAI, jarakTatal, panjangPx, sasaranTatal } from "./tatal";
 import { teksGrid } from "./teksGrid";
 
 interface Props {
@@ -67,49 +67,89 @@ export default function PapanTempah({ slug, tarikh, sumber, baris, lihatNama, pa
       (i) => keadaan(pilihan.sumberId, i) === "konflik",
     );
 
-  // Keep the chosen cell clear of the sticky bar. The bar grows when a selection appears, so measure after render.
+  // While a clash is shown, a grid refresh re-runs the effect: the clashing cell changes height and the bar grows.
+  // Without a clash a refresh must not move the page, so `barisKonflik` is null then.
+  const barisKonflik = bertembung === null ? null : baris;
+
+  // Keep the chosen cell clear of the sticky bar. Measure when the layout settles (ResizeObserver), not once.
   // The target is the first clashing cell for a clash, else the cell tapped last.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: baris and bebas change on refresh by design
+  // biome-ignore lint/correctness/useExhaustiveDependencies: baris and bebas are read through barisKonflik on purpose
   useEffect(() => {
     const bar = rujukanBar.current;
     if (bar === null || (pilihan === null && bertembung === null)) return;
-    let sasaran = ketukTerakhir.current;
-    let kenaKonflik = false;
-    if (pilihan !== null && bertembung !== null) {
-      for (let i = pilihan.dari; i <= pilihan.hingga; i++) {
-        if (keadaanPilihan(pilihan, pilihan.sumberId, i, baris, bebas, bertembung) === "konflik") {
-          sasaran = `${pilihan.sumberId}:${i}`;
-          kenaKonflik = true;
-          break;
-        }
-      }
-    }
+    const sasaran = sasaranTatal(
+      pilihan,
+      (i) => pilihan !== null && keadaanPilihan(pilihan, pilihan.sumberId, i, baris, bebas, bertembung) === "konflik",
+      ketukTerakhir.current,
+    );
     if (sasaran === null) return;
     const semuaSel = Array.from(document.querySelectorAll<HTMLElement>("[data-sel]"));
     const cariSel = (kunci: string) => semuaSel.find((e) => e.dataset.sel === kunci);
-    const sel = cariSel(sasaran);
+    const sel = cariSel(sasaran.kunci);
     if (sel === undefined) return;
-    // The last tapped cell: also keep the cell below it visible, so the selection can be extended without scrolling.
+    // A plain tap: also keep the cell below it visible, so the selection can be extended without scrolling.
     let bawahnya: HTMLElement | undefined;
-    if (!kenaKonflik) {
-      const pisah = sasaran.lastIndexOf(":");
-      const indeks = Number(sasaran.slice(pisah + 1));
-      bawahnya = cariSel(`${sasaran.slice(0, pisah)}:${indeks + 1}`);
+    if (sasaran.denganSeterusnya) {
+      const pisah = sasaran.kunci.lastIndexOf(":");
+      const indeks = Number(sasaran.kunci.slice(pisah + 1));
+      bawahnya = cariSel(`${sasaran.kunci.slice(0, pisah)}:${indeks + 1}`);
     }
-    const atasBar = panjangPx(getComputedStyle(bar).getPropertyValue("--tinggi-bar"), 0);
-    const jarak = panjangPx(getComputedStyle(document.documentElement).getPropertyValue("--ruang-1"), JARAK_LALAI);
-    const k = sel.getBoundingClientRect();
-    const kb = bawahnya?.getBoundingClientRect();
-    const jauh = jarakTatal(
-      gabungKawasan({ atas: k.top, bawah: k.bottom }, kb === undefined ? null : { atas: kb.top, bawah: kb.bottom }),
-      { atas: atasBar, bawah: Math.min(window.innerHeight, bar.getBoundingClientRect().top) },
-      jarak,
-    );
-    if (jauh === 0) return;
-    const kurangGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollBy({ top: jauh, behavior: kurangGerak ? "auto" : "smooth" });
-    // Only a new selection or a new clash moves the page; a refresh of the grid must not (see the ignore above).
-  }, [pilihan, bertembung]);
+
+    function ukurDanTatal() {
+      if (bar === null || sel === undefined) return;
+      const atasBar = panjangPx(getComputedStyle(bar).getPropertyValue("--tinggi-bar"), 0);
+      const jarak = panjangPx(getComputedStyle(document.documentElement).getPropertyValue("--ruang-1"), JARAK_LALAI);
+      const k = sel.getBoundingClientRect();
+      const kb = bawahnya?.getBoundingClientRect();
+      // WebKit may not have re-applied the sticky offset after the bar grew, so its rect can be stale.
+      const rb = bar.getBoundingClientRect();
+      const ofsetBawah = Number.parseFloat(getComputedStyle(bar).bottom);
+      const bawahRuang = Math.min(
+        window.innerHeight,
+        atasPanelLekat(
+          { atas: rb.top, bawah: rb.bottom },
+          window.innerHeight,
+          Number.isFinite(ofsetBawah) ? ofsetBawah : 0,
+        ),
+      );
+      const jauh = jarakTatal(
+        gabungKawasan({ atas: k.top, bawah: k.bottom }, kb === undefined ? null : { atas: kb.top, bawah: kb.bottom }),
+        { atas: atasBar, bawah: bawahRuang },
+        jarak,
+      );
+      if (Math.abs(jauh) < 1) return;
+      const kurangGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: window.scrollY + jauh, behavior: kurangGerak ? "auto" : "smooth" });
+    }
+
+    // WebKit drops a smooth scroll started inside a ResizeObserver callback, so the callback only schedules
+    // the measurement for the next frame. A frame still pending is cancelled: one measurement per frame.
+    let bingkai: number | null = null;
+    const batalBingkai = () => {
+      if (bingkai !== null) cancelAnimationFrame(bingkai);
+      bingkai = null;
+    };
+    const pemerhati = new ResizeObserver(() => {
+      batalBingkai();
+      bingkai = requestAnimationFrame(() => {
+        bingkai = null;
+        ukurDanTatal();
+      });
+    });
+    const lepas = () => {
+      pemerhati.disconnect();
+      batalBingkai();
+    };
+    const acara = ["pointerdown", "wheel", "touchstart", "keydown"] as const;
+    for (const nama of acara) window.addEventListener(nama, lepas, { passive: true });
+    pemerhati.observe(sel);
+    if (bawahnya !== undefined) pemerhati.observe(bawahnya);
+    pemerhati.observe(bar);
+    return () => {
+      lepas();
+      for (const nama of acara) window.removeEventListener(nama, lepas);
+    };
+  }, [pilihan, bertembung, barisKonflik]);
 
   async function sahkan() {
     if (pilihan === null || julat === null || sedang) return;

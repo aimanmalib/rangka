@@ -21,6 +21,24 @@ export function jarakTatal(sel: Tepi, ruang: Tepi, jarak: number): number {
   return sel.bawah > bawah ? sel.bawah - bawah : 0;
 }
 
+/**
+ * The cell to keep visible: the first clashing cell of the selection when `konflik(indeks)` says so,
+ * else the cell tapped last (`sumberId:indeks`). `null` when there is nothing to show.
+ * `denganSeterusnya` is true for a plain tap: the cell below is kept visible too.
+ */
+export function sasaranTatal(
+  pilihan: { sumberId: string; dari: number; hingga: number } | null,
+  konflik: (indeks: number) => boolean,
+  ketukTerakhir: string | null,
+): { kunci: string; denganSeterusnya: boolean } | null {
+  if (pilihan !== null) {
+    for (let i = pilihan.dari; i <= pilihan.hingga; i++) {
+      if (konflik(i)) return { kunci: `${pilihan.sumberId}:${i}`, denganSeterusnya: false };
+    }
+  }
+  return ketukTerakhir === null ? null : { kunci: ketukTerakhir, denganSeterusnya: true };
+}
+
 /** The area covering `a` and, when there is one, `b`: top of `a`, bottom of `b` (the cell below `a`). */
 export function gabungKawasan(a: Tepi, b: Tepi | null): Tepi {
   return b === null ? a : { atas: Math.min(a.atas, b.atas), bawah: Math.max(a.bawah, b.bawah) };
@@ -31,4 +49,13 @@ export function panjangPx(nilai: string, lalai: number): number {
   const m = /^\s*(-?\d+(?:\.\d+)?)(px|rem)\s*$/.exec(nilai);
   if (m === null) return lalai;
   return Number(m[1]) * (m[2] === "rem" ? 16 : 1);
+}
+
+/**
+ * The top the sticky panel has once docked to the bottom of the screen (`tinggiSkrin - ofsetBawah - height`),
+ * or its real top when it sits higher (in flow at the end of the page). WebKit can report a stale rect
+ * right after the panel grew, so a top below the docked position is not trusted.
+ */
+export function atasPanelLekat(panel: Tepi, tinggiSkrin: number, ofsetBawah: number): number {
+  return Math.min(panel.atas, tinggiSkrin - ofsetBawah - (panel.bawah - panel.atas));
 }

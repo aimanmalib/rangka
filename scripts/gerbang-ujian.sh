@@ -57,9 +57,10 @@ echo "== semak padanan kunci BM/EN"
 pnpm semak-i18n
 
 # ---------------------------------------------------------------------------
-# Ujian e2e — hanya jika folder e2e/ wujud
+# Ujian e2e Playwright Test — hanya jika playwright.config.ts wujud. Folder e2e/ juga memegang semakan geometri
+# Python (e2e/tempah-bar-geometri.py) yang perlukan pelayan dev hidup; ia dijalankan dengan tangan, bukan di sini.
 # ---------------------------------------------------------------------------
-if [[ -d "$AKAR_REPO/e2e" ]]; then
+if [[ -f "$AKAR_REPO/playwright.config.ts" ]]; then
   echo ""
   echo "== ujian e2e (WebKit iPhone 13)"
 
@@ -73,7 +74,7 @@ if [[ -d "$AKAR_REPO/e2e" ]]; then
   pnpm exec playwright test --project=webkit-iphone13
 else
   echo ""
-  echo "== ujian e2e dilangkau (folder e2e/ tiada)"
+  echo "== ujian e2e dilangkau (playwright.config.ts tiada)"
 fi
 
 # ---------------------------------------------------------------------------

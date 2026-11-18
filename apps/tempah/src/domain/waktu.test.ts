@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { bacaanTempatan, hariMingguTarikh, minitDariJam, ofsetZon, tarikhSah, tempatanKeUtc } from "./waktu";
+import {
+  bacaanTempatan,
+  hariMingguTarikh,
+  julatTanpaUbahJam,
+  minitDariJam,
+  ofsetZon,
+  tarikhSah,
+  tempatanKeUtc,
+} from "./waktu";
 
 const JAM = 3_600_000;
 const MINIT = 60_000;
@@ -73,6 +81,39 @@ describe("tempatanKeUtc", () => {
     expect(() => tempatanKeUtc("2030-02-31", 0, "UTC")).toThrow(RangeError);
     expect(() => tempatanKeUtc("30-02-01", 0, "UTC")).toThrow(RangeError);
     expect(() => tempatanKeUtc("2030-02-01", 0.5, "UTC")).toThrow(RangeError);
+  });
+});
+
+describe("julatTanpaUbahJam", () => {
+  const tanpa = (tarikh: string, m1: number, m2: number, zon: string): boolean => {
+    const mula = tempatanKeUtc(tarikh, m1, zon);
+    const tamat = tempatanKeUtc(tarikh, m2, zon);
+    if (mula === null || tamat === null) throw new Error("test range must use existing local times");
+    return julatTanpaUbahJam(mula, tamat, m1, m2);
+  };
+  const ny = "America/New_York";
+
+  it("is false for a range across the spring-forward gap", () => {
+    expect(tanpa("2030-03-10", 90, 180, ny)).toBe(false);
+  });
+
+  it("is true for ranges on either side of the spring-forward gap", () => {
+    expect(tanpa("2030-03-10", 30, 90, ny)).toBe(true);
+    expect(tanpa("2030-03-10", 180, 240, ny)).toBe(true);
+  });
+
+  it("is false for a range across the repeated autumn hour", () => {
+    expect(tanpa("2030-11-03", 30, 120, ny)).toBe(false);
+  });
+
+  it("is true after the repeated autumn hour", () => {
+    expect(tanpa("2030-11-03", 120, 180, ny)).toBe(true);
+  });
+
+  it("is always true in a zone without clock changes", () => {
+    for (const tarikh of ["2030-03-10", "2030-11-03", "2030-06-15"]) {
+      expect(tanpa(tarikh, 0, 1439, "Asia/Kuala_Lumpur")).toBe(true);
+    }
   });
 });
 

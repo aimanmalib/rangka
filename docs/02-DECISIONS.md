@@ -362,3 +362,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   no overflow and no button under 44 px on any page. `--aliran geometri` still 22/22 with the tab row above the grid. Bookings
   `e2e-<run>` deleted after each run.
 - **Rollback:** revert the P7-13/P7-14 commits; the grid page loses the tab row, and the status services stay as before (unused).
+
+## D27: A booking range that crosses a clock change is rejected as `masaTidakSah` (18 Nov 2026, P7-15)
+- **Decision:** `buatTempahan` rejects a range whose real length (`tamat - mula`) differs from its wall-clock length
+  (`julatTanpaUbahJam` in `apps/tempah/src/domain/waktu.ts`), with the existing message "This time does not exist on the chosen date
+  because of a clock change." The test harness `tanpaUbahJam` now calls the same function, so the rule lives in one place.
+- **Why:** property P1 (reference model) failed on every run with `seed: -374600417`: New York, 2030-03-10, slot 30, max 30, range
+  01:30–03:00 was ACCEPTED because both ends exist, both are on slot boundaries, and its real length is 30 min. The range holds wall
+  slots that `janaSlot` never offers (R4, design "slot only if tamat - mula equals the slot length"). The model was right; the service
+  was wrong. The same hole existed on the fall-back day (00:30–02:00 = 90 wall minutes, 150 real minutes).
+- **Measured:** new regression tests in `servis/tempahan.test.ts` red without the service line (2 failed: spring-forward and fall-back
+  accepted), green with it; P1 replayed with the failing seed and path passes; 58 tests in waktu, tempahan, P1, tempahan and slot
+  properties pass.
+- **Rollback:** revert the P7-15 commit (the service again accepts such ranges; P1 can fail again on DST days).

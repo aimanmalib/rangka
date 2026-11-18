@@ -145,6 +145,51 @@ describe("buatTempahan: limits (each writes nothing)", () => {
     expect(await bilTempahan(db, ny.organisasiId)).toBe(0);
   });
 
+  describe("a range that crosses a clock change", () => {
+    const tetapanNy = (panjangMaksMinit: number) => ({
+      ...tetapanUjian,
+      panjangMaksMinit,
+      hariKeHadapan: 30,
+      perluKelulusan: false,
+    });
+    const minta = async (maks: number, tarikh: string, mulaSlot: number, tamatSlot: number, sekarang: Date) => {
+      const ny = await sediakanOrg(db, "org-ny", {
+        zon: "America/New_York",
+        waktuOperasi: waktuSemuaHari(),
+        tetapan: tetapanNy(maks),
+      });
+      const hasil = await buatTempahan(db, {
+        organisasiId: ny.organisasiId,
+        aktorId: ny.stafId,
+        sumberId: ny.sumberIds[0] ?? "",
+        tarikh,
+        mulaSlot,
+        tamatSlot,
+        sekarang,
+      });
+      return { hasil, bil: await bilTempahan(db, ny.organisasiId) };
+    };
+    const masaTidakSah = { ok: false, ralat: "ralat.tempah.masaTidakSah" };
+
+    it("rejects 01:30–03:00 on the spring-forward day although the real length is one slot", async () => {
+      const { hasil, bil } = await minta(slotUjian, "2030-03-10", jam(1, 30), jam(3), new Date(Date.UTC(2030, 2, 9)));
+      expect(hasil).toEqual(masaTidakSah);
+      expect(bil).toBe(0);
+    });
+
+    it("rejects 00:30–02:00 on the fall-back day", async () => {
+      const { hasil, bil } = await minta(180, "2030-11-03", jam(0, 30), jam(2), new Date(Date.UTC(2030, 10, 2)));
+      expect(hasil).toEqual(masaTidakSah);
+      expect(bil).toBe(0);
+    });
+
+    it("accepts 03:00–03:30 on the spring-forward day", async () => {
+      const { hasil, bil } = await minta(slotUjian, "2030-03-10", jam(3), jam(3, 30), new Date(Date.UTC(2030, 2, 9)));
+      expect(hasil.ok).toBe(true);
+      expect(bil).toBe(1);
+    });
+  });
+
   it("rejects an end that is not after the start", async () => {
     for (const tamatSlot of [jam(10), jam(9)]) {
       expect(await buatTempahan(db, param({ tamatSlot }))).toEqual({ ok: false, ralat: "ralat.tempah.julatSongsang" });

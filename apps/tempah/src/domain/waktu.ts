@@ -101,6 +101,15 @@ export function tempatanKeUtc(tarikh: string, minitHari: number, zon: string): n
   return calon.length === 0 ? null : Math.min(...calon);
 }
 
+/**
+ * True when the real length of the range (`tamat - mula`, epoch ms) equals its wall-clock length
+ * (`tamatMinit - mulaMinit`, minutes since local midnight). A range where they differ crosses a clock change,
+ * so it contains a wall-clock slot that `janaSlot` never offers (a nonexistent or repeated local time).
+ */
+export function julatTanpaUbahJam(mula: number, tamat: number, mulaMinit: number, tamatMinit: number): boolean {
+  return tamat - mula === (tamatMinit - mulaMinit) * MS_MINIT;
+}
+
 /** Weekday key of a local calendar date, using the teras `hariMinggu` order (isn … aha). */
 export function hariMingguTarikh(tarikh: string): HariMinggu {
   const hari = new Date(msTarikh(tarikh)).getUTCDay(); // 0 = Sunday

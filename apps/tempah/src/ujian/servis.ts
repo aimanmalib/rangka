@@ -7,7 +7,7 @@ import { type Db, skema } from "@rangka/teras/pelayan";
 import { eq } from "drizzle-orm";
 import fc from "fast-check";
 import { type StatusTempahan, tempahan } from "../db/skema";
-import { tempatanKeUtc } from "../domain/waktu";
+import { julatTanpaUbahJam, tempatanKeUtc } from "../domain/waktu";
 import { type ParamBuat, ubahStatus } from "../servis/tempahan";
 import type { TetapanTempah } from "../tetapan/skema";
 import {
@@ -81,7 +81,7 @@ export async function barisAudit(db: Db, organisasiId: string) {
 export function tanpaUbahJam(tarikh: string, mulaMinit: number, tamatMinit: number, zon: string): boolean {
   const mula = tempatanKeUtc(tarikh, mulaMinit, zon);
   const tamat = tempatanKeUtc(tarikh, tamatMinit, zon);
-  return mula !== null && tamat !== null && tamat - mula === (tamatMinit - mulaMinit) * 60_000;
+  return mula !== null && tamat !== null && julatTanpaUbahJam(mula, tamat, mulaMinit, tamatMinit);
 }
 
 /** Inputs of one generated scenario: a zone, "today", a day offset, valid settings and a range in slots. */

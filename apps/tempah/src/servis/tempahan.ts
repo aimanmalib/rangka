@@ -13,7 +13,7 @@ import { statusMenyekat } from "../domain/bertindih";
 import { semakHad } from "../domain/had";
 import { bolehUbahStatus } from "../domain/izin";
 import { peralihanSah, perluSemakBertindih } from "../domain/status";
-import { tarikhSah, tempatanKeUtc } from "../domain/waktu";
+import { julatTanpaUbahJam, tarikhSah, tempatanKeUtc } from "../domain/waktu";
 import { pastikanIzin, perananDiperlukan } from "./akses";
 import { adalahRalatBertindih, adalahRalatSibuk, type Gagal, gagal } from "./hasil";
 import { bacaTetapanTempah } from "./tetapan";
@@ -99,6 +99,7 @@ export async function buatTempahan(db: Db, p: ParamBuat): Promise<HasilBuat> {
   const mula = tempatanKeUtc(p.tarikh, p.mulaSlot, tetapanOrg.zonMasa);
   const tamat = tempatanKeUtc(p.tarikh, p.tamatSlot, tetapanOrg.zonMasa);
   if (mula === null || tamat === null) return gagal("ralat.tempah.masaTidakSah");
+  if (!julatTanpaUbahJam(mula, tamat, p.mulaSlot, p.tamatSlot)) return gagal("ralat.tempah.masaTidakSah");
 
   const langgar = semakHad({
     tarikh: p.tarikh,

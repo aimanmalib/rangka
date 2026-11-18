@@ -123,7 +123,7 @@ upsert and `catatAudit` in one transaction, no audit when nothing changed. The s
 `buatTempahan(db, { organisasiId, aktorId, sumberId, tarikh, mulaSlot, tamatSlot, tajuk?, catatan?, sekarang })`
 1. `pastikanPeranan(pentadbir|staf)` (server check from phase P6; matrix and UI hiding in P7).
 2. Read org settings, Tempah settings, and the sumber `WHERE id=? AND organisasi_id=? AND aktif`. None → `ralat.tempah.tidakDijumpai`.
-3. Pure checks: `tempatanKeUtc` for both ends (null → `masaTidakSah`), `semakHad` (first violated rule wins). Status = `perluKelulusan ? menunggu : diluluskan`.
+3. Pure checks: `tempatanKeUtc` for both ends (null → `masaTidakSah`); a range whose real length (`tamat - mula`) differs from its wall-clock length (it crosses a clock change, so it holds a slot `janaSlot` never offers) is also `masaTidakSah` (`julatTanpaUbahJam`); then `semakHad` (first violated rule wins). Status = `perluKelulusan ? menunggu : diluluskan`.
 4. One write transaction (`db.transaction`, libsql mode `write` = BEGIN IMMEDIATE) containing:
    `INSERT INTO tempahan (...) SELECT :id,:org,:sumber,:user,:mula,:tamat,:tajuk,:catatan,:status,:now,:now WHERE NOT EXISTS (SELECT 1 FROM tempahan WHERE organisasi_id=:org AND sumber_id=:sumber AND status IN (:menunggu,:diluluskan) AND mula < :tamat AND :mula < tamat)`
    then, if `rowsAffected = 1`, `catatAudit` in the same transaction. If `rowsAffected = 0`, select the clashing row's `mula, tamat` (no booker data) and return `ralat.tempah.bertindih`; nothing was written.

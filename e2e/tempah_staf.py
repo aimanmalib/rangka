@@ -14,6 +14,9 @@ Texts come from apps/tempah/mesej; titles start with the run's "e2e-<run>" prefi
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from playwright.sync_api import Page
 
 TOL = 1.0
@@ -128,6 +131,9 @@ def jalan(s, b, h: dict) -> None:
         ctx.close()
 
     # Wide screen, pentadbir: left rail and the content column.
+    # The pentadbir holds every permission, so the rail shows every item of konfig.json (count not hard-coded).
+    bil_item = len(json.loads((Path(__file__).resolve().parents[1] / "apps/tempah/konfig.json").read_text())
+                   ["tetapan"]["navigasi"])
     for lang in ("ms", "en"):
         tab = h["mesej"](lang)["tempah"]["tab"]
         ctx, pg = h["masuk"](b, dict(viewport={"width": 1440, "height": 900}), url, lang, slug, tarikh,
@@ -140,11 +146,11 @@ def jalan(s, b, h: dict) -> None:
             and abs(g["lebar"] - 240) <= TOL
             and abs(g["kiri"]) <= TOL
             and g["lebarKandungan"] is not None and g["lebarKandungan"] <= 960 + TOL
-            and len(g["pautan"]) == 4
+            and len(g["pautan"]) == bil_item
             and tab["kelulusan"] in teks and tab["tetapan"] in teks
             and g["sw"] <= g["cw"]
         )
-        s.rekod(f"(r) 1440-{lang} rel kiri 240 px, kandungan <= 960 px, 4 item", lulus, g or {})
+        s.rekod(f"(r) 1440-{lang} rel kiri 240 px, kandungan <= 960 px, {bil_item} item", lulus, g or {})
         h["gambar"](pg, f"1440-{lang}-rel")
         ctx.close()
 

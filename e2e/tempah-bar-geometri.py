@@ -14,7 +14,7 @@ Fails (exit 1, prints the measurements) when any invariant breaks, on iPhone 13 
 
 Usage (through the browser queue on the host):
   ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/tempah-bar-geometri.py [--url http://localhost:3106] \
-      [--db state/p6-demo.db] [--tarikh YYYY-MM-DD] [--gambar DIR] [--aliran geometri|kelulusan|tetapan|staf|semua]
+      [--db state/p6-demo.db] [--tarikh YYYY-MM-DD] [--gambar DIR] [--aliran geometri|kelulusan|tetapan|staf|laporan|semua]
 URL also from TEMPAH_URL, DB from RANGKA_DB_URL (file:...). Demo accounts and password come from the seed
 (packages/teras/benih.json) and the org slug from apps/tempah/konfig.json; nothing about the data is hard-coded.
 Bookings the check creates are titled "e2e-<run>" and are deleted from the DB at the end (with their audit rows).
@@ -37,6 +37,7 @@ from urllib.parse import quote
 from playwright.sync_api import Page, sync_playwright
 
 import tempah_kelulusan  # noqa: E402  (same folder; the script's folder is on sys.path)
+import tempah_laporan  # noqa: E402
 import tempah_staf  # noqa: E402
 import tempah_tetapan  # noqa: E402
 
@@ -265,10 +266,11 @@ def main() -> int:
     ap.add_argument("--baris-bertindih", default="1,10",
                     help="grid rows (0-based, comma list) for the clash case; row 1 near the top is the reviewed failure")
     ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
-    ap.add_argument("--aliran", choices=("geometri", "kelulusan", "tetapan", "staf", "semua"), default="geometri",
+    ap.add_argument("--aliran", choices=("geometri", "kelulusan", "tetapan", "staf", "laporan", "semua"), default="geometri",
                     help="geometri = invariants a-d (default); kelulusan = approval flow of task 18 (e2e/tempah_kelulusan.py); "
                          "tetapan = settings screen of task 19 (e2e/tempah_tetapan.py); "
-                         "staf = task 20 staf flow + navigation (e2e/tempah_staf.py)")
+                         "staf = task 20 staf flow + navigation (e2e/tempah_staf.py); "
+                         "laporan = task 21 usage report against an oracle from the stored settings (e2e/tempah_laporan.py)")
     a = ap.parse_args()
     # A killed run (timeout, queue limit) still reaches the `finally` below and deletes its e2e rows.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
@@ -309,6 +311,13 @@ def main() -> int:
                     "peranti": p.devices, "mesej": lambda lang: baca_json(AKAR / f"apps/tempah/mesej/{lang}.json"),
                     "url": a.url, "slug": slug, "tarikh": a.tarikh, "emel": emel, "kata": kata, "awalan": awalan,
                     "gambar": lambda pg, nama: gambar(pg, d, f"staf-{nama}"),
+                })
+            if a.aliran in ("laporan", "semua"):
+                tempah_laporan.jalan_selamat(s, b, {
+                    "masuk": masuk, "peranti": p.devices, "db": db, "konfig": baca_json(AKAR / "apps/tempah/konfig.json"),
+                    "mesej": lambda lang: baca_json(AKAR / f"apps/tempah/mesej/{lang}.json"),
+                    "url": a.url, "slug": slug, "tarikh": a.tarikh, "emel": emel, "kata": kata, "awalan": awalan,
+                    "gambar": lambda pg, nama: gambar(pg, d, f"laporan-{nama}"),
                 })
             for lang in (("ms", "en") if a.aliran in ("geometri", "semua") else ()):
                 ctx_lain, pg_lain = masuk(b, dict(viewport={"width": 1440, "height": 900}), a.url, lang, slug,

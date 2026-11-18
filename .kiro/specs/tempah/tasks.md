@@ -84,7 +84,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 
 ## Phase P8
 
-- [ ] 21. `domain/penggunaan.ts` and `servis/laporan.ts`: per sumber count, booked minutes, available minutes, utilisation for a week or month, cut at local midnight; report screen with right-aligned tabular figures.
+- [x] 21. `domain/penggunaan.ts` and `servis/laporan.ts`: per sumber count, booked minutes, available minutes, utilisation for a week or month, cut at local midnight; report screen with right-aligned tabular figures.
   - _Requirements: R13_
   - _Properties: P15_
 - [ ] 22. CSV export: `domain/csv.ts` formula guard, UTF-8 download with local-time columns and locale names, audit `laporan.eksport`.

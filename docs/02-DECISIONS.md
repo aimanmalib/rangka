@@ -407,3 +407,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   960 px at 1440), `--aliran geometri` 22/22 with invariant (b) measured against the nav top, `kelulusan` 16/16, `tetapan` 22/22.
 - **Known gap:** another user's booking updates your badge only on your next navigation that re-renders the layout or a reload.
 - **Rollback:** revert the P7-18 commit; the pages fall back to no section navigation (restore `TabOrg` from `331eeb1` for the tab row).
+
+## D30: Tempah utilisation report counts approved bookings against real opening minutes (18 Nov 2026, P8-1…P8-5)
+- **Decision:** task 21 adds `/[locale]/o/[slug]/laporan` (pentadbir, `lihatLaporan`). Per sumber: approved bookings that touch the
+  period, booked minutes cut at LOCAL midnight of the period ends, available minutes = real minutes between local opening and closing
+  of each date from `waktuOperasi` (closed day 0; across a clock change the real length; an opening time inside a clock gap counts from
+  the next real minute), utilisation one decimal or "—" when nothing was open. The total row sums the listed sumber (booked over all
+  their open time). An inactive sumber appears only when it has an approved booking in the period. Week start and default period live
+  in `konfig.json` `tetapan.laporan`; the nav gets a fifth item `laporan`. Any real `?tarikh` is accepted (a report looks back; the
+  booking window does not apply). On phone the table fits 390 px; at 320 px the sumber column stays and the figures scroll in their box.
+- **Why:** R13 / P15. Counting pending or rejected bookings would overstate use; counting clock hours instead of real minutes would
+  give > 100 % on a clock-change day. Pure maths in `domain/penggunaan.ts` keeps it testable and reusable for the CSV export (task 22).
+- **Measured:** P15 property tests + worked examples (New York 2030-03-10, leap February, midnight cut); service tests for org
+  isolation and roles; WebKit `--aliran laporan` 18/18 against an oracle computed by the script from the stored settings (40.25 h shows
+  as 40.3 — half-up, like `Intl.NumberFormat`); regressions staf 12/12, geometri 22/22, tetapan 22/22, kelulusan 16/16.
+- **Rollback:** revert the two P8-1 commits; the nav returns to four items (remove `laporan` from `konfig.json` `tetapan.navigasi` if
+  only the screen is reverted). No table or migration was added.

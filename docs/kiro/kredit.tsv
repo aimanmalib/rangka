@@ -50,3 +50,5 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-18	P7-16	43.42	3653.93	kiro-cli /usage	tugas 19: skrin tetapan Tempah + pautan Laman (auto, --agent rangka V2); 302.65 → 346.07/4000
 2026-11-18	P7-17	2.62	3651.31	kiro-cli /usage	semakan tugas 19: panel tolak dikongsi, penjana P12, susun borang, petikan BM (auto, --agent rangka V2); 346.07 → 348.69/4000
 2026-11-18	P7-18	10.96	3640.35	kiro-cli /usage	tugas 20: nav rangka Tempah (bar bawah / rel kiri), lencana kelulusan (auto, --agent rangka V2); 348.69 → 359.65/4000
+2026-11-18	P8-1	24.54	3615.81	kiro-cli /usage	tugas 21: laporan penggunaan Tempah (domain P15, servis, skrin) (auto, --agent rangka V2); 359.65 → 384.19/4000
+2026-11-18	P8-2…P8-5	3.87	3611.94	kiro-cli /usage	susun atur telefon laporan: navigasi tempoh satu baris, lajur jadual muat 390 px (auto, --agent rangka V2, 4 sesi); 384.19 → 388.06/4000

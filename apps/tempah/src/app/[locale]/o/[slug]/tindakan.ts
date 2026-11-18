@@ -5,15 +5,14 @@
 
 import { revalidatePath } from "next/cache";
 import { hasLocale } from "next-intl";
+import { slugSah } from "@/domain/keputusan";
 import { routing } from "@/i18n/routing";
 import { tetapanBorang } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { type HasilTempah, tempahDariBorang } from "@/servis/tempahanBorang";
 
-const SLUG_SAH = /^[a-z0-9-]{3,40}$/;
-
 export async function tempahTindakan(slug: string, locale: string, mentah: unknown): Promise<HasilTempah> {
-  if (typeof slug !== "string" || !SLUG_SAH.test(slug)) return { ok: false, ralat: "ralat.tiadaAkses" };
+  if (typeof slug !== "string" || !slugSah(slug)) return { ok: false, ralat: "ralat.tiadaAkses" };
 
   const konteks = await muatKonteksOrg(slug);
   if (konteks.jenis !== "ok") return { ok: false, ralat: "ralat.tiadaAkses" };

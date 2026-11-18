@@ -29,6 +29,7 @@
       },
       "julatSongsang": "Masa tamat mesti selepas masa mula.",
       "tajukPanjang": "Tajuk tidak boleh melebihi {had} aksara.",
+      "sebabPanjang": "Sebab tidak boleh melebihi {had} aksara.",
       "hariTutup": "Tiada tempahan pada hari ini kerana tempat ditutup.",
       "luarWaktuOperasi": "Masa yang dipilih berada di luar waktu operasi.",
       "sempadanSlot": "Masa mula dan tamat mesti bermula pada sempadan slot.",
@@ -110,6 +111,57 @@
     "utama": {
       "pengenalan": "Lihat bilik, makmal dan peralatan yang masih kosong hari ini, tanpa perlu tanya sesiapa.",
       "pautan": "Buka jadual tempahan"
+    },
+    "tab": {
+      "label": "Bahagian tempahan",
+      "hari": "Hari",
+      "saya": "Tempahan saya",
+      "kelulusan": "Kelulusan",
+      "kelulusanBil": "Kelulusan ({bil})"
+    },
+    "saya": {
+      "garis": "tempah · tempahan saya",
+      "tajuk": "Tempahan saya",
+      "akanDatang": "Akan datang",
+      "lepas": "Lepas",
+      "kosong": "Anda belum membuat tempahan",
+      "kosongTeks": "Tempahan yang anda buat akan muncul di sini bersama statusnya.",
+      "kosongKumpulan": "Tiada tempahan dalam bahagian ini.",
+      "keHari": "Lihat jadual hari"
+    },
+    "kelulusan": {
+      "garis": "tempah · kelulusan",
+      "tajuk": "Kelulusan",
+      "menunggu": "Menunggu keputusan",
+      "akanDatang": "Diluluskan dan belum bermula",
+      "kosongMenunggu": "Tiada permintaan yang menunggu keputusan.",
+      "kosongAkanDatang": "Tiada tempahan diluluskan yang akan datang.",
+      "tiadaAkses": {
+        "tajuk": "Untuk pentadbir sahaja",
+        "teks": "Hanya pentadbir boleh meluluskan, menolak atau membatalkan tempahan orang lain."
+      }
+    },
+    "tindakan": {
+      "lulus": "Luluskan",
+      "tolak": "Tolak",
+      "sebab": "Sebab (pilihan)",
+      "bilAksara": "{bil} / {maks}",
+      "sahkanTolak": "Sahkan tolak",
+      "batalTempahan": "Batalkan tempahan",
+      "sahkanBatal": "Sahkan batal",
+      "kembali": "Kembali",
+      "sedang": "Memproses…",
+      "oleh": "Oleh {nama}",
+      "catatan": "Catatan: {catatan}",
+      "sebabTolak": "Sebab ditolak: {sebab}",
+      "tanpaTajuk": "Tanpa tajuk",
+      "gagalUmum": "Tindakan tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
+      "berjaya": {
+        "diluluskan": "Tempahan diluluskan.",
+        "ditolak": "Tempahan ditolak.",
+        "dibatalkan": "Tempahan dibatalkan.",
+        "menunggu": "Status tempahan dikemas kini."
+      }
     }
   },
   "tiada": {

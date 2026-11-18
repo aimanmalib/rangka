@@ -29,6 +29,7 @@
       },
       "julatSongsang": "The end time must be after the start time.",
       "tajukPanjang": "The title can be at most {had} characters.",
+      "sebabPanjang": "The reason can be at most {had} characters.",
       "hariTutup": "Bookings are not possible on this day because it is closed.",
       "luarWaktuOperasi": "The chosen time is outside opening hours.",
       "sempadanSlot": "The start and end times must fall on slot boundaries.",
@@ -110,6 +111,57 @@
     "utama": {
       "pengenalan": "See which rooms, labs and equipment are free today, without asking anyone.",
       "pautan": "Open the booking grid"
+    },
+    "tab": {
+      "label": "Booking sections",
+      "hari": "Day",
+      "saya": "My bookings",
+      "kelulusan": "Approvals",
+      "kelulusanBil": "Approvals ({bil})"
+    },
+    "saya": {
+      "garis": "tempah · my bookings",
+      "tajuk": "My bookings",
+      "akanDatang": "Upcoming",
+      "lepas": "Past",
+      "kosong": "You have no bookings yet",
+      "kosongTeks": "Bookings you make will appear here with their status.",
+      "kosongKumpulan": "No bookings in this section.",
+      "keHari": "Open the day grid"
+    },
+    "kelulusan": {
+      "garis": "tempah · approvals",
+      "tajuk": "Approvals",
+      "menunggu": "Waiting for a decision",
+      "akanDatang": "Approved, not started",
+      "kosongMenunggu": "No requests are waiting for a decision.",
+      "kosongAkanDatang": "No approved bookings coming up.",
+      "tiadaAkses": {
+        "tajuk": "Administrators only",
+        "teks": "Only an administrator can approve, reject or cancel other people's bookings."
+      }
+    },
+    "tindakan": {
+      "lulus": "Approve",
+      "tolak": "Reject",
+      "sebab": "Reason (optional)",
+      "bilAksara": "{bil} / {maks}",
+      "sahkanTolak": "Confirm reject",
+      "batalTempahan": "Cancel booking",
+      "sahkanBatal": "Confirm cancel",
+      "kembali": "Back",
+      "sedang": "Working…",
+      "oleh": "By {nama}",
+      "catatan": "Note: {catatan}",
+      "sebabTolak": "Reason for rejection: {sebab}",
+      "tanpaTajuk": "No title",
+      "gagalUmum": "The action could not be sent. Check your connection and try again.",
+      "berjaya": {
+        "diluluskan": "Booking approved.",
+        "ditolak": "Booking rejected.",
+        "dibatalkan": "Booking cancelled.",
+        "menunggu": "Booking status updated."
+      }
     }
   },
   "tiada": {

@@ -20,6 +20,8 @@ import { bacaTetapanTempah } from "./tetapan";
 
 export type { BarisHari, BarisSaya } from "./tempahanBaca";
 export { senaraiTempahanHari, senaraiTempahanSaya } from "./tempahanBaca";
+export type { BarisKelulusan } from "./tempahanKelulusan";
+export { bilMenunggu, senaraiKelulusan } from "./tempahanKelulusan";
 
 export type RekodTempahan = typeof tempahan.$inferSelect;
 export type HasilBuat = { ok: true; tempahan: RekodTempahan } | Gagal;

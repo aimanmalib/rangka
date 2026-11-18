@@ -14,9 +14,21 @@ const skemaDemo = z.object({ slug: z.string().regex(/^[a-z0-9-]{3,40}$/) });
 export const tetapanDemo = skemaDemo.parse(konfig.tetapan.demo);
 
 /** Limits of the booking form. The title length is a form limit, not a booking rule, so it lives in config, not in JSX. */
-const skemaBorang = z.object({ panjangTajukMaks: z.number().int().min(1).max(500) });
+const skemaBorang = z.object({
+  panjangTajukMaks: z.number().int().min(1).max(500),
+  /** Longest rejection reason a pentadbir may type. */
+  panjangSebabMaks: z.number().int().min(1).max(1000),
+});
 
 export const tetapanBorang = skemaBorang.parse(konfig.tetapan.borang);
+
+/** Row caps of the list screens ("my tempahan", approvals), so a page never reads an unbounded table. */
+const skemaSenarai = z.object({
+  hadTempahanSaya: z.number().int().min(1).max(1000),
+  hadKelulusan: z.number().int().min(1).max(1000),
+});
+
+export const tetapanSenarai = skemaSenarai.parse(konfig.tetapan.senarai);
 
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset: an http(s) URL with no path. */
 export const skemaAuth = z.object({

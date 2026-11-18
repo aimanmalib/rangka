@@ -5,7 +5,7 @@ import { peranan } from "@rangka/teras";
 import { z } from "zod";
 import konfigMentah from "../../konfig.json" with { type: "json" };
 
-/** Every error key of the settings. Each exists in both `mesej` files. */
+/** Every error key of the settings. The keys are added to both `mesej` files in task 13. */
 export const kunciRalatTetapanHadir = {
   umum: "ralat.hadir.tetapan.umum",
   panjangKod: "ralat.hadir.tetapan.panjangKod",

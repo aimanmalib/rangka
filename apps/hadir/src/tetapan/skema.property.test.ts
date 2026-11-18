@@ -1,8 +1,11 @@
 // Property P13, schema half. Validates R3.
-// For generated bounds and candidate settings (boundary integers, non-integers, unsafe integers, bad grace, empty or
-// duplicate or malformed type lists, empty or duplicate or unknown roles): `binaSkemaTetapanHadir(had)` accepts iff an
-// independent predicate written here says the R3 rules hold. The bounds schema refuses min > maks and a code length whose
-// range 10^maks passes 2^48 (the range of `randomInt`).
+// Single-mutation approach: start from a candidate that satisfies every rule (`arbCalonSah`, for generated bounds), change
+// EXACTLY ONE field to an edge or invalid value (just inside, on and just outside each bound, non-integers, unsafe
+// integers, wrong types, bad grace, empty, duplicate or malformed type lists, empty, duplicate or unknown roles) and
+// require `binaSkemaTetapanHadir(had)` to agree with an independent predicate written here. One broken rule then decides
+// the verdict, so loosening any single rule is caught. The run counts both verdicts and requires each to be common, so the
+// property cannot pass vacuously. Deterministic example tests pin the edges of the config bounds.
+// The bounds schema refuses min > maks and a code length whose range 10^maks passes 2^48 (the range of `randomInt`).
 // The other half of P13 (a settings change after `bukaSesi` leaves the sesi, its codes and kehadiran unchanged) belongs to tasks 10 and 16.
 
 import fc from "fast-check";
@@ -10,8 +13,10 @@ import { describe, expect, it } from "vitest";
 import {
   binaSkemaTetapanHadir,
   type HadTetapanHadir,
+  hadTetapanHadir,
   kunciAngkaHadir,
   skemaHadTetapanHadir,
+  skemaTetapanHadir,
   tetapanHadirLalai,
 } from "./skema";
 
@@ -57,21 +62,6 @@ const arbHad: fc.Arbitrary<HadTetapanHadir> = fc
     hariTandaManual: h,
   }));
 
-/** Values near the edges of `[min, maks]`, plus things that are not whole numbers or not numbers at all. */
-function arbAngka(j: { min: number; maks: number }): fc.Arbitrary<unknown> {
-  return fc.oneof(
-    fc.constantFrom(j.min - 1, j.min, j.min + 1, j.maks - 1, j.maks, j.maks + 1, 0, 1, -1),
-    fc.integer({ min: j.min, max: j.maks }),
-    fc.constantFrom(1.5, j.min + 0.5, Number.NaN, Number.POSITIVE_INFINITY, 2 ** 53, -(2 ** 53)),
-    fc.constantFrom("5", null, undefined),
-  );
-}
-
-const arbKunciJenis = fc.constantFrom("kelas", "syif", "a-b", "x1", "Besar", "ada ruang", "g_h", "");
-const arbLabel = fc.constantFrom("Label", "Nama", "", "   ");
-const arbJenis = fc.record({ kunci: arbKunciJenis, label: fc.record({ ms: arbLabel, en: arbLabel }) });
-const arbPeranan = fc.constantFrom("pentadbir", "staf", "pengguna", "guru", "");
-
 function angkaSah(nilai: unknown, j: { min: number; maks: number }, n: KunciAngka): boolean {
   return (
     typeof nilai === "number" && Number.isSafeInteger(nilai) && nilai >= Math.max(j.min, terendah[n]) && nilai <= j.maks
@@ -92,21 +82,42 @@ function sah(had: HadTetapanHadir, c: Record<string, unknown>): boolean {
   return jenisSah && peranSahSemua;
 }
 
-function arbCalon(had: HadTetapanHadir): fc.Arbitrary<Record<string, unknown>> {
-  return fc.record({
-    panjangKod: arbAngka(had.panjangKod),
-    saatPutaran: arbAngka(had.saatPutaran),
-    grace: fc.constantFrom(-1, 0, 1, 2),
-    hadSalah: arbAngka(had.hadSalah),
-    saatKunci: arbAngka(had.saatKunci),
-    lewatMinit: arbAngka(had.lewatMinit),
-    panjangSesiMinit: arbAngka(had.panjangSesiMinit),
-    jenisSesi: fc.array(arbJenis, { maxLength: 4 }),
-    peranJangkaan: fc.array(arbPeranan, { maxLength: 4 }),
-    saatDenyut: arbAngka(had.saatDenyut),
-    hariTandaManual: arbAngka(had.hariTandaManual),
-  });
+const lalaiJenis = tetapanHadirLalai.jenisSesi;
+const jenisPertama = lalaiJenis[0] as (typeof lalaiJenis)[number];
+const labelBaik = { ms: "Label", en: "Label" };
+const lalaiPeran = tetapanHadirLalai.peranJangkaan;
+const peranPertama = lalaiPeran[0] as string;
+
+/** Edge and invalid values for one key, given the bounds. Valid and invalid ones are mixed on purpose. */
+function nilaiTepi(had: HadTetapanHadir, key: string): unknown[] {
+  if ((kunciAngkaHadir as readonly string[]).includes(key)) {
+    const n = key as KunciAngka;
+    const lo = Math.max(had[n].min, terendah[n]);
+    const maks = had[n].maks;
+    return [lo - 1, lo, lo + 1, maks - 1, maks, maks + 1, terendah[n] - 1, lo + 0.5, 2 ** 53, "5", null];
+  }
+  if (key === "grace") return [-1, 0, 1, 2, "1"];
+  if (key === "jenisSesi") {
+    const dengan = (j: Record<string, unknown>) => [{ ...jenisPertama, ...j }];
+    return [
+      [],
+      [jenisPertama, { ...jenisPertama }],
+      dengan({ label: { ms: "", en: "Label" } }),
+      dengan({ label: { ms: "Label", en: "" } }),
+      dengan({ label: { ms: "   ", en: "Label" } }),
+      dengan({ label: { ms: "Label", en: "   " } }),
+      dengan({ kunci: "Besar" }),
+      dengan({ kunci: "ada ruang" }),
+      dengan({ kunci: "g_h" }),
+      dengan({ kunci: "" }),
+      dengan({ kunci: "a-b", label: labelBaik }),
+      [jenisPertama, { kunci: "lain-1", label: labelBaik }],
+    ];
+  }
+  return [[], [peranPertama, peranPertama], [...lalaiPeran, "guru"], [""], ["guru"], [peranPertama], [...peranSah]];
 }
+
+const kunciMutasi = [...kunciAngkaHadir, "grace", "jenisSesi", "peranJangkaan"] as const;
 
 /** A candidate that satisfies every rule, for bounds that leave room for every number. */
 function arbCalonSah(had: HadTetapanHadir): fc.Arbitrary<Record<string, unknown>> {
@@ -131,16 +142,54 @@ describe("P13 schema: binaSkemaTetapanHadir accepts iff the R3 rules hold", { ti
     fc.assert(fc.property(arbHad, (had) => skemaHadTetapanHadir.safeParse(had).success));
   });
 
-  it("agrees with the independent predicate on boundary and invalid candidates", () => {
+  it("agrees with the independent predicate after changing exactly one field of a valid candidate", () => {
+    const arbMutasi = arbHad
+      .filter((had) => kunciAngkaHadir.every((n) => had[n].maks >= Math.max(had[n].min, terendah[n])))
+      .chain((had) =>
+        fc
+          .tuple(fc.constant(had), arbCalonSah(had), fc.constantFrom(...kunciMutasi))
+          .chain(([h, calon, key]) =>
+            fc
+              .constantFrom(...nilaiTepi(h, key))
+              .map((nilai) => [h, { ...calon, [key]: nilai }] as [HadTetapanHadir, Record<string, unknown>]),
+          ),
+      );
+    let diterima = 0;
+    let ditolak = 0;
+    const runs = 500;
     fc.assert(
-      fc.property(
-        arbHad.chain((had) => fc.tuple(fc.constant(had), arbCalon(had))),
-        ([had, calon]) => {
-          expect(binaSkemaTetapanHadir(had).safeParse(calon).success).toBe(sah(had, calon));
-        },
-      ),
-      { numRuns: 300 },
+      fc.property(arbMutasi, ([had, calon]) => {
+        const jangka = sah(had, calon);
+        if (jangka) diterima++;
+        else ditolak++;
+        expect(binaSkemaTetapanHadir(had).safeParse(calon).success).toBe(jangka);
+      }),
+      { numRuns: runs },
     );
+    expect(diterima).toBeGreaterThanOrEqual(runs * 0.2);
+    expect(ditolak).toBeGreaterThanOrEqual(runs * 0.2);
+  });
+
+  describe("edges of the config bounds", () => {
+    const terima = (c: Record<string, unknown>) => skemaTetapanHadir.safeParse(c).success;
+    for (const n of kunciAngkaHadir) {
+      const lo = Math.max(hadTetapanHadir[n].min, terendah[n]);
+      const maks = hadTetapanHadir[n].maks;
+      it(`${n}: maks accepted, maks + 1 refused`, () => {
+        expect(terima({ ...tetapanHadirLalai, [n]: maks })).toBe(true);
+        expect(terima({ ...tetapanHadirLalai, [n]: maks + 1 })).toBe(false);
+      });
+      it(`${n}: lowest accepted, lowest - 1 refused`, () => {
+        expect(terima({ ...tetapanHadirLalai, [n]: lo })).toBe(true);
+        expect(terima({ ...tetapanHadirLalai, [n]: lo - 1 })).toBe(false);
+      });
+    }
+    it("refuses a duplicated role in peranJangkaan", () => {
+      expect(terima({ ...tetapanHadirLalai, peranJangkaan: [peranPertama, peranPertama] })).toBe(false);
+    });
+    it("refuses a duplicated jenis kunci", () => {
+      expect(terima({ ...tetapanHadirLalai, jenisSesi: [jenisPertama, { ...jenisPertama }] })).toBe(false);
+    });
   });
 
   it("accepts candidates that satisfy every rule (the predicate is not always false)", () => {

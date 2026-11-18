@@ -618,3 +618,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest Hadir + teras + Tempah 76 files 780/780 (P13 schema half
   against an independent predicate; Tempah settings tests unchanged).
 - **Rollback:** revert the P9-11 commit (Hadir has no stored settings yet; Tempah's service returns to its inline helpers).
+- **Review fix (P9-12):** the first P13 property drew every field independently, so three sabotages (upper bound `maks + 1`, lower
+  bound `- 1`, duplicate-role check removed) stayed green 7/7. It now starts from a valid candidate and changes exactly one field to an
+  edge or invalid value, counts both verdicts (each ≥ 20 % of 500 runs), and 18 example tests pin every config edge. Measured: the
+  same three sabotages fail 9, 9 and 2 of 25 tests; clean 25/25 (log `P9-12-p13-mutasi-tunggal.md`).

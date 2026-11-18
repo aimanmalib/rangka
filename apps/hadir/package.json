@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:jana": "drizzle-kit generate"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",

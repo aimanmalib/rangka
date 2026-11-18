@@ -1,0 +1,665 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "ad2015e8-e3de-44de-b05b-381002107090",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "cubaan_kod": {
+      "name": "cubaan_kod",
+      "columns": {
+        "sesi_id": {
+          "name": "sesi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pengguna_id": {
+          "name": "pengguna_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bil": {
+          "name": "bil",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kunci_hingga": {
+          "name": "kunci_hingga",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "dikemas_kini_pada": {
+          "name": "dikemas_kini_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "cubaan_kod_pengguna_id_pengguna_id_fk": {
+          "name": "cubaan_kod_pengguna_id_pengguna_id_fk",
+          "tableFrom": "cubaan_kod",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pengguna_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cubaan_kod_sesi_fk": {
+          "name": "cubaan_kod_sesi_fk",
+          "tableFrom": "cubaan_kod",
+          "tableTo": "sesi_hadir",
+          "columnsFrom": [
+            "organisasi_id",
+            "sesi_id"
+          ],
+          "columnsTo": [
+            "organisasi_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "cubaan_kod_pk": {
+          "columns": [
+            "sesi_id",
+            "pengguna_id"
+          ],
+          "name": "cubaan_kod_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "cubaan_kod_bil_ck": {
+          "name": "cubaan_kod_bil_ck",
+          "value": "\"cubaan_kod\".\"bil\" >= 0"
+        }
+      }
+    },
+    "jangkaan": {
+      "name": "jangkaan",
+      "columns": {
+        "sesi_id": {
+          "name": "sesi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pengguna_id": {
+          "name": "pengguna_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "jangkaan_pengguna_id_pengguna_id_fk": {
+          "name": "jangkaan_pengguna_id_pengguna_id_fk",
+          "tableFrom": "jangkaan",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pengguna_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "jangkaan_sesi_fk": {
+          "name": "jangkaan_sesi_fk",
+          "tableFrom": "jangkaan",
+          "tableTo": "sesi_hadir",
+          "columnsFrom": [
+            "organisasi_id",
+            "sesi_id"
+          ],
+          "columnsTo": [
+            "organisasi_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "jangkaan_pk": {
+          "columns": [
+            "sesi_id",
+            "pengguna_id"
+          ],
+          "name": "jangkaan_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "kehadiran": {
+      "name": "kehadiran",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sesi_id": {
+          "name": "sesi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pengguna_id": {
+          "name": "pengguna_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pada": {
+          "name": "pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dijangka": {
+          "name": "dijangka",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "manual": {
+          "name": "manual",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ditanda_oleh": {
+          "name": "ditanda_oleh",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "kehadiran_sesi_pengguna_uq": {
+          "name": "kehadiran_sesi_pengguna_uq",
+          "columns": [
+            "sesi_id",
+            "pengguna_id"
+          ],
+          "isUnique": true
+        },
+        "kehadiran_org_pengguna_pada_idx": {
+          "name": "kehadiran_org_pengguna_pada_idx",
+          "columns": [
+            "organisasi_id",
+            "pengguna_id",
+            "pada"
+          ],
+          "isUnique": false
+        },
+        "kehadiran_sesi_status_idx": {
+          "name": "kehadiran_sesi_status_idx",
+          "columns": [
+            "sesi_id",
+            "status"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "kehadiran_pengguna_id_pengguna_id_fk": {
+          "name": "kehadiran_pengguna_id_pengguna_id_fk",
+          "tableFrom": "kehadiran",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pengguna_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "kehadiran_ditanda_oleh_pengguna_id_fk": {
+          "name": "kehadiran_ditanda_oleh_pengguna_id_fk",
+          "tableFrom": "kehadiran",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "ditanda_oleh"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "kehadiran_sesi_fk": {
+          "name": "kehadiran_sesi_fk",
+          "tableFrom": "kehadiran",
+          "tableTo": "sesi_hadir",
+          "columnsFrom": [
+            "organisasi_id",
+            "sesi_id"
+          ],
+          "columnsTo": [
+            "organisasi_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "kehadiran_status_ck": {
+          "name": "kehadiran_status_ck",
+          "value": "\"kehadiran\".\"status\" IN ('hadir', 'lewat')"
+        },
+        "kehadiran_manual_ck": {
+          "name": "kehadiran_manual_ck",
+          "value": "\"kehadiran\".\"manual\" = (\"kehadiran\".\"ditanda_oleh\" IS NOT NULL)"
+        }
+      }
+    },
+    "kod_tetingkap": {
+      "name": "kod_tetingkap",
+      "columns": {
+        "sesi_id": {
+          "name": "sesi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tetingkap": {
+          "name": "tetingkap",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bermula_pada": {
+          "name": "bermula_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kod": {
+          "name": "kod",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dicipta_pada": {
+          "name": "dicipta_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "kod_tetingkap_sesi_fk": {
+          "name": "kod_tetingkap_sesi_fk",
+          "tableFrom": "kod_tetingkap",
+          "tableTo": "sesi_hadir",
+          "columnsFrom": [
+            "organisasi_id",
+            "sesi_id"
+          ],
+          "columnsTo": [
+            "organisasi_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "kod_tetingkap_pk": {
+          "columns": [
+            "sesi_id",
+            "tetingkap"
+          ],
+          "name": "kod_tetingkap_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "kod_tetingkap_tetingkap_ck": {
+          "name": "kod_tetingkap_tetingkap_ck",
+          "value": "\"kod_tetingkap\".\"tetingkap\" >= 0"
+        },
+        "kod_tetingkap_kod_ck": {
+          "name": "kod_tetingkap_kod_ck",
+          "value": "\"kod_tetingkap\".\"kod\" <> '' AND \"kod_tetingkap\".\"kod\" NOT GLOB '*[^0-9]*'"
+        }
+      }
+    },
+    "sesi_hadir": {
+      "name": "sesi_hadir",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tajuk": {
+          "name": "tajuk",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "pembuka_id": {
+          "name": "pembuka_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mula": {
+          "name": "mula",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "panjang_minit": {
+          "name": "panjang_minit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tamat": {
+          "name": "tamat",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "panjang_kod": {
+          "name": "panjang_kod",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "saat_putaran": {
+          "name": "saat_putaran",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "grace": {
+          "name": "grace",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "had_salah": {
+          "name": "had_salah",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "saat_kunci": {
+          "name": "saat_kunci",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lewat_minit": {
+          "name": "lewat_minit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "sesi_hadir_org_id_uq": {
+          "name": "sesi_hadir_org_id_uq",
+          "columns": [
+            "organisasi_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "sesi_hadir_org_status_mula_idx": {
+          "name": "sesi_hadir_org_status_mula_idx",
+          "columns": [
+            "organisasi_id",
+            "status",
+            "mula"
+          ],
+          "isUnique": false
+        },
+        "sesi_hadir_org_mula_idx": {
+          "name": "sesi_hadir_org_mula_idx",
+          "columns": [
+            "organisasi_id",
+            "mula"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "sesi_hadir_organisasi_id_organisasi_id_fk": {
+          "name": "sesi_hadir_organisasi_id_organisasi_id_fk",
+          "tableFrom": "sesi_hadir",
+          "tableTo": "organisasi",
+          "columnsFrom": [
+            "organisasi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "sesi_hadir_pembuka_id_pengguna_id_fk": {
+          "name": "sesi_hadir_pembuka_id_pengguna_id_fk",
+          "tableFrom": "sesi_hadir",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pembuka_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "sesi_hadir_panjang_minit_ck": {
+          "name": "sesi_hadir_panjang_minit_ck",
+          "value": "\"sesi_hadir\".\"panjang_minit\" > 0"
+        },
+        "sesi_hadir_status_ck": {
+          "name": "sesi_hadir_status_ck",
+          "value": "\"sesi_hadir\".\"status\" IN ('dibuka', 'ditutup')"
+        },
+        "sesi_hadir_tamat_ck": {
+          "name": "sesi_hadir_tamat_ck",
+          "value": "(\"sesi_hadir\".\"status\" = 'dibuka' AND \"sesi_hadir\".\"tamat\" IS NULL) OR (\"sesi_hadir\".\"status\" = 'ditutup' AND \"sesi_hadir\".\"tamat\" IS NOT NULL AND \"sesi_hadir\".\"tamat\" >= \"sesi_hadir\".\"mula\")"
+        },
+        "sesi_hadir_panjang_kod_ck": {
+          "name": "sesi_hadir_panjang_kod_ck",
+          "value": "\"sesi_hadir\".\"panjang_kod\" > 0"
+        },
+        "sesi_hadir_saat_putaran_ck": {
+          "name": "sesi_hadir_saat_putaran_ck",
+          "value": "\"sesi_hadir\".\"saat_putaran\" > 0"
+        },
+        "sesi_hadir_grace_ck": {
+          "name": "sesi_hadir_grace_ck",
+          "value": "\"sesi_hadir\".\"grace\" IN (0, 1)"
+        },
+        "sesi_hadir_had_salah_ck": {
+          "name": "sesi_hadir_had_salah_ck",
+          "value": "\"sesi_hadir\".\"had_salah\" > 0"
+        },
+        "sesi_hadir_saat_kunci_ck": {
+          "name": "sesi_hadir_saat_kunci_ck",
+          "value": "\"sesi_hadir\".\"saat_kunci\" > 0"
+        },
+        "sesi_hadir_lewat_minit_ck": {
+          "name": "sesi_hadir_lewat_minit_ck",
+          "value": "\"sesi_hadir\".\"lewat_minit\" >= 0"
+        }
+      }
+    },
+    "tetapan_hadir": {
+      "name": "tetapan_hadir",
+      "columns": {
+        "organisasi_id": {
+          "name": "organisasi_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dikemas_kini_pada": {
+          "name": "dikemas_kini_pada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tetapan_hadir_organisasi_id_organisasi_id_fk": {
+          "name": "tetapan_hadir_organisasi_id_organisasi_id_fk",
+          "tableFrom": "tetapan_hadir",
+          "tableTo": "organisasi",
+          "columnsFrom": [
+            "organisasi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

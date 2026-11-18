@@ -52,6 +52,24 @@
   gap: var(--ruang-4);
 }
 
+/* Pointer to the settings that live in Tempah, under the page subtitle. */
+.rujukanTempah {
+  max-width: 60ch;
+  margin: 0 0 var(--ruang-4);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  color: var(--lembut);
+  line-height: 1.5;
+}
+
+.pautanTempah {
+  composes: pautan;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
 /* ---------------------------------------------------------------------------
  * Refusal panel (tiada-akses)
  * ------------------------------------------------------------------------- */

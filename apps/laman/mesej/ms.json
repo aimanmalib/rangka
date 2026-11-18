@@ -222,6 +222,10 @@
     "menyimpan": "Sedang menyimpan…",
     "berjaya": "Tetapan berjaya disimpan.",
     "kembali": "Kembali ke laman utama",
+    "tempah": {
+      "teks": "Peraturan tempahan dan senarai sumber ditetapkan dalam Tempah.",
+      "pautan": "Buka tetapan Tempah"
+    },
     "audit": {
       "tajuk": "Log audit terkini",
       "kosong": "Tiada rekod audit lagi.",

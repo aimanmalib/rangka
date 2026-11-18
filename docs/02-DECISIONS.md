@@ -375,3 +375,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   accepted), green with it; P1 replayed with the failing seed and path passes; 58 tests in waktu, tempahan, P1, tempahan and slot
   properties pass.
 - **Rollback:** revert the P7-15 commit (the service again accepts such ranges; P1 can fail again on DST days).
+
+## D28: Tempah settings screen in Tempah itself; a resource type in use cannot be removed (18 Nov 2026, P7-16, P7-17)
+- **Decision:** task 19 builds `/[locale]/o/[slug]/tetapan` inside `apps/tempah` (booking rules + the sumber list: add, rename in both
+  languages, change type, capacity, deactivate/reactivate with a two-tap confirm), pentadbir only; other roles get the shared refusal
+  panel (`kerangka/PanelTiadaAkses.tsx`, also used by Approvals) and no query runs. The Laman settings page links to it; the Tempah base
+  URL is `aplikasi.tempah.urlAsas` in `apps/laman/konfig.json`, overridable by `RANGKA_URL_TEMPAH` (one reader, `urlAsasTempah`).
+  `simpanTetapanTempah` refuses removing a type that any sumber of the organisation still has (active or not) with
+  `ralat.tempah.tetapan.jenisDigunakan`; the check and the write share one transaction. New type keys are derived from the label
+  (`[a-z0-9-]`, unique, never empty); existing keys never change, because sumber reference them. Form limits
+  (`panjangLabelJenisMaks`, `bilJenisMaks`) live in `apps/tempah/konfig.json`.
+- **Why:** R12 asks for one screen without a developer; R2/R3 keep existing sumber and tempahan valid when settings change. Without the
+  in-use rule a pentadbir could leave sumber with a type no form can show. Laman keeps its own settings (teras R5); a link avoids a
+  second copy of the Tempah form in Laman.
+- **Measured:** WebKit `e2e/tempah-bar-geometri.py --aliran tetapan` 22/22 (iPhone 13 ms, 320 en, 1440 en): staf refused with no form;
+  slot length 7 → field error under the field, value kept; removing a type in use refused with the message, stored settings unchanged;
+  an `e2e-*` sumber added, deactivated in two taps, marked inactive as text, absent from the day grid; no overflow, no button < 44 px.
+  `--aliran geometri` 22/22 and `--aliran kelulusan` 16/16 with the fourth tab. Vitest Tempah + Laman 453/453. Property P12 had to keep
+  the org's in-use types in its generated settings (the new rule refused its first counterexample, which is the rule working).
+- **Rollback:** revert the P7-16/P7-17 commit; settings stay editable only through the service (seed/tests), Laman loses the link.

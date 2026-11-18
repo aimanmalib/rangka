@@ -9,6 +9,9 @@
     { "kunci": "papan", "laluan": "", "ikon": "rumah", "peranan": ["pentadbir", "staf", "pengguna"] },
     { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "peranan": ["pentadbir"] }
   ],
+  "aplikasi": {
+    "tempah": { "urlAsas": "https://tempah-rangka.sasateguh.com" }
+  },
   "demo": [
     { "kunci": "tempah", "url": "https://tempah-rangka.sasateguh.com/en", "sedia": false },
     { "kunci": "hadir", "url": "https://hadir-rangka.sasateguh.com/en", "sedia": false }

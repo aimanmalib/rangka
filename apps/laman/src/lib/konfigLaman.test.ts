@@ -8,6 +8,8 @@ import {
   navigasiUntuk,
   pengepalaLaman,
   sahkanKonfigLaman,
+  urlAsasTempah,
+  urlTetapanTempah,
 } from "./konfigLaman";
 
 // Fixture sendiri; bukan nilai konfig pemilik.
@@ -20,6 +22,7 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
       { kunci: "satu", laluan: "", ikon: "rumah", peranan: ["pentadbir", "staf", "pengguna"] },
       { kunci: "dua", laluan: "/dua", ikon: "gear", peranan: ["pentadbir"] },
     ],
+    aplikasi: { tempah: { urlAsas: "https://tempah.example.test" } },
     demo: [
       { kunci: "ujianA", url: "https://a.example.test/en", sedia: true },
       { kunci: "ujianB", url: "https://b.example.test/en", sedia: false },
@@ -139,6 +142,45 @@ describe("sahkanKonfigLaman: demo", () => {
   });
   it("demoUntukLaman returns the entries of the given config", () => {
     expect(demoUntukLaman(fixture()).map((d) => d.kunci)).toEqual(["ujianA", "ujianB"]);
+  });
+});
+
+describe("sahkanKonfigLaman: aplikasi.tempah", () => {
+  const buruk = ["http://a.example.test", "https://a.example.test/en", "https://a.example.test/", "a.example.test", ""];
+
+  it("accepts an https origin", () => {
+    expect(sahkanKonfigLaman(mentah()).aplikasi.tempah.urlAsas).toBe("https://tempah.example.test");
+  });
+  it.each([...buruk, 5, null])("rejects urlAsas %j", (urlAsas) => {
+    const mentahBuruk = mentah({ aplikasi: { tempah: { urlAsas } } });
+    expect(() => sahkanKonfigLaman(mentahBuruk)).toThrow(/aplikasi\.tempah\.urlAsas/);
+  });
+  it("rejects a missing section", () => {
+    expect(() => sahkanKonfigLaman(mentah({ aplikasi: undefined }))).toThrow(/aplikasi\.tempah\.urlAsas/);
+  });
+  it("the shipped config has one", () => {
+    expect(konfigLaman.aplikasi.tempah.urlAsas.startsWith("https://")).toBe(true);
+  });
+});
+
+describe("urlAsasTempah and urlTetapanTempah", () => {
+  const k = fixture();
+  const rosak = ["localhost:3101", "http://localhost:3101/jalan", "ftp://x.test"];
+
+  it("uses the config value when the variable is unset or blank", () => {
+    expect(urlAsasTempah(k, {})).toBe("https://tempah.example.test");
+    expect(urlAsasTempah(k, { RANGKA_URL_TEMPAH: "  " })).toBe("https://tempah.example.test");
+  });
+  it("lets RANGKA_URL_TEMPAH override it, without a trailing slash", () => {
+    expect(urlAsasTempah(k, { RANGKA_URL_TEMPAH: "http://localhost:3101/" })).toBe("http://localhost:3101");
+  });
+  it.each(rosak)("throws on a malformed override %j", (nilai) => {
+    expect(() => urlAsasTempah(k, { RANGKA_URL_TEMPAH: nilai })).toThrow(/RANGKA_URL_TEMPAH/);
+  });
+  it("builds the settings link of the organisation in the given locale", () => {
+    expect(urlTetapanTempah("ms", "sekolah-satu", "https://t.example.test")).toBe(
+      "https://t.example.test/ms/o/sekolah-satu/tetapan",
+    );
   });
 });
 

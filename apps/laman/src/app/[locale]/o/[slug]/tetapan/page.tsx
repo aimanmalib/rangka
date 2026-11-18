@@ -9,7 +9,7 @@ import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { konfigLaman } from "@/lib/konfigLaman";
+import { konfigLaman, urlTetapanTempah } from "@/lib/konfigLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
 import BorangTetapan from "./BorangTetapan";
 import SenaraiAudit from "./SenaraiAudit";
@@ -84,6 +84,13 @@ export default async function TetapanLaman({ params }: Props) {
 
       <h1 className={styles.tajukOrg}>{pengawal.organisasi.nama}</h1>
       <p className={styles.subtajuk}>{t("tajuk")}</p>
+
+      <p className={styles.rujukanTempah}>
+        {t("tempah.teks")}{" "}
+        <a href={urlTetapanTempah(locale, slug)} className={styles.pautanTempah}>
+          {t("tempah.pautan")}
+        </a>
+      </p>
 
       <div className={styles.kandungan}>
         <BorangTetapan

@@ -31,6 +31,8 @@ export type KonfigLaman = {
   audit: { had: number };
   papan: { hadAudit: number };
   navigasi: ItemNavigasi[];
+  /** Where the other apps live, for links from this site (not the demo entries, which end in a locale). */
+  aplikasi: { tempah: { urlAsas: string } };
   demo: DemoLaman[];
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
@@ -108,6 +110,19 @@ function sahkanDemo(mentah: unknown): DemoLaman[] {
   });
 }
 
+/** An origin: scheme and host (and port), nothing after. */
+const asalHttps = /^https:\/\/[^/?#\s]+$/;
+const asalHttp = /^https?:\/\/[^/?#\s]+$/;
+
+function sahkanAplikasi(mentah: unknown): KonfigLaman["aplikasi"] {
+  const tempah = ialahObjek(mentah) ? mentah.tempah : undefined;
+  const urlAsas = ialahObjek(tempah) ? tempah.urlAsas : undefined;
+  if (typeof urlAsas !== "string" || !urlHttps(urlAsas) || !asalHttps.test(urlAsas)) {
+    throw new Error("konfig.json: aplikasi.tempah.urlAsas must be an https:// origin without a path");
+  }
+  return { tempah: { urlAsas } };
+}
+
 function teksTidakKosong(nilai: unknown, lokasi: string): string {
   if (typeof nilai !== "string" || nilai.trim() === "") {
     throw new Error(`konfig.json: ${lokasi} must be a non-empty string`);
@@ -141,7 +156,7 @@ function sahkanPwa(mentah: unknown): PwaLaman {
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, demo, lokaliti: lok, pengepala, pwa } = mentah;
+  const { audit, papan, navigasi, aplikasi, demo, lokaliti: lok, pengepala, pwa } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -169,6 +184,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     audit: { had: audit.had },
     papan: { hadAudit: papan.hadAudit },
     navigasi: navigasiSah,
+    aplikasi: sahkanAplikasi(aplikasi),
     demo: sahkanDemo(demo),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
@@ -215,4 +231,23 @@ export function pengepalaLaman(konfig: KonfigLaman = konfigLaman): PengepalaRule
     headers: [{ key: "Cache-Control", value: konfig.pengepala.cacheHtml }],
   });
   return peraturan;
+}
+
+// Alamat asas Tempah: dari konfig.json, atau persekitaran RANGKA_URL_TEMPAH (cth. http://localhost:3101 semasa pembangunan).
+// Satu-satunya tempat env ini dibaca. Nilai env yang rosak melempar ralat, bukan senyap.
+// Base URL of Tempah: from konfig.json, or the RANGKA_URL_TEMPAH environment variable (for example http://localhost:3101
+// in development). The one place this variable is read. A malformed value throws instead of being ignored.
+export function urlAsasTempah(
+  konfig: KonfigLaman = konfigLaman,
+  env: Record<string, string | undefined> = process.env,
+): string {
+  const ganti = env.RANGKA_URL_TEMPAH?.trim().replace(/\/+$/, "");
+  if (ganti === undefined || ganti === "") return konfig.aplikasi.tempah.urlAsas;
+  if (!asalHttp.test(ganti)) throw new Error("RANGKA_URL_TEMPAH must be an http(s) origin without a path");
+  return ganti;
+}
+
+// Pautan ke skrin tetapan Tempah organisasi ini / link to this organisation's Tempah settings screen.
+export function urlTetapanTempah(locale: string, slug: string, asas: string = urlAsasTempah()): string {
+  return `${asas}/${encodeURIComponent(locale)}/o/${encodeURIComponent(slug)}/tetapan`;
 }

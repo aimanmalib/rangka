@@ -222,6 +222,10 @@
     "menyimpan": "Saving…",
     "berjaya": "Settings saved successfully.",
     "kembali": "Back to home",
+    "tempah": {
+      "teks": "Booking rules and the list of resources are set in Tempah.",
+      "pautan": "Open the Tempah settings"
+    },
     "audit": {
       "tajuk": "Recent audit log",
       "kosong": "No audit records yet.",

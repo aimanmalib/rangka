@@ -12,5 +12,5 @@
     "warnaTema": "#1F3A33",
     "warnaLatar": "#F3F5F2"
   },
-  "tetapan": {}
+  "tetapan": { "auth": { "urlAsasLalai": "http://localhost:3102" } }
 }

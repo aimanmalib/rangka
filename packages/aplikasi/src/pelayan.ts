@@ -9,6 +9,8 @@ import { bacaTetapan, ciptaAuth, organisasiIkutSlug, perananAhli } from "@rangka
 import { headers } from "next/headers";
 import { cache } from "react";
 
+export { akarRepoDari, bukaDbFail } from "./akar";
+
 export interface PenggunaSesi {
   id: string;
   name: string;

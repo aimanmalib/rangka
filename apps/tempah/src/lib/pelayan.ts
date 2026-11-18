@@ -1,20 +1,13 @@
 // SERVER-ONLY — do not import from client components.
 // Tempah-specific part: repo paths and bukaDb (teras + Tempah migrations). The shared code lives in @rangka/aplikasi/pelayan.
 
-import * as fs from "node:fs";
 import * as path from "node:path";
-import { ciptaPelayan } from "@rangka/aplikasi/pelayan";
+import { akarRepoDari, bukaDbFail, ciptaPelayan } from "@rangka/aplikasi/pelayan";
 import type { Db } from "@rangka/teras/pelayan";
-import { sambungDb } from "@rangka/teras/pelayan";
 import { type FolderMigrasi, sediaDb } from "@/db/sedia";
 import { tetapanAuth } from "@/konfig";
 
-function akarRepo(): string {
-  // `next dev` and `next build` run with cwd = apps/tempah; anything else is taken to be the repo root.
-  const cwd = process.cwd();
-  if (cwd.endsWith("apps/tempah") || cwd.endsWith("apps\\tempah")) return path.resolve(cwd, "../..");
-  return cwd;
-}
+const akarRepo = () => akarRepoDari("tempah");
 
 function folderMigrasi(): FolderMigrasi {
   const akar = akarRepo();
@@ -24,12 +17,9 @@ function folderMigrasi(): FolderMigrasi {
   };
 }
 
-async function bukaDb(): Promise<Db> {
+function bukaDb(): Promise<Db> {
   const url = process.env.RANGKA_DB_URL ?? `file:${path.join(akarRepo(), "state", "rangka.db")}`;
-  if (url.startsWith("file:")) fs.mkdirSync(path.dirname(url.slice("file:".length)), { recursive: true });
-  const db = await sambungDb(url);
-  await sediaDb(db, folderMigrasi());
-  return db;
+  return bukaDbFail(url, (db) => sediaDb(db, folderMigrasi()));
 }
 
 const pelayan = ciptaPelayan({

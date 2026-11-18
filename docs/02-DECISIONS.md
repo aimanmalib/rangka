@@ -557,3 +557,13 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   string code only, cycle stop, busy by nested code and by message) and `apps/tempah/src/servis/hasil.test.ts` (overlap matcher).
   Typecheck rc 0, biome clean, `pagar semak` LULUS, vitest teras + Tempah 71 files 743/743.
 - **Rollback:** revert the P9-5 commit.
+
+## D39: QR SVG drawing lives in `@rangka/teras` (18 Nov 2026, P9-6, Hadir task 3)
+- **Decision:** `arasEcc`, `ArasEcc`, `PilihanQr`, `matriksQr` and `svgQr` moved verbatim from `apps/tempah/src/domain/qr.ts` to
+  `packages/teras/src/qr.ts` and are exported from `@rangka/teras` (pure, browser-safe). The `uqr` 0.1.3 (MIT) dependency moved with
+  them; teras gains `jsqr` 1.4.0 (Apache-2.0) as a dev dependency for its decode round trip. Tempah keeps only `urlQrSumber`, because the
+  day-view URL of a sumber is Tempah's; its P16 property test and URL round trip stay in Tempah.
+- **Why:** the Hadir projector page draws a QR of the check-in URL (R5 of the Hadir spec); a copy would be a duplicate (D36).
+- **Measured:** moved code identical to the old file (diff); typecheck rc 0, biome clean, `pagar semak` LULUS, vitest teras + Tempah
+  72 files 747/747; WebKit `--aliran qr` 15/15 (the print sheet's QR decodes in the page).
+- **Rollback:** revert the P9-6 commit (moves `uqr` back to Tempah in `package.json` and the lockfile).

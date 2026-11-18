@@ -1,8 +1,9 @@
+import { svgQr } from "@rangka/teras";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran as kebenaranUntuk } from "@/domain/izin";
-import { svgQr, urlQrSumber } from "@/domain/qr";
+import { urlQrSumber } from "@/domain/qr";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";

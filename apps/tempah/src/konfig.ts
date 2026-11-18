@@ -1,10 +1,10 @@
 import { muatKonfig } from "@rangka/aplikasi";
+import { arasEcc } from "@rangka/teras";
 import { namaIkon } from "@rangka/ui";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
 import { jenisTempoh } from "./domain/penggunaan";
-import { arasEcc } from "./domain/qr";
 import { skemaTetapanTempah } from "./tetapan/skema";
 
 export const konfig = muatKonfig(konfigMentah);

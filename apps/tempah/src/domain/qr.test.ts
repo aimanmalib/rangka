@@ -1,8 +1,10 @@
-// R14: worked examples for the QR URL and the SVG, and a round trip through an independent decoder (jsqr).
+// R14: worked examples for the QR URL, and a round trip of real URLs through an independent decoder (jsqr).
+// The matrix and SVG tests live with the code in packages/teras/src/qr.test.ts.
 
+import { type ArasEcc, arasEcc, matriksQr } from "@rangka/teras";
 import jsQR from "jsqr";
 import { describe, expect, it } from "vitest";
-import { type ArasEcc, arasEcc, matriksQr, svgQr, urlQrSumber } from "./qr";
+import { urlQrSumber } from "./qr";
 
 const asas = "https://tempah.contoh.invalid";
 const slugContoh = "sk-cempaka-biru";
@@ -62,33 +64,6 @@ describe("urlQrSumber", () => {
       expect(() => urlQrSumber(nilai, "abc", "x")).toThrow();
     },
   );
-});
-
-describe("svgQr", () => {
-  const pilihan = { ecc: "M", zonSenyap: 4, label: 'Kod "QR" <bilik>' } as const;
-
-  it("has a viewBox with the quiet zone, a white background and one path of currentColor", () => {
-    const { size } = matriksQr("https://x.invalid", "M");
-    const svg = svgQr("https://x.invalid", pilihan);
-    const sisi = size + 8;
-    expect(svg).toContain(`viewBox="-4 -4 ${sisi} ${sisi}"`);
-    expect(svg).toContain('shape-rendering="crispEdges"');
-    expect(svg).toContain('role="img"');
-    expect(svg.match(/<path /g)).toHaveLength(1);
-    expect(svg).toContain('fill="currentColor"');
-    expect(svg).toContain('fill="white"');
-    expect(svg).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-  });
-
-  it("escapes the label", () => {
-    const svg = svgQr("https://x.invalid", pilihan);
-    expect(svg).toContain('aria-label="Kod &quot;QR&quot; &lt;bilik&gt;"');
-  });
-
-  it("follows the quiet zone setting", () => {
-    const { size } = matriksQr("abc", "L");
-    expect(svgQr("abc", { ecc: "L", zonSenyap: 6, label: "x" })).toContain(`viewBox="-6 -6 ${size + 12} ${size + 12}"`);
-  });
 });
 
 // jsqr is a slow pure-JS decoder; a loaded CI machine needs more than the default 5 s for one image.

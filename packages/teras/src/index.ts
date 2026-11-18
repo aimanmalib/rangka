@@ -32,6 +32,13 @@ export type { Gagal, ParamRalat } from "./hasil";
 export { adalahRalatSibuk, gagal, teksRalat } from "./hasil";
 
 // ---------------------------------------------------------------------------
+// QR code as SVG (pure, no network; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export type { ArasEcc, PilihanQr } from "./qr";
+export { arasEcc, matriksQr, svgQr } from "./qr";
+
+// ---------------------------------------------------------------------------
 // Dates (pure, zone-aware helpers shared by laman and Tempah)
 // ---------------------------------------------------------------------------
 

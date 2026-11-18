@@ -440,3 +440,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   per download.
 - **Rollback:** revert the P8-6 commit; the report screen and figures stay as in D30. Remove `csv-parse` from
   `apps/tempah/package.json` if nothing else uses it. No table or migration was added.
+
+## D32: Property generators guard every range they widen against clock changes (18 Nov 2026, P8-7)
+- **Decision:** a property case that builds a request by changing the planned range (date, start or end) must only keep runs
+  where the CHANGED range has no clock change (`tanpaUbahJam` on the new ends), when the service checks `masaTidakSah` before
+  the rule the case is about. Expectations stay one key per case; no case accepts two keys. The exact counterexample is pinned as
+  a plain regression test.
+- **Why:** after D27 the service refuses a range across a clock change with `masaTidakSah` before the opening-hours check. The P6
+  `luarWaktuOperasi` case widened the planned range to midnight and checked only that both ends exist, so on 2027-10-31 London it
+  expected the wrong key (seed -122911645, found by a hook run in P8-6).
+- **Measured:** the old file fails with that seed (`Received: "ralat.tempah.masaTidakSah"`); the new file passes with it, passes
+  6/6 on the default seed and passes a 400-run limits property.
+- **Rollback:** revert the P8-7 commit (test file only; no product code changed).

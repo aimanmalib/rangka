@@ -248,10 +248,9 @@ describe("P6 limits", { timeout: masaHad }, () => {
             }
             case "luarWaktuOperasi": {
               minta = varian ? { ...asas, tamatSlot: 24 * 60 } : { ...asas, mulaSlot: -slot };
-              fc.pre(
-                tempatanKeUtc(asas.tarikh, minta.mulaSlot, d.zon) !== null &&
-                  tempatanKeUtc(asas.tarikh, minta.tamatSlot, d.zon) !== null,
-              );
+              // `buatTempahan` refuses a range across a clock change (or ending in a nonexistent local time) with
+              // `masaTidakSah` before it checks the opening hours, so the widened range must have neither.
+              fc.pre(tanpaUbahJam(asas.tarikh, minta.mulaSlot, minta.tamatSlot, d.zon));
               sepatutnya = { ralat: "ralat.tempah.luarWaktuOperasi" };
               break;
             }
@@ -268,5 +267,37 @@ describe("P6 limits", { timeout: masaHad }, () => {
       ),
       { numRuns: 60 },
     );
+  });
+
+  // Regression for the counterexample of seed -122911645. The widened range crosses the UK clock change of
+  // 2027-10-31, so the service answers `masaTidakSah` (julatTanpaUbahJam) before the opening-hours check.
+  // The other cases stay inside the planned range [0, tamat] (already clock-change free) or reuse it, so they need no guard.
+  it("seed -122911645: a widened range across a clock change is masaTidakSah, and the generator no longer builds it", async () => {
+    const d: Dasar = {
+      zon: "Europe/London",
+      hari0: "2027-10-13",
+      anjak: 342,
+      tetapan: {
+        panjangSlotMinit: 10,
+        panjangMaksMinit: 10,
+        hariKeHadapan: 107,
+        perluKelulusan: false,
+        jenisSumber: [{ kunci: "a", label: { ms: "a", en: "a" } }],
+      },
+      julat: { mulaIdx: 0, bilSlot: 1 },
+    };
+    const dasar = rancang(d);
+    expect(dasar).not.toBeNull();
+    if (dasar === null) return;
+    expect(dasar.tarikh).toBe("2027-10-31");
+    const { p, sumberId } = await sediakan(d);
+    const asas = paramBuat(p, p.stafId, sumberId, dasar);
+
+    const hasil = await buatTempahan(db, { ...asas, tamatSlot: 24 * 60 });
+    expect(hasil).toMatchObject({ ok: false, ralat: "ralat.tempah.masaTidakSah" });
+    expect(await bilTempahan(db, p.organisasiId)).toBe(0);
+    expect(await barisAudit(db, p.organisasiId)).toHaveLength(0);
+
+    expect(tanpaUbahJam(asas.tarikh, asas.mulaSlot, 24 * 60, "Europe/London")).toBe(false);
   });
 });

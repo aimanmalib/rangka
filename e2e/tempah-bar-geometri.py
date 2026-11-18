@@ -13,7 +13,7 @@ Fails (exit 1, prints the measurements) when any invariant breaks, on iPhone 13 
 
 Usage (through the browser queue on the host):
   ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/tempah-bar-geometri.py [--url http://localhost:3106] \
-      [--db state/p6-demo.db] [--tarikh YYYY-MM-DD] [--gambar DIR]
+      [--db state/p6-demo.db] [--tarikh YYYY-MM-DD] [--gambar DIR] [--aliran geometri|kelulusan|semua]
 URL also from TEMPAH_URL, DB from RANGKA_DB_URL (file:...). Demo accounts and password come from the seed
 (packages/teras/benih.json) and the org slug from apps/tempah/konfig.json; nothing about the data is hard-coded.
 Bookings the check creates are titled "e2e-<run>" and are deleted from the DB at the end (with their audit rows).
@@ -33,6 +33,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 from playwright.sync_api import Page, sync_playwright
+
+import tempah_kelulusan  # noqa: E402  (same folder; the script's folder is on sys.path)
 
 AKAR = Path(__file__).resolve().parent.parent
 TOL = 1.0  # px tolerance for sub-pixel layout
@@ -171,7 +173,7 @@ def kosongkan(pg: Page) -> None:
 
 def gambar(pg: Page, d: Path | None, nama: str) -> None:
     if d is not None:
-        pg.screenshot(path=str(d / f"P710-{nama}.png"))
+        pg.screenshot(path=str(d / f"P7-{nama}.png"))
 
 
 def semak_pilih(s: Semakan, pg: Page, label: str, baris: int, d: Path | None) -> None:
@@ -256,6 +258,8 @@ def main() -> int:
     ap.add_argument("--baris-bertindih", default="1,10",
                     help="grid rows (0-based, comma list) for the clash case; row 1 near the top is the reviewed failure")
     ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
+    ap.add_argument("--aliran", choices=("geometri", "kelulusan", "semua"), default="geometri",
+                    help="geometri = invariants a-d (default); kelulusan = approval flow of task 18 (e2e/tempah_kelulusan.py)")
     a = ap.parse_args()
 
     baris_bertindih = [int(x) for x in a.baris_bertindih.split(",")]
@@ -274,7 +278,14 @@ def main() -> int:
                 "iphone13": dict(**p.devices["iPhone 13"]),
                 "320": dict(viewport={"width": 320, "height": 640}, device_scale_factor=2, is_mobile=True, has_touch=True),
             }
-            for lang in ("ms", "en"):
+            if a.aliran in ("kelulusan", "semua"):
+                tempah_kelulusan.jalan_selamat(s, b, {
+                    "masuk": masuk, "ketuk": ketuk, "sel_bebas": sel_bebas, "peranti": p.devices,
+                    "mesej": lambda lang: baca_json(AKAR / f"apps/tempah/mesej/{lang}.json"),
+                    "url": a.url, "slug": slug, "tarikh": a.tarikh, "emel": emel, "kata": kata, "awalan": awalan,
+                    "gambar": lambda pg, nama: gambar(pg, d, f"kelulusan-{nama}"),
+                })
+            for lang in (("ms", "en") if a.aliran in ("geometri", "semua") else ()):
                 ctx_lain, pg_lain = masuk(b, dict(viewport={"width": 1440, "height": 900}), a.url, lang, slug,
                                           a.tarikh, emel["pentadbir"], kata)
                 for nama, opts in muka.items():

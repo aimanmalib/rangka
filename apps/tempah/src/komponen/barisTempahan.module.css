@@ -1,0 +1,64 @@
+/* A tempahan as a ruled line, like a line of an exercise book. No card, no shadow, no blur. Tokens only. */
+
+.baris {
+  min-width: 0;
+  padding: var(--ruang-2) 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sumber {
+  min-width: 0;
+  margin: 0;
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.masa {
+  margin: var(--ruang-1) 0 0;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.jam {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tajuk,
+.tanpaTajuk,
+.kecil,
+.sebab {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.tajuk {
+  color: var(--dakwat);
+}
+
+.tanpaTajuk,
+.kecil {
+  color: var(--lembut);
+}
+
+.kecil {
+  font-size: var(--saiz-xs);
+}
+
+.sebab {
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+}

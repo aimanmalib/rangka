@@ -1,0 +1,33 @@
+/* Status label. Text carries the meaning; the tint is support. Tokens only. */
+
+.lencana {
+  display: inline-block;
+  padding: 2px var(--ruang-1);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.menunggu {
+  background: var(--pensel-tint);
+  border-color: var(--pensel);
+}
+
+.diluluskan {
+  background: var(--hijau-ok-tint);
+  border-color: var(--hijau-ok);
+}
+
+.ditolak {
+  background: var(--semak-tint);
+  border-color: var(--semak);
+}
+
+.dibatalkan {
+  background: var(--kapur-2);
+  border-color: var(--lembut);
+  color: var(--lembut);
+}

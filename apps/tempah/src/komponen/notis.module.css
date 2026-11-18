@@ -1,0 +1,29 @@
+/* Notice line above the lists. Tokens only. Colour stripe plus text, never colour alone. No shadow, no blur. */
+
+.siaran {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-width: 0;
+}
+
+.berjaya,
+.ralat {
+  margin: var(--ruang-2) 0 0;
+  padding: var(--ruang-1) var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-left-width: 4px;
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.berjaya {
+  border-left-color: var(--hijau-ok);
+}
+
+.ralat {
+  border-left-color: var(--semak);
+}

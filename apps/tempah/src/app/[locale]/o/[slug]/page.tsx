@@ -18,6 +18,7 @@ import {
 } from "@/domain/paparan";
 import { janaSlot } from "@/domain/slot";
 import { routing } from "@/i18n/routing";
+import TabOrg from "@/kerangka/TabOrg";
 import GridSlot from "@/komponen/GridSlot";
 import JaluTarikh from "@/komponen/JaluTarikh";
 import PapanTempah from "@/komponen/PapanTempah";
@@ -135,6 +136,14 @@ export default async function PaparanHari({ params, searchParams }: Props) {
 
   return (
     <main className={a.lajur}>
+      <TabOrg
+        slug={slug}
+        semasa="hari"
+        kebenaran={kebenaran}
+        organisasiId={org.id}
+        aktorId={konteks.pengguna.id}
+        sekarang={sekarang}
+      />
       <GarisUkur label={t("tempah.garis")} />
       <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
       <div className={h.bahagian}>

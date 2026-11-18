@@ -1,0 +1,46 @@
+/* Section tabs of the organisation pages: plain text links on one measured rule. Tokens only.
+ * The row scrolls inside itself, so it never widens the page. */
+
+.senarai {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--ruang-2);
+  margin: 0 0 var(--ruang-2);
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--garis);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.senarai::-webkit-scrollbar {
+  display: none;
+}
+
+.senarai > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--ruang-1);
+  color: var(--lembut);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: -2px;
+}
+
+.semasa {
+  color: var(--dakwat);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--papan);
+}

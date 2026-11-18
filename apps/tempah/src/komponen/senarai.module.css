@@ -1,0 +1,27 @@
+/* Sections of the list screens: a heading and a ruled list. Tokens only. */
+
+.bahagian {
+  min-width: 0;
+  margin-top: var(--ruang-4);
+}
+
+.tajukBahagian {
+  margin: 0;
+  padding-bottom: var(--ruang-1);
+  border-bottom: 2px solid var(--papan);
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-lg);
+  line-height: 1.25;
+}
+
+.senarai {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kosong {
+  margin: var(--ruang-2) 0 0;
+  color: var(--lembut);
+}

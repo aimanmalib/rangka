@@ -73,7 +73,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - _Properties: P13_
 - [x] 17. Booking flow on the grid: select a free range, one confirm action labelled with the range in local time, server action calling `buatTempahan`, conflict shown with `--semak` and a text label.
   - _Requirements: R6, R7, R8, R11_
-- [ ] 18. Approval workflow screens: queue for pentadbir (approve, reject with reason), cancel own or any, "my tempahan" list with status and reason.
+- [x] 18. Approval workflow screens: queue for pentadbir (approve, reject with reason), cancel own or any, "my tempahan" list with status and reason.
   - _Requirements: R9, R10_
   - _Properties: P9_
 - [ ] 19. Settings screen `/[locale]/o/[slug]/tetapan` in Tempah: R3 settings and the sumber list (add, rename both languages, change type, deactivate); field errors; refuses removing a type still in use; states that existing tempahan are kept. Laman links to it.

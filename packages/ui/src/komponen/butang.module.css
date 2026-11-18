@@ -1,5 +1,5 @@
 /* butang.module.css — button
- * utama = --papan fill, kedua = --kertas with --garis border, bahaya = --semak outline.
+ * utama = --papan fill, kedua = --kertas with --garis border, bahaya = --semak outline, bahayaPenuh = --semak fill.
  * Tokens only. Touch target ≥ 44 px. One focus layer: a 2 px --pensel outline.
  */
 
@@ -44,6 +44,12 @@
   background-color: var(--kertas);
   border-color: var(--semak);
   color: var(--semak);
+}
+
+.bahayaPenuh {
+  background-color: var(--semak);
+  border-color: var(--semak);
+  color: var(--kertas);
 }
 
 /* Disabled looks grey, except while busy: then the button keeps its look and shows the busy label. */

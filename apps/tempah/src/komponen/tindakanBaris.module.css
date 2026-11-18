@@ -1,0 +1,75 @@
+/* Row actions: buttons, the reject form and the inline error. Tokens only. No shadow, no blur. */
+
+.akar {
+  min-width: 0;
+  margin-top: var(--ruang-2);
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+}
+
+.borang {
+  display: grid;
+  gap: var(--ruang-1);
+  max-width: 40rem;
+}
+
+.label {
+  color: var(--dakwat);
+  font-weight: 700;
+}
+
+.kawasan {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88px;
+  padding: var(--ruang-1);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 120ms ease;
+}
+
+.kawasan:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.kawasan[aria-invalid="true"] {
+  border-color: var(--semak);
+}
+
+.bil {
+  margin: 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.lebih {
+  color: var(--semak);
+  font-weight: 700;
+}
+
+.ralat {
+  margin: var(--ruang-1) 0 0;
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kawasan {
+    transition: none;
+  }
+}

@@ -33,6 +33,28 @@ describe("Butang", () => {
     expect(html).toContain("Label-Ujian");
   });
 
+  it("jenis=bahayaPenuh renders its own class, and follows the disabled and busy rules", () => {
+    const biasa = renderToStaticMarkup(<Butang jenis="bahayaPenuh">X</Butang>);
+    expect(biasa).toContain("bahayaPenuh");
+    expect(biasa).not.toContain("disabled");
+    expect(biasa).not.toContain("aria-busy");
+    const sibuk = renderToStaticMarkup(
+      <Butang jenis="bahayaPenuh" sedang labelSedang="Sedang-Ujian">
+        X
+      </Butang>,
+    );
+    expect(sibuk).toContain("bahayaPenuh");
+    expect(sibuk).toContain("disabled");
+    expect(sibuk).toContain('aria-busy="true"');
+    expect(
+      renderToStaticMarkup(
+        <Butang jenis="bahayaPenuh" disabled>
+          X
+        </Butang>,
+      ),
+    ).toContain("disabled");
+  });
+
   it("respects an explicit disabled", () => {
     expect(renderToStaticMarkup(<Butang disabled>X</Butang>)).toContain("disabled");
   });

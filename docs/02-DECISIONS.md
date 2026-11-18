@@ -343,3 +343,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   iPhone 13 clash cell 307–437 with the panel at 444). P7-11's own hypothesis (smooth scroll dropped inside a ResizeObserver callback)
   was wrong; a probe found the stale sticky rect. Quotes in `docs/kiro/sesi/P7-10-*.md`.
 - **Rollback:** revert the P7-10…P7-12 commit; the D24 single measurement comes back (clash cell may sit under the panel on phones).
+
+## D26: Tempah approval screens as two pages with a section tab row; the approval flow joins the one e2e script (18 Nov 2026, P7-13, P7-14)
+- **Decision:** Task 18 (Kiro sessions P7-13, P7-14). "My bookings" (`/o/<slug>/saya`) and "Approvals" (`/o/<slug>/kelulusan`,
+  pentadbir only; a non-pentadbir gets a refusal panel and no query runs) are separate pages. A section tab row (`kerangka/TabOrg.tsx`,
+  underline style, scrolls inside itself) links Day / My bookings / Approvals (n); it is NOT the shell's `NavRangka` bottom bar, because
+  the booking bar geometry (D24, D25) assumes no bottom nav — task 20 decides the rail/bottom bar. The approval list is a read service
+  that checks `urusSemua` before reading rows (`servis/tempahanKelulusan.ts`); status changes go through one server action
+  (`status/tindakan.ts` → `servis/statusBorang.ts` → `ubahStatus`) that reads the session itself. Destructive confirmations
+  ("Sahkan batal", "Sahkan tolak") are a second tap on a new filled danger button (`Butang jenis="bahayaPenuh"`), not `confirm()`.
+  Limits (`panjangSebabMaks`, list caps) live in `apps/tempah/konfig.json`. The WebKit approval flow is `e2e/tempah_kelulusan.py`,
+  run by the existing geometry script (`--aliran kelulusan|semua`), so there is still one e2e entry point.
+- **Why:** R9/R10 need a queue, the booker's own list with status and reason, and server-side enforcement; separate pages keep each
+  file < 300 lines and keep the grid page (and its locked geometry) unchanged apart from the tab row. P7-13's tabs copied the filter
+  chip CSS (pagar rejected the duplicate, and on screen tabs and filters looked identical), so P7-14 restyled them.
+- **Measured:** WebKit `--aliran kelulusan` 16/16 (iPhone 13 ms, 320 en, 1440 ms/en): staf books three, cancels one in two taps,
+  pentadbir approves one and rejects one with a reason, staf sees Diluluskan / Ditolak + reason; staf on Approvals = refusal, no rows;
+  no overflow and no button under 44 px on any page. `--aliran geometri` still 22/22 with the tab row above the grid. Bookings
+  `e2e-<run>` deleted after each run.
+- **Rollback:** revert the P7-13/P7-14 commits; the grid page loses the tab row, and the status services stay as before (unused).

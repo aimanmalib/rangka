@@ -3,7 +3,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import s from "./butang.module.css";
 
-export type JenisButang = "utama" | "kedua" | "bahaya";
+export type JenisButang = "utama" | "kedua" | "bahaya" | "bahayaPenuh";
 
 interface Props extends ComponentPropsWithoutRef<"button"> {
   jenis?: JenisButang;

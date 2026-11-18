@@ -18,6 +18,7 @@ import {
 } from "@/domain/paparan";
 import { janaSlot } from "@/domain/slot";
 import { routing } from "@/i18n/routing";
+import PanelTidakTersedia from "@/kerangka/PanelTidakTersedia";
 import GridSlot from "@/komponen/GridSlot";
 import JaluTarikh from "@/komponen/JaluTarikh";
 import PapanTempah from "@/komponen/PapanTempah";
@@ -61,6 +62,27 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   const sumberJenis = await senaraiSumber(db, { organisasiId: org.id, aktorId: konteks.pengguna.id, jenis });
   const sumberId = sumberJenis.find((r) => r.id === satuNilai(q.sumber))?.id;
   const sumber = sumberId === undefined ? sumberJenis : sumberJenis.filter((r) => r.id === sumberId);
+
+  // R14: a scanned QR of a sumber that was deactivated shows "not available", not the grid. An unknown id keeps showing all sumber.
+  const diminta = satuNilai(q.sumber);
+  if (diminta !== undefined && sumberId === undefined) {
+    const semua = await senaraiSumber(db, {
+      organisasiId: org.id,
+      aktorId: konteks.pengguna.id,
+      termasukTidakAktif: true,
+    });
+    if (semua.some((r) => r.id === diminta && !r.aktif)) {
+      return (
+        <PanelTidakTersedia
+          garis={t("tempah.tidakTersedia.garis")}
+          tajuk={t("tempah.tidakTersedia.tajuk")}
+          teks={t("tempah.tidakTersedia.teks")}
+          href={pautanHari(slug, {})}
+          pautan={t("tempah.tidakTersedia.pautan")}
+        />
+      );
+    }
+  }
 
   const slot = janaSlot({
     tarikh,

@@ -60,6 +60,23 @@
     "tajuk": "Tempah sumber",
     "keterangan": "Pilih hari dan lihat masa yang kosong untuk setiap sumber.",
     "garis": "tempah · paparan hari",
+    "qr": {
+      "cetak": "Cetak",
+      "kembali": "Kembali ke Tetapan",
+      "pautan": "Cetak QR",
+      "pautanNama": "Cetak QR untuk {nama}",
+      "arahan": "Imbas untuk menempah",
+      "alamat": "Atau taip alamat ini:",
+      "tajukLaman": "Cetak QR · {nama}",
+      "labelQr": "Kod QR untuk menempah {nama}",
+      "lembaran": "Helaian QR untuk dicetak"
+    },
+    "tidakTersedia": {
+      "garis": "tempah · sumber",
+      "tajuk": "Sumber ini tidak tersedia buat masa ini",
+      "teks": "Sumber ini sudah dinyahaktifkan, jadi tidak boleh ditempah. Hubungi pentadbir jika anda memerlukannya.",
+      "pautan": "Lihat jadual hari ini"
+    },
     "akses": {
       "garis": "tempah · akses",
       "tajuk": "Bukan ahli organisasi ini",

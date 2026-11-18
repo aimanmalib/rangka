@@ -60,6 +60,23 @@
     "tajuk": "Book a resource",
     "keterangan": "Pick a day and see which times are free for each resource.",
     "garis": "tempah · day view",
+    "qr": {
+      "cetak": "Print",
+      "kembali": "Back to Settings",
+      "pautan": "Print QR",
+      "pautanNama": "Print QR for {nama}",
+      "arahan": "Scan to book",
+      "alamat": "Or type this address:",
+      "tajukLaman": "Print QR · {nama}",
+      "labelQr": "QR code to book {nama}",
+      "lembaran": "QR sheet to print"
+    },
+    "tidakTersedia": {
+      "garis": "tempah · resource",
+      "tajuk": "This resource is not available right now",
+      "teks": "This resource has been deactivated, so it cannot be booked. Contact the administrator if you need it.",
+      "pautan": "See today's schedule"
+    },
     "akses": {
       "garis": "tempah · access",
       "tajuk": "Not a member of this organisation",

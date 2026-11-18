@@ -2,7 +2,7 @@
 
 - **Tool:** `kiro-cli 2.37.0 chat --no-interactive --agent rangka --trust-workspace --trust-tools=fs_read,fs_write,glob,grep,@rangka` (model `auto`, agent engine V2), owner's Kiro account (bonus credits `kiroween-26`), `KAIT_LOG` set
 - **Start / end (UTC):** 2026-11-18T12:03:49Z → 2026-11-18T12:10:14Z (rc 0), one run in the background.
-- **Kiro session:** `~/.kiro/sessions/cli/` (`scripts/kiro-sesi.sh "Task P8-7"` before `/usage`)
+- **Kiro session:** `~/.kiro/sessions/cli/ea1821aa-4815-4281-8880-0e3264e13580` (`scripts/kiro-sesi.sh "Task P8-7"` before `/usage`)
 - **Credits:** **1.40** (`/usage` kiroween-26: 401.07 → 402.47 of 4000)
 - **Kiro features used:** custom agent `rangka`, agent hooks (2 `postToolUse` vitest runs on the written file: `vitest apps/tempah: OK`;
   `stop` hook `i18n: OK`, `typecheck: OK`), allow-listed shell (Kiro ran the property file, `pnpm -s typecheck`, `pnpm -s lint`;

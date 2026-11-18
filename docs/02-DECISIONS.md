@@ -452,3 +452,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** the old file fails with that seed (`Received: "ralat.tempah.masaTidakSah"`); the new file passes with it, passes
   6/6 on the default seed and passes a 400-run limits property.
 - **Rollback:** revert the P8-7 commit (test file only; no product code changed).
+
+## D33: Tempah draws its QR signs in-process with `uqr`, checked by an independent decoder (18 Nov 2026, P8-8)
+- **Decision:** task 23 (R14, P16) generates the QR on the server with `uqr` 0.1.3 (MIT, zero dependencies, ESM with types):
+  `encode()` gives the module matrix and the app builds one SVG path with `currentColor`, so the colour stays a CSS token and no
+  image file, canvas or network call is involved. Error correction level and quiet zone live in `konfig.json` `tetapan.qr`. The
+  QR holds `<origin>/o/<slug>?sumber=<id>` with no locale prefix (the proxy picks the scanner's language) and nothing else.
+  `jsqr` 1.4.0 (Apache-2.0) is a devDependency only: unit tests and the WebKit check decode the drawn QR with it.
+- **Why:** R14 forbids third-party services. Of the MIT options, `qrcode` pulls in `pngjs` and `yargs` (CLI) and renders
+  images; `qrcode-generator` is mature but builds markup strings with fixed colours; `uqr` exposes the plain matrix we need for
+  a token-coloured SVG. Testing the drawing with a decoder written by someone else is the only test that proves a phone can
+  read it.
+- **Measured:** `jsqr` decodes the matrix back to the URL in unit tests (real and longest URL, all four ecc levels); P16
+  property 200 runs; WebKit `--aliran qr` 15/15 decodes the QR drawn in the page to the expected URL, QR 7 cm in print media,
+  scan while signed out → sign-in → that one sumber's day view. The sign-in path keeps `?sumber=` through a proxy header
+  checked against `/<locale>/o/<slug>` (3 tests red on the old `keputusanLayout.ts`).
+- **Rollback:** revert the P8-8 commits and remove `uqr` and `jsqr` from `apps/tempah/package.json`; no table or migration is
+  added. Alternative library if `uqr` ever breaks: `qrcode-generator` (MIT) — only `domain/qr.ts` reads the matrix.

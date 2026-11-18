@@ -101,3 +101,10 @@
   outline: 2px solid var(--pensel);
   outline-offset: 2px;
 }
+
+/* Paper: the top bar is not printed. */
+@media print {
+  .bar {
+    display: none;
+  }
+}

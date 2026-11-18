@@ -48,6 +48,20 @@
   composes: ralat from "./tindakanBaris.module.css";
 }
 
+/* Link to the print sheet of the QR sign: a text link with a 44 px target that wraps instead of overflowing. */
+.pautanCetak {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 var(--ruang-1);
+  color: var(--papan);
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
 .penjelasan {
   max-width: 60ch;
   margin: var(--ruang-2) 0 0;

@@ -25,6 +25,7 @@
       { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "perlu": "urusTetapan" }
     ],
     "laporan": { "mulaMinggu": 1, "tempohLalai": "minggu" },
+    "qr": { "ecc": "M", "zonSenyap": 4 },
     "tempah": {
       "panjangSlotMinit": 30,
       "panjangMaksMinit": 120,

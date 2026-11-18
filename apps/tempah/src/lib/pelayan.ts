@@ -39,3 +39,8 @@ const pelayan = ciptaPelayan({
 });
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg } = pelayan;
+
+/** The public origin of this app: the same one the auth library uses (`BETTER_AUTH_URL`, set by deploy). The one place it is read for QR signs. */
+export function urlAsasAplikasi(): string {
+  return process.env.BETTER_AUTH_URL ?? tetapanAuth.urlAsasLalai;
+}

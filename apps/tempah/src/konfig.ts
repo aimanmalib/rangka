@@ -4,6 +4,7 @@ import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
 import { jenisTempoh } from "./domain/penggunaan";
+import { arasEcc } from "./domain/qr";
 import { skemaTetapanTempah } from "./tetapan/skema";
 
 export const konfig = muatKonfig(konfigMentah);
@@ -81,6 +82,23 @@ export function muatTetapanLaporan(mentah: unknown): z.infer<typeof skemaLaporan
 }
 
 export const tetapanLaporan = muatTetapanLaporan(konfig.tetapan.laporan);
+
+/** QR sign of a sumber (R14): error correction level and quiet zone in modules (the QR standard asks for at least 4). */
+const skemaQr = z.object({
+  ecc: z.enum(arasEcc),
+  zonSenyap: z.number().int().min(4).max(16),
+});
+
+/** Validate the raw `tetapan.qr` block; throws a message that names the field. */
+export function muatTetapanQr(mentah: unknown): z.infer<typeof skemaQr> {
+  const hasil = skemaQr.safeParse(mentah);
+  if (hasil.success) return hasil.data;
+  const isu = hasil.error.issues[0];
+  const medan = isu === undefined || isu.path.length === 0 ? "tetapan.qr" : `tetapan.qr.${isu.path.join(".")}`;
+  throw new Error(`konfig.json: ${medan}: ${isu?.message ?? "invalid"}`);
+}
+
+export const tetapanQr = muatTetapanQr(konfig.tetapan.qr);
 
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset: an http(s) URL with no path. */
 export const skemaAuth = z.object({

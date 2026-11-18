@@ -34,3 +34,11 @@
     --ofset-bawah: 0px;
   }
 }
+
+/* Paper: no room kept for the hidden bottom bar, and no rail column. */
+@media print {
+  .badan {
+    display: block;
+    padding-bottom: 0;
+  }
+}

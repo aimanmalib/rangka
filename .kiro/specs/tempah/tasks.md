@@ -90,7 +90,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 - [x] 22. CSV export: `domain/csv.ts` formula guard, UTF-8 download with local-time columns and locale names, audit `laporan.eksport`.
   - _Requirements: R13_
   - _Properties: P14_
-- [ ] 23. Printable QR per sumber: local QR generation (no network), A4 print page `sumber/[id]/cetak` without app navigation, QR ≥ 4 cm, inactive sumber shows the "not available" page. Choosing a QR library needs a recorded decision.
+- [x] 23. Printable QR per sumber: local QR generation (no network), A4 print page `sumber/[id]/cetak` without app navigation, QR ≥ 4 cm, inactive sumber shows the "not available" page. Choosing a QR library needs a recorded decision.
   - _Requirements: R14_
   - _Properties: P16_
 - [ ] 24. Record Tempah decisions (settings table, triggers, grid phase split, shared glue) in `docs/02-DECISIONS.md` with rollback notes; write the session logs in `docs/kiro/sesi/`.

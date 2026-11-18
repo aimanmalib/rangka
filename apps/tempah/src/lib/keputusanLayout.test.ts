@@ -55,4 +55,41 @@ describe("pautanMasuk", () => {
     const ke = new URL(pautanMasuk("en", "org-ujian"), "http://x.invalid").searchParams.get("ke");
     expect(sasaranSelamat(ke, "en")).toBe("/en/o/org-ujian");
   });
+
+  const ambilKe = (url: string) => new URL(url, "http://x.invalid").searchParams.get("ke");
+
+  it("keeps ?sumber= from the requested path", () => {
+    const laluan = "/ms/o/org-ujian?sumber=3f8e2c1a-9b4d";
+    expect(ambilKe(pautanMasuk("ms", "org-ujian", laluan))).toBe(laluan);
+    expect(sasaranSelamat(ambilKe(pautanMasuk("ms", "org-ujian", laluan)), "ms")).toBe(laluan);
+  });
+
+  it("keeps a deeper path of the same organisation", () => {
+    expect(ambilKe(pautanMasuk("en", "org-ujian", "/en/o/org-ujian/tetapan"))).toBe("/en/o/org-ujian/tetapan");
+  });
+
+  it("goes through keputusanLayout too", () => {
+    const hasil = keputusanLayout({ jenis: "belum-masuk" }, "ms", "org-ujian", "/ms/o/org-ujian?sumber=x1");
+    expect(hasil).toEqual({ tindakan: "alih", ke: "/ms/masuk?ke=%2Fms%2Fo%2Forg-ujian%3Fsumber%3Dx1" });
+  });
+
+  it.each([
+    ["another slug", "/ms/o/org-lain?sumber=x1"],
+    ["a longer slug sharing the prefix", "/ms/o/org-ujian-lain?sumber=x1"],
+    ["another locale", "/en/o/org-ujian?sumber=x1"],
+    ["a protocol-relative URL", "//evil.example"],
+    ["a protocol-relative URL under the slug", "//evil.example/ms/o/org-ujian"],
+    ["an absolute URL", "https://evil.example/ms/o/org-ujian"],
+    ["a backslash", "/ms/o/org-ujian/\\evil.example"],
+    ["a dot-dot segment", "/ms/o/org-ujian/../../evil"],
+    ["a control character", "/ms/o/org-ujian?sumber=x\n1"],
+    ["an empty value", ""],
+  ])("refuses %s and falls back to the organisation home", (_nama, laluan) => {
+    expect(ambilKe(pautanMasuk("ms", "org-ujian", laluan))).toBe("/ms/o/org-ujian");
+  });
+
+  it("uses the old URL when the header is absent", () => {
+    expect(pautanMasuk("ms", "org-ujian", null)).toBe("/ms/masuk?ke=%2Fms%2Fo%2Forg-ujian");
+    expect(pautanMasuk("ms", "org-ujian", undefined)).toBe("/ms/masuk?ke=%2Fms%2Fo%2Forg-ujian");
+  });
 });

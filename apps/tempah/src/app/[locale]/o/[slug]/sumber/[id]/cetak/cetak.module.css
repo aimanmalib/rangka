@@ -1,0 +1,167 @@
+/* Print sheet of one sumber (R14). Tokens only. No shadow, no blur, no gradient.
+ * On screen the sheet is a bordered panel with the QR at a phone-friendly size; on paper it is A4 portrait,
+ * centred, dark on white, with the QR 7 cm square (at least 4 cm is required). */
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+.halaman {
+  max-width: 960px;
+  margin: 0;
+  padding: var(--ruang-6) var(--ruang-2);
+}
+
+.alat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  align-items: center;
+  margin-bottom: var(--ruang-3);
+}
+
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  font-family: var(--fon-badan);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.lembaran {
+  /* Side of the QR on paper. */
+  --qr-cetak: 7cm;
+  display: grid;
+  justify-items: center;
+  gap: var(--ruang-2);
+  min-width: 0;
+  max-width: 40rem;
+  padding: var(--ruang-3) var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+  color: var(--dakwat);
+  text-align: center;
+}
+
+.lembaran > * {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.org {
+  color: var(--lembut);
+  font-family: var(--fon-badan);
+  font-size: 16px;
+}
+
+.nama {
+  font-family: var(--fon-tajuk);
+  font-size: 31px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.namaEn {
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.qr {
+  width: 100%;
+  min-width: 160px;
+  max-width: 18rem;
+  color: var(--dakwat);
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arahan {
+  font-family: var(--fon-tajuk);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.arahan span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.alamat {
+  color: var(--lembut);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 1.4;
+}
+
+.alamat span {
+  display: block;
+}
+
+.alamatNilai {
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+@media print {
+  .alat {
+    display: none;
+  }
+
+  .halaman {
+    max-width: none;
+    padding: 0;
+    background: var(--kertas);
+  }
+
+  .lembaran {
+    gap: 8mm;
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+    background: var(--kertas);
+    border: 0;
+    border-radius: 0;
+    color: var(--dakwat);
+  }
+
+  .org {
+    color: var(--dakwat);
+    font-size: 16pt;
+  }
+
+  .nama {
+    font-size: 30pt;
+  }
+
+  .namaEn {
+    font-size: 20pt;
+  }
+
+  .qr {
+    width: var(--qr-cetak);
+    min-width: 0;
+    max-width: none;
+  }
+
+  .arahan {
+    font-size: 18pt;
+  }
+
+  .alamat {
+    color: var(--dakwat);
+    font-size: 9pt;
+  }
+}

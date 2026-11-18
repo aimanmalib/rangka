@@ -7,6 +7,7 @@
 import { Butang } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
+import { Link } from "@/i18n/navigation";
 import type { HasilSumberBorang, HasilTogolBorang } from "@/servis/tetapanBorang";
 import BorangSumber, { type NilaiAwalSumber, type PilihanJenis } from "./BorangSumber";
 import b from "./barisTempahan.module.css";
@@ -30,6 +31,7 @@ interface Props {
 
 export default function BarisSumber({ slug, sumber, labelJenis, jenis, simpan, togol }: Props) {
   const t = useTranslations("tempah.tetapan.sumber");
+  const tQr = useTranslations("tempah.qr");
   const tRalat = useTranslations();
   const locale = useLocale();
   const notis = useNotis();
@@ -100,9 +102,19 @@ export default function BarisSumber({ slug, sumber, labelJenis, jenis, simpan, t
                 {t("sunting")}
               </Butang>
               {sumber.aktif ? (
-                <Butang jenis="bahaya" aria-describedby={idNama} onClick={() => setMod("sahNyahaktif")}>
-                  {t("nyahaktif")}
-                </Butang>
+                <>
+                  <Butang jenis="bahaya" aria-describedby={idNama} onClick={() => setMod("sahNyahaktif")}>
+                    {t("nyahaktif")}
+                  </Butang>
+                  <Link
+                    href={`/o/${encodeURIComponent(slug)}/sumber/${encodeURIComponent(sumber.id)}/cetak`}
+                    prefetch={false}
+                    className={s.pautanCetak}
+                    aria-label={tQr("pautanNama", { nama: sumber.namaMs })}
+                  >
+                    {tQr("pautan")}
+                  </Link>
+                </>
               ) : (
                 <Butang
                   jenis="kedua"

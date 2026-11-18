@@ -3,6 +3,7 @@
 // themselves before reading anything, because a layout and its page can render at the same time.
 
 import { GarisUkur, KerangkaAplikasi, type LencanaNav } from "@rangka/ui/kerangka";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -14,7 +15,7 @@ import { routing } from "@/i18n/routing";
 import BarRangkaTempah from "@/kerangka/BarRangkaTempah";
 import NavRangkaTempah from "@/kerangka/NavRangkaTempah";
 import { tetapanNavigasi } from "@/konfig";
-import { keputusanLayout } from "@/lib/keputusanLayout";
+import { kepalaLaluan, keputusanLayout } from "@/lib/keputusanLayout";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bilMenunggu } from "@/servis/tempahanKelulusan";
 import a from "../../aplikasi.module.css";
@@ -34,7 +35,8 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
   setRequestLocale(locale);
 
   const konteks = await muatKonteksOrg(slug);
-  const keputusan = keputusanLayout(konteks, locale, slug);
+  const laluan = (await headers()).get(kepalaLaluan);
+  const keputusan = keputusanLayout(konteks, locale, slug, laluan);
 
   if (keputusan.tindakan === "alih") redirect(keputusan.ke);
   if (keputusan.tindakan === "tiada") notFound();

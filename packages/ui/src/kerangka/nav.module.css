@@ -159,3 +159,10 @@
     margin-left: auto;
   }
 }
+
+/* Paper: the bottom bar and the left rail are not printed. */
+@media print {
+  .nav {
+    display: none;
+  }
+}

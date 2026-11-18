@@ -7,7 +7,7 @@ import { type Db, simpanTetapan } from "@rangka/teras/pelayan";
 import { asc, eq } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
-import { tempahan } from "../db/skema";
+import { sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
 import { tempatanKeUtc } from "../domain/waktu";
 import { tetapanOrgContoh } from "../ujian/fixture";
@@ -100,10 +100,19 @@ describe("P12 settings changes keep stored tempahan", { timeout: masaHad }, () =
 
           for (const u of perubahan) {
             if (u.jenis === "tempah") {
+              // A type still used by a sumber cannot be dropped (jenisDigunakan): keep the generated list valid under that rule.
+              const dipakai = await db
+                .select({ jenis: sumber.jenis })
+                .from(sumber)
+                .where(eq(sumber.organisasi_id, p.organisasiId));
+              const ada = new Set(u.tetapan.jenisSumber.map((j) => j.kunci));
+              const tambahan = [...new Set(dipakai.map((r) => r.jenis))]
+                .filter((kunci) => !ada.has(kunci))
+                .map((kunci) => ({ kunci, label: { ms: kunci, en: kunci } }));
               const hasil = await simpanTetapanTempah(db, {
                 organisasiId: p.organisasiId,
                 aktorId: p.pentadbirId,
-                data: u.tetapan,
+                data: { ...u.tetapan, jenisSumber: [...u.tetapan.jenisSumber, ...tambahan] },
                 sekarang,
               });
               expect(hasil.ok).toBe(true);

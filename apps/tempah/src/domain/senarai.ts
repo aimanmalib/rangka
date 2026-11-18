@@ -6,7 +6,7 @@ import { formatMinit, tarikhPanjang } from "./paparan";
 import { bacaanTempatan } from "./waktu";
 
 /** Path of an organisation page. The locale prefix is added by the router link. `bahagian` is `saya` or `kelulusan`. */
-export function pautanOrg(slug: string, bahagian?: "saya" | "kelulusan"): string {
+export function pautanOrg(slug: string, bahagian?: "saya" | "kelulusan" | "tetapan"): string {
   const asas = `/o/${encodeURIComponent(slug)}`;
   return bahagian === undefined ? asas : `${asas}/${bahagian}`;
 }

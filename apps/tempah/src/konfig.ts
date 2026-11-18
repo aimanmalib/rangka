@@ -18,6 +18,10 @@ const skemaBorang = z.object({
   panjangTajukMaks: z.number().int().min(1).max(500),
   /** Longest rejection reason a pentadbir may type. */
   panjangSebabMaks: z.number().int().min(1).max(1000),
+  /** Longest label of a resource type, per language, on the settings screen. */
+  panjangLabelJenisMaks: z.number().int().min(1).max(200),
+  /** Most resource types one organisation may list. */
+  bilJenisMaks: z.number().int().min(1).max(100),
 });
 
 export const tetapanBorang = skemaBorang.parse(konfig.tetapan.borang);

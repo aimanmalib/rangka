@@ -1,12 +1,14 @@
 // Tempah settings service. Stored in `tetapan_tempah` (not in teras `tetapan`, which would strip unknown keys on save).
 
-import { catatAudit, type Db, type RalatMedan } from "@rangka/teras/pelayan";
-import { eq } from "drizzle-orm";
-import { tetapanTempah } from "../db/skema";
+import { catatAudit, type Db } from "@rangka/teras/pelayan";
+import { and, eq, inArray } from "drizzle-orm";
+import { sumber, tetapanTempah } from "../db/skema";
+import type { RalatBorang } from "../domain/borangTetapan";
 import { skemaTetapanTempah, type TetapanTempah, tetapanTempahLalai } from "../tetapan/skema";
 import { pastikanIzin } from "./akses";
 
-export type HasilSimpanTempah = { ok: true; tetapan: TetapanTempah } | { ok: false; ralat: RalatMedan[] };
+/** `ralat` entries may carry `nilai` (for example the labels of a type that is still in use). */
+export type HasilSimpanTempah = { ok: true; tetapan: TetapanTempah } | { ok: false; ralat: RalatBorang[] };
 
 /**
  * Settings of an organisation. Falls back to the defaults when there is no row or the stored
@@ -56,8 +58,13 @@ export async function simpanTetapanTempah(
 
   const sekarang = (params.sekarang ?? new Date()).getTime();
   const data = baharu as unknown as Record<string, unknown>;
+  const dibuang = lama.jenisSumber.filter((j) => !baharu.jenisSumber.some((b) => b.kunci === j.kunci));
 
-  await db.transaction(async (tx) => {
+  // The check and the write share one write transaction, so a sumber created meanwhile cannot slip in under a removed type.
+  const digunakan = await db.transaction(async (tx): Promise<RalatBorang[]> => {
+    const ralatJenis = await jenisMasihDigunakan(tx, params.organisasiId, dibuang);
+    if (ralatJenis.length > 0) return ralatJenis;
+
     await tx
       .insert(tetapanTempah)
       .values({ organisasi_id: params.organisasiId, data, dikemas_kini_pada: sekarang })
@@ -74,7 +81,41 @@ export async function simpanTetapanTempah(
         kepada: Object.fromEntries(kunciDiubah.map((kunci) => [kunci, baharu[kunci]])),
       },
     });
+    return [];
   });
 
+  if (digunakan.length > 0) return { ok: false, ralat: digunakan };
   return { ok: true, tetapan: baharu };
+}
+
+/**
+ * One error per removed type that any sumber of the organisation, active or not, still has. Existing sumber and their
+ * tempahan keep their type, so such a type cannot go. The labels travel as values for the message.
+ */
+async function jenisMasihDigunakan(
+  db: Pick<Db, "select">,
+  organisasiId: string,
+  dibuang: TetapanTempah["jenisSumber"],
+): Promise<RalatBorang[]> {
+  if (dibuang.length === 0) return [];
+  const baris = await db
+    .select({ jenis: sumber.jenis })
+    .from(sumber)
+    .where(
+      and(
+        eq(sumber.organisasi_id, organisasiId),
+        inArray(
+          sumber.jenis,
+          dibuang.map((j) => j.kunci),
+        ),
+      ),
+    );
+  const guna = new Set(baris.map((b) => b.jenis));
+  return dibuang
+    .filter((j) => guna.has(j.kunci))
+    .map((j) => ({
+      medan: "jenisSumber",
+      kunci: "ralat.tempah.tetapan.jenisDigunakan",
+      nilai: { kunci: j.kunci, labelMs: j.label.ms, labelEn: j.label.en },
+    }));
 }

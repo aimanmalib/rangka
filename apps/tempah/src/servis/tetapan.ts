@@ -1,5 +1,6 @@
 // Tempah settings service. Stored in `tetapan_tempah` (not in teras `tetapan`, which would strip unknown keys on save).
 
+import { bezaTetapan, gabungDenganLalai, ralatDariIsu } from "@rangka/teras";
 import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, eq, inArray } from "drizzle-orm";
 import { sumber, tetapanTempah } from "../db/skema";
@@ -21,13 +22,7 @@ export async function bacaTetapanTempah(db: Pick<Db, "select">, organisasiId: st
     .where(eq(tetapanTempah.organisasi_id, organisasiId))
     .limit(1);
 
-  const simpanan = baris[0]?.data;
-  if (simpanan === undefined || simpanan === null || typeof simpanan !== "object") {
-    return structuredClone(tetapanTempahLalai);
-  }
-
-  const hasil = skemaTetapanTempah.safeParse({ ...tetapanTempahLalai, ...simpanan });
-  return hasil.success ? hasil.data : structuredClone(tetapanTempahLalai);
+  return gabungDenganLalai(skemaTetapanTempah, tetapanTempahLalai, baris[0]?.data);
 }
 
 /**
@@ -43,17 +38,12 @@ export async function simpanTetapanTempah(
 
   const pengesahan = skemaTetapanTempah.safeParse(params.data);
   if (!pengesahan.success) {
-    return {
-      ok: false,
-      ralat: pengesahan.error.issues.map((isu) => ({ medan: isu.path.join(".") || "umum", kunci: isu.message })),
-    };
+    return { ok: false, ralat: ralatDariIsu(pengesahan.error.issues) };
   }
   const baharu = pengesahan.data;
 
   const lama = await bacaTetapanTempah(db, params.organisasiId);
-  const kunciDiubah = (Object.keys(baharu) as (keyof TetapanTempah)[]).filter(
-    (kunci) => JSON.stringify(baharu[kunci]) !== JSON.stringify(lama[kunci]),
-  );
+  const { kunciDiubah, butiran } = bezaTetapan(lama, baharu);
   if (kunciDiubah.length === 0) return { ok: true, tetapan: baharu };
 
   const sekarang = (params.sekarang ?? new Date()).getTime();
@@ -75,11 +65,7 @@ export async function simpanTetapanTempah(
       aktorId: params.aktorId,
       tindakan: "tetapan.tempah.simpan",
       sasaran: "tetapan.tempah",
-      butiran: {
-        kunciDiubah,
-        daripada: Object.fromEntries(kunciDiubah.map((kunci) => [kunci, lama[kunci]])),
-        kepada: Object.fromEntries(kunciDiubah.map((kunci) => [kunci, baharu[kunci]])),
-      },
+      butiran,
     });
     return [];
   });

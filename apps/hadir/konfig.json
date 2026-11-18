@@ -12,5 +12,35 @@
     "warnaTema": "#1F3A33",
     "warnaLatar": "#F3F5F2"
   },
-  "tetapan": { "auth": { "urlAsasLalai": "http://localhost:3102" } }
+  "tetapan": {
+    "auth": { "urlAsasLalai": "http://localhost:3102" },
+    "hadir": {
+      "panjangKod": 6,
+      "saatPutaran": 30,
+      "grace": 1,
+      "hadSalah": 5,
+      "saatKunci": 60,
+      "lewatMinit": 10,
+      "panjangSesiMinit": 60,
+      "jenisSesi": [
+        { "kunci": "kelas", "label": { "ms": "Kelas", "en": "Class" } },
+        { "kunci": "mesyuarat", "label": { "ms": "Mesyuarat", "en": "Meeting" } },
+        { "kunci": "perhimpunan", "label": { "ms": "Perhimpunan", "en": "Assembly" } },
+        { "kunci": "syif", "label": { "ms": "Syif", "en": "Shift" } }
+      ],
+      "peranJangkaan": ["pengguna"],
+      "saatDenyut": 3,
+      "hariTandaManual": 7
+    },
+    "hadirHad": {
+      "panjangKod": { "min": 4, "maks": 10 },
+      "saatPutaran": { "min": 10, "maks": 300 },
+      "hadSalah": { "min": 1, "maks": 20 },
+      "saatKunci": { "min": 10, "maks": 3600 },
+      "lewatMinit": { "min": 0, "maks": 240 },
+      "panjangSesiMinit": { "min": 5, "maks": 720 },
+      "saatDenyut": { "min": 1, "maks": 30 },
+      "hariTandaManual": { "min": 0, "maks": 90 }
+    }
+  }
 }

@@ -605,3 +605,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest Hadir + aplikasi + Tempah 65 files 689/689 (Hadir `skema.test.ts`
   covers journals, second run no-op, unique, both triggers, composite FK across organisations, every CHECK).
 - **Rollback:** revert the P9-10 commit (Hadir has no data yet; Tempah's pelayan and konfig return to their inline versions).
+
+## D43: Hadir settings with config bounds; generic settings helpers in `@rangka/teras` (18 Nov 2026, P9-11, Hadir task 7)
+- **Decision:** Hadir defaults live in `apps/hadir/konfig.json` `tetapan.hadir` and the min/max of every number in `tetapan.hadirHad`;
+  `binaSkemaTetapanHadir(had)` builds the schema from those bounds (tests pass generated bounds), and the bounds schema refuses
+  `min > maks` and a code length whose `10 ** maks` exceeds `2 ** 48` (the range of `node:crypto` `randomInt`). Both files are parsed at
+  import, so a bad config fails loudly. `simpanTetapanHadir` is pentadbir-only through teras `pastikanPeranan` until the Hadir permission
+  table (task 24); removing a sesi type that any sesi uses is refused inside the same write transaction as the upsert and audit.
+  The read-with-fallback, issue-to-field-error and changed-keys/audit diff moved to `@rangka/teras` (`tetapan/aplikasi.ts`), used by
+  Tempah and Hadir.
+- **Why:** R3 asks for no limit as a constant in code; the shared helpers would otherwise be a Tempah/Hadir duplicate (D36).
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest Hadir + teras + Tempah 76 files 780/780 (P13 schema half
+  against an independent predicate; Tempah settings tests unchanged).
+- **Rollback:** revert the P9-11 commit (Hadir has no stored settings yet; Tempah's service returns to its inline helpers).

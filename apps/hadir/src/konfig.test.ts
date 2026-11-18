@@ -1,7 +1,8 @@
 import { semakPortLalaiAuth } from "@rangka/aplikasi/ujian";
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
-import { konfig, tetapanAuth } from "./konfig";
+import { hadTetapanHadir, konfig, tetapanAuth, tetapanHadirLalai } from "./konfig";
+import { binaSkemaTetapanHadir, skemaHadTetapanHadir } from "./tetapan/skema";
 
 describe("konfig Hadir", () => {
   it("memuat konfig.json dan lokaliti ms dan en sahaja", () => {
@@ -19,5 +20,21 @@ describe("konfig Hadir", () => {
 
   it("default auth URL uses the port of the dev script", () => {
     semakPortLalaiAuth(new URL("../package.json", import.meta.url), tetapanAuth.urlAsasLalai);
+  });
+
+  it("parses the Hadir defaults against the config bounds", () => {
+    expect(binaSkemaTetapanHadir(hadTetapanHadir).safeParse(tetapanHadirLalai).success).toBe(true);
+    expect(skemaHadTetapanHadir.safeParse(konfig.tetapan.hadirHad).success).toBe(true);
+  });
+
+  it("keeps every code of the maximum length inside the range of randomInt", () => {
+    expect(10 ** hadTetapanHadir.panjangKod.maks).toBeLessThanOrEqual(2 ** 48);
+  });
+
+  it("gives each default type a slug key and labels in both languages", () => {
+    for (const j of tetapanHadirLalai.jenisSesi) {
+      expect(j.kunci).toMatch(/^[a-z0-9-]+$/);
+      for (const l of lokaliti) expect(j.label[l].trim().length).toBeGreaterThan(0);
+    }
   });
 });

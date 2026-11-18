@@ -26,7 +26,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `src/db/sedia.ts` (journal `__drizzle_migrations_hadir`), `src/db/ujian.ts` (`dbUjianHadir`), `src/lib/pelayan.ts` (`ciptaPelayan({ namaKuki: "hadir", … })`, `RANGKA_MIGRASI_HADIR_DIR`).
   - Tests: the three journals coexist and a second run is a no-op; the unique index refuses a second kehadiran; both triggers fire; the composite FK refuses another organisation's sesi; the CHECKs on status/tamat, grace and digits-only kod hold.
   - _Requirements: R1, R2, R5, R6, R7, R8_
-- [ ] 7. Hadir settings: schema, defaults, storage
+- [x] 7. Hadir settings: schema, defaults, storage
   - `konfig.json` `tetapan.hadir` (defaults) and `tetapan.hadirHad` (bounds); `src/tetapan/skema.ts` (`binaSkemaTetapanHadir`, `skemaTetapanHadir`, `tetapanHadirLalai`); `src/konfig.ts` parses defaults against bounds at load and checks `10^maks ≤ 2^48`.
   - `src/servis/tetapan.ts`: `bacaTetapanHadir` (defaults when no row or invalid), `simpanTetapanHadir` (pentadbir only in P9 via `pastikanPeranan`, refuses removing a type in use, one transaction with audit, no audit when unchanged).
   - _Requirements: R1, R3_

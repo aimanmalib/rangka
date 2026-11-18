@@ -25,6 +25,13 @@ export type { HariMinggu, Tetapan } from "./tetapan/skema";
 export { hariMinggu, skemaTetapan, tetapanLalai } from "./tetapan/skema";
 
 // ---------------------------------------------------------------------------
+// Generic parts of an app's own settings service (pure; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export type { BezaTetapan, RalatTetapan, SkemaSemak } from "./tetapan/aplikasi";
+export { bezaTetapan, gabungDenganLalai, ralatDariIsu } from "./tetapan/aplikasi";
+
+// ---------------------------------------------------------------------------
 // Service results (pure: failed-call shape and driver error matchers)
 // ---------------------------------------------------------------------------
 

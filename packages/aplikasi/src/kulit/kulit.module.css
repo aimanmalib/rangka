@@ -45,18 +45,11 @@
 }
 
 .lajur {
-  max-width: 960px;
-  margin: 0;
-  padding: var(--ruang-6) var(--ruang-2);
+  composes: lajur from "@rangka/ui/kerangka/panel.module.css";
 }
 
 .tajuk {
-  margin: var(--ruang-2) 0 var(--ruang-1);
-  color: var(--dakwat);
-  font-family: var(--fon-tajuk);
-  font-size: 31px;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  composes: tajuk from "@rangka/ui/kerangka/panel.module.css";
 }
 
 .teks {
@@ -75,10 +68,6 @@
 
 @media (min-width: 768px) {
   .bar {
-    padding-inline: var(--ruang-4);
-  }
-
-  .lajur {
     padding-inline: var(--ruang-4);
   }
 }

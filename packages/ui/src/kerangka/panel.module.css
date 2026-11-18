@@ -1,4 +1,19 @@
-/* Refusal panel for a signed-in user who is not a member of the organisation. Tokens only. */
+/* panel.module.css: refusal and "not available" panels shared by every app. Tokens only. */
+
+.lajur {
+  max-width: 960px;
+  margin: 0;
+  padding: var(--ruang-6) var(--ruang-2);
+}
+
+.tajuk {
+  margin: var(--ruang-2) 0 var(--ruang-1);
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: 31px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 
 .panel {
   max-width: 40rem;
@@ -26,4 +41,10 @@
   font-size: 16px;
   font-weight: 700;
   text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .lajur {
+    padding-inline: var(--ruang-4);
+  }
 }

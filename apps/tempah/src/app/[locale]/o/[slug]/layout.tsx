@@ -4,6 +4,7 @@
 
 import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur, KerangkaAplikasi, type LencanaNav } from "@rangka/ui/kerangka";
+import p from "@rangka/ui/kerangka/panel.module.css";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -19,7 +20,6 @@ import { tetapanNavigasi } from "@/konfig";
 import { kepalaLaluan, keputusanLayout } from "@/lib/keputusanLayout";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bilMenunggu } from "@/servis/tempahanKelulusan";
-import s from "./tolak.module.css";
 
 /** The navigation item that carries the waiting count. Its permission comes from konfig.json (`perlu`). */
 const kunciKelulusan = "kelulusan";
@@ -57,9 +57,9 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
           <h1 id="tajuk-akses" className={a.tajuk}>
             {t("tempah.akses.tajuk")}
           </h1>
-          <div className={s.panel} role="alert" aria-labelledby="tajuk-akses">
-            <p className={s.teks}>{t("tempah.akses.teks")}</p>
-            <Link href="/" className={s.pautan}>
+          <div className={p.panel} role="alert" aria-labelledby="tajuk-akses">
+            <p className={p.teks}>{t("tempah.akses.teks")}</p>
+            <Link href="/" className={p.pautan}>
               {t("tempah.akses.pulang")}
             </Link>
           </div>

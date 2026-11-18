@@ -1,4 +1,5 @@
 import { svgQr } from "@rangka/teras";
+import { kelasPautan, PanelTiadaAkses, PanelTidakTersedia } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,8 +7,6 @@ import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { urlQrSumber } from "@/domain/qr";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
-import PanelTidakTersedia from "@/kerangka/PanelTidakTersedia";
 import ButangCetak from "@/komponen/ButangCetak";
 import { tetapanQr } from "@/konfig";
 import { dapatDb, muatKonteksOrg, urlAsasAplikasi } from "@/lib/pelayan";
@@ -51,8 +50,11 @@ export default async function CetakSumber({ params }: Props) {
         garis={t("garis")}
         tajuk={t("tajuk")}
         teks={t("teks")}
-        href={`/o/${encodeURIComponent(slug)}`}
-        pautan={t("pautan")}
+        pautan={
+          <Link href={`/o/${encodeURIComponent(slug)}`} className={kelasPautan}>
+            {t("pautan")}
+          </Link>
+        }
       />
     );
   }

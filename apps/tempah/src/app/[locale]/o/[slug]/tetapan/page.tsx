@@ -1,11 +1,10 @@
 import a from "@rangka/aplikasi/kulit.module.css";
-import { GarisUkur } from "@rangka/ui/kerangka";
+import { GarisUkur, PanelTiadaAkses } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran as kebenaranUntuk } from "@/domain/izin";
 import { routing } from "@/i18n/routing";
-import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
 import BahagianSenarai from "@/komponen/BahagianSenarai";
 import BarisSumber from "@/komponen/BarisSumber";
 import BorangPeraturan from "@/komponen/BorangPeraturan";

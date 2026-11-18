@@ -1,6 +1,6 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { tarikhDiZon } from "@rangka/teras";
-import { GarisUkur } from "@rangka/ui/kerangka";
+import { GarisUkur, kelasPautan, PanelTidakTersedia } from "@rangka/ui/kerangka";
 import { KeadaanKosong, KeadaanRalat } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -18,8 +18,8 @@ import {
   tarikhRingkas,
 } from "@/domain/paparan";
 import { janaSlot } from "@/domain/slot";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import PanelTidakTersedia from "@/kerangka/PanelTidakTersedia";
 import GridSlot from "@/komponen/GridSlot";
 import JaluTarikh from "@/komponen/JaluTarikh";
 import PapanTempah from "@/komponen/PapanTempah";
@@ -77,8 +77,11 @@ export default async function PaparanHari({ params, searchParams }: Props) {
           garis={t("tempah.tidakTersedia.garis")}
           tajuk={t("tempah.tidakTersedia.tajuk")}
           teks={t("tempah.tidakTersedia.teks")}
-          href={pautanHari(slug, {})}
-          pautan={t("tempah.tidakTersedia.pautan")}
+          pautan={
+            <Link href={pautanHari(slug, {})} className={kelasPautan}>
+              {t("tempah.tidakTersedia.pautan")}
+            </Link>
+          }
         />
       );
     }

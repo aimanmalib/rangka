@@ -6,5 +6,7 @@ export { default as KerangkaAplikasi } from "./KerangkaAplikasi";
 export { default as MenuAkaun, type TeksMenuAkaun } from "./MenuAkaun";
 export { default as NavRangka } from "./NavRangka";
 export { navAktif } from "./navAktif";
+export { default as PanelTiadaAkses } from "./PanelTiadaAkses";
+export { default as PanelTidakTersedia, kelasPautan } from "./PanelTidakTersedia";
 export { default as TogolBahasa } from "./TogolBahasa";
 export { gayaTema, warnaSah } from "./tema";

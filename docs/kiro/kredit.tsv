@@ -60,3 +60,5 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-18	P9-4	14.72	3553.39	kiro-cli /usage	hadir tugas 1: jana apps/hadir + kulit aplikasi dikongsi (@rangka/aplikasi/kulit), templat penjana nipis (auto, --agent rangka V2); 431.89 → 446.61/4000
 2026-11-18	P9-5	2.82	3550.57	kiro-cli /usage	hadir tugas 2: pembantu hasil servis (Gagal, gagal, ParamRalat, adalahRalatSibuk, teksRalat) pindah ke @rangka/teras + ujian unit (auto, --agent rangka V2); 446.61 → 449.43/4000
 2026-11-18	P9-6	2.32	3548.25	kiro-cli /usage	hadir tugas 3: kod SVG QR (arasEcc, matriksQr, svgQr) pindah ke @rangka/teras, uqr ke teras, ujian dipecah (auto, --agent rangka V2); 449.43 → 451.75/4000
+2026-11-18	P9-7	2.81	3545.44	kiro-cli /usage	hadir tugas 4: PanelTidakTersedia + PanelTiadaAkses pindah ke @rangka/ui/kerangka (pautan = slot, kelasPautan), ujian render, 5 halaman Tempah (auto, --agent rangka V2); 451.75 → 454.56/4000
+2026-11-18	P9-8	1.48	3543.96	kiro-cli /usage	hadir tugas 4 susulan: panel.module.css satu salinan (eksport @rangka/ui, kulit composes, layout Tempah), pagar GAGAL → LULUS (auto, --agent rangka V2); 454.56 → 456.04/4000

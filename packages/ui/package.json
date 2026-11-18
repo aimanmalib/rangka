@@ -6,6 +6,7 @@
     ".": "./src/index.ts",
     "./kerangka": "./src/kerangka/index.ts",
     "./komponen": "./src/komponen/index.ts",
+    "./kerangka/panel.module.css": "./src/kerangka/panel.module.css",
     "./tokens.css": "./tokens.css"
   },
   "scripts": {

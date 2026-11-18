@@ -1,6 +1,6 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { tarikhDiZon } from "@rangka/teras";
-import { GarisUkur } from "@rangka/ui/kerangka";
+import { GarisUkur, PanelTiadaAkses } from "@rangka/ui/kerangka";
 import { KeadaanKosong, TeksTersembunyi } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -20,7 +20,6 @@ import { jenisTempoh, tempohSebelum, tempohSelepas } from "@/domain/penggunaan";
 import { pautanOrg } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import PanelTiadaAkses from "@/kerangka/PanelTiadaAkses";
 import { tetapanLaporan } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { laporanPenggunaan } from "@/servis/laporan";

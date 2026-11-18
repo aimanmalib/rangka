@@ -567,3 +567,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** moved code identical to the old file (diff); typecheck rc 0, biome clean, `pagar semak` LULUS, vitest teras + Tempah
   72 files 747/747; WebKit `--aliran qr` 15/15 (the print sheet's QR decodes in the page).
 - **Rollback:** revert the P9-6 commit (moves `uqr` back to Tempah in `package.json` and the lockfile).
+
+## D40: Refusal panels and their CSS live in `@rangka/ui` (18 Nov 2026, P9-7 + P9-8, Hadir task 4)
+- **Decision:** `PanelTidakTersedia` and `PanelTiadaAkses` moved from `apps/tempah/src/kerangka/` to `packages/ui/src/kerangka/` and are
+  exported from `@rangka/ui/kerangka`. The link of `PanelTidakTersedia` is a slot (`pautan: ReactNode`); the app passes its own router
+  `Link` with the exported `kelasPautan`, so `@rangka/ui` imports no app router. Their rules live once in `panel.module.css`
+  (exported as `@rangka/ui/kerangka/panel.module.css`); `kulit.module.css` `.lajur`/`.tajuk` `composes` from it, and Tempah's
+  non-member panel in `o/[slug]/layout.tsx` uses its classes; Tempah's `tolak.module.css` is gone. Laman's own panel CSS is unchanged.
+- **Why:** Hadir refuses roles and shows "not available" the same way (spec R7/R8); a copy would be a duplicate (D36), and the first
+  move (copied rules) failed `pagar semak` with a 33-line duplicate.
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest ui + aplikasi + Tempah 82 files 788/788; WebKit `--aliran qr`
+  15/15, `--aliran kelulusan` 16/16, `--aliran geometri` 22/22.
+- **Rollback:** revert the P9-7 commit (restores the Tempah panel files, `tolak.module.css` and the plain `kulit.module.css` rules).

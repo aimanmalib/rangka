@@ -174,6 +174,22 @@
         "pautan": "Buka Tetapan"
       },
       "nota": "Hanya tempahan yang diluluskan dikira. Hari tutup tidak menambah jam tersedia.",
+      "csv": {
+        "butang": "Muat turun CSV",
+        "tempohTersembunyi": "untuk {tempoh}",
+        "nota": "CSV menyenaraikan semua tempahan dalam tempoh ini bersama statusnya. Jadual hanya mengira yang diluluskan.",
+        "namaFail": "tempahan-{slug}-{dari}-{hingga}",
+        "tiadaAkses": "Hanya pentadbir yang masuk boleh memuat turun CSV laporan ini.",
+        "lajur": {
+          "tarikh": "Tarikh",
+          "mula": "Mula",
+          "tamat": "Tamat",
+          "sumber": "Sumber",
+          "tajuk": "Tajuk",
+          "status": "Status",
+          "penempah": "Ditempah oleh"
+        }
+      },
       "tiadaAkses": {
         "tajuk": "Untuk pentadbir sahaja",
         "teks": "Hanya pentadbir boleh melihat laporan penggunaan."

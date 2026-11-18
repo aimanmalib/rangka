@@ -4,6 +4,7 @@ import {
   formatPeratus,
   formatTempoh,
   lebarBar,
+  pautanCsv,
   pautanLaporan,
   tarikhLaporanDipilih,
   tempohDipilih,
@@ -36,6 +37,15 @@ describe("pautanLaporan", () => {
       "/o/sk-contoh/laporan?tempoh=bulan&tarikh=2026-11-01",
     );
     expect(pautanLaporan("a b", "minggu", "2026-11-16")).toContain("/o/a%20b/laporan?");
+  });
+});
+
+describe("pautanCsv", () => {
+  it("builds the locale-prefixed download path with the same query keys as the report", () => {
+    expect(pautanCsv("ms", "sk-contoh", "bulan", "2026-11-01")).toBe(
+      "/ms/o/sk-contoh/laporan/csv?tempoh=bulan&tarikh=2026-11-01",
+    );
+    expect(pautanCsv("en", "a b", "minggu", "2026-11-16")).toContain("/en/o/a%20b/laporan/csv?");
   });
 });
 

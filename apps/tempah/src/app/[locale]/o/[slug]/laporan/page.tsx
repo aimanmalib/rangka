@@ -10,6 +10,7 @@ import {
   formatPeratus,
   formatTempoh,
   lebarBar,
+  pautanCsv,
   pautanLaporan,
   tarikhLaporanDipilih,
   tempohDipilih,
@@ -64,6 +65,7 @@ export default async function Laporan({ params, searchParams }: Props) {
   const { organisasi: org, tetapan, peranan, pengguna } = konteks;
   const kebenaran = kebenaranUntuk(peranan);
   const t = await getTranslations("tempah.laporan");
+  const tc = await getTranslations("tempah.laporan.csv");
 
   if (!kebenaran.lihatLaporan) {
     // No query runs for this role (the service would throw anyway).
@@ -212,6 +214,17 @@ export default async function Laporan({ params, searchParams }: Props) {
               </tfoot>
             </table>
           </section>
+        </div>
+      )}
+
+      {baris.length > 0 && (
+        <div className={s.eksport}>
+          {/* A plain link: the response is a file, so no router, no prefetch. */}
+          <a href={pautanCsv(locale, slug, jenis, tarikh)} download className={s.muatTurun}>
+            {tc("butang")}
+            <TeksTersembunyi> {tc("tempohTersembunyi", { tempoh: teksTempoh })}</TeksTersembunyi>
+          </a>
+          <p className={s.nota}>{tc("nota")}</p>
         </div>
       )}
 

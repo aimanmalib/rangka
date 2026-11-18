@@ -87,7 +87,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 - [x] 21. `domain/penggunaan.ts` and `servis/laporan.ts`: per sumber count, booked minutes, available minutes, utilisation for a week or month, cut at local midnight; report screen with right-aligned tabular figures.
   - _Requirements: R13_
   - _Properties: P15_
-- [ ] 22. CSV export: `domain/csv.ts` formula guard, UTF-8 download with local-time columns and locale names, audit `laporan.eksport`.
+- [x] 22. CSV export: `domain/csv.ts` formula guard, UTF-8 download with local-time columns and locale names, audit `laporan.eksport`.
   - _Requirements: R13_
   - _Properties: P14_
 - [ ] 23. Printable QR per sumber: local QR generation (no network), A4 print page `sumber/[id]/cetak` without app navigation, QR ≥ 4 cm, inactive sumber shows the "not available" page. Choosing a QR library needs a recorded decision.

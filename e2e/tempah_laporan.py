@@ -7,7 +7,8 @@ hour, available hours = sum of the opening windows of the week from `waktuOperas
 Per face (iPhone 13 in ms, 320x640 in en): staf gets the refusal panel and no table; the pentadbir sees the table
 with the expected figures, no page overflow (the table scrolls in its own box), no target under 44 px; the
 Month switch keeps the figures; the previous week has 0 bookings on that row. 1440x900: one screenshot.
-Every e2e row (title prefix `e2e-`) is deleted at the end by the caller's cleanup.
+The CSV download of the same week is checked by `tempah_csv` (task 22).
+Every e2e row (title prefix `e2e-`) is deleted at the end by the caller's cleanup; the CSV module removes its own row.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 from playwright.sync_api import Page
 
+import tempah_csv
 from tempah_kelulusan import HALAMAN_JS, buka
 
 HARI = ("isn", "sel", "rab", "kha", "jum", "sab", "aha")  # Monday = 0, the keys of waktuOperasi
@@ -118,7 +120,12 @@ def jalan(s, b, h: dict) -> None:
     hari_buka = next(minggu + dt.timedelta(days=i) for i in range(7)
                      if waktu.get(HARI[(minggu + dt.timedelta(days=i)).weekday()]))
     buka_jam = waktu[HARI[hari_buka.weekday()]]["buka"]
-    _, nama_ms = sisip_tempahan(db, org, slug, h["emel"]["staf"], zon, hari_buka, buka_jam, h["awalan"])
+    sumber, nama_ms = sisip_tempahan(db, org, slug, h["emel"]["staf"], zon, hari_buka, buka_jam, h["awalan"])
+    mula_ms = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+    formula = tempah_csv.sisip_formula(db, org, sumber, h["emel"]["staf"], zon, hari_buka, buka_jam, h["awalan"])
+    h["bersih_csv"] = lambda: tempah_csv.bersihkan(db, org, formula, minggu.isoformat(), mula_ms)
+    tajuk = {st: f"{h['awalan']}-laporan-{st}" for st in ("diluluskan", "menunggu")} | {"formula": formula}
+    mula_lulus = minit(buka_jam)
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as c:
         nama_en = c.execute("SELECT nama_en FROM sumber WHERE organisasi_id = ? AND nama_ms = ?",
                             (org, nama_ms)).fetchone()[0]
@@ -138,6 +145,8 @@ def jalan(s, b, h: dict) -> None:
 
         ctx, pg = h["masuk"](b, opts, url, lang, slug, h["tarikh"], h["emel"]["staf"], h["kata"])
         buka(pg, halaman)
+        tempah_csv.semak_staf(s, ctx, label, tempah_csv.url_csv(url, lang, slug, hari_buka.isoformat()),
+                              list(tajuk.values()))
         s.rekod(f"(l) {label} staf ditolak, tiada jadual",
                 m["tempah"]["tetapan"]["tiadaAkses"]["tajuk"] in pg.inner_text("main")
                 and pg.locator("main table").count() == 0, {})
@@ -158,6 +167,10 @@ def jalan(s, b, h: dict) -> None:
             s.rekod(f"(l) {label} lima lajur muat tanpa tatal",
                     j is not None and j["kotakSw"] <= j["kotakCw"], {k: v for k, v in (j or {}).items() if k != "baris"})
         semak(s, pg, f"{label}-pentadbir-minggu", h)
+        tempah_csv.semak_pentadbir(s, pg, label, m, {
+            "db": db, "org": org, "dari": minggu.isoformat(), "tajuk": tajuk, "nama": nama_s, "awalan": h["awalan"],
+            "hari": hari_buka.isoformat(), "mula": f"{mula_lulus // 60:02d}:{mula_lulus % 60:02d}",
+            "tamat": f"{(mula_lulus + 60) // 60:02d}:{(mula_lulus + 60) % 60:02d}", "gambar": h["gambar"]})
 
         # Month containing the same day: the menunggu booking still adds nothing; bil and booked hours unchanged.
         buka(pg, halaman.replace("tempoh=minggu", "tempoh=bulan"))
@@ -190,6 +203,9 @@ def jalan_selamat(s, b, h: dict) -> None:
         jalan(s, b, h)
     except Exception as e:  # a broken step is a failed check with its message, not a crash without cleanup
         s.rekod(f"(l) aliran laporan berhenti: {type(e).__name__}", False, {"ralat": str(e)[:400]})
+    finally:
+        if "bersih_csv" in h:
+            h["bersih_csv"]()
 
 
 __all__ = ["jalan_selamat"]

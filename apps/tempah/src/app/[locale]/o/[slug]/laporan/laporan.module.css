@@ -297,3 +297,37 @@
     min-width: 0;
   }
 }
+
+/* CSV download: a secondary button under the table, one row at every width. */
+.eksport {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ruang-1);
+  margin: var(--ruang-2) 0 0;
+}
+
+.muatTurun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  color: var(--papan);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.muatTurun:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.eksport .nota {
+  margin: 0;
+}

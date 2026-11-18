@@ -423,3 +423,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   as 40.3 — half-up, like `Intl.NumberFormat`); regressions staf 12/12, geometri 22/22, tetapan 22/22, kelulusan 16/16.
 - **Rollback:** revert the two P8-1 commits; the nav returns to four items (remove `laporan` from `konfig.json` `tetapan.navigasi` if
   only the screen is reverted). No table or migration was added.
+
+## D31: Tempah report exports every booking of the period as a guarded UTF-8 CSV (18 Nov 2026, P8-6)
+- **Decision:** task 22 adds `GET /[locale]/o/[slug]/laporan/csv?tempoh=&tarikh=` (pentadbir, `lihatLaporan`) and a "Download
+  CSV" link under the report table. The file lists every booking that touches the report period (all statuses, so the status
+  column means something; the table still counts approved ones only — the page says so), with local date and `HH:mm` times in the
+  organisation zone, the sumber name and status label in the user's locale, title and booker. Format: UTF-8 with BOM (Excel opens
+  it correctly), comma, CRLF, RFC 4180 quoting. A text cell starting with `=`, `+`, `-`, `@`, tab or CR gets a leading `'`
+  (OWASP CSV injection). Anyone else gets 403 with no data and no audit row; each download appends one `laporan.eksport` audit row.
+  The test-only devDependency `csv-parse` 7.0.3 (MIT) is the independent parser for the P14 round-trip property.
+- **Why:** R13 / P14. A booking title is free text typed by any staf; without the guard a title like `=HYPERLINK(…)` would run
+  in the pentadbir's spreadsheet. Testing the quoting against our own parser would prove nothing, hence a separate library.
+- **Measured:** P14 property (200 runs) + worked examples; service tests for statuses, org isolation, period edges, audit and
+  refusals; WebKit `--aliran laporan` 34/34 (iPhone 13 ms, 320 en): staf 403, file name, BOM, header in the locale, three e2e rows
+  with translated statuses, local times = opening time from the stored settings, formula title exported as `'=…`, one audit row
+  per download.
+- **Rollback:** revert the P8-6 commit; the report screen and figures stay as in D30. Remove `csv-parse` from
+  `apps/tempah/package.json` if nothing else uses it. No table or migration was added.

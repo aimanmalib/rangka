@@ -18,7 +18,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Requirements: R1, R9_
 - [x] 4. Move `PanelTidakTersedia.tsx` and `PanelTiadaAkses.tsx` from `apps/tempah/src/kerangka/` to `packages/ui/src/kerangka/`, with the `lajur`, `tajuk` and `panel` CSS they borrow from `aplikasi.module.css` and `tolak.module.css` (tokens only). The link becomes a slot (`pautan: ReactNode`) so `@rangka/ui` does not import an app router. Export from `@rangka/ui/kerangka`; add render tests; point Tempah at them.
   - _Requirements: R1, R14_
-- [ ] 5. Move the layout and shell glue that Hadir would otherwise copy: `lib/keputusanLayout.ts` (with its test), `BarRangkaTempah.tsx` and `NavRangkaTempah.tsx` to `packages/aplikasi` as `keputusanLayout`, `BarRangkaApp`, `NavRangkaApp`. The i18n namespace, the `Pautan` and the language toggle become props. Do exactly what `pagar semak` flags after task 1; stop and ask if it flags more of Tempah.
+- [x] 5. Move the layout and shell glue that Hadir would otherwise copy: `lib/keputusanLayout.ts` (with its test), `BarRangkaTempah.tsx` and `NavRangkaTempah.tsx` to `packages/aplikasi` as `keputusanLayout`, `BarRangkaApp`, `NavRangkaApp`. The i18n namespace, the `Pautan` and the language toggle become props. Do exactly what `pagar semak` flags after task 1; stop and ask if it flags more of Tempah.
   - _Requirements: R1_
 - [ ] 6. Hadir tables, migrations and the test database
   - `src/db/skema.ts`: `sesi_hadir`, `jangkaan`, `kehadiran`, `kod_tetingkap`, `cubaan_kod`, `tetapan_hadir` with the indexes, CHECKs, UNIQUE (sesi_id, pengguna_id) and composite FKs of the design.

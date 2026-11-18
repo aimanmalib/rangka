@@ -1,7 +1,7 @@
 // Pure: maps the organisation context of a request to what the layout under /[locale]/o/[slug] must do.
 // No Next, no DB. The layout performs the action (redirect, notFound, refusal panel or shell).
 
-import type { KonteksOrg } from "@rangka/aplikasi/pelayan";
+import type { KonteksOrg } from "./pelayan";
 
 export type KeputusanLayout =
   | { tindakan: "alih"; ke: string }

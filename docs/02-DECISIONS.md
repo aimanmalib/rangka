@@ -579,3 +579,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest ui + aplikasi + Tempah 82 files 788/788; WebKit `--aliran qr`
   15/15, `--aliran kelulusan` 16/16, `--aliran geometri` 22/22.
 - **Rollback:** revert the P9-7 commit (restores the Tempah panel files, `tolak.module.css` and the plain `kulit.module.css` rules).
+
+## D41: Layout decision, bar and nav glue live in `@rangka/aplikasi` (18 Nov 2026, P9-9, Hadir task 5)
+- **Decision:** `keputusanLayout`, `pautanMasuk`, `kepalaLaluan` (with their tests) moved from `apps/tempah/src/lib/` to
+  `packages/aplikasi/src/keputusanLayout.ts`, exported from the `next/*`-free `@rangka/aplikasi` entry (the proxy imports it).
+  `BarRangkaTempah` became `BarRangkaApp` (`@rangka/aplikasi/kulit`, server-safe) with the app's language toggle as a slot (`togol`).
+  `NavRangkaTempah`'s logic became the client `NavRangkaApp` on its own entry `@rangka/aplikasi/kulit/nav`; the i18n namespace (`ruang`),
+  `Pautan` and `locales` are props and the current path is `next/navigation` `usePathname` through `laluanTanpaLokaliti`. Tempah keeps a
+  one-line client wrapper for the nav, because a server layout cannot pass the function `Pautan` to a client component.
+- **Why:** Hadir's organisation layout (task 18) needs the same sign-in redirect, bar and nav; a copy would be a duplicate (D36).
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS; vitest aplikasi + Tempah 61 files 648/648; WebKit `--aliran staf`
+  12/12, `--aliran qr` 15/15.
+- **Rollback:** revert the P9-9 commit (restores the three Tempah files and the inline nav).

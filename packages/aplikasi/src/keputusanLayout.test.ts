@@ -1,8 +1,8 @@
-import { sasaranSelamat } from "@rangka/aplikasi/masuk";
-import type { KonteksOrg } from "@rangka/aplikasi/pelayan";
 import type { Peranan, Tetapan } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import { keputusanLayout, pautanMasuk } from "./keputusanLayout";
+import { sasaranSelamat } from "./masuk";
+import type { KonteksOrg } from "./pelayan";
 
 const pengguna = { id: "u1", name: "Nama Ujian", email: "ujian@contoh.invalid" };
 

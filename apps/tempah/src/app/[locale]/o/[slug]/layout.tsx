@@ -2,6 +2,8 @@
 // A non-member sees a refusal panel with no organisation data. Pages below also check the context
 // themselves before reading anything, because a layout and its page can render at the same time.
 
+import { kepalaLaluan, keputusanLayout } from "@rangka/aplikasi";
+import { BarRangkaApp } from "@rangka/aplikasi/kulit";
 import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur, KerangkaAplikasi, type LencanaNav } from "@rangka/ui/kerangka";
 import p from "@rangka/ui/kerangka/panel.module.css";
@@ -14,10 +16,9 @@ import { kebenaran } from "@/domain/izin";
 import { navigasiUntuk } from "@/domain/navigasi";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import BarRangkaTempah from "@/kerangka/BarRangkaTempah";
 import NavRangkaTempah from "@/kerangka/NavRangkaTempah";
+import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
 import { tetapanNavigasi } from "@/konfig";
-import { kepalaLaluan, keputusanLayout } from "@/lib/keputusanLayout";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bilMenunggu } from "@/servis/tempahanKelulusan";
 
@@ -46,9 +47,10 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
     return (
       <KerangkaAplikasi
         bar={
-          <BarRangkaTempah
+          <BarRangkaApp
             namaOrg={t("aplikasi.nama")}
             pengguna={{ nama: konteks.pengguna.name, emel: konteks.pengguna.email }}
+            togol={<TogolBahasaApp />}
           />
         }
       >
@@ -92,11 +94,12 @@ export default async function LayoutOrganisasi({ children, params }: Props) {
     <KerangkaAplikasi
       warna={tetapan.warna}
       bar={
-        <BarRangkaTempah
+        <BarRangkaApp
           namaOrg={organisasi.nama}
           logo={tetapan.logo}
           pengguna={{ nama: pengguna.name, emel: pengguna.email }}
           peranan={peranan}
+          togol={<TogolBahasaApp />}
         />
       }
       nav={

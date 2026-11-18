@@ -1,7 +1,7 @@
+import { kepalaLaluan } from "@rangka/aplikasi";
 import { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { kepalaLaluan } from "./lib/keputusanLayout";
 
 const antarabangsa = createMiddleware(routing);
 

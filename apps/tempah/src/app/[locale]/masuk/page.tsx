@@ -1,5 +1,6 @@
 // Tempah sign-in page. The form is shared (@rangka/aplikasi/masuk) and honours ?ke= through sasaranSelamat.
 
+import { BarRangkaApp } from "@rangka/aplikasi/kulit";
 import a from "@rangka/aplikasi/kulit.module.css";
 import { BorangMasuk } from "@rangka/aplikasi/masuk";
 import { GarisUkur } from "@rangka/ui/kerangka";
@@ -8,7 +9,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { routing } from "@/i18n/routing";
-import BarRangkaTempah from "@/kerangka/BarRangkaTempah";
+import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
 import s from "./masuk.module.css";
 
 export default async function MasukTempah({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,7 +20,7 @@ export default async function MasukTempah({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <BarRangkaTempah namaOrg={t("aplikasi.nama")} />
+      <BarRangkaApp namaOrg={t("aplikasi.nama")} togol={<TogolBahasaApp />} />
       <main className={a.lajur}>
         <GarisUkur label={t("tempah.masuk.garis")} />
         <h1 id="tajuk-masuk" className={a.tajuk}>

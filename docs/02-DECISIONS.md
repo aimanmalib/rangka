@@ -635,3 +635,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir + teras + Tempah 79 files 841/841, `legasi semak --lintas`
   11/11 files LULUS (log `P9-13-penjana-ujian-hadir.md`).
 - **Rollback:** revert the P9-13 commit (no production code uses the harness; Tempah returns to its local fixtures).
+
+## D45: Hadir pure domain modules; shared http(s) origin check `asalHttp` in `@rangka/teras` (18 Nov 2026, P9-14, Hadir task 9)
+- **Decision:** the Hadir rules that need no database live as pure functions in `apps/hadir/src/domain/` (window index and remaining
+  time, code format/draw/shape/constant-time compare, effective sesi state, wrong-attempt lockout, hadir/lewat status, expected list,
+  counts and percentage, check-in URL, projector payload and the client "not current" rule). Time (`sekarang`) and randomness (`acak`)
+  are parameters; the services of tasks 10–12 supply `node:crypto` and the request clock. The http(s) origin check that Tempah's QR
+  URL used moved to `@rangka/teras` (`asalHttp`) and both apps call it. Kiro's interpretations are listed in the session log.
+- **Why:** the design's module boundary (`domain/*` pure, `servis/*` the only DB layer) lets properties P1–P4 and P10 (task 15) run
+  without a database; one origin check instead of two keeps `pagar semak` green.
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir + teras 352/352 (domain 78, `url` 8), Tempah `qr` 16/16
+  (log `P9-14-domain-hadir.md`).
+- **Rollback:** revert the P9-14 commit (nothing calls the Hadir domain yet; Tempah's `urlQrSumber` returns to its inline check).

@@ -33,7 +33,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Properties: P13_
 - [x] 8. Shared test generators and fixtures: `src/ujian/penjana.ts` (`arbSetelan`, `arbMula`, `arbSelang`, `arbZon`, `arbAcak`, `arbAhli`, `arbOperasi`, `arbKodTaip`), `src/ujian/fixture.ts` (organisations, users with roles, sesi helpers), `src/ujian/servis.ts` (run an `arbOperasi` sequence against the services and a reference model). Tests never assert default numbers.
   - _Requirements: R1, R3_
-- [ ] 9. Pure domain modules (no DB, no clock reads, no random source of their own)
+- [x] 9. Pure domain modules (no DB, no clock reads, no random source of their own)
   - `tetingkap.ts`, `kod.ts`, `keadaan.ts`, `cubaan.ts`, `status.ts`, `jangkaan.ts`, `kiraan.ts`, `urlDaftar.ts`, `paparan.ts`.
   - Unit tests for the edges the properties do not name: a window edge to the millisecond, `sekarang = mula`, `sekarang < mula`, code length 1 and the maximum, leading zeros, the exact late threshold, an empty expected list.
   - _Requirements: R2, R4, R5, R6, R7, R8_

@@ -46,6 +46,12 @@ export type { ArasEcc, PilihanQr } from "./qr";
 export { arasEcc, matriksQr, svgQr } from "./qr";
 
 // ---------------------------------------------------------------------------
+// URL origin check for absolute links (pure; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export { asalHttp } from "./url";
+
+// ---------------------------------------------------------------------------
 // Dates (pure, zone-aware helpers shared by laman and Tempah)
 // ---------------------------------------------------------------------------
 

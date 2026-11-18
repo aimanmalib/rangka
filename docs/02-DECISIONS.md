@@ -663,3 +663,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean (242 files), `pagar semak` LULUS, vitest Hadir + teras 39 files 400/400, Tempah 54 files
   575/575, `legasi semak --lintas` LULUS (log `P9-15-sesi-hadir.md`).
 - **Rollback:** revert the P9-15 commit (no screen calls the sesi service yet; Tempah returns to its local `panjangAksara`).
+
+## D47: Hadir code service and projector payload; one creator of code rows (18 Nov 2026, P9-16, Hadir task 11)
+- **Decision:** `apps/hadir/src/servis/kod.ts` `pastikanKod` is the only function that inserts a `kod_tetingkap` row: it reads,
+  draws with `janaKod` excluding the stored codes of windows `n−1` and `n+1`, inserts with `ON CONFLICT (sesi_id, tetingkap) DO
+  NOTHING` and returns the stored row, never its own draw; `bacaKod` is the plain read (layer 1) shared with check-in (task 12).
+  `servis/denyut.ts` `bacaDenyut` builds the projector payload: kod, window, time left, polling interval (organisation setting read
+  in the service), and the count x / y + extras; not started writes nothing, an expired sesi is closed lazily through
+  `tutupLuputSatu`, a closed payload has the final count and no `kod` field. Membership check only until the `tunjukKod`
+  permission (P10), so Hadir stays off public URLs until then. Kiro's interpretations are in the session log.
+- **Why:** one creator plus the primary key means two projectors, or a projector and a check-in, always see the same code for a
+  window (P5 is tested with two connections in task 17); excluding neighbours keeps the grace window unambiguous (P4).
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir 21 files 267/267 (log `P9-16-kod-denyut-hadir.md`).
+- **Rollback:** revert the P9-16 commit (no route calls these services yet).

@@ -42,7 +42,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `bukaSesi` (type from settings, length, expected list by roles or chosen subset, snapshot of the six settings, audit), `tutupSesi` (manual close, deletes codes, audit), `tutupLuput` (lazy auto-close, `tamat = mula + panjang`), `senaraiSesi`, `bacaSesi`. Membership check only; roles come in P10.
   - _Requirements: R1, R2, R3, R5_
   - _Properties: P8, P11, P13, P14_
-- [ ] 11. Code service and projector payload
+- [x] 11. Code service and projector payload
   - `servis/kod.ts` `pastikanKod` (select, then write transaction, `INSERT … ON CONFLICT DO NOTHING`, re-select, excludes the codes of `n−1` and `n+1`); `servis/denyut.ts` `bacaDenyut` (kod, window, `bakiMs`, x, y, extras, state; refuses a closed or not-started sesi without creating a code).
   - _Requirements: R4, R6, R9_
   - _Properties: P4, P5_

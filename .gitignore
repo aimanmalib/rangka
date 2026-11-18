@@ -12,3 +12,6 @@ data/
 coverage/
 playwright-report/
 test-results/
+
+# Python bytecode (e2e geometry check)
+__pycache__/

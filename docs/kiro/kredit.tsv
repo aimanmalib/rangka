@@ -56,3 +56,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-18	P8-7	1.40	3597.53	kiro-cli /usage	baiki penjana ujian sifat P6 had (julat dilebarkan merentas ubah jam) + ujian regresi seed -122911645 (auto, --agent rangka V2); 401.07 → 402.47/4000
 2026-11-18	P8-8	13.56	3583.97	kiro-cli /usage	tugas 23: QR cetak sumber (QR dalam proses, helaian A4, sumber tidak aktif, log masuk kekalkan ?sumber=) (auto, --agent rangka V2); 402.47 → 416.03/4000
 2026-11-18	P8-9	4.71	3579.26	kiro-cli /usage	kontras bar ikut warna org (WCAG AA) + keadaan ralat/memuat Tempah; P8-10 baiki 2 ujian merah (auto, --agent rangka V2); 416.03 → 420.74/4000
+2026-11-18	P9-1…P9-3	11.15	3568.11	kiro-cli /usage	spec hadir: keperluan R1–R14, reka bentuk + sifat kebetulan P1–P19, tugasan 1–36; P9-3 kemas R3 + keputusan teknikal (auto, --agent rangka V2); 420.74 → 431.89/4000

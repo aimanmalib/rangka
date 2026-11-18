@@ -509,3 +509,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   WebKit `--aliran staf` 12/12; no overflow at iPhone 13 and 320 px.
 - **Rollback:** revert the P8-9 commit; `gayaTema` returns the stored colour as is and the two pages disappear (Next.js falls
   back to its default error and no loading state). `fast-check` in `packages/ui` devDependencies is only used by the test.
+
+## D36: the Hadir spec — plain rotating code, shared code moved out of Tempah, no deploy before P10 (18 Nov 2026, P9-1…P9-3)
+- **Decision:** `.kiro/specs/hadir/` (requirements R1–R14, design with Correctness properties P1–P19, tasks 1–36) was written by
+  Kiro. The method is deliberately plain: a random numeric code from `node:crypto` per (sesi, window), stored server-side, accepted
+  for the current window and at most one previous window when grace is on; check-in only by signed-in members; one row per
+  (sesi, pengguna) enforced by a unique index; a wrong-code lockout. No location, device identity, sensors, phone-computed codes or
+  offline mode. Where Hadir needs code Tempah already has (result helpers, QR SVG, CSV writer, permission check, time helpers,
+  `PanelTiadaAkses`/`PanelTidakTersedia`, layout glue), it is MOVED to `@rangka/teras`, `@rangka/ui` or `@rangka/aplikasi` with
+  its tests and Tempah points at the new home (tasks 2–5 in P9, 23/30/31 later). Kiro marked these and the deploy task "ask the
+  owner"; they are technical, so the orchestrator decides (as D17): the moves go ahead, deploy is P12 with Tempah task 13.
+  Attendance sessions use table `sesi_hadir` because teras `sesi` is the better-auth session.
+- **Why:** the plan requires `apps/hadir` to stay plain attendance and requires no copies between apps (the duplicate guard rejects
+  them anyway). A third app generated later should find the shared pieces in packages, which is the point of the skeleton.
+- **Measured:** `legasi semak --lintas --kandidat .kiro/specs/hadir` passes (46 paragraphs, 0 matches). 11.15 credits for the three
+  sessions (`kredit.tsv`).
+- **Rollback:** delete `.kiro/specs/hadir/`; no code depends on it yet. A move to a shared package is reverted by reverting its own
+  commit (each move is one commit). Until P10 adds the role table, any signed-in member can read the projector code — do not deploy
+  Hadir publicly before P10.

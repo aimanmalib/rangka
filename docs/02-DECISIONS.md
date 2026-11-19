@@ -849,3 +849,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   8 red of 63, restored green; e2e WebKit `hadir_paparan.py` 33/36 on the old (c) wording → 42/42 with (c) restated and new (j),
   `hadir_sesi.py` 30/30, `hadir_daftar.py` 42/42, `hadir_layout.py` 16/16; `pagar semak` LULUS; `legasi semak --lintas` LULUS.
 - **Rollback:** revert the P9-36 commit; services go back to `pastikanPeranan(…, peranan)` (members only) — do not deploy Hadir then.
+
+## D61: Hadir manual mark and undo — one write transaction, window counted from the effective close (19 Nov 2026, P9-38, task 25 part 1)
+- **Decision:** `servis/kehadiranManual.ts` `tandaManual` / `batalManual` each run in one write transaction: role with some
+  `tandaManual` right (else `RalatAkses` before any read) → sesi of this organisation (`tidakDijumpai`) → own-sesi rule (`RalatAkses`)
+  → lazy close of an expired sesi → window (`domain/manual.ts` `dalamTempohManual`: open and started, or until `hariTandaManual` days
+  after the effective close, inclusive; `belumMula` / `manual.sudahLepas`) → member of the organisation (`manual.bukanAhli`; off the
+  expected list = an extra) → existing row = success with the first row untouched → insert `ON CONFLICT DO NOTHING RETURNING`,
+  `manual = 1`, `ditanda_oleh` = marker, status by the check-in rule (a mark after close is normally `lewat`), audit
+  `kehadiran.manual`. Undo deletes only a manual row (`manual.tidakWujud` otherwise; the migration trigger also refuses it) and audits
+  `kehadiran.batalManual`. `hariTandaManual` is read from the settings at call time, not copied onto the sesi. `senaraiKehadiran`
+  (`servis/kehadiranSenarai.ts`) is read only (`lihatSenarai`): expected people with status/time/manual flag/marker name, extras apart,
+  counts from `domain/kiraan.ts`, page flags and candidates for an extra.
+- **Why:** R10 asks for manual marks under the same uniqueness rule as check-in and a bounded window after close; the same order as
+  the reference model keeps the model-based run (`pelaksanaDb.test.ts`, now with `tanda`) a real check of P6.
+- **Measured:** typecheck rc 0; vitest Hadir 54 files 566/566; sabotage on the service (window, own-sesi, undo of a self check-in,
+  member) = 5 / 2 / 1 / 2 red of 27, restored green; `pagar semak` LULUS.
+- **Rollback:** revert the P9-38 commit; `pelaksanaDb.tandaManual` then throws again and the runner generates only daftar/tutup/majuMasa.

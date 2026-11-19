@@ -1,4 +1,6 @@
 // Property P15, service half, through the real services. Validates R10.
+// Entry points: bukaSesi, tutupSesi, bacaDenyut, bacaSesiPaparan, kiraanHadirSesi, senaraiAhli, senaraiKehadiran,
+// tandaManual, batalManual, simpanTetapanHadir.
 // For every role and for a sesi the actor opened or one somebody else opened, each entry point throws `RalatAkses` exactly
 // when the R10 oracle says no, and a refusal writes nothing: no sesi, no kode, no audit row, the sesi stays `dibuka` and the
 // settings are unchanged. A pengguna's `senaraiSesi` never holds a closed sesi or one that has not started.
@@ -13,6 +15,7 @@ import { bilSesi, MINIT, paramBuka, salinanOrg, T, tetapanBerlainan } from "../u
 import { masukkanSesi, type OrganisasiContoh, sediakanDuaOrganisasi, tetapanHadirContoh } from "../ujian/fixture";
 import { senaraiAhli } from "./ahli";
 import { bacaDenyut } from "./denyut";
+import { batalManual, senaraiKehadiran, tandaManual } from "./kehadiran";
 import { kiraanHadirSesi } from "./kiraanSenarai";
 import { bukaSesi, tutupSesi } from "./sesi";
 import { bacaSesiPaparan, senaraiSesi } from "./sesiBaca";
@@ -27,8 +30,9 @@ const SEMUA = {
   paparKod: ["pentadbir"],
   lihatSenarai: ["pentadbir", "staf"],
   urusTetapan: ["pentadbir"],
+  tandaManual: ["pentadbir"],
 } as const;
-const SENDIRI = { tutupSesi: ["staf"], paparKod: ["staf"] } as const;
+const SENDIRI = { tutupSesi: ["staf"], paparKod: ["staf"], tandaManual: ["staf"] } as const;
 
 const dibenarkan = (tindakan: keyof typeof SEMUA, p: Peranan, milik: boolean): boolean =>
   (SEMUA[tindakan] as readonly string[]).includes(p) ||
@@ -86,6 +90,24 @@ describe("P15 each entry point refuses exactly what R10 refuses, and a refusal w
               tindakan: "bukaSesi",
               milik: false,
               jalan: () => senaraiAhli(db, { organisasiId: o.id, aktorId }),
+            },
+            {
+              nama: "senaraiKehadiran",
+              tindakan: "lihatSenarai",
+              milik: false,
+              jalan: () => senaraiKehadiran(db, asas),
+            },
+            {
+              nama: "tandaManual",
+              tindakan: "tandaManual",
+              milik,
+              jalan: () => tandaManual(db, { ...asas, penggunaId: o.pengguna[1] }),
+            },
+            {
+              nama: "batalManual",
+              tindakan: "tandaManual",
+              milik,
+              jalan: () => batalManual(db, { ...asas, penggunaId: o.pengguna[1] }),
             },
             {
               nama: "simpanTetapanHadir",

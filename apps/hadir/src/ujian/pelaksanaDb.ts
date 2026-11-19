@@ -5,8 +5,9 @@
 //   compares against numbers the service did not use. Use `arbSetelanDb` for settings.
 // - `daftar` / `tutup`: `daftarMasuk` / `tutupSesi`; each `Gagal` key and `RalatAkses` is mapped to the runner's outcome names.
 // - `tunjukKod`: `bacaDenyut` as the opener (creates the code of the current window). `kodTersimpan`, `senaraiKehadiran`: selects.
+// - `tandaManual`: `tandaManual` as the opener (the model's marker); its four refusals map to the runner's names. The
+//   `hariTandaManual` it reads comes from the settings row `buka` wrote, so the model and the service share one value.
 // - The clock is `sekarang`, passed to every call. The random source is the one given at construction.
-// - `tandaManual` does not exist before task 25 (phase P10) and throws.
 
 import type { Gagal } from "@rangka/teras";
 import { type Db, RalatAkses } from "@rangka/teras/pelayan";
@@ -16,6 +17,7 @@ import { kehadiran, kodTetingkap } from "../db/skema";
 import type { Acak } from "../domain/kod";
 import { daftarMasuk } from "../servis/daftarMasuk";
 import { bacaDenyut } from "../servis/denyut";
+import { tandaManual } from "../servis/kehadiran";
 import { bukaSesi, tutupSesi } from "../servis/sesi";
 import { bacaTetapanHadir } from "../servis/tetapan";
 import { tulisTetapanHadirMentah } from "./fixture";
@@ -41,6 +43,7 @@ const kunciSalin = [
   "saatKunci",
   "lewatMinit",
   "panjangSesiMinit",
+  "hariTandaManual",
 ] as const;
 
 function peta(gagal: Gagal): HasilDaftar {
@@ -139,10 +142,32 @@ export class PelaksanaDb implements PelaksanaHadir {
     }
   }
 
-  async tandaManual(_p: { sesiId: string; aktorId: string; sasaranId: string }): Promise<HasilTanda> {
-    throw new Error(
-      "pelaksanaDb: tandaManual does not exist yet (task 25, phase P10); generate only daftar, tutup, majuMasa",
-    );
+  /** `tandaManual` as the opener. A `RalatAkses` is not mapped: the opener may always mark, so a throw is a real failure. */
+  async tandaManual(p: { sesiId: string; aktorId: string; sasaranId: string }): Promise<HasilTanda> {
+    const hasil = await tandaManual(this.db, {
+      organisasiId: this.organisasiId,
+      aktorId: p.aktorId,
+      sesiId: p.sesiId,
+      penggunaId: p.sasaranId,
+      sekarang: this.kini,
+    });
+    if (hasil.ok) {
+      return hasil.sudahHadir
+        ? { jenis: "sudahHadir", pada: hasil.pada }
+        : { jenis: "ok", pada: hasil.pada, status: hasil.status, dijangka: hasil.dijangka };
+    }
+    switch (hasil.ralat) {
+      case "ralat.hadir.tidakDijumpai":
+        return { jenis: "tidakDijumpai" };
+      case "ralat.hadir.belumMula":
+        return { jenis: "belumMula" };
+      case "ralat.hadir.manual.sudahLepas":
+        return { jenis: "sudahLepas" };
+      case "ralat.hadir.manual.bukanAhli":
+        return { jenis: "bukanAhli" };
+      default:
+        throw new Error(`pelaksanaDb: unexpected refusal of a manual mark: ${hasil.ralat}`);
+    }
   }
 
   async senaraiKehadiran(sesiId: string): Promise<BarisKehadiran[]> {

@@ -109,6 +109,22 @@
   margin-top: var(--ruang-2);
 }
 
+/* The title of an open row is a link to the projector page. It keeps the heading's look and is at least 44 px tall. */
+.pautanTajuk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.pautanTajuk:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
 /* From 1024 px every row has the SAME column template, so the columns line up down the list. Every track has a fixed
  * or flexible size (no `auto`), so no cell's content can move a column in one row only. The start time stays on one line. */
 @media (min-width: 1024px) {

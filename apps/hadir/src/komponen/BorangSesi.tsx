@@ -2,7 +2,7 @@
 
 // The open-a-sesi form (R2, R5): title, type, length, and who is expected. The server action checks everything again and
 // answers with field errors (message keys), which show here translated under their field, linked with `aria-describedby`.
-// The entered values stay on an error; the first invalid field gets focus. On success the form goes to the sesi list.
+// The entered values stay on an error; the first invalid field gets focus. On success the form goes to the new sesi's projector page.
 
 import type { Peranan } from "@rangka/teras";
 import { Butang, fokusTampak, Input, Medan, Pilih } from "@rangka/ui/komponen";
@@ -30,7 +30,11 @@ interface Props {
   semuaPeranan: readonly Peranan[];
   ahli: readonly AhliRingkas[];
   /** The server action. It reads the session itself and trusts nothing in `mentah`. */
-  simpan: (slug: string, locale: string, mentah: unknown) => Promise<{ ok: true } | { ok: false; ralat: RalatBuka[] }>;
+  simpan: (
+    slug: string,
+    locale: string,
+    mentah: unknown,
+  ) => Promise<{ ok: true; sesiId: string } | { ok: false; ralat: RalatBuka[] }>;
 }
 
 const togol = (senarai: readonly string[], nilai: string): string[] =>
@@ -74,7 +78,7 @@ export default function BorangSesi({ slug, jenis, panjangAwal, peranAwal, semuaP
       const hasil = await simpan(slug, locale, { tajuk, jenis: kunciJenis, panjang, mod, peranan, pengguna });
       if (hasil.ok) {
         // Stay busy: the page is about to change, and a second click must not open a second sesi.
-        router.push(`/o/${slug}`);
+        router.push(`/o/${slug}/sesi/${encodeURIComponent(hasil.sesiId)}/paparan`);
         return;
       }
       baru = hasil.ralat;

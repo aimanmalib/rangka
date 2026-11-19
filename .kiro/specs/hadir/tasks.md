@@ -77,7 +77,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `o/[slug]/page.tsx` (runs `tutupLuput`; staf and pentadbir see all sesi with state and count, pengguna sees open sesi to check in to; empty state with "open a sesi"), `sesi/baharu/` with `BorangSesi` (title, type from settings, length defaulting to the setting, expected by roles or chosen members) and its server action.
   - Server-side validation shows translated field errors; the UI hides "open a sesi" from pengguna but P9 enforces membership only.
   - _Requirements: R2, R5, R14_
-- [ ] 20. Projector page `o/[slug]/sesi/[id]/paparan/` and `paparan/denyut/route.ts`
+- [x] 20. Projector page `o/[slug]/sesi/[id]/paparan/` and `paparan/denyut/route.ts`
   - Server render holds no kod. `PapanKod` (client) polls every `saatDenyut` read on page load, also when its countdown hits 0, counts down with `performance.now()` from the server `bakiMs`, hides the kod at 0 or on a failed poll, keeps the last count, shows the closed state with the final count, lists no names, shows the local QR (`svgQr` from teras, `urlDaftarMasuk`). The route sends `Cache-Control: no-store` and never writes the kod to a log or an error.
   - Reduced motion: the bar does not animate. Text states for current, not current, waiting, closed.
   - _Requirements: R6, R9_

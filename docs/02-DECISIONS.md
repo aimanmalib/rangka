@@ -794,3 +794,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `e2e/hadir_sesi.py` (new face 1440-en; (f) measures the count units) RED on the old CSS (2 of 30 fail: x-of-y 44 px
   high on a 24 px line in ms, 44 px in one en row) → GREEN 30/30 (all count units 24 px; both errors shown with length 721).
 - **Rollback:** revert the P9-29 commit; D55 behaviour returns.
+
+## D57: Hadir projector page, polling endpoint and per-path no-store (19 Nov 2026, P9-30 + P9-31, task 20)
+- **Decision:** the projector page renders title, type, QR (inline `svgQr` of `urlDaftarMasuk`, no network) and texts on the server
+  with NO kod; the client `PapanKod` fetches `paparan/denyut` (route logic in `lib/jawabDenyut.ts`: 401 / 403 / 404 same body / 503 /
+  500 without the kod) every `saatDenyut` and at countdown 0, counting down from the server `bakiMs` with `performance.now()`.
+  Shared config headers gain `pengepala.tanpaSimpan` (path patterns) → a LATER `Cache-Control: no-store` rule, because Next's config
+  headers overwrite the header a route handler sets (Next 16.4.3: last matching rule wins). Hadir lists the denyut route, Tempah its
+  CSV route. `urlAsasAplikasi` and `muatTetapanQr` moved to `@rangka/aplikasi` (were duplicated). The e2e runner is one
+  `e2e/hadir_asas.py` `jalan_suite`. P9 permission = membership only (task 24 adds roles); P9 is not publicly deployable (D36).
+- **Why:** R6/R9 — the kod leaves the server only in a `no-store` JSON body; a wrong browser clock must never present an expired kod.
+- **Measured:** `e2e/hadir_paparan.py` 30/36 before the header fix (all six = `private, no-cache, no-transform`) → 36/36;
+  `konfig.test.ts` RED 1/12 on the old `pengepalaHttp` → 12/12; `hadir_sesi.py` 30/30; Tempah qr 15/15; vitest 822 + 275 green.
+- **Rollback:** revert the P9-30/P9-31 commits; the list loses its projector links and the open-a-sesi action returns to the list.

@@ -9,7 +9,8 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms) and 1440x900 (en). Per face, 
       navigation's top edge (the viewport bottom where the navigation is a side rail), the length typed before stays,
       and no sesi row is created; then an out-of-range length (above the config bound) with the title still empty shows
       BOTH translated errors (title and length), focus stays on the title, and still no sesi is created;
-  (c) staf fills a title starting `e2e-`, keeps the defaults, submits: lands on the list and the sesi is listed as open;
+  (c) staf fills a title starting `e2e-`, keeps the defaults, submits: lands on the new sesi's projector page
+      (…/sesi/<id>/paparan, task 20), and the sesi is then listed as open;
   (d) pengguna: no "open a sesi" link, no count text, every row open, and the sesi of (c) is listed;
   (e) at 320 px, the form and the list have no horizontal overflow and every input, select, button and link is >= 44 px
       tall (a checkbox or radio is measured by its row);
@@ -31,15 +32,14 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import signal
 import sqlite3
 import sys
-import time
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Page
 
+from hadir_asas import jalan_suite, muka_biasa
 from hadir_layout import AKAR, Semakan, baca_json, bulat, log_masuk
 
 AWALAN = "e2e-"
@@ -238,16 +238,19 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
         s.rekod(f"(e) {label} borang: sentuh >= {TINGGI_SENTUH} px, tiada limpahan",
                 ukur["sw"] <= ukur["cw"] and not ukur["kecil"], ukur)
 
-    # (c) valid title, defaults: lands on the list, the sesi is listed as open.
+    # (c) valid title, defaults: lands on the projector page of the new sesi; the list then shows it as open.
     medan.fill(tajuk)
     pg.get_by_role("button", name=h["buka"]["hantar"], exact=True).click()
-    pg.wait_for_url(lambda u: urlparse(u).path == f"/{lang}/o/{slug}", timeout=60_000)
+    pg.wait_for_url(re.compile(rf"/{lang}/o/{re.escape(slug)}/sesi/[^/]+/paparan$"), timeout=60_000)
+    mendarat = urlparse(pg.url).path
+    pg.goto(halaman, wait_until="networkidle", timeout=120_000)
     pg.wait_for_selector(f'ul[aria-label="{h["senarai"]["labelSenarai"]}"]', timeout=30_000)
     baru = baris(pg, h["senarai"]["labelSenarai"]).filter(has=pg.locator("h2", has_text=tajuk))
     teks_baru = baru.first.inner_text().replace("\n", " ") if baru.count() else ""
-    s.rekod(f"(c) {label} sesi baharu disenaraikan sebagai dibuka",
-            baru.count() == 1 and m["status"]["hadir"]["dibuka"] in teks_baru and bool(kiraan.search(teks_baru)),
-            {"baris": baru.count(), "teks": teks_baru})
+    s.rekod(f"(c) {label} sesi baharu: mendarat di paparan projektor, disenaraikan sebagai dibuka",
+            mendarat.endswith("/paparan") and baru.count() == 1 and m["status"]["hadir"]["dibuka"] in teks_baru
+            and bool(kiraan.search(teks_baru)),
+            {"mendarat": mendarat, "baris": baru.count(), "teks": teks_baru})
     gambar(pg, d, f"{label}-senarai-baharu")
     ctx.close()
 
@@ -264,46 +267,12 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     ctx.close()
 
 
+def muka(p) -> list[tuple[str, str, dict]]:
+    return [*muka_biasa(p), ("1440-en", "en", dict(viewport={"width": 1440, "height": 900}))]
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--url", default=os.environ.get("HADIR_URL", "http://localhost:3102"))
-    ap.add_argument("--db", default=os.environ.get("HADIR_DB", str(AKAR / "state" / "rangka.db")))
-    ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
-    a = ap.parse_args()
-    benih = baca_json(AKAR / "packages/teras/benih.json")
-    d = Path(a.gambar) if a.gambar else None
-    if d is not None:
-        d.mkdir(parents=True, exist_ok=True)
-    db = Path(a.db)
-
-    def pada_sigterm(_signum, _frame) -> None:
-        print(f"SIGTERM: {bersihkan(db)} sesi e2e dipadam", flush=True)
-        sys.exit(143)
-
-    signal.signal(signal.SIGTERM, pada_sigterm)
-    s = Semakan()
-    mula = time.time()
-    run = int(mula)
-    try:
-        print(f"sesi e2e lama dipadam: {bersihkan(db)}", flush=True)
-        with sync_playwright() as p:
-            b = p.webkit.launch()
-            muka = [
-                ("iphone13-ms", "ms", dict(**p.devices["iPhone 13"])),
-                ("320-en", "en", dict(viewport={"width": 320, "height": 640}, device_scale_factor=2, is_mobile=True,
-                                      has_touch=True)),
-                ("1440-ms", "ms", dict(viewport={"width": 1440, "height": 900})),
-                ("1440-en", "en", dict(viewport={"width": 1440, "height": 900})),
-            ]
-            for label, lang, opts in muka:
-                semak_muka(s, b, opts, label, lang, a, benih, d, run)
-            b.close()
-    finally:
-        print(f"sesi e2e dipadam: {bersihkan(db)}", flush=True)
-    print(f"masa {round(time.time() - mula)} s · {s.n} semakan · {len(s.gagal)} gagal", flush=True)
-    for g in s.gagal:
-        print(f"GAGAL: {g}", flush=True)
-    return 1 if s.gagal else 0
+    return jalan_suite(__doc__, bersihkan, muka, semak_muka)
 
 
 if __name__ == "__main__":

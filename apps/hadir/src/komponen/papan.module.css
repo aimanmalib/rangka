@@ -1,0 +1,226 @@
+/* The projector page. Phone first: one column, the kod on one line (sized from its digit count and the width of its own
+ * box), the QR below. From 1024 px the kod, countdown and count are the main column and the QR and address sit beside it.
+ * Tokens only. No shadow, no blur, no gradient. The state is text first; colour only supports it. */
+
+.papan {
+  display: grid;
+  gap: var(--ruang-3);
+  margin-top: var(--ruang-3);
+  min-width: 0;
+}
+
+.utama,
+.sisi {
+  min-width: 0;
+}
+
+.kodLabel,
+.label {
+  margin: 0 0 var(--ruang-1);
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+/* The box is the size container: `cqw` below is 1% of its content width. `--n` (digits of the kod) is set inline. */
+.kodKotak {
+  container-type: inline-size;
+  padding: var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+/* Each digit needs about 0.74em with the letter spacing; the cap keeps a short kod from growing without limit. */
+.kod,
+.kodKosong {
+  margin: 0;
+  font-family: var(--fon-tajuk);
+  font-size: min(10rem, calc(100cqw / (var(--n, 6) * 0.74)));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--dakwat);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.status {
+  margin-top: var(--ruang-2);
+  padding: var(--ruang-1) var(--ruang-2);
+  border-left: 4px solid var(--garis);
+  background: var(--kertas);
+}
+
+.statusLabel {
+  margin: 0;
+  font-weight: 700;
+}
+
+.statusTeks {
+  margin: 4px 0 0;
+  color: var(--dakwat);
+}
+
+.papan[data-keadaan="semasa"] .status {
+  border-left-color: var(--hijau-ok);
+}
+
+.papan[data-keadaan="tidakTerkini"] .status {
+  border-left-color: var(--semak);
+  background: var(--semak-tint);
+}
+
+.papan[data-keadaan="menunggu"] .status,
+.papan[data-keadaan="belumMula"] .status {
+  border-left-color: var(--pensel);
+  background: var(--pensel-tint);
+}
+
+.hitung {
+  margin-top: var(--ruang-2);
+}
+
+.bar {
+  height: 12px;
+  overflow: hidden;
+  background: var(--kapur-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+}
+
+.isi {
+  height: 100%;
+  background: var(--papan);
+  transform-origin: left center;
+  transition: transform 250ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isi {
+    transition: none;
+  }
+}
+
+.baki {
+  margin: var(--ruang-1) 0 0;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiraan {
+  margin: var(--ruang-2) 0 0;
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tambahan {
+  display: inline-block;
+  margin-left: var(--ruang-2);
+  color: var(--lembut);
+  font-size: var(--saiz-md);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.nota {
+  margin: var(--ruang-1) 0 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.sisi {
+  display: grid;
+  gap: var(--ruang-1);
+  align-content: start;
+  justify-items: start;
+}
+
+.arahan {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* The QR keeps a white ground and dark modules whatever the shell colour is; the quiet zone is part of the SVG. */
+.qr {
+  width: min(100%, 15rem);
+  padding: var(--ruang-1);
+  color: var(--dakwat);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.alamat {
+  margin: 0;
+  max-width: 100%;
+}
+
+.alamatNilai {
+  display: block;
+  font-family: var(--fon-kod);
+  font-size: var(--saiz-xs);
+  overflow-wrap: anywhere;
+}
+
+.tutup {
+  margin-top: var(--ruang-3);
+}
+
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kembali:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.sahkan {
+  display: grid;
+  gap: var(--ruang-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.soal {
+  max-width: 36rem;
+  margin-bottom: var(--ruang-1);
+  padding: 0;
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+}
+
+.ralat {
+  margin: var(--ruang-1) 0 0;
+  color: var(--semak);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .papan {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: var(--ruang-4);
+    align-items: start;
+  }
+}

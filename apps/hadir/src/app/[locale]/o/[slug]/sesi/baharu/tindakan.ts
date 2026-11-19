@@ -3,6 +3,7 @@
 // Server action of the open-a-sesi form (R2, R5). It reads the session itself: the organisation, the actor and the clock
 // come from the server, never from the form body. Expected failures come back as field errors (message keys and ICU
 // params, translated by the form); `RalatAkses` and a busy database become form-level keys. Anything else is a bug and throws.
+// On success it returns the new sesi's id, and the form goes to that sesi's projector page.
 
 import { adalahRalatSibuk, type Peranan, slugSah } from "@rangka/teras";
 import { RalatAkses } from "@rangka/teras/pelayan";
@@ -14,7 +15,7 @@ import { hadTetapanHadir, tetapanBorang } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bukaSesi } from "@/servis/sesi";
 
-export type HasilBukaBorang = { ok: true } | { ok: false; ralat: RalatBuka[] };
+export type HasilBukaBorang = { ok: true; sesiId: string } | { ok: false; ralat: RalatBuka[] };
 
 const gagalUmum = (kunci: string): HasilBukaBorang => ({ ok: false, ralat: [{ medan: "umum", kunci }] });
 
@@ -29,6 +30,7 @@ export async function bukaSesiTindakan(slug: string, locale: string, mentah: unk
     panjangSesi: hadTetapanHadir.panjangSesiMinit,
   });
   if (ralatBorang.length > 0) return { ok: false, ralat: ralatBorang };
+  let sesiId: string;
   try {
     const hasil = await bukaSesi(await dapatDb(), {
       organisasiId: konteks.organisasi.id,
@@ -46,6 +48,7 @@ export async function bukaSesiTindakan(slug: string, locale: string, mentah: unk
       panjangTajukMaks: tetapanBorang.panjangTajukMaks,
     });
     if (!hasil.ok) return { ok: false, ralat: [petakanRalatBuka(hasil)] };
+    sesiId = hasil.sesi.id;
   } catch (e) {
     if (e instanceof RalatAkses) return gagalUmum("ralat.tiadaAkses");
     if (adalahRalatSibuk(e)) return gagalUmum("ralat.hadir.sibuk");
@@ -53,5 +56,5 @@ export async function bukaSesiTindakan(slug: string, locale: string, mentah: unk
   }
 
   if (typeof locale === "string" && hasLocale(routing.locales, locale)) revalidatePath(`/${locale}/o/${slug}`);
-  return { ok: true };
+  return { ok: true, sesiId };
 }

@@ -79,7 +79,7 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
           {...(pautanBuka === undefined ? {} : { tindakan: pautanBuka })}
         />
       ) : (
-        <SenaraiSesi baris={baris} label={t("labelSenarai")} />
+        <SenaraiSesi baris={baris} label={t("labelSenarai")} {...(semua ? { slug } : {})} />
       )}
     </main>
   );

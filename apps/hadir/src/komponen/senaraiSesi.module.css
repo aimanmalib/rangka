@@ -1,0 +1,149 @@
+/* The sesi list: ruled lines on a phone (a stacked list, never wider than the screen), one row per sesi in a grid from
+ * 1024 px. Row, heading, state label and tones come from the shared list-row styles in `@rangka/ui`. State is text first;
+ * the tint only supports it. Tokens only. No shadow, no blur, no gradient. */
+
+.senarai {
+  display: block;
+  margin: var(--ruang-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baris {
+  composes: baris from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.kepala {
+  composes: kepala from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.tajuk {
+  composes: tajuk from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.meta {
+  composes: butiran from "@rangka/ui/komponen/senaraiBaris.module.css";
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruang-2);
+}
+
+.jenis,
+.masa {
+  min-width: 0;
+}
+
+.masa {
+  composes: angka from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.angka {
+  composes: angka from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.label {
+  margin-right: 6px;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.kiraan {
+  margin: 4px 0 0;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.tambahan {
+  margin-left: var(--ruang-1);
+  color: var(--lembut);
+}
+
+.lencana {
+  composes: lencana from "@rangka/ui/komponen/senaraiBaris.module.css";
+  white-space: nowrap;
+}
+
+.dibuka {
+  composes: nadaOk from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.belumMula {
+  composes: nadaPerhatian from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.ditutup {
+  composes: nadaRedup from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.pautanUtama {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--ruang-1) var(--ruang-2);
+  background: var(--papan);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  color: var(--kapur);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pautanUtama:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.tindakan {
+  margin-top: var(--ruang-2);
+}
+
+/* From 1024 px every row has the SAME column template, so the columns line up down the list. Every track has a fixed
+ * or flexible size (no `auto`), so no cell's content can move a column in one row only. The start time stays on one line. */
+@media (min-width: 1024px) {
+  .baris {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 3fr)
+      minmax(0, 1.2fr)
+      minmax(15rem, 2fr)
+      minmax(6rem, 0.8fr)
+      minmax(7rem, 1fr);
+    gap: var(--ruang-2);
+    align-items: baseline;
+  }
+
+  .kepala,
+  .meta {
+    display: contents;
+  }
+
+  .tajuk {
+    order: 1;
+  }
+
+  .jenis {
+    order: 2;
+  }
+
+  .masa {
+    order: 3;
+    white-space: nowrap;
+  }
+
+  .lencana {
+    order: 4;
+    justify-self: start;
+  }
+
+  .kiraan {
+    order: 5;
+    margin: 0;
+    text-align: right;
+  }
+}

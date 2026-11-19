@@ -73,7 +73,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 18. Sign-in and organisation layout
   - `/[locale]/masuk` and `/api/auth/[...all]` as in Tempah; `o/[slug]/layout.tsx` with the shared shell, `keputusanLayout`, the refusal panel from task 4. Not signed in → sign-in with `?ke=`; non-member → refusal; unknown slug → not found. `konfig.json` `tetapan.navigasi` (sesi, saya) and `domain/navigasi.ts`.
   - _Requirements: R1, R7, R10, R14_
-- [ ] 19. Sesi list and open-a-sesi screen
+- [x] 19. Sesi list and open-a-sesi screen
   - `o/[slug]/page.tsx` (runs `tutupLuput`; staf and pentadbir see all sesi with state and count, pengguna sees open sesi to check in to; empty state with "open a sesi"), `sesi/baharu/` with `BorangSesi` (title, type from settings, length defaulting to the setting, expected by roles or chosen members) and its server action.
   - Server-side validation shows translated field errors; the UI hides "open a sesi" from pengguna but P9 enforces membership only.
   - _Requirements: R2, R5, R14_

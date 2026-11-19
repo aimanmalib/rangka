@@ -4,15 +4,26 @@ import { KeadaanKosong } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { bentukBaris, nampakSemua } from "@/domain/senarai";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { muatKonteksOrg } from "@/lib/pelayan";
+import SenaraiSesi from "@/komponen/SenaraiSesi";
+import s from "@/komponen/senaraiSesi.module.css";
+import { tetapanSenarai } from "@/konfig";
+import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
+import { kiraanHadirSesi } from "@/servis/kiraanSenarai";
+import { senaraiSesi } from "@/servis/sesiBaca";
+import { bacaTetapanHadir } from "@/servis/tetapan";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-/** Placeholder body of the sesi list: task 19 replaces it. Reads nothing but the context. */
-export default async function SenaraiSesi({ params }: Props) {
+/**
+ * The sesi list (R2, R5, R14). `senaraiSesi` sweeps expired sesi itself, so nothing here sweeps again. Staf and pentadbir
+ * see every sesi with "x of y"; a pengguna sees only the open sesi to check in to, with no counts and no names.
+ */
+export default async function SenaraiSesiHalaman({ params }: Props) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -22,16 +33,54 @@ export default async function SenaraiSesi({ params }: Props) {
   if (konteks.jenis !== "ok") return null;
 
   const t = await getTranslations("hadir.senarai");
-  const pengguna = konteks.peranan === "pengguna";
+  const { peranan, organisasi, pengguna } = konteks;
+  const semua = nampakSemua(peranan);
+
+  const db = await dapatDb();
+  const sekarang = Date.now();
+  const [tetapan, rekod] = await Promise.all([
+    bacaTetapanHadir(db, organisasi.id),
+    senaraiSesi(db, {
+      organisasiId: organisasi.id,
+      aktorId: pengguna.id,
+      sekarang,
+      had: tetapanSenarai.hadSesi,
+      // A pengguna only needs the open ones, so the row cap is not used up by closed sesi.
+      ...(semua ? {} : { status: "dibuka" as const }),
+    }),
+  ]);
+  const kiraan = semua
+    ? await kiraanHadirSesi(db, { organisasiId: organisasi.id, aktorId: pengguna.id, sesiIds: rekod.map((r) => r.id) })
+    : new Map();
+
+  const baris = bentukBaris(rekod, {
+    peranan,
+    jenisSesi: tetapan.jenisSesi,
+    locale,
+    zonMasa: konteks.tetapan.zonMasa,
+    kiraan,
+  });
+
+  const pautanBuka = semua ? (
+    <Link href={`/o/${slug}/sesi/baharu`} className={s.pautanUtama}>
+      {t("buka")}
+    </Link>
+  ) : undefined;
 
   return (
     <main className={a.lajur}>
       <GarisUkur label={t("garis")} />
-      <h1 className={a.tajuk}>{pengguna ? t("tajukPengguna") : t("tajuk")}</h1>
-      <KeadaanKosong
-        tajuk={pengguna ? t("kosong.tajukPengguna") : t("kosong.tajuk")}
-        teks={pengguna ? t("kosong.teksPengguna") : t("kosong.teks")}
-      />
+      <h1 className={a.tajuk}>{semua ? t("tajuk") : t("tajukPengguna")}</h1>
+      {pautanBuka !== undefined && <div className={s.tindakan}>{pautanBuka}</div>}
+      {baris.length === 0 ? (
+        <KeadaanKosong
+          tajuk={semua ? t("kosong.tajuk") : t("kosong.tajukPengguna")}
+          teks={semua ? t("kosong.teks") : t("kosong.teksPengguna")}
+          {...(pautanBuka === undefined ? {} : { tindakan: pautanBuka })}
+        />
+      ) : (
+        <SenaraiSesi baris={baris} label={t("labelSenarai")} />
+      )}
     </main>
   );
 }

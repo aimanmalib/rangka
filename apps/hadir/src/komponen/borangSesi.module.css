@@ -1,0 +1,112 @@
+/* The open-a-sesi form and its expected-people group. Tokens only. No shadow, no blur, no gradient.
+ * Every control row is at least 44 px high; nothing is wider than its column (320 px safe). */
+
+.borang {
+  display: grid;
+  gap: var(--ruang-3);
+  max-width: 40rem;
+  min-width: 0;
+  margin-top: var(--ruang-3);
+}
+
+.kumpulan {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--dakwat);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.baris {
+  display: flex;
+  gap: var(--ruang-1);
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.baris label {
+  flex: 1;
+  min-width: 0;
+  padding-block: 10px;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.kotak {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--papan);
+}
+
+.kotak:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.kecil {
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.senarai {
+  max-height: 16rem;
+  margin-top: var(--ruang-1);
+  padding: 0 var(--ruang-1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+}
+
+.bantuan,
+.nota {
+  margin: var(--ruang-1) 0 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ralat {
+  margin: 4px 0 0;
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  align-items: center;
+}
+
+.pautanBatal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--ruang-1);
+  color: var(--papan);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.pautanBatal:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

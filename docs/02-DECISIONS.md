@@ -771,3 +771,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `pagar` GAGAL → LULUS; vitest 643/643 on the touched packages; WebKit `e2e/hadir_layout.py` 16/16 (iPhone 13 ms,
   320 en, 1440 ms); Tempah `--aliran staf` 12/12 and geometry 22/22 unchanged.
 - **Rollback:** revert the P9-24 commit; Tempah's own layout, proxy and navigation code return with it.
+
+## D55: Hadir sesi list and open-a-sesi form; ruled list rows and focus-into-view are shared in @rangka/ui (19 Nov 2026, P9-27…P9-28, Hadir task 19)
+- **Decision:** `/o/<slug>` lists sesi through `senaraiSesi` (its sweep closes expired sesi first) plus one grouped read
+  `kiraanHadirSesi` for "x of y" (extras shown apart); pengguna see started open sesi only, without counts. The row cap is
+  `konfig.json` `tetapan.senarai.hadSesi`. `/o/<slug>/sesi/baharu` posts to a server action that takes the organisation and actor
+  from the session, calls `bukaSesi` and maps each `Gagal` to its field. The ruled list row + status badge CSS
+  (`@rangka/ui/komponen/senaraiBaris.module.css`) and the scroll helpers (`jarakTatal`, new `fokusTampak`) live once in `@rangka/ui`
+  and Tempah composes/imports them. From 1024 px every list row shares one column template.
+- **Why:** a second copy of Tempah's row CSS failed the duplicate checker; WebKit ignores `scroll-margin-top`, so the first invalid
+  field was focused under the sticky header — the scroll is measured from the header and bottom nav, not a fixed offset.
+- **Measured:** `pagar` GAGAL → LULUS; vitest 354/354 on the touched packages; WebKit `e2e/hadir_sesi.py` 18/18 (focused field top
+  91.2 ≥ header 56 at 320; 1440 columns aligned to 0.0 px); Tempah geometry 22/22 and `--aliran staf` 12/12 unchanged.
+- **Rollback:** revert the two P9-27 commits; Tempah's own `tatal.ts` helpers and row CSS return with the first one.

@@ -104,6 +104,7 @@
       "buka": "Buka sesi",
       "paparan": "Paparan projektor",
       "daftar": "Tanda hadir",
+      "kehadiran": "Lihat kehadiran",
       "kosong": {
         "tajuk": "Tiada sesi dibuka",
         "teks": "Buka satu sesi untuk mula menanda hadir.",
@@ -167,6 +168,7 @@
       "tutupSahkan": "Ya, tutup sesi",
       "tutupBatal": "Batal",
       "kembali": "Kembali ke senarai sesi",
+      "kembaliKehadiran": "Kembali ke kehadiran sesi",
       "tidakTersedia": {
         "tajuk": "Paparan ini tidak tersedia",
         "teks": "Sesi ini tidak wujud atau bukan milik organisasi ini.",
@@ -190,6 +192,48 @@
       "tidakTersedia": {
         "tajuk": "Sesi ini tidak tersedia",
         "teks": "Pautan ini tidak boleh digunakan untuk tanda hadir sekarang. Semak dengan guru atau staf anda.",
+        "pautan": "Lihat senarai sesi"
+      }
+    },
+    "kehadiran": {
+      "garis": "hadir · kehadiran",
+      "tajuk": "Kehadiran sesi",
+      "mula": "Mula",
+      "kiraanLabel": "Hadir",
+      "kiraan": "{hadir} daripada {dijangka}",
+      "tambahanKiraan": "+{tambahan} tambahan",
+      "paparan": "Paparan projektor",
+      "kembali": "Kembali ke senarai sesi",
+      "dijangka": {
+        "tajuk": "Dijangka hadir",
+        "kosong": "Tiada orang dijangka hadir"
+      },
+      "tambahan": {
+        "tajuk": "Tambahan",
+        "kosong": "Tiada tambahan",
+        "bantuan": "Orang yang hadir tetapi tiada dalam senarai dijangka. Mereka tidak dikira dalam bilangan hadir."
+      },
+      "tidakHadir": "Tidak hadir",
+      "masa": "Masa: {masa}",
+      "manual": "Manual · {nama}",
+      "tanda": "Tanda hadir",
+      "tandaSedang": "Menanda…",
+      "batal": "Batal tanda",
+      "batalSoal": "Batalkan tanda hadir untuk {nama}?",
+      "batalSahkan": "Ya, batalkan tanda",
+      "batalSedang": "Membatalkan…",
+      "batalTidak": "Batal",
+      "tambah": "Tambah",
+      "tambahSedang": "Menambah…",
+      "tambahLabel": "Tambah orang di luar senarai",
+      "tambahPilih": "Pilih seorang ahli",
+      "berjaya": "{nama} sudah ditanda hadir.",
+      "dibatalkan": "Tanda hadir {nama} sudah dibatalkan.",
+      "gagalUmum": "Tindakan tidak dapat dilakukan. Semak sambungan anda dan cuba lagi.",
+      "nota": "Selepas sesi ditutup, tanda hadir manual masih boleh dibuat selama {hari} hari.",
+      "tidakTersedia": {
+        "tajuk": "Sesi ini tidak tersedia",
+        "teks": "Sesi ini tidak wujud atau bukan milik organisasi ini.",
         "pautan": "Lihat senarai sesi"
       }
     }

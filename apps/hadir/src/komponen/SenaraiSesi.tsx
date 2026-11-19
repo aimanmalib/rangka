@@ -1,5 +1,6 @@
 // The rows of the sesi list (R2, R5, R7, R10): title, type, local start, state as text, and for staf and pentadbir the count
 // "x of y" with extras apart. With `slug`, the title of a row links to a page of that sesi, chosen per row (`b.pautan`):
+// - "kehadiran": the attendance page of the sesi (every state), for a role that may see the list.
 // - "paparan": the projector page of a sesi that is open or not yet started, only where the role may show its kod.
 // - "daftar": the check-in page of a sesi that is open and has started.
 // Server component, all text from messages. `data-lajur` names each cell for the browser checks.
@@ -30,11 +31,7 @@ export default async function SenaraiSesi({ baris, label, slug }: Props) {
             <div className={s.kepala}>
               <h2 className={s.tajuk} data-lajur="tajuk">
                 {href !== null ? (
-                  <Link
-                    href={href}
-                    className={s.pautanTajuk}
-                    aria-label={`${b.tajuk}, ${t(b.pautan === "daftar" ? "daftar" : "paparan")}`}
-                  >
+                  <Link href={href} className={s.pautanTajuk} aria-label={`${b.tajuk}, ${t(b.pautan)}`}>
                     {b.tajuk}
                   </Link>
                 ) : (

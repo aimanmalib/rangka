@@ -112,6 +112,8 @@ def bersihkan(db: Path | None) -> int:
         for i in ids:
             c.execute("DELETE FROM audit WHERE sasaran = ? OR sasaran IN "
                       "(SELECT 'kehadiran:' || id FROM kehadiran WHERE sesi_id = ?)", (f"sesi:{i}", i))
+            # A manual mark that was undone leaves an audit row whose `kehadiran:<id>` no longer exists; its details name the sesi.
+            c.execute("DELETE FROM audit WHERE CASE WHEN json_valid(butiran) THEN json_extract(butiran, '$.sesiId') END = ?", (i,))
         if ids:
             for nama, _sql in pemicu:
                 c.execute(f'DROP TRIGGER "{nama}"')

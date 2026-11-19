@@ -104,6 +104,7 @@
       "buka": "Open a session",
       "paparan": "Projector view",
       "daftar": "Check in",
+      "kehadiran": "View attendance",
       "kosong": {
         "tajuk": "No open sessions",
         "teks": "Open a session to start taking attendance.",
@@ -167,6 +168,7 @@
       "tutupSahkan": "Yes, close the session",
       "tutupBatal": "Cancel",
       "kembali": "Back to the session list",
+      "kembaliKehadiran": "Back to the session attendance",
       "tidakTersedia": {
         "tajuk": "This display is not available",
         "teks": "This session does not exist or does not belong to this organisation.",
@@ -190,6 +192,48 @@
       "tidakTersedia": {
         "tajuk": "This session is not available",
         "teks": "This link cannot be used to check in right now. Ask your teacher or staff member.",
+        "pautan": "See the list of sessions"
+      }
+    },
+    "kehadiran": {
+      "garis": "hadir · attendance",
+      "tajuk": "Session attendance",
+      "mula": "Start",
+      "kiraanLabel": "Present",
+      "kiraan": "{hadir} of {dijangka}",
+      "tambahanKiraan": "+{tambahan} extra",
+      "paparan": "Projector view",
+      "kembali": "Back to the list of sessions",
+      "dijangka": {
+        "tajuk": "Expected",
+        "kosong": "No one is expected"
+      },
+      "tambahan": {
+        "tajuk": "Extras",
+        "kosong": "No extras",
+        "bantuan": "People who came but are not on the expected list. They are not counted in the present total."
+      },
+      "tidakHadir": "Not present",
+      "masa": "Time: {masa}",
+      "manual": "Manual · {nama}",
+      "tanda": "Mark present",
+      "tandaSedang": "Marking…",
+      "batal": "Undo mark",
+      "batalSoal": "Undo the mark for {nama}?",
+      "batalSahkan": "Yes, undo the mark",
+      "batalSedang": "Undoing…",
+      "batalTidak": "Cancel",
+      "tambah": "Add",
+      "tambahSedang": "Adding…",
+      "tambahLabel": "Add someone who is not on the list",
+      "tambahPilih": "Choose a member",
+      "berjaya": "{nama} has been marked present.",
+      "dibatalkan": "The mark for {nama} has been undone.",
+      "gagalUmum": "The action could not be done. Check your connection and try again.",
+      "nota": "After the session closes, manual marks can still be made for {hari} days.",
+      "tidakTersedia": {
+        "tajuk": "This session is not available",
+        "teks": "This session does not exist or does not belong to this organisation.",
         "pautan": "See the list of sessions"
       }
     }

@@ -3,7 +3,7 @@
 // and pentadbir see the attended count "x of y" (extras apart, never added to y).
 
 import type { Peranan } from "@rangka/teras";
-import { boleh, kebenaran } from "./izin";
+import { kebenaran } from "./izin";
 import type { Keadaan } from "./keadaan";
 
 export interface JenisSesiLabel {
@@ -68,7 +68,7 @@ export interface BarisPaparan {
   jenis: string;
   mula: string;
   keadaan: KunciKeadaan;
-  /** Where the title links: the projector page if the role may show this sesi's kod, else the check-in page. */
+  /** Where the title links: the attendance page for a role that may see the list, else the check-in page. */
   pautan: JenisPautan;
   kiraan?: KiraanPaparan;
 }
@@ -84,15 +84,17 @@ export interface PilihanBaris {
   kiraan: ReadonlyMap<string, { x: number; tambahan: number }>;
 }
 
-export type JenisPautan = "paparan" | "daftar";
+export type JenisPautan = "kehadiran" | "paparan" | "daftar";
 
 /**
- * The page the title of a row links to, or null when it has no link. "paparan": the projector page of a sesi that is open
- * or not yet started. "daftar": the check-in page, only of a sesi that is open and has started.
+ * The page the title of a row links to, or null when it has no link. "kehadiran": the attendance page of the sesi, in every
+ * state (a closed sesi too). "paparan": the projector page of a sesi that is open or not yet started. "daftar": the
+ * check-in page, only of a sesi that is open and has started.
  */
 export function laluanBaris(b: Pick<BarisPaparan, "id" | "keadaan">, slug: string, pautan: JenisPautan): string | null {
   const dasar = `/o/${encodeURIComponent(slug)}`;
   const id = encodeURIComponent(b.id);
+  if (pautan === "kehadiran") return `${dasar}/sesi/${id}`;
   if (pautan === "paparan") return b.keadaan === "ditutup" ? null : `${dasar}/sesi/${id}/paparan`;
   return b.keadaan === "dibuka" ? `${dasar}/hadir/${id}` : null;
 }
@@ -110,7 +112,7 @@ export function bentukBaris(baris: readonly InputBaris[], p: PilihanBaris): Bari
       jenis: labelJenis(p.jenisSesi, b.jenis, p.locale),
       mula: formatMula(b.mula, p.locale, p.zonMasa),
       keadaan: kunciKeadaan(b.keadaan),
-      pautan: boleh(p.peranan, "paparKod", { pemilik: b.pembuka_id === p.penggunaId }) ? "paparan" : "daftar",
+      pautan: semua ? "kehadiran" : "daftar",
     };
     if (!semua) return asas;
     const k = p.kiraan.get(b.id);

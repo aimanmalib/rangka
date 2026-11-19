@@ -88,13 +88,13 @@ describe("bentukBaris", () => {
     expect(Object.keys(satu).sort()).toEqual(["id", "jenis", "keadaan", "mula", "pautan", "tajuk"]);
   });
 
-  it("the title links to the projector page only where the role may show that sesi's kod", () => {
+  it("a role that may see the list links every title to the attendance page, whoever opened the sesi; a pengguna to check-in", () => {
     const milik = baris("m", buka, 3, "satu", "saya");
     const lain = baris("l", buka, 3, "satu", "orang-lain");
     const pautan = (peranan: "pentadbir" | "staf" | "pengguna") =>
       bentukBaris([milik, lain], { ...asas, peranan, kiraan }).map((b) => b.pautan);
-    expect(pautan("pentadbir")).toEqual(["paparan", "paparan"]);
-    expect(pautan("staf")).toEqual(["paparan", "daftar"]);
+    expect(pautan("pentadbir")).toEqual(["kehadiran", "kehadiran"]);
+    expect(pautan("staf")).toEqual(["kehadiran", "kehadiran"]);
     expect(pautan("pengguna")).toEqual(["daftar", "daftar"]);
   });
 
@@ -111,6 +111,14 @@ describe("laluanBaris", () => {
     { id: "b", keadaan: "belumMula" },
     { id: "c", keadaan: "ditutup" },
   ] as const;
+
+  it("the attendance link exists for every state, closed included", () => {
+    expect(baris3.map((b) => laluanBaris(b, "sk-x", "kehadiran"))).toEqual([
+      "/o/sk-x/sesi/a%20b",
+      "/o/sk-x/sesi/b",
+      "/o/sk-x/sesi/c",
+    ]);
+  });
 
   it("staf rows link to the projector page unless the sesi is closed", () => {
     expect(baris3.map((b) => laluanBaris(b, "sk-x", "paparan"))).toEqual([

@@ -745,3 +745,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   each restored: no lockout check (P9 red), close keeps codes (P8 red), kod in audit (P12 red), everyone expected (P14 red), no
   organisation filter on the sesi lookup (P11 red). Typecheck rc 0, biome clean, pagar LULUS, `legasi --lintas` 13/13.
 - **Rollback:** revert the P9-22 commits; only test files and test helpers change, no service behaviour.
+
+## D53: Hadir concurrency property tests race two connections to one file database (19 Nov 2026, P9-23, Hadir task 17)
+- **Decision:** `servis/serentak.property.test.ts` checks P5 (N readers of a window with no stored kod, projector reads and
+  check-in code reads mixed, all get one kod; one `kod_tetingkap` row) and P7 (N simultaneous check-ins by one person leave one
+  `kehadiran` row, one audit row, no failed attempt, every non-busy result with the stored `pada`), N 2–8, 8 runs each. Each run
+  uses `ujian/dbFailUjian.ts` `denganDuaSambungan`: a fresh `mkdtemp` folder, a file database migrated with teras + Hadir, two
+  `sambungDb` connections, both closed and the folder removed in `finally`. A busy result is allowed and counted, never more than
+  N−1. Sesi rows come from `masukkanSesi` with clamped generated settings (not `bukaSesi`, which needs a type in the saved settings).
+- **Why:** task 17; one connection would serialise the calls and prove nothing about the lock path.
+- **Measured:** 2/2 green. Sabotage, each restored with `git checkout`: `pastikanKod` returns its own draw without the in-transaction
+  re-read (P5 red); `sambungDb` without the per-file write queue of D18 (P5 and P7 red); the already-marked branch returns another
+  `pada` (P7 red); no already-marked check and no `ON CONFLICT` on `kehadiran` (P7 red). Typecheck rc 0, biome clean on both files.
+- **Rollback:** revert the P9-23 commit; test files and a test helper only, no service behaviour.

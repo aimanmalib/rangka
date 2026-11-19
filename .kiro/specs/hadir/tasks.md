@@ -67,7 +67,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `src/servis/daftarMasuk.property.test.ts` (P1, P2 through the service, P6, P8, P9), `isolasi.property.test.ts` (P11), `audit.property.test.ts` (P12), `tetapan.property.test.ts` (P13), `jangkaan.property.test.ts` (P14), `src/tetapan/skema.property.test.ts` (P13 schema).
   - _Requirements: R1, R2, R3, R5, R6, R7, R8_
   - _Properties: P1, P2, P6, P8, P9, P11, P12, P13, P14_
-- [ ] 17. Property tests, concurrency group: `src/servis/serentak.property.test.ts` (P5, P7), file DB in a temp folder, two connections (`sambungDb`), N from 2 to 8, few runs.
+- [x] 17. Property tests, concurrency group: `src/servis/serentak.property.test.ts` (P5, P7), file DB in a temp folder, two connections (`sambungDb`), N from 2 to 8, few runs.
   - _Requirements: R6, R7_
   - _Properties: P5, P7_
 - [ ] 18. Sign-in and organisation layout

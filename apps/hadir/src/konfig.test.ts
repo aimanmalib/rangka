@@ -8,6 +8,7 @@ import {
   muatNavigasi,
   tetapanAuth,
   tetapanBorang,
+  tetapanDaftar,
   tetapanHadirLalai,
   tetapanNavigasi,
   tetapanPaparan,
@@ -51,6 +52,11 @@ describe("konfig Hadir", () => {
   it("reads the projector redraw interval from the config", () => {
     expect(Number.isInteger(tetapanPaparan.segarMs)).toBe(true);
     expect(tetapanPaparan.segarMs).toBeGreaterThan(0);
+  });
+
+  it("reads the lockout countdown interval of the check-in form from the config", () => {
+    expect(Number.isInteger(tetapanDaftar.segarKunciMs)).toBe(true);
+    expect(tetapanDaftar.segarKunciMs).toBeGreaterThan(0);
   });
 
   it("keeps every code of the maximum length inside the range of randomInt", () => {

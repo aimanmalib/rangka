@@ -21,6 +21,15 @@ export function jarakTatal(sel: Tepi, ruang: Tepi, jarak: number): number {
   return sel.bawah > bawah ? sel.bawah - bawah : 0;
 }
 
+/** The smallest box that holds every given box (viewport coordinates). An empty list gives a zero-height box at 0. */
+export function gabungTepi(kotak: readonly Tepi[]): Tepi {
+  if (kotak.length === 0) return { atas: 0, bawah: 0 };
+  return {
+    atas: Math.min(...kotak.map((k) => k.atas)),
+    bawah: Math.max(...kotak.map((k) => k.bawah)),
+  };
+}
+
 /** A CSS length ("8px", "0.5rem") as px; `lalai` when it is empty or not a length. */
 export function panjangPx(nilai: string, lalai: number): number {
   const m = /^\s*(-?\d+(?:\.\d+)?)(px|rem)\s*$/.exec(nilai);

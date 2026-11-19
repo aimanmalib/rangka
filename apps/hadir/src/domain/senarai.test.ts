@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import type { Keadaan } from "./keadaan";
-import { bentukBaris, formatMula, type InputBaris, kunciKeadaan, kunciTeksKeadaan, labelJenis } from "./senarai";
+import {
+  bentukBaris,
+  formatMula,
+  type InputBaris,
+  kunciKeadaan,
+  kunciTeksKeadaan,
+  labelJenis,
+  laluanBaris,
+} from "./senarai";
+import { urlDaftarMasuk } from "./urlDaftar";
 
 const jenisSesi = [
   { kunci: "satu", label: { ms: "Satu BM", en: "One EN" } },
@@ -82,5 +91,31 @@ describe("bentukBaris", () => {
     for (const peranan of ["pentadbir", "staf", "pengguna"] as const) {
       expect(bentukBaris([], { ...asas, peranan, kiraan })).toEqual([]);
     }
+  });
+});
+
+describe("laluanBaris", () => {
+  const baris3 = [
+    { id: "a b", keadaan: "dibuka" },
+    { id: "b", keadaan: "belumMula" },
+    { id: "c", keadaan: "ditutup" },
+  ] as const;
+
+  it("staf rows link to the projector page unless the sesi is closed", () => {
+    expect(baris3.map((b) => laluanBaris(b, "sk-x", "paparan"))).toEqual([
+      "/o/sk-x/sesi/a%20b/paparan",
+      "/o/sk-x/sesi/b/paparan",
+      null,
+    ]);
+  });
+
+  it("pengguna rows link to the check-in page only when the sesi is open and has started", () => {
+    expect(baris3.map((b) => laluanBaris(b, "sk-x", "daftar"))).toEqual(["/o/sk-x/hadir/a%20b", null, null]);
+  });
+
+  it("the check-in link is the path of the QR target, with no query and no kod", () => {
+    const alamat = new URL(urlDaftarMasuk("https://contoh.test", "sk-x", "abc-1"));
+    expect(laluanBaris({ id: "abc-1", keadaan: "dibuka" }, "sk-x", "daftar")).toBe(alamat.pathname);
+    expect(alamat.search).toBe("");
   });
 });

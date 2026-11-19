@@ -77,6 +77,19 @@ export interface PilihanBaris {
   kiraan: ReadonlyMap<string, { x: number; tambahan: number }>;
 }
 
+export type JenisPautan = "paparan" | "daftar";
+
+/**
+ * The page the title of a row links to, or null when it has no link. "paparan" (staf, pentadbir): the projector page of a
+ * sesi that is open or not yet started. "daftar" (pengguna): the check-in page, only of a sesi that is open and has started.
+ */
+export function laluanBaris(b: Pick<BarisPaparan, "id" | "keadaan">, slug: string, pautan: JenisPautan): string | null {
+  const dasar = `/o/${encodeURIComponent(slug)}`;
+  const id = encodeURIComponent(b.id);
+  if (pautan === "paparan") return b.keadaan === "ditutup" ? null : `${dasar}/sesi/${id}/paparan`;
+  return b.keadaan === "dibuka" ? `${dasar}/hadir/${id}` : null;
+}
+
 /** Whether a role sees every sesi with counts (staf, pentadbir) or only the open ones to check in to (pengguna). */
 export const nampakSemua = (peranan: Peranan): boolean => peranan !== "pengguna";
 

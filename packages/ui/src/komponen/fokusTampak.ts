@@ -1,17 +1,18 @@
 // Focus a form control and bring its whole field (label, control, hint, error) into view between the sticky top bar and,
 // on a phone, the fixed bottom navigation. Browsers scroll a focused control only to the viewport edge, which leaves it
 // under the sticky bar, and WebKit ignores `scroll-margin-top`; so focus without scrolling, measure the bars, then scroll.
-// Browser only: call it from an event handler or an effect.
+// `tampakkan` does the same for any elements without focus (a result message). Extra elements given to `fokusTampak`
+// are kept in view together with the field. Browser only: call from an event handler or an effect.
 
-import { JARAK_LALAI, jarakTatal, panjangPx } from "./tatal";
+import { gabungTepi, JARAK_LALAI, jarakTatal, panjangPx } from "./tatal";
 
 /** The element that holds a field: the `Medan` wrapper, else the closest fieldset, else the control itself. */
 function medanDari(kawalan: HTMLElement): HTMLElement {
   return kawalan.closest<HTMLElement>("[data-medan], fieldset") ?? kawalan;
 }
 
-export default function fokusTampak(kawalan: HTMLElement): void {
-  kawalan.focus({ preventScroll: true });
+/** Scroll the window so all `elemen` sit together between the sticky top bar and the fixed bottom bar (if any). */
+export function tampakkan(...elemen: HTMLElement[]): void {
   const bar = document.querySelector<HTMLElement>("[data-bar-rangka]");
   const nav = document.querySelector<HTMLElement>("[data-nav-rangka]");
   const jarak = panjangPx(getComputedStyle(document.documentElement).getPropertyValue("--ruang-1"), JARAK_LALAI);
@@ -19,7 +20,18 @@ export default function fokusTampak(kawalan: HTMLElement): void {
   // The navigation is a fixed bar only on a phone; from 1024 px it is a side rail and takes no height.
   const navBawah = nav !== null && getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().top : null;
   const bawah = Math.min(window.innerHeight, navBawah ?? window.innerHeight);
-  const kotak = medanDari(kawalan).getBoundingClientRect();
-  const jauh = jarakTatal({ atas: kotak.top, bawah: kotak.bottom }, { atas, bawah }, jarak);
+  const kotak = gabungTepi(
+    elemen.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { atas: r.top, bawah: r.bottom };
+    }),
+  );
+  const jauh = jarakTatal(kotak, { atas, bawah }, jarak);
+  // Always instant: this also respects `prefers-reduced-motion`.
   if (Math.abs(jauh) >= 1) window.scrollTo({ top: window.scrollY + jauh, behavior: "auto" });
+}
+
+export default function fokusTampak(kawalan: HTMLElement, ...tambahan: HTMLElement[]): void {
+  kawalan.focus({ preventScroll: true });
+  tampakkan(medanDari(kawalan), ...tambahan);
 }

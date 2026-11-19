@@ -39,5 +39,12 @@ const skemaPaparan = z.object({
 
 export const tetapanPaparan = skemaPaparan.parse(konfig.tetapan.paparan);
 
+/** Check-in form: how often the lockout countdown is redrawn in the browser, in ms (display only). */
+const skemaDaftar = z.object({
+  segarKunciMs: z.number().int().min(50).max(1000),
+});
+
+export const tetapanDaftar = skemaDaftar.parse(konfig.tetapan.daftar);
+
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset (schema and checks live in @rangka/aplikasi). */
 export const tetapanAuth = muatTetapanAuth(konfig.tetapan.auth);

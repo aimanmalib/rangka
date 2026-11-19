@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jarakTatal, panjangPx } from "./tatal";
+import { gabungTepi, jarakTatal, panjangPx } from "./tatal";
 
 const ruang = { atas: 100, bawah: 600 };
 const jarak = 10;
@@ -33,6 +33,39 @@ describe("jarakTatal", () => {
     const bar = { atas: 56, bawah: 584 };
     const jauh = jarakTatal({ atas: 20, bawah: 120 }, bar, jarak);
     expect(20 - jauh).toBe(56 + jarak);
+  });
+});
+
+describe("gabungTepi", () => {
+  it("spans all boxes", () => {
+    expect(
+      gabungTepi([
+        { atas: 300, bawah: 390 },
+        { atas: 400, bawah: 460 },
+      ]),
+    ).toEqual({ atas: 300, bawah: 460 });
+  });
+
+  it("gives a zero box for an empty list", () => {
+    expect(gabungTepi([])).toEqual({ atas: 0, bawah: 0 });
+  });
+
+  it("field plus result hidden under the bottom bar scrolls both into the room", () => {
+    const sel = gabungTepi([
+      { atas: 400, bawah: 490 },
+      { atas: 500, bawah: 607 },
+    ]);
+    const jauh = jarakTatal(sel, { atas: 56, bawah: 576 }, jarak);
+    expect(sel.bawah - jauh).toBe(576 - jarak);
+  });
+
+  it("field plus result taller than the room puts the field top at the top of the room", () => {
+    const sel = gabungTepi([
+      { atas: 400, bawah: 490 },
+      { atas: 500, bawah: 900 },
+    ]);
+    const jauh = jarakTatal(sel, { atas: 56, bawah: 576 }, jarak);
+    expect(sel.atas - jauh).toBe(56 + jarak);
   });
 });
 

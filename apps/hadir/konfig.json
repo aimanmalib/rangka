@@ -22,6 +22,7 @@
     "senarai": { "hadSesi": 100 },
     "qr": { "ecc": "M", "zonSenyap": 4 },
     "paparan": { "segarMs": 250 },
+    "daftar": { "segarKunciMs": 250 },
     "navigasi": [
       { "kunci": "sesi", "laluan": "", "ikon": "kalendar" },
       { "kunci": "saya", "laluan": "/saya", "ikon": "orang" }

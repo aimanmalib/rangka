@@ -10,7 +10,8 @@ const warna = z.string().regex(/^#[0-9A-Fa-f]{6}$/, "must be a hex colour like #
 export const skemaKonfigAplikasi = z.object({
   nama: z.string().regex(/^[a-z][a-z0-9-]{1,39}$/, "must be a lowercase slug (a-z, 0-9, -)"),
   lokaliti: z.object({ lalai: z.enum(lokaliti) }),
-  pengepala: z.object({ noindex: z.boolean(), cacheHtml: teks }),
+  // tanpaSimpan: corak laluan (sintaks `source` Next) yang mesti `Cache-Control: no-store`. / Path patterns that must answer `no-store`.
+  pengepala: z.object({ noindex: z.boolean(), cacheHtml: teks, tanpaSimpan: z.array(teks).optional() }),
   pwa: z.object({
     nama: teks,
     namaPendek: teks,
@@ -47,6 +48,12 @@ export function pengepalaHttp(k: KonfigAplikasi): PeraturanPengepala[] {
     peraturan.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] });
   }
   peraturan.push({ source: sumberHtml, headers: [{ key: "Cache-Control", value: k.pengepala.cacheHtml }] });
+  // Peraturan terakhir menang: Next menulis `resHeaders[key] = value` ikut urutan (resolve-routes.js, next 16.4.3), dan
+  // pengepala konfigurasi menimpa yang ditetapkan oleh pengendali laluan. Maka no-store mesti datang SELEPAS cacheHtml.
+  // The last rule wins: config headers overwrite the route handler's, so no-store must come after cacheHtml.
+  for (const source of k.pengepala.tanpaSimpan ?? []) {
+    peraturan.push({ source, headers: [{ key: "Cache-Control", value: "no-store" }] });
+  }
   return peraturan;
 }
 

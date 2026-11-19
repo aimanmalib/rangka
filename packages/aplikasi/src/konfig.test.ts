@@ -92,6 +92,35 @@ describe("pengepalaHttp", () => {
   });
 });
 
+describe("pengepalaHttp tanpaSimpan", () => {
+  const denyut = "/:locale/o/:slug/sesi/:id/paparan/denyut";
+  const tanpaLocale = "/o/:slug/sesi/:id/paparan/denyut";
+
+  function denganTanpaSimpan(): KonfigAplikasi {
+    const asas = muatKonfig(contoh());
+    return { ...asas, pengepala: { ...asas.pengepala, tanpaSimpan: [denyut, tanpaLocale] } };
+  }
+
+  it("laluan tanpaSimpan: peraturan terakhir ialah no-store, selepas peraturan cacheHtml", () => {
+    const k = denganTanpaSimpan();
+    const peraturan = pengepalaHttp(k);
+    for (const source of [denyut, tanpaLocale]) {
+      const idx = peraturan.findIndex((p) => p.source === source);
+      expect(idx).toBeGreaterThan(peraturan.findIndex((p) => p.source === "/((?!_next/|ikon/).*)"));
+      expect(peraturan[idx]?.headers).toEqual([{ key: "Cache-Control", value: "no-store" }]);
+    }
+    expect(peraturan.at(-1)?.headers[0]?.value).toBe("no-store");
+  });
+
+  it("halaman biasa kekal cacheHtml dan tiada tanpaSimpan = tiada peraturan tambahan", () => {
+    const k = denganTanpaSimpan();
+    const html = pengepalaHttp(k).find((p) => p.source === "/((?!_next/|ikon/).*)");
+    expect(html?.headers).toEqual([{ key: "Cache-Control", value: k.pengepala.cacheHtml }]);
+    const sinaran = pengepalaHttp(muatKonfig(contoh()));
+    expect(sinaran.filter((p) => p.headers.some((h) => h.value === "no-store"))).toEqual([]);
+  });
+});
+
 describe("manifestDari", () => {
   it("memilih keterangan dalam lokaliti lalai", () => {
     const k = muatKonfig(contoh());

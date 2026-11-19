@@ -155,7 +155,18 @@
       "ditutupTeks": "The code is no longer shown. The final count is below.",
       "tutup": "Close session",
       "tutupSedang": "Closing session…",
-      "tutupGagal": "The session could not be closed. Try again."
+      "tutupGagal": "The session could not be closed. Try again.",
+      "garis": "hadir · display",
+      "terkini": "Current code",
+      "tutupSoal": "Close this session? A closed session cannot be reopened and takes no more check-ins.",
+      "tutupSahkan": "Yes, close the session",
+      "tutupBatal": "Cancel",
+      "kembali": "Back to the session list",
+      "tidakTersedia": {
+        "tajuk": "This display is not available",
+        "teks": "This session does not exist or does not belong to this organisation.",
+        "pautan": "See the session list"
+      }
     },
     "daftar": {
       "tajuk": "Check in",

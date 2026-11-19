@@ -10,6 +10,8 @@ import {
   tetapanBorang,
   tetapanHadirLalai,
   tetapanNavigasi,
+  tetapanPaparan,
+  tetapanQr,
 } from "./konfig";
 import { binaSkemaTetapanHadir, skemaHadTetapanHadir } from "./tetapan/skema";
 
@@ -39,6 +41,16 @@ describe("konfig Hadir", () => {
   it("reads the form limits from the config", () => {
     expect(Number.isInteger(tetapanBorang.panjangTajukMaks)).toBe(true);
     expect(tetapanBorang.panjangTajukMaks).toBeGreaterThan(0);
+  });
+
+  it("reads the QR block from the config through the shared schema", () => {
+    expect(tetapanQr.zonSenyap).toBeGreaterThanOrEqual(4);
+    expect(["L", "M", "Q", "H"]).toContain(tetapanQr.ecc);
+  });
+
+  it("reads the projector redraw interval from the config", () => {
+    expect(Number.isInteger(tetapanPaparan.segarMs)).toBe(true);
+    expect(tetapanPaparan.segarMs).toBeGreaterThan(0);
   });
 
   it("keeps every code of the maximum length inside the range of randomInt", () => {

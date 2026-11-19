@@ -1,4 +1,4 @@
-import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth } from "@rangka/aplikasi";
+import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth, muatTetapanQr } from "@rangka/aplikasi";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
@@ -28,6 +28,16 @@ const skemaSenarai = z.object({
 });
 
 export const tetapanSenarai = skemaSenarai.parse(konfig.tetapan.senarai);
+
+/** QR of the projector page (R9): error correction and quiet zone. The schema is shared with Tempah. */
+export const tetapanQr = muatTetapanQr(konfig.tetapan.qr);
+
+/** Projector page: how often the countdown and bar are redrawn in the browser, in ms (display only; polling follows the setting). */
+const skemaPaparan = z.object({
+  segarMs: z.number().int().min(50).max(1000),
+});
+
+export const tetapanPaparan = skemaPaparan.parse(konfig.tetapan.paparan);
 
 /** Auth base URL used in development when `BETTER_AUTH_URL` is unset (schema and checks live in @rangka/aplikasi). */
 export const tetapanAuth = muatTetapanAuth(konfig.tetapan.auth);

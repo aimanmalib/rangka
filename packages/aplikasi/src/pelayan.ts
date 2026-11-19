@@ -46,6 +46,8 @@ export interface Pelayan {
   dapatAuth: () => Promise<Auth>;
   sesiSemasa: () => Promise<PenggunaAuth | null>;
   muatKonteksOrg: (slug: string) => Promise<KonteksOrg>;
+  /** Public origin of the app: `BETTER_AUTH_URL`, else the config default. The one place it is read for QR targets. */
+  urlAsasAplikasi: () => string;
 }
 
 // Rahsia pembangunan sahaja: sengaja lemah, tidak dipakai bila NODE_ENV=production.
@@ -117,5 +119,7 @@ export function ciptaPelayan(pilihan: PilihanPelayan): Pelayan {
     return { jenis: "ok", pengguna, organisasi: org, peranan, tetapan };
   });
 
-  return { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg };
+  const urlAsasAplikasi = (): string => process.env.BETTER_AUTH_URL ?? pilihan.urlAsasLalai;
+
+  return { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg, urlAsasAplikasi };
 }

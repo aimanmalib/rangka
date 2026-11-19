@@ -155,7 +155,18 @@
       "ditutupTeks": "Kod tidak lagi dipaparkan. Kiraan akhir ditunjukkan di bawah.",
       "tutup": "Tutup sesi",
       "tutupSedang": "Menutup sesi…",
-      "tutupGagal": "Sesi tidak dapat ditutup. Cuba lagi."
+      "tutupGagal": "Sesi tidak dapat ditutup. Cuba lagi.",
+      "garis": "hadir · paparan",
+      "terkini": "Kod terkini",
+      "tutupSoal": "Tutup sesi ini? Sesi yang ditutup tidak boleh dibuka semula dan tidak menerima tanda hadir lagi.",
+      "tutupSahkan": "Ya, tutup sesi",
+      "tutupBatal": "Batal",
+      "kembali": "Kembali ke senarai sesi",
+      "tidakTersedia": {
+        "tajuk": "Paparan ini tidak tersedia",
+        "teks": "Sesi ini tidak wujud atau bukan milik organisasi ini.",
+        "pautan": "Lihat senarai sesi"
+      }
     },
     "daftar": {
       "tajuk": "Tanda hadir",

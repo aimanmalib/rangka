@@ -1,7 +1,11 @@
 {
   "nama": "tempah",
   "lokaliti": { "lalai": "ms" },
-  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pengepala": {
+    "noindex": true,
+    "cacheHtml": "private, no-cache, no-transform",
+    "tanpaSimpan": ["/:locale/o/:slug/laporan/csv", "/o/:slug/laporan/csv"]
+  },
   "pwa": {
     "nama": "Tempah",
     "namaPendek": "Tempah",

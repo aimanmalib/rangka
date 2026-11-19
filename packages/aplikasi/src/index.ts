@@ -6,6 +6,7 @@ export { kepalaLaluan, keputusanLayout, pautanMasuk } from "./keputusanLayout";
 export type { KonfigAplikasi, ManifestAplikasi, PeraturanPengepala } from "./konfig";
 export { manifestDari, muatKonfig, pengepalaHttp, skemaKonfigAplikasi, sumberHtml } from "./konfig";
 export { muatTetapanAuth, skemaAuth } from "./konfigAuth";
+export { muatTetapanQr, skemaQr } from "./konfigQr";
 export type { PokokMesej } from "./mesej";
 export { gabungMesej } from "./mesej";
 export type { ItemNavigasiKonfig } from "./navigasi";

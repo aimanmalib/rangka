@@ -1,7 +1,11 @@
 {
   "nama": "hadir",
   "lokaliti": { "lalai": "ms" },
-  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pengepala": {
+    "noindex": true,
+    "cacheHtml": "private, no-cache, no-transform",
+    "tanpaSimpan": ["/:locale/o/:slug/sesi/:id/paparan/denyut", "/o/:slug/sesi/:id/paparan/denyut"]
+  },
   "pwa": {
     "nama": "Hadir",
     "namaPendek": "Hadir",
@@ -16,6 +20,8 @@
     "auth": { "urlAsasLalai": "http://localhost:3102" },
     "borang": { "panjangTajukMaks": 120 },
     "senarai": { "hadSesi": 100 },
+    "qr": { "ecc": "M", "zonSenyap": 4 },
+    "paparan": { "segarMs": 250 },
     "navigasi": [
       { "kunci": "sesi", "laluan": "", "ikon": "kalendar" },
       { "kunci": "saya", "laluan": "/saya", "ikon": "orang" }

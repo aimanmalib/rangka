@@ -52,7 +52,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Properties: P1, P2, P6, P7, P8, P9, P12, P14_
 - [x] 13. Messages: `mesej/{ms,en}.json` for `hadir.*`, `status.hadir.*` and every `ralat.hadir.*` key in the design (including `hariTandaManual` and the lockout text with seconds); `pnpm semak-i18n` passes.
   - _Requirements: R1, R14_
-- [ ] 14. Fictional seed data for `sk-cempaka-biru`
+- [x] 14. Fictional seed data for `sk-cempaka-biru`
   - `benih.json`: three or four sesi (one `dibuka`, the rest closed), an expected list from roles in one and a chosen subset in another, a dozen invented names already created by the teras seed (no new real-looking people), check-ins through `daftarMasuk` with a fixed `acak` and an injected `sekarang` relative to now, one extra outside the list.
   - `src/benih/benih.ts` (`semaiHadir`, idempotent), `src/benih/jalan.ts`. Add the script `seed` (`tsx src/benih/jalan.ts`) to `apps/hadir/package.json` and extend the root `seed` chain: teras, Tempah, then Hadir. Fails with a clear message if the organisation or its users are missing. The seed never prints a kod.
   - Tests: a second run adds nothing; no seeded sesi has two kehadiran for one person; the open sesi has a valid kod at the injected time.

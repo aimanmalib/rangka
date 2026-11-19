@@ -1,0 +1,78 @@
+{
+  "organisasi": "sk-cempaka-biru",
+  "pengguna": {
+    "pentadbir": "pentadbir@sk-cempaka-biru.contoh.test",
+    "staf": "staf@sk-cempaka-biru.contoh.test"
+  },
+  "sesi": [
+    {
+      "tajuk": "Kelas Matematik Tahun 5 Bestari",
+      "jenis": "kelas",
+      "mulaMinitLalu": 4400,
+      "panjangMinit": 60,
+      "ditutup": true,
+      "jangkaan": { "peranan": ["pengguna"] },
+      "hadir": [
+        { "emel": "pengguna@sk-cempaka-biru.contoh.test", "minitSelepasMula": 1 },
+        { "emel": "pengguna2@sk-cempaka-biru.contoh.test", "minitSelepasMula": 2 },
+        { "emel": "pengguna3@sk-cempaka-biru.contoh.test", "minitSelepasMula": 2 },
+        { "emel": "pengguna4@sk-cempaka-biru.contoh.test", "minitSelepasMula": 4 },
+        { "emel": "pengguna5@sk-cempaka-biru.contoh.test", "minitSelepasMula": 5 },
+        { "emel": "pengguna6@sk-cempaka-biru.contoh.test", "minitSelepasMula": 7 },
+        { "emel": "pengguna7@sk-cempaka-biru.contoh.test", "minitSelepasMula": 25 },
+        { "emel": "pengguna8@sk-cempaka-biru.contoh.test", "minitSelepasMula": 26 }
+      ]
+    },
+    {
+      "tajuk": "Kelas Tambahan Sains Tahun 6 Dedaun",
+      "jenis": "kelas",
+      "mulaMinitLalu": 2900,
+      "panjangMinit": 45,
+      "ditutup": true,
+      "jangkaan": {
+        "emel": [
+          "pengguna2@sk-cempaka-biru.contoh.test",
+          "pengguna3@sk-cempaka-biru.contoh.test",
+          "pengguna4@sk-cempaka-biru.contoh.test",
+          "pengguna5@sk-cempaka-biru.contoh.test",
+          "pengguna6@sk-cempaka-biru.contoh.test"
+        ]
+      },
+      "hadir": [
+        { "emel": "pengguna2@sk-cempaka-biru.contoh.test", "minitSelepasMula": 1 },
+        { "emel": "pengguna3@sk-cempaka-biru.contoh.test", "minitSelepasMula": 3 },
+        { "emel": "pengguna4@sk-cempaka-biru.contoh.test", "minitSelepasMula": 3 },
+        { "emel": "pengguna9@sk-cempaka-biru.contoh.test", "minitSelepasMula": 6 },
+        { "emel": "pengguna6@sk-cempaka-biru.contoh.test", "minitSelepasMula": 14 }
+      ]
+    },
+    {
+      "tajuk": "Mesyuarat Panitia Bahasa Melayu",
+      "jenis": "mesyuarat",
+      "mulaMinitLalu": 1500,
+      "panjangMinit": 90,
+      "oleh": "pentadbir",
+      "ditutup": true,
+      "jangkaan": { "peranan": ["pentadbir", "staf"] },
+      "hadir": [
+        { "emel": "pentadbir@sk-cempaka-biru.contoh.test", "minitSelepasMula": 0 },
+        { "emel": "staf@sk-cempaka-biru.contoh.test", "minitSelepasMula": 2 },
+        { "emel": "staf2@sk-cempaka-biru.contoh.test", "minitSelepasMula": 12 }
+      ]
+    },
+    {
+      "tajuk": "Perhimpunan Mingguan",
+      "jenis": "perhimpunan",
+      "mulaMinitLalu": 6,
+      "panjangMinit": 60,
+      "ditutup": false,
+      "jangkaan": { "peranan": ["pengguna"] },
+      "hadir": [
+        { "emel": "pengguna@sk-cempaka-biru.contoh.test", "minitSelepasMula": 1 },
+        { "emel": "pengguna2@sk-cempaka-biru.contoh.test", "minitSelepasMula": 1 },
+        { "emel": "pengguna3@sk-cempaka-biru.contoh.test", "minitSelepasMula": 2 },
+        { "emel": "pengguna5@sk-cempaka-biru.contoh.test", "minitSelepasMula": 4 }
+      ]
+    }
+  ]
+}

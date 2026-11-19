@@ -703,3 +703,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** semak-i18n 0 problems, typecheck rc 0, vitest Hadir 296/296; sabotage of `en.json` makes all 6 new tests fail
   (log `P9-18-mesej-hadir.md`).
 - **Rollback:** revert the P9-18 commit; the generator's placeholder message files come back (no screen reads `hadir.*` yet).
+
+## D50: Hadir seed through the services; nine more placeholder members in the teras seed (19 Nov 2026, P9-20, Hadir task 14)
+- **Decision:** `apps/hadir/benih.json` holds four fictional sesi of `sk-cempaka-biru` (three closed, one open; expected list by
+  roles in two, a chosen subset in one, one extra check-in) as minutes before "now", never calendar dates. `semaiHadir` opens each
+  sesi with `bukaSesi`, gets each window's kod with `pastikanKod` and checks in through `daftarMasuk` with the injected time, then
+  closes with `tutupSesi`; an existing sesi (same organisation and title) is left untouched, so a second run adds nothing. The kod
+  stays in a local variable: never printed, returned, audited or put in an error. The teras seed gains `Staf Cempaka 2` and
+  `Pengguna Cempaka 2`…`9` (same "<Role> <Organisation>" placeholder shape, `.contoh.test` e-mails) so the organisation has
+  twelve members. Root `pnpm seed` = teras, Tempah, then Hadir.
+- **Why:** the demo needs attendance figures a judge can open, made by the same rules as a real user (task 14, R1, R2, R5, P6);
+  three members could not show a late arrival, an absent person and an extra at once. Placeholder names avoid real-looking people.
+- **Measured:** vitest `apps/hadir/src/benih` + `packages/teras/src/benih` 21/21; sabotage (drop the "sesi exists" skip) = 3 red;
+  real `pnpm seed` on a copy of the demo DB twice: 4 sesi / 20 kehadiran, then 0 / 0, one row per person and sesi.
+- **Rollback:** revert the P9-20 commit; the Hadir tables stay empty and the extra teras members disappear on a fresh seed (an
+  already seeded DB keeps them; they belong to no Tempah data).

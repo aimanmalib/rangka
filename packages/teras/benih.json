@@ -31,6 +31,51 @@
           "nama": "Pengguna Cempaka",
           "emel": "pengguna@sk-cempaka-biru.contoh.test",
           "peranan": "pengguna"
+        },
+        {
+          "nama": "Staf Cempaka 2",
+          "emel": "staf2@sk-cempaka-biru.contoh.test",
+          "peranan": "staf"
+        },
+        {
+          "nama": "Pengguna Cempaka 2",
+          "emel": "pengguna2@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 3",
+          "emel": "pengguna3@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 4",
+          "emel": "pengguna4@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 5",
+          "emel": "pengguna5@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 6",
+          "emel": "pengguna6@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 7",
+          "emel": "pengguna7@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 8",
+          "emel": "pengguna8@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
+        },
+        {
+          "nama": "Pengguna Cempaka 9",
+          "emel": "pengguna9@sk-cempaka-biru.contoh.test",
+          "peranan": "pengguna"
         }
       ]
     },

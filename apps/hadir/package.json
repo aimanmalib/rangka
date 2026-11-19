@@ -7,7 +7,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:jana": "drizzle-kit generate"
+    "db:jana": "drizzle-kit generate",
+    "seed": "tsx src/benih/jalan.ts"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",

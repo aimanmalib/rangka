@@ -40,6 +40,27 @@ export async function perananAhli(
 }
 
 // ---------------------------------------------------------------------------
+// pastikanDibenarkan — member's role if `semak` accepts it, or throw
+// ---------------------------------------------------------------------------
+
+// Looks up the role; a non-member or a refused role both throw the same RalatAkses.
+// `semak` runs once, and only for a member.
+export async function pastikanDibenarkan(
+  db: Pick<Db, "select">,
+  organisasiId: string,
+  aktorId: string,
+  semak: (peranan: Peranan) => boolean,
+): Promise<Peranan> {
+  const peranan = await perananAhli(db, organisasiId, aktorId);
+
+  if (peranan === null || !semak(peranan)) {
+    throw new RalatAkses();
+  }
+
+  return peranan;
+}
+
+// ---------------------------------------------------------------------------
 // pastikanPeranan — assert that the user has an allowed role, or throw
 // ---------------------------------------------------------------------------
 
@@ -49,11 +70,5 @@ export async function pastikanPeranan(
   penggunaId: string,
   dibenarkan: readonly Peranan[],
 ): Promise<Peranan> {
-  const peranan = await perananAhli(db, organisasiId, penggunaId);
-
-  if (peranan === null || !dibenarkan.includes(peranan)) {
-    throw new RalatAkses();
-  }
-
-  return peranan;
+  return pastikanDibenarkan(db, organisasiId, penggunaId, (p) => dibenarkan.includes(p));
 }

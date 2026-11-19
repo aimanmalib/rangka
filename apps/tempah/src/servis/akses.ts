@@ -1,7 +1,7 @@
 // Access check shared by the Tempah services. The rules are in `domain/izin.ts`; this file only looks the role up.
 
 import type { Peranan } from "@rangka/teras";
-import { type Db, perananAhli, RalatAkses } from "@rangka/teras/pelayan";
+import { type Db, pastikanDibenarkan, perananAhli, RalatAkses } from "@rangka/teras/pelayan";
 import { boleh, type KonteksIzin, type TindakanTempah } from "../domain/izin";
 
 /** The member's role in the organisation. Not a member → `RalatAkses`. */
@@ -23,7 +23,5 @@ export async function pastikanIzin(
   tindakan: TindakanTempah,
   konteks: KonteksIzin = {},
 ): Promise<Peranan> {
-  const peranan = await perananDiperlukan(db, organisasiId, aktorId);
-  if (!boleh(peranan, tindakan, konteks)) throw new RalatAkses();
-  return peranan;
+  return pastikanDibenarkan(db, organisasiId, aktorId, (p) => boleh(p, tindakan, konteks));
 }

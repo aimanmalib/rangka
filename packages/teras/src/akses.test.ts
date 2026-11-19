@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { pastikanPeranan, perananAhli, RalatAkses } from "./akses";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { pastikanDibenarkan, pastikanPeranan, perananAhli, RalatAkses } from "./akses";
 import type { Db } from "./db/sambung";
 import { dbUjian } from "./db/ujian";
 import { buatAhli, buatOrg, ID_LUAR, ID_PENGGUNA, ID_PENTADBIR, ID_STAF } from "./ujian/fixture";
@@ -102,6 +102,63 @@ describe("pastikanPeranan", () => {
     }
     expect(ralat).toBeInstanceOf(RalatAkses);
     expect((ralat as RalatAkses).kunci).toBe("ralat.tiadaAkses");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// pastikanDibenarkan
+// ---------------------------------------------------------------------------
+
+describe("pastikanDibenarkan", () => {
+  const ID_ORG_LAIN = "org-sk-lain-02";
+  let db: Db;
+
+  beforeEach(async () => {
+    db = await dbUjian();
+    await buatOrg(db, ID_ORG, "sk-cempaka");
+    await buatOrg(db, ID_ORG_LAIN, "sk-lain");
+    await buatAhli(db, ID_PENTADBIR, "pentadbir", ID_ORG);
+    await buatAhli(db, ID_STAF, "staf", ID_ORG);
+    await buatAhli(db, ID_PENGGUNA, "pengguna", ID_ORG);
+  });
+
+  it.each([
+    [ID_PENTADBIR, "pentadbir"],
+    [ID_STAF, "staf"],
+    [ID_PENGGUNA, "pengguna"],
+  ] as const)("ahli %s dan semak benar — mengembalikan peranan %s", async (id, peranan) => {
+    await expect(pastikanDibenarkan(db, ID_ORG, id, () => true)).resolves.toBe(peranan);
+  });
+
+  it("ahli tetapi semak palsu — lempar RalatAkses dengan kunci ralat.tiadaAkses", async () => {
+    let ralat: unknown;
+    try {
+      await pastikanDibenarkan(db, ID_ORG, ID_STAF, () => false);
+    } catch (e) {
+      ralat = e;
+    }
+    expect(ralat).toBeInstanceOf(RalatAkses);
+    expect((ralat as RalatAkses).kunci).toBe("ralat.tiadaAkses");
+  });
+
+  it("bukan ahli — lempar RalatAkses dan semak tidak dipanggil", async () => {
+    const semak = vi.fn(() => true);
+    await expect(pastikanDibenarkan(db, ID_ORG, ID_LUAR, semak)).rejects.toBeInstanceOf(RalatAkses);
+    expect(semak).not.toHaveBeenCalled();
+  });
+
+  it("ahli organisasi lain sahaja — lempar RalatAkses dan semak tidak dipanggil", async () => {
+    await buatAhli(db, ID_LUAR, "pentadbir", ID_ORG_LAIN);
+    const semak = vi.fn(() => true);
+    await expect(pastikanDibenarkan(db, ID_ORG, ID_LUAR, semak)).rejects.toBeInstanceOf(RalatAkses);
+    expect(semak).not.toHaveBeenCalled();
+  });
+
+  it("semak menerima peranan ahli dan dipanggil sekali", async () => {
+    const semak = vi.fn((_p: string) => true);
+    await pastikanDibenarkan(db, ID_ORG, ID_STAF, semak);
+    expect(semak).toHaveBeenCalledTimes(1);
+    expect(semak).toHaveBeenCalledWith("staf");
   });
 });
 

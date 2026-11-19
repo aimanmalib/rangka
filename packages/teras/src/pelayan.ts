@@ -15,7 +15,7 @@ export * as skema from "./db/skema";
 // Access control
 // ---------------------------------------------------------------------------
 
-export { pastikanPeranan, perananAhli, RalatAkses } from "./akses";
+export { pastikanDibenarkan, pastikanPeranan, perananAhli, RalatAkses } from "./akses";
 
 // ---------------------------------------------------------------------------
 // Audit log

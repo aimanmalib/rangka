@@ -821,3 +821,14 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `e2e/hadir_daftar.py` check (i) RED on the P9-32 layout (320×640: result bottom 606.9 / 582.9 > bar top 576) → 42/42
   green; `hadir_sesi.py` 30/30, `hadir_paparan.py` 36/36; vitest 398/398; `pagar semak` GAGAL → LULUS.
 - **Rollback:** revert the P9-32 … P9-34 commits; the QR then points at a 404 again and pengguna rows lose their link.
+
+## D59: One shared role check in the core (19 Nov 2026, P9-35, task 23)
+- **Decision:** `pastikanDibenarkan(db, organisasiId, aktorId, semak)` in `packages/teras/src/akses.ts` (exported from
+  `@rangka/teras/pelayan`): looks the role up, throws the existing `RalatAkses` for a non-member or when `semak(peranan)` is false
+  (same class and key for both, `semak` runs once and only for a member), else returns the role. `pastikanPeranan` and Tempah's
+  `pastikanIzin` are now one-line calls to it; signatures and callers are unchanged. Hadir's permission matrix (task 24) will call it.
+- **Why:** each app keeps its own rule table (`domain/izin.ts`), but the lookup + refusal must be one piece of code so a non-member and a
+  refused member can never be told apart differently in two apps.
+- **Measured:** typecheck rc 0; vitest teras + Tempah 74 files 723/723; sabotage (ignore `semak`) → 4 red in `akses.test.ts`, restored
+  green; `pagar semak` LULUS; `legasi semak --lintas` on the spec LULUS.
+- **Rollback:** revert the P9-35 commit; `pastikanPeranan` and `pastikanIzin` go back to their own two-line checks.

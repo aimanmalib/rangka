@@ -79,7 +79,7 @@ describe("P5 concurrent readers of a new window", () => {
                 if (projektor) {
                   const h = await bacaDenyut(db, {
                     organisasiId: d.a.id,
-                    aktorId: d.a.pengguna[0],
+                    aktorId: d.a.staf, // the opener may show the kod
                     sesiId: sesi.id,
                     sekarang,
                     acak: acakSendiri,
@@ -138,10 +138,10 @@ describe("P7 simultaneous check-ins by one person", () => {
             });
             const sekarang = sekarangDari(T, setelan.saatPutaran, n, ofset);
 
-            // The valid kod of the current window, obtained before the burst.
+            // The valid kod of the current window, obtained before the burst, as the opener (the pengguna may not show it).
             const awal = await bacaDenyut(db1, {
               organisasiId: d.a.id,
-              aktorId: orang,
+              aktorId: d.a.staf,
               sesiId: sesi.id,
               sekarang,
               acak: acak.baru(),

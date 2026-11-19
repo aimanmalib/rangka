@@ -6,7 +6,13 @@ import { bacaTetapan } from "@rangka/teras/pelayan";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dbUjianHadir } from "../db/ujian";
 import { bilKod, KOD_UJIAN, masukKod, T } from "../ujian/bantuSesi";
-import { type DuaOrganisasi, masukkanSesi, sediakanDuaOrganisasi, tetapanHadirContoh } from "../ujian/fixture";
+import {
+  buatPenggunaDanAhli,
+  type DuaOrganisasi,
+  masukkanSesi,
+  sediakanDuaOrganisasi,
+  tetapanHadirContoh,
+} from "../ujian/fixture";
 import { type BahanDenyut, jawabDenyut } from "./jawabDenyut";
 
 type Db = Awaited<ReturnType<typeof dbUjianHadir>>;
@@ -42,10 +48,50 @@ const bahan = (konteks: () => Promise<KonteksOrg>, sekarang = T + 1000): BahanDe
 });
 
 const sebagaiAhliA = () => bahan(() => ahli(d.a.id, d.a.slug, d.a.pengguna[0]));
+const sebagaiPentadbirA = () => bahan(() => ahli(d.a.id, d.a.slug, d.a.pentadbir));
 
 describe("jawabDenyut", () => {
-  it("a member gets the open payload with a kod of the sesi's length, no-store", async () => {
+  it("a pengguna is refused: 403, no-store, no kod created and none in the body", async () => {
     const r = await jawabDenyut(sebagaiAhliA(), d.a.slug, "s1");
+    expect(r.status).toBe(403);
+    expect(r.headers.get("Cache-Control")).toBe("no-store");
+    const teks = await r.text();
+    expect(JSON.parse(teks)).toEqual({ ralat: "tiadaAkses" });
+    expect(teks).not.toContain('"kod"');
+    expect(await bilKod(db, "s1")).toBe(0);
+  });
+
+  it("a staf who did not open the sesi is refused: 403 with no kod in the body, and no kod is created", async () => {
+    await buatPenggunaDanAhli(db, d.a.id, "staf-lain", "staf");
+    const r = await jawabDenyut(
+      bahan(() => ahli(d.a.id, d.a.slug, "staf-lain")),
+      d.a.slug,
+      "s1",
+    );
+    expect(r.status).toBe(403);
+    expect(r.headers.get("Cache-Control")).toBe("no-store");
+    const teks = await r.text();
+    expect(JSON.parse(teks)).toEqual({ ralat: "tiadaAkses" });
+    expect(teks).not.toContain('"kod"');
+    expect(await bilKod(db, "s1")).toBe(0);
+  });
+
+  it("the staf who opened the sesi gets 200 with a kod, and a pentadbir gets 200 for any sesi", async () => {
+    for (const aktor of [d.a.staf, d.a.pentadbir]) {
+      const r = await jawabDenyut(
+        bahan(() => ahli(d.a.id, d.a.slug, aktor)),
+        d.a.slug,
+        "s1",
+      );
+      expect(r.status).toBe(200);
+      const j = (await r.json()) as { keadaan: string; kod: string };
+      expect(j.keadaan).toBe("dibuka");
+      expect(j.kod).toMatch(new RegExp(`^[0-9]{${PANJANG_KOD}}$`));
+    }
+  });
+
+  it("a member gets the open payload with a kod of the sesi's length, no-store", async () => {
+    const r = await jawabDenyut(sebagaiPentadbirA(), d.a.slug, "s1");
     expect(r.status).toBe(200);
     expect(r.headers.get("Cache-Control")).toBe("no-store");
     expect(r.headers.get("Content-Type")).toMatch(/application\/json/);
@@ -102,8 +148,8 @@ describe("jawabDenyut", () => {
       "tiada-org-ini",
       "s1",
     );
-    const tiadaSesi = await jawabDenyut(sebagaiAhliA(), d.a.slug, "tiada-sesi");
-    const sesiLain = await jawabDenyut(sebagaiAhliA(), d.a.slug, "sb");
+    const tiadaSesi = await jawabDenyut(sebagaiPentadbirA(), d.a.slug, "tiada-sesi");
+    const sesiLain = await jawabDenyut(sebagaiPentadbirA(), d.a.slug, "sb");
     const badan = await Promise.all([tiadaOrg, tiadaSesi, sesiLain].map((r) => r.text()));
     for (const r of [tiadaOrg, tiadaSesi, sesiLain]) {
       expect(r.status).toBe(404);
@@ -123,7 +169,7 @@ describe("jawabDenyut", () => {
       tamat: T - 1000,
     });
     await masukKod(db, tutup);
-    const r = await jawabDenyut(sebagaiAhliA(), d.a.slug, "s2");
+    const r = await jawabDenyut(sebagaiPentadbirA(), d.a.slug, "s2");
     expect(r.status).toBe(200);
     expect(r.headers.get("Cache-Control")).toBe("no-store");
     const teks = await r.text();
@@ -152,12 +198,12 @@ describe("jawabDenyut", () => {
 
   it("the sesi time of the answer is the server clock given by the caller", async () => {
     const mula = await jawabDenyut(
-      bahan(() => ahli(d.a.id, d.a.slug, d.a.pengguna[0]), T),
+      bahan(() => ahli(d.a.id, d.a.slug, d.a.pentadbir), T),
       d.a.slug,
       "s1",
     );
     const kemudian = await jawabDenyut(
-      bahan(() => ahli(d.a.id, d.a.slug, d.a.pengguna[0]), T + 5000),
+      bahan(() => ahli(d.a.id, d.a.slug, d.a.pentadbir), T + 5000),
       d.a.slug,
       "s1",
     );

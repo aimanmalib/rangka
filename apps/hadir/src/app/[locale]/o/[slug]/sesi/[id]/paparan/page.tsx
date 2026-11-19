@@ -1,9 +1,11 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { svgQr } from "@rangka/teras";
-import { GarisUkur, kelasPautan, PanelTidakTersedia } from "@rangka/ui/kerangka";
+import { RalatAkses } from "@rangka/teras/pelayan";
+import { GarisUkur, kelasPautan, PanelTiadaAkses, PanelTidakTersedia } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { boleh } from "@/domain/izin";
 import { formatMula, labelJenis } from "@/domain/senarai";
 import { urlDaftarMasuk } from "@/domain/urlDaftar";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +14,7 @@ import PapanKod from "@/komponen/PapanKod";
 import s from "@/komponen/papan.module.css";
 import { tetapanPaparan, tetapanQr } from "@/konfig";
 import { dapatDb, muatKonteksOrg, urlAsasAplikasi } from "@/lib/pelayan";
-import { bacaSesi } from "@/servis/sesiBaca";
+import { bacaSesiPaparan } from "@/servis/sesiBaca";
 import { bacaTetapanHadir } from "@/servis/tetapan";
 import { tutupSesiTindakan } from "./tindakan";
 
@@ -24,7 +26,7 @@ interface Props {
  * Projector page of one sesi (R6, R9). The server HTML holds no kod: the client component fetches it from the polling
  * endpoint next to this page. The polling interval is read from the organisation settings on every load. The QR is drawn
  * here, inline, from the check-in URL only. An unknown sesi or another organisation's sesi shows one "not available"
- * panel. Names are never shown. P9 checks membership only; roles arrive with task 24.
+ * panel. A role that may not show this sesi's kod (R10) gets the refusal panel and nothing of the sesi. Names are never shown.
  */
 export default async function PaparanSesi({ params }: Props) {
   const { locale, slug, id } = await params;
@@ -38,12 +40,20 @@ export default async function PaparanSesi({ params }: Props) {
 
   const t = await getTranslations("hadir.paparan");
   const db = await dapatDb();
-  const hasil = await bacaSesi(db, {
-    organisasiId: organisasi.id,
-    aktorId: pengguna.id,
-    sesiId: id,
-    sekarang: Date.now(),
-  });
+  let hasil: Awaited<ReturnType<typeof bacaSesiPaparan>>;
+  try {
+    hasil = await bacaSesiPaparan(db, {
+      organisasiId: organisasi.id,
+      aktorId: pengguna.id,
+      sesiId: id,
+      sekarang: Date.now(),
+    });
+  } catch (e) {
+    if (!(e instanceof RalatAkses)) throw e;
+    // No title, no QR, no kod: the refusal panel holds nothing of the sesi.
+    const tIzin = await getTranslations("hadir.tiadaIzin");
+    return <PanelTiadaAkses garis={tIzin("garis")} tajuk={tIzin("tajuk")} teks={tIzin("teks")} />;
+  }
   if (!hasil.ok) {
     return (
       <PanelTidakTersedia
@@ -86,7 +96,7 @@ export default async function PaparanSesi({ params }: Props) {
         panjangKod={sesi.panjang_kod}
         qr={qr}
         alamat={alamat}
-        bolehTutup={peranan !== "pengguna"}
+        bolehTutup={boleh(peranan, "tutupSesi", { pemilik: sesi.pembuka_id === pengguna.id })}
         tutup={tutupSesiTindakan}
       />
       <p>

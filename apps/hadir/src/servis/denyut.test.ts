@@ -55,7 +55,7 @@ function urut(...nilai: number[]) {
 async function denyut(sekarang: number, acak = urut(1234), ganti: Partial<Parameters<typeof bacaDenyut>[1]> = {}) {
   return bacaDenyut(db, {
     organisasiId: d.a.id,
-    aktorId: d.a.pengguna[0],
+    aktorId: d.a.staf, // the opener: staf may show the kod of their own sesi only
     sesiId: "s1",
     sekarang,
     acak,

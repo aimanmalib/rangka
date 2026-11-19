@@ -92,7 +92,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 
 - [x] 23. Teras `pastikanDibenarkan(db, org, aktor, semak)` in `akses.ts` (additive, same `RalatAkses`), with a test; Tempah's `pastikanIzin` becomes a one-line call to it.
   - _Requirements: R1, R10_
-- [ ] 24. `domain/izin.ts` (one table per R10, `boleh`, `kebenaran`) and `servis/akses.ts`; every service entry point enforces it with `RalatAkses` (open, close, projector payload, list, manual mark, settings, report); the UI hides controls the role cannot use; `domain/navigasi.ts` filters by permission. "Own" means `pembuka_id`.
+- [x] 24. `domain/izin.ts` (one table per R10, `boleh`, `kebenaran`) and `servis/akses.ts`; every service entry point enforces it with `RalatAkses` (open, close, projector payload, list, manual mark, settings, report); the UI hides controls the role cannot use; `domain/navigasi.ts` filters by permission. "Own" means `pembuka_id`.
   - _Requirements: R10_
   - _Properties: P15_
 - [ ] 25. Attendance list and manual mark: `o/[slug]/sesi/[id]/` (names, status, manual flag, extras shown apart, close button) with `tandaManual` and `batalManual` (expected person or member only, open or within `hariTandaManual` days after `tamat`, audit with marker, person and sesi).

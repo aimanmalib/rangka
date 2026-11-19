@@ -1,10 +1,11 @@
 // Hadir settings service. Stored in `tetapan_hadir` (not in teras `tetapan`, which would strip unknown keys on save).
 
 import { bezaTetapan, gabungDenganLalai, type RalatTetapan, ralatDariIsu } from "@rangka/teras";
-import { catatAudit, type Db, pastikanPeranan } from "@rangka/teras/pelayan";
+import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, eq, inArray } from "drizzle-orm";
 import { sesiHadir, tetapanHadir } from "../db/skema";
 import { kunciRalatTetapanHadir, skemaTetapanHadir, type TetapanHadir, tetapanHadirLalai } from "../tetapan/skema";
+import { pastikanIzin } from "./akses";
 
 /** `ralat` entries may carry `nilai` (for example the labels of a type that is still in use). */
 export type HasilSimpanHadir = { ok: true; tetapan: TetapanHadir } | { ok: false; ralat: RalatTetapan[] };
@@ -20,7 +21,7 @@ export async function bacaTetapanHadir(db: Pick<Db, "select">, organisasiId: str
 }
 
 /**
- * Save Hadir settings. Pentadbir only (`RalatAkses` otherwise; the permission table replaces this in P10). Validates,
+ * Save Hadir settings. Needs `urusTetapan` (pentadbir; `RalatAkses` otherwise). Validates,
  * then checks removed types, upserts and appends the audit entry in one transaction. Identical settings write nothing.
  * Existing sesi keep the values copied onto them when they were opened (R3).
  */
@@ -28,7 +29,7 @@ export async function simpanTetapanHadir(
   db: Db,
   params: { organisasiId: string; aktorId: string; data: unknown; sekarang?: Date },
 ): Promise<HasilSimpanHadir> {
-  await pastikanPeranan(db, params.organisasiId, params.aktorId, ["pentadbir"]);
+  await pastikanIzin(db, params.organisasiId, params.aktorId, "urusTetapan");
 
   const pengesahan = skemaTetapanHadir.safeParse(params.data);
   if (!pengesahan.success) return { ok: false, ralat: ralatDariIsu(pengesahan.error.issues) };

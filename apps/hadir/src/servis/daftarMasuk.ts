@@ -3,14 +3,15 @@
 // Only `RalatAkses` throws and rolls everything back. Every query filters by `organisasi_id`; `sekarang` is a parameter.
 // The kod is never read into an audit row, error, param or log; the typed value is only compared, never stored.
 
-import { adalahRalatSibuk, type Gagal, gagal, peranan } from "@rangka/teras";
-import { catatAudit, type Db, pastikanPeranan } from "@rangka/teras/pelayan";
+import { adalahRalatSibuk, type Gagal, gagal } from "@rangka/teras";
+import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
 import { cubaanKod, jangkaan, kehadiran, type StatusKehadiranDb, sesiHadir } from "../db/skema";
 import { keputusanCubaan, langkahCubaan } from "../domain/cubaan";
 import { type Acak, bentukKodSah, padanKod } from "../domain/kod";
 import { statusKehadiran } from "../domain/status";
 import { indeksTetingkap, tetingkapDiterima } from "../domain/tetingkap";
+import { pastikanIzin } from "./akses";
 import { bacaKod, pastikanKod } from "./kod";
 import { type DbTulis, keadaanSesi, type RekodSesi, sudahLuput, tutupLuputSatu } from "./sesiTutup";
 
@@ -50,7 +51,7 @@ async function cariKehadiran(tx: DbTulis, organisasiId: string, sesiId: string, 
 /**
  * Check in `aktorId` to a sesi with a typed kod.
  *
- * 1. Not a member: `RalatAkses` (P10 swaps this for the `daftarMasuk` permission).
+ * 1. Not a member: `RalatAkses` (as is any role the `daftarMasuk` cell of `domain/izin.ts` refuses; today none).
  * 2. Unknown or other-organisation id: `tidakDijumpai`. Past its length: lazy close, then `sesiDitutup`. Closed:
  *    `sesiDitutup`. Not started: `belumMula`. Nothing is inserted, counted or created on any of these.
  * 3. Already marked: success with the first row's `pada`, even with a wrong kod, and no counter change (decision 5).
@@ -73,8 +74,8 @@ export async function daftarMasuk(db: Db, p: ParamDaftarMasuk): Promise<HasilDaf
 }
 
 async function proses(tx: DbTulis, p: ParamDaftarMasuk): Promise<HasilDaftarMasuk> {
-  // 1. Membership.
-  await pastikanPeranan(tx, p.organisasiId, p.aktorId, peranan);
+  // 1. Permission (every member may check in; a non-member is refused).
+  await pastikanIzin(tx, p.organisasiId, p.aktorId, "daftarMasuk");
 
   // 2. The sesi, scoped to the organisation.
   const [sesi] = await tx

@@ -2,7 +2,7 @@
 
 // Server action of the "close sesi" control on the projector page (R2, R9). It reads the session itself: the
 // organisation and the actor come from the server, never from the arguments (which only name the slug and the sesi).
-// P9 enforces membership only; the staf/pentadbir rule arrives with the permission table (task 24).
+// `tutupSesi` enforces the R10 rule (pentadbir any sesi, staf their own, pengguna none); a refusal returns `{ ok: false }`.
 // A sesi that is already closed counts as done: the page then shows the closed state either way.
 
 import { adalahRalatSibuk, slugSah } from "@rangka/teras";

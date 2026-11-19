@@ -2,14 +2,12 @@
 // The list itself is read from konfig.json (`tetapan.navigasi`); the schema and the filter are shared (@rangka/aplikasi).
 
 import { type ItemNavigasiKonfig, saringNavigasi } from "@rangka/aplikasi";
+import { type Kebenaran, kebenaran } from "./izin";
 
-/**
- * Permission names an item may require. Empty until the permission table exists (task 24 writes `domain/izin.ts` and
- * lists its boolean keys here), so no configured item can name one yet.
- */
-export const kunciPerlu: readonly string[] = [];
+/** Permission names an item may require: exactly the keys of `Kebenaran` (read from `kebenaran`, so they cannot drift). */
+export type KunciPerlu = keyof Kebenaran;
 
-export type KunciPerlu = string;
+export const kunciPerlu: readonly KunciPerlu[] = Object.keys(kebenaran(undefined)) as KunciPerlu[];
 
 export type ItemNavigasi = ItemNavigasiKonfig<KunciPerlu>;
 

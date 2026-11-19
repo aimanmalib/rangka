@@ -1,10 +1,8 @@
-// Attended counts for the rows of the sesi list (R5): x = expected people marked present, extras apart. One grouped query
-// for the whole page, filtered by organisation. The size of the expected list (y) comes with `senaraiSesi`. No kod is read.
-
-import { peranan } from "@rangka/teras";
-import { type Db, pastikanPeranan } from "@rangka/teras/pelayan";
+import type { Db } from "@rangka/teras/pelayan";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { kehadiran } from "../db/skema";
+
+import { pastikanIzin } from "./akses";
 
 export interface KiraanBaris {
   /** Expected people marked present (`hadir` or `lewat`). */
@@ -13,12 +11,12 @@ export interface KiraanBaris {
   tambahan: number;
 }
 
-/** Counts by sesi id; a sesi nobody attended is absent from the map. Members only (`RalatAkses` otherwise). */
+/** Counts by sesi id; a sesi nobody attended is absent from the map. Needs `lihatSenarai` (`RalatAkses` otherwise). */
 export async function kiraanHadirSesi(
   db: Pick<Db, "select">,
   p: { organisasiId: string; aktorId: string; sesiIds: readonly string[] },
 ): Promise<Map<string, KiraanBaris>> {
-  await pastikanPeranan(db, p.organisasiId, p.aktorId, peranan);
+  await pastikanIzin(db, p.organisasiId, p.aktorId, "lihatSenarai");
   const hasil = new Map<string, KiraanBaris>();
   if (p.sesiIds.length === 0) return hasil;
 

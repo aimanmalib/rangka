@@ -6,8 +6,11 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms). Per face, each check is prin
   (b) the server HTML of the page (fetched with the signed-in request context, no JavaScript) holds NO kod of the sesi
       (every row of `kod_tetingkap` is searched), while the rendered page shows a kod of `panjang_kod` digits that is one
       of the stored codes;
-  (c) the denyut response is 200 with `Cache-Control: no-store` and the kod; signed out it is 401, as a member of the OTHER
-      organisation 403, an unknown sesi 404, each with `no-store` and no kod in the body;
+  (c) the denyut response is 200 with `Cache-Control: no-store` and the kod; signed out it is 401; the pengguna of the OTHER
+      organisation on THIS organisation's URL is 403; asking its own organisation's URL with this sesi id it is 403 with a
+      body byte-identical to an unknown id (a pengguna is refused before any sesi is read); a staf of the other organisation
+      asking its own URL with this sesi id gets 404, body byte-identical to an unknown id on this organisation; every
+      response `no-store`, no kod in any body;
   (d) the QR drawn in the page decodes (jsQR) to exactly `<origin>/o/<slug>/hadir/<id>`: no query, no fragment, no kod,
       and the same URL is printed as text;
   (e) a failed poll (the denyut URL aborted): within one polling interval + one code window the kod is hidden, the
@@ -18,7 +21,10 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms). Per face, each check is prin
       no kod;
   (h) no horizontal overflow, the kod on one line inside its box; at 1440 the kod's font-size is the largest on the page,
       the QR is beside the main column, and at the phone widths the QR is below the kod;
-  (i) no name of a member of the organisation appears in the main content of the page.
+  (i) no name of a member of the organisation appears in the main content of the page;
+  (j) R10 "own": a second staf of the same organisation opening the first staf's projector URL sees the refusal panel
+      (no QR, no kod element, no overflow); its denyut call is 403, no-store, no kod; the sesi list row does not link to
+      /paparan; a pengguna opening `sesi/baharu` sees the refusal panel, no form input, no overflow.
 Every sesi this script creates (title prefix `e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod,
 kehadiran, cubaan and audit rows. Sesi left by an earlier aborted run are removed first.
 
@@ -119,19 +125,34 @@ def semak_denyut(s, b, opts, ctx, a, benih, lang, slug, lain, sid, label: str) -
     r2 = tanpa.request.get(url)
     t2 = r2.text()
     tanpa.close()
-    ctx_lain, _pg = masuk(b, opts, a.url, lang, lain["slug"], lain["emel"], benih["kataLaluanDemo"])
+    kata = benih["kataLaluanDemo"]
+    lain_url = f"{a.url}/{lang}/o/{lain['slug']}/sesi"
+    # The pengguna of the other organisation: not a member here (403); on its own URL refused before any sesi is read.
+    ctx_lain, _pg = masuk(b, opts, a.url, lang, lain["slug"], lain["emel"], kata)
     r3 = ctx_lain.request.get(url)
     t3 = r3.text()
-    r4 = ctx_lain.request.get(f"{a.url}/{lang}/o/{lain['slug']}/sesi/{sid}/paparan/denyut")  # own org, other org's sesi id
+    r4 = ctx_lain.request.get(f"{lain_url}/{sid}/paparan/denyut")
     t4 = r4.text()
+    r4b = ctx_lain.request.get(f"{lain_url}/tiada-sesi-ini/paparan/denyut")
+    t4b = r4b.text()
     ctx_lain.close()
+    # A staf of the other organisation: allowed to ask, so this sesi id must look like an unknown id.
+    ctx_staf, _pg = masuk(b, opts, a.url, lang, lain["slug"], lain["emel_staf"], kata)
+    r6 = ctx_staf.request.get(f"{lain_url}/{sid}/paparan/denyut")
+    t6 = r6.text()
+    ctx_staf.close()
     r5 = ctx.request.get(f"{a.url}/{lang}/o/{slug}/sesi/tiada-sesi-ini/paparan/denyut")
-    ok = (r2.status == 401 and r3.status == 403 and r4.status == 404 and r5.status == 404
-          and all(x.headers.get("cache-control") == "no-store" for x in (r2, r3, r4, r5))
-          and not any(kod in t or '"kod"' in t for t in (t2, t3, t4, r5.text())) and t4 == r5.text())
-    s.rekod(f"(c) {label} denyut: log keluar 401, ahli organisasi lain 403, sesi organisasi lain = sesi tiada 404 "
-            "(badan sama), semuanya no-store dan tanpa kod", ok,
-            {"keluar": r2.status, "org_lain": r3.status, "sesi_org_lain": r4.status, "sesi_tiada": r5.status})
+    t5 = r5.text()
+    semua = (r2, r3, r4, r4b, r5, r6)
+    ok = (r2.status == 401 and r3.status == 403 and r4.status == 403 and r4b.status == 403 and t4 == t4b
+          and r5.status == 404 and r6.status == 404 and t6 == t5
+          and all(x.headers.get("cache-control") == "no-store" for x in semua)
+          and not any(kod in t or '"kod"' in t for t in (t2, t3, t4, t4b, t5, t6)))
+    s.rekod(f"(c) {label} denyut: log keluar 401; pengguna org lain 403 pada URL ini; pada URL sendiri 403 dengan badan sama "
+            "seperti id tiada; staf org lain 404 dengan badan sama seperti id tiada; semuanya no-store dan tanpa kod", ok,
+            {"keluar": r2.status, "org_lain": r3.status, "sesi_org_lain": r4.status, "sesi_tiada_pengguna": r4b.status,
+             "badan_pengguna_sama": t4 == t4b, "sesi_org_lain_staf": r6.status, "sesi_tiada": r5.status,
+             "badan_staf_sama": t6 == t5})
     return int(j.get("saatDenyut", 3))
 
 
@@ -189,6 +210,9 @@ def semak_gerak(s, b, opts, a, benih, lang, slug, sid, pg_biasa: Page, label: st
 
 def semak_susun(s, pg: Page, lebar: int, label: str, d: Path | None) -> None:
     """(h) Overflow, one line, largest element, and where the QR sits."""
+    # At a window edge the board shows "waiting for a new code" (no kod element) until the next poll: measure the kod
+    # once it is on screen again, not at an arbitrary instant.
+    pg.locator("[data-kod]").first.wait_for(timeout=60_000)
     u = pg.evaluate(UKUR_JS)
     satu_baris = u["kodTinggi"] is not None and u["kodTinggi"] <= 1.5 * u["kodFs"] and u["kodLebarIsi"] <= u["kodLebarKotak"] + 1
     lulus = u["sw"] <= u["cw"] and satu_baris
@@ -209,6 +233,45 @@ def semak_nama(s, pg: Page, db: Path, slug: str, label: str) -> None:
     badan = [n for n in nama if n in pg.inner_text("body")]
     s.rekod(f"(i) {label} tiada nama ahli dalam kandungan halaman", not bahagian_main and len(nama) >= 1,
             {"nama_diperiksa": len(nama), "dalam_main": bahagian_main, "dalam_badan(cangkerang)": badan})
+
+
+def semak_milik(s, b, opts, a, benih, lang, slug, sid, db: Path, m: dict, tajuk: str, lebar: int, label: str,
+                d: Path | None) -> None:
+    """(j) R10 "own": another staf of the organisation, and a pengguna, are refused where the role has no right."""
+    kata = benih["kataLaluanDemo"]
+    tolak = m["hadir"]["tiadaIzin"]["tajuk"]
+    staf2 = next(x["emel"] for x in benih["organisasi"][0]["ahli"] if x["nama"] == "Staf Cempaka 2")
+    ctx, pg = masuk(b, opts, a.url, lang, slug, staf2, kata)
+    pg.goto(f"{a.url}/{lang}/o/{slug}/sesi/{sid}/paparan", wait_until="networkidle", timeout=120_000)
+    panel = pg.get_by_role("heading", level=1, name=tolak, exact=True).count()
+    qr = pg.locator("main svg[role=img]").count()
+    ada_kod = pg.locator("[data-kod]").count()
+    sw, cw = pg.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+    gambar(pg, d, f"{label}-tolak-paparan")
+    r = ctx.request.get(f"{a.url}/{lang}/o/{slug}/sesi/{sid}/paparan/denyut")
+    teks = r.text()
+    bocor = [k for k in kod_db(db, sid) if mengandungi_kod(teks, k)]
+    pg.goto(f"{a.url}/{lang}/o/{slug}", wait_until="networkidle", timeout=120_000)
+    baris = pg.locator(f'ul[aria-label="{m["hadir"]["senarai"]["labelSenarai"]}"] > li').filter(has_text=tajuk)
+    pautan = [h or "" for h in baris.locator("a").evaluate_all("els => els.map(e => e.getAttribute('href'))")]
+    bil_baris = baris.count()
+    ctx.close()
+    s.rekod(f"(j) {label} staf lain (bukan pembuka): panel tolak, tiada QR/kod, tiada limpahan; denyut 403 no-store tanpa kod; "
+            "baris senarai tiada pautan /paparan",
+            panel == 1 and qr == 0 and ada_kod == 0 and sw <= cw and r.status == 403
+            and r.headers.get("cache-control") == "no-store" and '"kod"' not in teks and not bocor
+            and bil_baris == 1 and not any("/paparan" in h for h in pautan),
+            {"h1_tolak": panel, "qr": qr, "elemen_kod": ada_kod, "sw_cw": [sw, cw], "denyut": r.status,
+             "cache_control": r.headers.get("cache-control"), "baris": bil_baris, "pautan_baris": pautan})
+    ctx, pg = masuk(b, opts, a.url, lang, slug, emel(benih, "pengguna"), kata)
+    pg.goto(f"{a.url}/{lang}/o/{slug}/sesi/baharu", wait_until="networkidle", timeout=120_000)
+    panel = pg.get_by_role("heading", level=1, name=tolak, exact=True).count()
+    medan = pg.locator("main input").count()
+    sw, cw = pg.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+    gambar(pg, d, f"{label}-tolak-baharu")
+    ctx.close()
+    s.rekod(f"(j) {label} pengguna buka sesi/baharu: panel tolak, tiada medan borang, tiada limpahan",
+            panel == 1 and medan == 0 and sw <= cw, {"h1_tolak": panel, "input": medan, "sw_cw": [sw, cw]})
 
 
 def semak_tutup(s, pg: Page, ctx: BrowserContext, db: Path, a, lang, slug, sid, m: dict, selang: int, segar: int,
@@ -247,7 +310,9 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     segar = baca_json(AKAR / "apps/hadir/konfig.json")["tetapan"]["paparan"]["segarMs"]
     slug, db = benih["organisasi"][0]["slug"], Path(a.db)
     lain_org = benih["organisasi"][1]
-    lain = {"slug": lain_org["slug"], "emel": next(x["emel"] for x in lain_org["ahli"] if x["peranan"] == "pengguna")}
+    lain = {"slug": lain_org["slug"],
+            "emel": next(x["emel"] for x in lain_org["ahli"] if x["peranan"] == "pengguna"),
+            "emel_staf": next(x["emel"] for x in lain_org["ahli"] if x["peranan"] == "staf")}
     m = baca_json(AKAR / f"apps/hadir/mesej/{lang}.json")
     tajuk = f"{AWALAN}{run}-{label}-paparan"
     lebar = opts.get("viewport", {}).get("width", 0)
@@ -265,6 +330,7 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     semak_nama(s, pg, db, slug, label)
     semak_gagal_poll(s, pg, db, sid, m, selang, label)
     semak_gerak(s, b, opts, a, benih, lang, slug, sid, pg, label)
+    semak_milik(s, b, opts, a, benih, lang, slug, sid, db, m, tajuk, lebar, label, d)
     semak_tutup(s, pg, ctx, db, a, lang, slug, sid, m, selang, segar, label, d)
     ctx.close()
 

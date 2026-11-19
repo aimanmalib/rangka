@@ -2,13 +2,14 @@
 // `Cache-Control: no-store`. This service is a write path (it can create a code and it runs the lazy close), so it takes
 // `sekarang` as a parameter and decides every state from it. The kod is never written to audit, logs or errors.
 
-import { type Gagal, gagal, peranan } from "@rangka/teras";
-import { type Db, pastikanPeranan } from "@rangka/teras/pelayan";
+import { type Gagal, gagal } from "@rangka/teras";
+import type { Db } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
 import { jangkaan, kehadiran, sesiHadir } from "../db/skema";
 import { kiraKehadiran } from "../domain/kiraan";
 import type { Acak } from "../domain/kod";
 import { binaDenyut, type DenyutAsas } from "../domain/paparan";
+import { pastikanPemilik, pastikanSebahagian } from "./akses";
 import { bacaKod, type DbBaca, pastikanKod } from "./kod";
 import { type RekodSesi, sudahLuput, tutupLuputSatu } from "./sesiTutup";
 import { bacaTetapanHadir } from "./tetapan";
@@ -80,8 +81,9 @@ function denganKod(asas: AsasDibuka, kod: string, kiraan: KiraanDenyut): DenyutD
 /**
  * Payload of the projector endpoint for one sesi at `sekarang`.
  *
- * - Members only (`RalatAkses` otherwise). The `tunjukKod` permission replaces this in P10, so this is not deployable
- *   publicly before then (design decision 6).
+ * - Needs `paparKod` (R10): pentadbir for any sesi, staf only for a sesi they opened, pengguna never. A role with no right
+ *   is refused with `RalatAkses` before any sesi is read; the owner check follows once the sesi of THIS organisation is
+ *   found (an unknown or other-organisation id still gives `tidakDijumpai`). No kod is created or read on a refusal.
  * - Unknown id and another organisation's id both give `ralat.hadir.tidakDijumpai`.
  * - `saat_putaran` comes from the SESI snapshot; `saatDenyut` is read here from the organisation settings (it is not
  *   copied onto the sesi, R3), so a caller cannot shorten or lengthen the polling interval of a projector.
@@ -91,10 +93,11 @@ function denganKod(asas: AsasDibuka, kod: string, kiraan: KiraanDenyut): DenyutD
  *   (`tutupLuputSatu`, `tamat = mula + panjang`, codes erased) in one write transaction, then the closed payload.
  */
 export async function bacaDenyut(db: Db, p: ParamDenyut): Promise<HasilDenyut> {
-  await pastikanPeranan(db, p.organisasiId, p.aktorId, peranan);
+  const peranan = await pastikanSebahagian(db, p.organisasiId, p.aktorId, "paparKod");
 
   const sesi = await cariSesi(db, p.organisasiId, p.sesiId);
   if (sesi === undefined) return gagal("ralat.hadir.tidakDijumpai");
+  pastikanPemilik(peranan, p.aktorId, "paparKod", sesi);
   const { saatDenyut } = await bacaTetapanHadir(db, p.organisasiId);
 
   if (sudahLuput(sesi, p.sekarang)) return tutupDanLapor(db, sesi);

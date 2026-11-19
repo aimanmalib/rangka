@@ -1,8 +1,9 @@
-// Rows of the sesi list (R2, R5, R14): what each role sees. Pure: no DB, no React, no clock (time is a parameter).
-// A pengguna sees only open sesi that have started, with no counts of others. Staf and pentadbir see every sesi with
-// the attended count "x of y" (extras apart, never added to y).
+// Rows of the sesi list (R2, R5, R10, R14): what each role sees. Pure: no DB, no React, no clock (time is a parameter).
+// The service hands a pengguna only open sesi that have started; here a role without `lihatSenarai` gets no counts. Staf
+// and pentadbir see the attended count "x of y" (extras apart, never added to y).
 
 import type { Peranan } from "@rangka/teras";
+import { boleh, kebenaran } from "./izin";
 import type { Keadaan } from "./keadaan";
 
 export interface JenisSesiLabel {
@@ -44,6 +45,8 @@ export interface InputBaris {
   tajuk: string;
   jenis: string;
   mula: number;
+  /** Who opened the sesi: "own" rights (projector page) depend on it. */
+  pembuka_id: string;
   keadaan: Keadaan;
   /** Size of the expected list. */
   bilJangkaan: number;
@@ -58,18 +61,22 @@ export interface KiraanPaparan {
   tambahan: number;
 }
 
-/** A row ready to render. A pengguna row has no `kiraan` key at all. */
+/** A row ready to render. A row without the right to see counts has no `kiraan` key at all. */
 export interface BarisPaparan {
   id: string;
   tajuk: string;
   jenis: string;
   mula: string;
   keadaan: KunciKeadaan;
+  /** Where the title links: the projector page if the role may show this sesi's kod, else the check-in page. */
+  pautan: JenisPautan;
   kiraan?: KiraanPaparan;
 }
 
 export interface PilihanBaris {
   peranan: Peranan;
+  /** The signed-in user, to tell a sesi they opened from another one. */
+  penggunaId: string;
   jenisSesi: readonly JenisSesiLabel[];
   locale: string;
   zonMasa: string;
@@ -80,8 +87,8 @@ export interface PilihanBaris {
 export type JenisPautan = "paparan" | "daftar";
 
 /**
- * The page the title of a row links to, or null when it has no link. "paparan" (staf, pentadbir): the projector page of a
- * sesi that is open or not yet started. "daftar" (pengguna): the check-in page, only of a sesi that is open and has started.
+ * The page the title of a row links to, or null when it has no link. "paparan": the projector page of a sesi that is open
+ * or not yet started. "daftar": the check-in page, only of a sesi that is open and has started.
  */
 export function laluanBaris(b: Pick<BarisPaparan, "id" | "keadaan">, slug: string, pautan: JenisPautan): string | null {
   const dasar = `/o/${encodeURIComponent(slug)}`;
@@ -90,29 +97,23 @@ export function laluanBaris(b: Pick<BarisPaparan, "id" | "keadaan">, slug: strin
   return b.keadaan === "dibuka" ? `${dasar}/hadir/${id}` : null;
 }
 
-/** Whether a role sees every sesi with counts (staf, pentadbir) or only the open ones to check in to (pengguna). */
-export const nampakSemua = (peranan: Peranan): boolean => peranan !== "pengguna";
-
-/** Shape the rows for one role, in the order given (newest first). */
+/**
+ * Shape the rows for one role, in the order given (newest first). Which sesi a role may see is decided by the service
+ * (`senaraiSesi`), not here; this only hides the counts from a role without `lihatSenarai` and picks the link per row.
+ */
 export function bentukBaris(baris: readonly InputBaris[], p: PilihanBaris): BarisPaparan[] {
-  const semua = nampakSemua(p.peranan);
-  const hasil: BarisPaparan[] = [];
-  for (const b of baris) {
-    const keadaan = kunciKeadaan(b.keadaan);
-    if (!semua && keadaan !== "dibuka") continue;
+  const semua = kebenaran(p.peranan).lihatSenarai;
+  return baris.map((b) => {
     const asas: BarisPaparan = {
       id: b.id,
       tajuk: b.tajuk,
       jenis: labelJenis(p.jenisSesi, b.jenis, p.locale),
       mula: formatMula(b.mula, p.locale, p.zonMasa),
-      keadaan,
+      keadaan: kunciKeadaan(b.keadaan),
+      pautan: boleh(p.peranan, "paparKod", { pemilik: b.pembuka_id === p.penggunaId }) ? "paparan" : "daftar",
     };
-    if (!semua) {
-      hasil.push(asas);
-      continue;
-    }
+    if (!semua) return asas;
     const k = p.kiraan.get(b.id);
-    hasil.push({ ...asas, kiraan: { x: k?.x ?? 0, y: b.bilJangkaan, tambahan: k?.tambahan ?? 0 } });
-  }
-  return hasil;
+    return { ...asas, kiraan: { x: k?.x ?? 0, y: b.bilJangkaan, tambahan: k?.tambahan ?? 0 } };
+  });
 }

@@ -19,11 +19,12 @@ const buka: Keadaan = { jenis: "dibuka" };
 const tutup: Keadaan = { jenis: "ditutup", sebab: "manual" };
 const belum: Keadaan = { jenis: "ditutup", sebab: "belumMula" };
 
-const baris = (id: string, keadaan: Keadaan, bil = 3, jenis = "satu"): InputBaris => ({
+const baris = (id: string, keadaan: Keadaan, bil = 3, jenis = "satu", pembuka = "pembuka"): InputBaris => ({
   id,
   tajuk: `Tajuk ${id}`,
   jenis,
   mula: Date.UTC(2030, 0, 1, 0, 30),
+  pembuka_id: pembuka,
   keadaan,
   bilJangkaan: bil,
 });
@@ -62,12 +63,12 @@ describe("formatMula", () => {
 });
 
 describe("bentukBaris", () => {
-  const asas = { jenisSesi, locale: "ms", zonMasa: "UTC" };
+  const asas = { jenisSesi, locale: "ms", zonMasa: "UTC", penggunaId: "saya" };
   const kiraan = new Map([["a", { x: 2, tambahan: 4 }]]);
   const semua = [baris("a", buka), baris("b", tutup), baris("c", belum, 0, "lama")];
 
   it.each(["pentadbir", "staf"] as const)(
-    "%s sees every sesi with x of y, extras apart and not added to y",
+    "%s sees every row given with x of y, extras apart and not added to y",
     (peranan) => {
       const hasil = bentukBaris(semua, { ...asas, peranan, kiraan });
       expect(hasil.map((b) => b.id)).toEqual(["a", "b", "c"]);
@@ -79,12 +80,22 @@ describe("bentukBaris", () => {
     },
   );
 
-  it("a pengguna sees only open sesi that have started, and a row holds no counts", () => {
-    const hasil = bentukBaris(semua, { ...asas, peranan: "pengguna", kiraan });
+  it("a pengguna row holds no counts (the service already left out the closed sesi)", () => {
+    const hasil = bentukBaris([baris("a", buka)], { ...asas, peranan: "pengguna", kiraan });
     expect(hasil.map((b) => b.id)).toEqual(["a"]);
     const satu = hasil[0] as unknown as Record<string, unknown>;
     expect("kiraan" in satu).toBe(false);
-    expect(Object.keys(satu).sort()).toEqual(["id", "jenis", "keadaan", "mula", "tajuk"]);
+    expect(Object.keys(satu).sort()).toEqual(["id", "jenis", "keadaan", "mula", "pautan", "tajuk"]);
+  });
+
+  it("the title links to the projector page only where the role may show that sesi's kod", () => {
+    const milik = baris("m", buka, 3, "satu", "saya");
+    const lain = baris("l", buka, 3, "satu", "orang-lain");
+    const pautan = (peranan: "pentadbir" | "staf" | "pengguna") =>
+      bentukBaris([milik, lain], { ...asas, peranan, kiraan }).map((b) => b.pautan);
+    expect(pautan("pentadbir")).toEqual(["paparan", "paparan"]);
+    expect(pautan("staf")).toEqual(["paparan", "daftar"]);
+    expect(pautan("pengguna")).toEqual(["daftar", "daftar"]);
   });
 
   it("an empty list stays empty for every role", () => {

@@ -4,7 +4,8 @@ import { KeadaanKosong } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { bentukBaris, nampakSemua } from "@/domain/senarai";
+import { kebenaran } from "@/domain/izin";
+import { bentukBaris } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import SenaraiSesi from "@/komponen/SenaraiSesi";
@@ -34,10 +35,12 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
 
   const t = await getTranslations("hadir.senarai");
   const { peranan, organisasi, pengguna } = konteks;
-  const semua = nampakSemua(peranan);
+  const izin = kebenaran(peranan);
+  const semua = izin.lihatSenarai;
 
   const db = await dapatDb();
   const sekarang = Date.now();
+  // The service itself hands a role without `lihatSenarai` only the sesi that are open now.
   const [tetapan, rekod] = await Promise.all([
     bacaTetapanHadir(db, organisasi.id),
     senaraiSesi(db, {
@@ -45,8 +48,6 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
       aktorId: pengguna.id,
       sekarang,
       had: tetapanSenarai.hadSesi,
-      // A pengguna only needs the open ones, so the row cap is not used up by closed sesi.
-      ...(semua ? {} : { status: "dibuka" as const }),
     }),
   ]);
   const kiraan = semua
@@ -55,13 +56,14 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
 
   const baris = bentukBaris(rekod, {
     peranan,
+    penggunaId: pengguna.id,
     jenisSesi: tetapan.jenisSesi,
     locale,
     zonMasa: konteks.tetapan.zonMasa,
     kiraan,
   });
 
-  const pautanBuka = semua ? (
+  const pautanBuka = izin.bukaSesi ? (
     <Link href={`/o/${slug}/sesi/baharu`} className={s.pautanUtama}>
       {t("buka")}
     </Link>
@@ -79,7 +81,7 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
           {...(pautanBuka === undefined ? {} : { tindakan: pautanBuka })}
         />
       ) : (
-        <SenaraiSesi baris={baris} label={t("labelSenarai")} slug={slug} pautan={semua ? "paparan" : "daftar"} />
+        <SenaraiSesi baris={baris} label={t("labelSenarai")} slug={slug} />
       )}
     </main>
   );

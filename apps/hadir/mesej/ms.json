@@ -78,6 +78,11 @@
       "teks": "Akaun anda tidak berdaftar dengan organisasi ini, jadi sesi dan kehadirannya tidak dipaparkan. Minta pentadbir organisasi menambah anda, atau log masuk dengan akaun lain.",
       "pulang": "Kembali ke laman utama"
     },
+    "tiadaIzin": {
+      "garis": "hadir · tiada kebenaran",
+      "tajuk": "Anda tiada kebenaran untuk ini",
+      "teks": "Peranan anda dalam organisasi ini tidak membenarkan skrin atau tindakan ini. Minta pentadbir organisasi jika anda memerlukannya."
+    },
     "saya": {
       "garis": "hadir · saya",
       "kosong": {

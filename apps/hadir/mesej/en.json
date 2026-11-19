@@ -78,6 +78,11 @@
       "teks": "Your account is not registered with this organisation, so its sessions and attendance are not shown. Ask the organisation's administrator to add you, or sign in with another account.",
       "pulang": "Back to the home page"
     },
+    "tiadaIzin": {
+      "garis": "hadir · no permission",
+      "tajuk": "You do not have permission for this",
+      "teks": "Your role in this organisation does not allow this screen or action. Ask the organisation's administrator if you need it."
+    },
     "saya": {
       "garis": "hadir · me",
       "kosong": {

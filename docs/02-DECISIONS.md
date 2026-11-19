@@ -832,3 +832,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0; vitest teras + Tempah 74 files 723/723; sabotage (ignore `semak`) → 4 red in `akses.test.ts`, restored
   green; `pagar semak` LULUS; `legasi semak --lintas` on the spec LULUS.
 - **Rollback:** revert the P9-35 commit; `pastikanPeranan` and `pastikanIzin` go back to their own two-line checks.
+
+## D60: Hadir permission table — "any / own / no" per role, enforced in the services (19 Nov 2026, P9-36 + P9-37, task 24)
+- **Decision:** `apps/hadir/src/domain/izin.ts` holds R10 as one `matriks` with three values per cell (`"semua"`, `"sendiri"` = a sesi
+  whose `pembuka_id` is the actor, `"tidak"`); `boleh`, `bolehSebahagian` and `kebenaran` read it. `servis/akses.ts` wraps the core
+  `pastikanDibenarkan` (D59). Every existing entry point checks it: `bukaSesi`/`senaraiAhli` (open), `tutupSesi` (close),
+  `bacaDenyut` + new `bacaSesiPaparan` (projector kod and page), `kiraanHadirSesi` (list counts), `simpanTetapanHadir` (settings),
+  `daftarMasuk` (every role). For an "own" action a role with no right is refused before any sesi is read; a role with a partial
+  right gets `tidakDijumpai` for an unknown or other-organisation id and `RalatAkses` for a sesi of its organisation it did not open.
+  `senaraiSesi` hands a pengguna only open, started sesi (the filter moved from the page to the server). Pages: the projector link only
+  where `paparKod` holds, refusal panel (`hadir.tiadaIzin.*`) on the projector page and on `sesi/baharu`, close button by permission;
+  nav items may name a `Kebenaran` key.
+- **Why:** R10 needs "own" rights that Tempah's boolean table cannot express in one row; three values keep the table a literal copy of
+  the requirement. Closes the P9 gap where any member could read the projector kod (D36: no public Hadir before this).
+- **Measured:** typecheck rc 0; vitest Hadir 50 files 522/522; sabotage (staf kod "semua", owner check off, pengguna may open) = 5 / 3 /
+  8 red of 63, restored green; e2e WebKit `hadir_paparan.py` 33/36 on the old (c) wording → 42/42 with (c) restated and new (j),
+  `hadir_sesi.py` 30/30, `hadir_daftar.py` 42/42, `hadir_layout.py` 16/16; `pagar semak` LULUS; `legasi semak --lintas` LULUS.
+- **Rollback:** revert the P9-36 commit; services go back to `pastikanPeranan(…, peranan)` (members only) — do not deploy Hadir then.

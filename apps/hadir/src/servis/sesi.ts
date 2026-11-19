@@ -1,14 +1,15 @@
 // Sesi service, write side (R2, R3, R5): open and close. Every query filters by `organisasi_id`, so a sesi id from another
 // organisation behaves as not found. `sekarang` is a parameter (epoch ms); nothing here reads a clock. Expected failures are
-// values (`Gagal`); only `RalatAkses` throws. P9 checks membership only; roles per action arrive with P10.
+// values (`Gagal`); only `RalatAkses` throws. Permissions come from `domain/izin.ts` (R10) through `servis/akses.ts`.
 // No kod is ever read, returned, audited or written into an error here.
 
-import { type Gagal, gagal, isPeranan, type Peranan, panjangAksara, peranan } from "@rangka/teras";
-import { catatAudit, type Db, pastikanPeranan, skema } from "@rangka/teras/pelayan";
+import { type Gagal, gagal, isPeranan, type Peranan, panjangAksara } from "@rangka/teras";
+import { catatAudit, type Db, skema } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
 import { jangkaan, sesiHadir } from "../db/skema";
 import { pilihJangkaan } from "../domain/jangkaan";
 import { type HadTetapanHadir, hadTetapanHadir } from "../tetapan/skema";
+import { pastikanIzin, pastikanPemilik, pastikanSebahagian } from "./akses";
 import { keadaanSesi, type RekodSesi, tutupLuputSatu, tutupManual } from "./sesiTutup";
 import { bacaTetapanHadir } from "./tetapan";
 
@@ -51,7 +52,7 @@ const ralatJangkaan = (tidakDikenali: readonly string[]) =>
  */
 export async function bukaSesi(db: Db, p: ParamBukaSesi): Promise<HasilBukaSesi> {
   return db.transaction(async (tx): Promise<HasilBukaSesi> => {
-    await pastikanPeranan(tx, p.organisasiId, p.aktorId, peranan);
+    await pastikanIzin(tx, p.organisasiId, p.aktorId, "bukaSesi");
 
     const tajuk = typeof p.tajuk === "string" ? p.tajuk.trim() : "";
     if (tajuk === "" || panjangAksara(tajuk) > p.panjangTajukMaks) {
@@ -158,7 +159,7 @@ export type HasilTutupSesi = { ok: true; sesi: RekodSesi } | Gagal;
  */
 export async function tutupSesi(db: Db, p: ParamTutupSesi): Promise<HasilTutupSesi> {
   return db.transaction(async (tx): Promise<HasilTutupSesi> => {
-    await pastikanPeranan(tx, p.organisasiId, p.aktorId, peranan);
+    const peranan = await pastikanSebahagian(tx, p.organisasiId, p.aktorId, "tutupSesi");
 
     const [sesi] = await tx
       .select()
@@ -166,6 +167,7 @@ export async function tutupSesi(db: Db, p: ParamTutupSesi): Promise<HasilTutupSe
       .where(and(eq(sesiHadir.id, p.sesiId), eq(sesiHadir.organisasi_id, p.organisasiId)))
       .limit(1);
     if (sesi === undefined) return gagal("ralat.hadir.tidakDijumpai");
+    pastikanPemilik(peranan, p.aktorId, "tutupSesi", sesi);
 
     const keadaan = keadaanSesi(sesi, p.sekarang);
     if (keadaan.jenis === "ditutup" && keadaan.sebab !== "belumMula") {

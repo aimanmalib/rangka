@@ -1,7 +1,16 @@
+import { readFileSync } from "node:fs";
 import { semakPortLalaiAuth } from "@rangka/aplikasi/ujian";
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
-import { hadTetapanHadir, konfig, tetapanAuth, tetapanBorang, tetapanHadirLalai } from "./konfig";
+import {
+  hadTetapanHadir,
+  konfig,
+  muatNavigasi,
+  tetapanAuth,
+  tetapanBorang,
+  tetapanHadirLalai,
+  tetapanNavigasi,
+} from "./konfig";
 import { binaSkemaTetapanHadir, skemaHadTetapanHadir } from "./tetapan/skema";
 
 describe("konfig Hadir", () => {
@@ -41,5 +50,39 @@ describe("konfig Hadir", () => {
       expect(j.kunci).toMatch(/^[a-z0-9-]+$/);
       for (const l of lokaliti) expect(j.label[l].trim().length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("navigasi Hadir", () => {
+  const sah = { kunci: "satu", laluan: "", ikon: "kalendar" };
+
+  it("the shipped list is non-empty, in the configured order, and uses no permission key yet", () => {
+    expect(tetapanNavigasi.map((i) => i.kunci)).toEqual(["sesi", "saya"]);
+    expect(tetapanNavigasi.every((i) => i.perlu === undefined)).toBe(true);
+  });
+
+  it("every item has its label under hadir.nav in both message files", () => {
+    for (const l of lokaliti) {
+      const mesej = JSON.parse(readFileSync(new URL(`../mesej/${l}.json`, import.meta.url), "utf8")) as {
+        hadir: { nav: Record<string, unknown> };
+      };
+      for (const i of tetapanNavigasi) {
+        expect(typeof mesej.hadir.nav[i.kunci], `${l}: hadir.nav.${i.kunci}`).toBe("string");
+      }
+      expect(typeof mesej.hadir.nav.label, `${l}: hadir.nav.label`).toBe("string");
+    }
+  });
+
+  it.each([
+    ["not an array", undefined],
+    ["an empty list", []],
+    ["a bad key", [{ ...sah, kunci: "1 salah" }]],
+    ["a bad path", [{ ...sah, laluan: "saya" }]],
+    ["an unknown icon", [{ ...sah, ikon: "tiada" }]],
+    ["a permission nobody defined", [{ ...sah, perlu: "urusSemua" }]],
+    ["a duplicate key", [sah, { ...sah, laluan: "/lain" }]],
+    ["a duplicate path", [sah, { ...sah, kunci: "dua" }]],
+  ])("rejects %s and names the field", (_nama, nilai) => {
+    expect(() => muatNavigasi(nilai)).toThrow(/tetapan\.navigasi/);
   });
 });

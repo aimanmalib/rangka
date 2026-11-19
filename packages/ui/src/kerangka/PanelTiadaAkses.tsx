@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import GarisUkur from "./GarisUkur";
 import s from "./panel.module.css";
 
@@ -5,10 +6,12 @@ interface Props {
   garis: string;
   tajuk: string;
   teks: string;
+  /** Optional link below the text (a slot, so this package imports no app router). */
+  pautan?: ReactNode;
 }
 
 /** Refusal shown to a role that may not open an admin screen. Renders no form and no data. */
-export default function PanelTiadaAkses({ garis, tajuk, teks }: Props) {
+export default function PanelTiadaAkses({ garis, tajuk, teks, pautan }: Props) {
   return (
     <main className={s.lajur}>
       <GarisUkur label={garis} />
@@ -17,6 +20,7 @@ export default function PanelTiadaAkses({ garis, tajuk, teks }: Props) {
       </h1>
       <div className={s.panel} role="alert" aria-labelledby="tajuk-tiada-akses">
         <p className={s.teks}>{teks}</p>
+        {pautan}
       </div>
     </main>
   );

@@ -1,10 +1,18 @@
-import { muatKonfig, muatTetapanAuth } from "@rangka/aplikasi";
+import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth } from "@rangka/aplikasi";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
+import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
 
 export { hadTetapanHadir, tetapanHadirLalai } from "./tetapan/skema";
 
 export const konfig = muatKonfig(konfigMentah);
+
+/** Navigation items (shell bottom bar and left rail). Validated when this module loads; a bad entry fails loudly. */
+export function muatNavigasi(mentah: unknown): ItemNavigasi[] {
+  return muatNavigasiKonfig(mentah, kunciPerlu);
+}
+
+export const tetapanNavigasi = muatNavigasi(konfig.tetapan.navigasi);
 
 /** Limits of the forms. The title length is a form limit, not an attendance rule, so it lives in config, not in code. */
 const skemaBorang = z.object({

@@ -26,4 +26,11 @@ describe("PanelTiadaAkses", () => {
     expect(html).not.toContain("<input");
     expect(html).not.toContain("<a ");
   });
+
+  it("renders the link slot inside the alert panel when given", () => {
+    const html = renderToStaticMarkup(
+      <PanelTiadaAkses garis="g" tajuk="t" teks="x" pautan={<a href="/pulang">Pulang-Ujian</a>} />,
+    );
+    expect(html).toMatch(/role="alert"[\s\S]*<a href="\/pulang">Pulang-Ujian<\/a>/);
+  });
 });

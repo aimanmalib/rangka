@@ -1,15 +1,2 @@
-// Shown inside the shell's content column while a page under /o/<slug> loads.
-
-import { Memuat } from "@rangka/ui/komponen";
-import { useTranslations } from "next-intl";
-import s from "./halaman.module.css";
-
-export default function MemuatOrganisasi() {
-  const t = useTranslations("keadaan");
-
-  return (
-    <div className={s.bahagian}>
-      <Memuat label={t("memuat")} />
-    </div>
-  );
-}
+// Loading state of /o/<slug>: the shared one (@rangka/aplikasi/kulit/memuat), text from `keadaan.memuat` in mesej.
+export { default } from "@rangka/aplikasi/kulit/memuat";

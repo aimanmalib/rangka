@@ -758,3 +758,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   re-read (P5 red); `sambungDb` without the per-file write queue of D18 (P5 and P7 red); the already-marked branch returns another
   `pada` (P7 red); no already-marked check and no `ON CONFLICT` on `kehadiran` (P7 red). Typecheck rc 0, biome clean on both files.
 - **Rollback:** revert the P9-23 commit; test files and a test helper only, no service behaviour.
+
+## D54: The organisation layout, proxy, navigation config and error/loading pages are one shared copy in @rangka/aplikasi (19 Nov 2026, P9-24…P9-26, Hadir task 18)
+- **Decision:** `LayoutOrganisasiApp` (`@rangka/aplikasi/kulit/layout`) owns the guard flow of every `/[locale]/o/<slug>` page:
+  signed out → sign-in with `?ke=` (before the slug is looked up, so a stranger cannot tell which organisations exist), unknown slug
+  → 404, non-member → `PanelTiadaAkses` with the app name only, member → shell with org colour/logo/role. Apps pass the nav callback
+  (Tempah keeps its permission filter and approvals badge), the refusal message namespace, `Link` and the language toggle.
+  `proxyAplikasi` (`./proxy`), `muatNavigasiKonfig`/`saringNavigasi` (root), `RalatOrganisasi`/`MemuatOrganisasi` (`./kulit/ralat`,
+  `./kulit/memuat`) and the sign-in box CSS are likewise shared. Hadir's nav items (`sesi`, `saya`) live in `konfig.json`
+  `tetapan.navigasi`; no item needs a permission until task 24 adds the Hadir permission table.
+- **Why:** task 18 says "as in Tempah"; a second copy failed the duplicate checker (32-line block) and would drift.
+- **Measured:** `pagar` GAGAL → LULUS; vitest 643/643 on the touched packages; WebKit `e2e/hadir_layout.py` 16/16 (iPhone 13 ms,
+  320 en, 1440 ms); Tempah `--aliran staf` 12/12 and geometry 22/22 unchanged.
+- **Rollback:** revert the P9-24 commit; Tempah's own layout, proxy and navigation code return with it.

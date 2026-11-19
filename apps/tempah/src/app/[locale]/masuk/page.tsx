@@ -10,7 +10,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { routing } from "@/i18n/routing";
 import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
-import s from "./masuk.module.css";
 
 export default async function MasukTempah({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -27,7 +26,7 @@ export default async function MasukTempah({ params }: { params: Promise<{ locale
           {t("masuk.tajuk")}
         </h1>
         <p className={a.teks}>{t("tempah.masuk.pengenalan")}</p>
-        <section className={s.kotak} aria-labelledby="tajuk-masuk">
+        <section className={a.kotak} aria-labelledby="tajuk-masuk">
           <Suspense fallback={null}>
             <BorangMasuk locale={locale} />
           </Suspense>

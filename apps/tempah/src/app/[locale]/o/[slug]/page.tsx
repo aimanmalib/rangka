@@ -30,7 +30,6 @@ import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { senaraiSumber } from "@/servis/sumber";
 import { senaraiTempahanHari } from "@/servis/tempahanBaca";
 import { bacaTetapanTempah } from "@/servis/tetapan";
-import h from "./halaman.module.css";
 import { tempahTindakan } from "./tindakan";
 
 type Param = string | string[] | undefined;
@@ -162,13 +161,13 @@ export default async function PaparanHari({ params, searchParams }: Props) {
     <main className={a.lajur}>
       <GarisUkur label={t("tempah.garis")} />
       <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
-      <div className={h.bahagian}>
+      <div className={a.bahagian}>
         <JaluTarikh label={t("tempah.tarikh.label")} teksHariIni={t("tempah.tarikh.hariIni")} item={item} />
       </div>
-      <div className={h.bahagian}>
+      <div className={a.bahagian}>
         <TapisJenis label={t("tempah.tapis.label")} item={itemJenis} />
       </div>
-      <div className={h.bahagian}>{isi}</div>
+      <div className={a.bahagian}>{isi}</div>
     </main>
   );
 }

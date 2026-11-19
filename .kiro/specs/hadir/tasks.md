@@ -70,7 +70,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 17. Property tests, concurrency group: `src/servis/serentak.property.test.ts` (P5, P7), file DB in a temp folder, two connections (`sambungDb`), N from 2 to 8, few runs.
   - _Requirements: R6, R7_
   - _Properties: P5, P7_
-- [ ] 18. Sign-in and organisation layout
+- [x] 18. Sign-in and organisation layout
   - `/[locale]/masuk` and `/api/auth/[...all]` as in Tempah; `o/[slug]/layout.tsx` with the shared shell, `keputusanLayout`, the refusal panel from task 4. Not signed in → sign-in with `?ke=`; non-member → refusal; unknown slug → not found. `konfig.json` `tetapan.navigasi` (sesi, saya) and `domain/navigasi.ts`.
   - _Requirements: R1, R7, R10, R14_
 - [ ] 19. Sesi list and open-a-sesi screen

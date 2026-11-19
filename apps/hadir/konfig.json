@@ -15,6 +15,10 @@
   "tetapan": {
     "auth": { "urlAsasLalai": "http://localhost:3102" },
     "borang": { "panjangTajukMaks": 120 },
+    "navigasi": [
+      { "kunci": "sesi", "laluan": "", "ikon": "kalendar" },
+      { "kunci": "saya", "laluan": "/saya", "ikon": "orang" }
+    ],
     "hadir": {
       "panjangKod": 6,
       "saatPutaran": 30,

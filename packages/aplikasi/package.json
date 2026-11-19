@@ -12,6 +12,10 @@
     "./kulit": "./src/kulit/index.ts",
     "./kulit/togol": "./src/kulit/TogolBahasaApp.tsx",
     "./kulit/nav": "./src/kulit/NavRangkaApp.tsx",
+    "./kulit/layout": "./src/kulit/LayoutOrganisasiApp.tsx",
+    "./kulit/ralat": "./src/kulit/RalatOrganisasi.tsx",
+    "./kulit/memuat": "./src/kulit/MemuatOrganisasi.tsx",
+    "./proxy": "./src/proxy.ts",
     "./kulit.module.css": "./src/kulit/kulit.module.css",
     "./masuk": "./src/masuk/index.ts",
     "./masuk/borang.module.css": "./src/masuk/borang.module.css"

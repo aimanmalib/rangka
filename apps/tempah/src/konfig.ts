@@ -1,6 +1,5 @@
-import { muatKonfig, muatTetapanAuth } from "@rangka/aplikasi";
+import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth } from "@rangka/aplikasi";
 import { arasEcc } from "@rangka/teras";
-import { namaIkon } from "@rangka/ui";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
@@ -38,29 +37,9 @@ const skemaSenarai = z.object({
 
 export const tetapanSenarai = skemaSenarai.parse(konfig.tetapan.senarai);
 
-/** Navigation items (shell bottom bar and left rail). `perlu` names a boolean permission of `Kebenaran`. */
-const skemaNavigasi = z
-  .array(
-    z.object({
-      kunci: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/, "must be a message key"),
-      // "" = organisation root; otherwise /segment/segment
-      laluan: z.string().regex(/^(\/[a-z0-9-]+)*$/, 'must be "" or a path like "/tetapan"'),
-      ikon: z.enum(namaIkon),
-      perlu: z.enum(kunciPerlu).optional(),
-    }),
-  )
-  .min(1)
-  .refine((l) => new Set(l.map((i) => i.kunci)).size === l.length, "kunci must be unique")
-  .refine((l) => new Set(l.map((i) => i.laluan)).size === l.length, "laluan must be unique");
-
-/** Validate the raw `tetapan.navigasi` list; throws a message that names the field. */
+/** Navigation items (shell bottom bar and left rail). `perlu` names a boolean permission of `Kebenaran`. The schema is shared. */
 export function muatNavigasi(mentah: unknown): ItemNavigasi[] {
-  const hasil = skemaNavigasi.safeParse(mentah);
-  if (hasil.success) return hasil.data;
-  const isu = hasil.error.issues[0];
-  const medan =
-    isu === undefined || isu.path.length === 0 ? "tetapan.navigasi" : `tetapan.navigasi.${isu.path.join(".")}`;
-  throw new Error(`konfig.json: ${medan}: ${isu?.message ?? "invalid"}`);
+  return muatNavigasiKonfig(mentah, kunciPerlu);
 }
 
 export const tetapanNavigasi = muatNavigasi(konfig.tetapan.navigasi);

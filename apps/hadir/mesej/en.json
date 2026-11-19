@@ -1,4 +1,11 @@
 {
+  "keadaan": {
+    "ralatTajuk": "Something went wrong",
+    "ralatTeks": "This page could not be loaded. Try again, and if it keeps happening, tell your administrator.",
+    "cubaLagi": "Try again",
+    "rujukan": "Reference: {kod}",
+    "memuat": "Loading"
+  },
   "aplikasi": {
     "nama": "Hadir",
     "tajuk": "Attendance with a rotating code",
@@ -60,6 +67,23 @@
     }
   },
   "hadir": {
+    "masuk": {
+      "garis": "hadir · sign in",
+      "pengenalan": "Sign in to mark your attendance or take attendance for your school's classes and meetings."
+    },
+    "akses": {
+      "garis": "hadir · access",
+      "tajuk": "Not a member of this organisation",
+      "teks": "Your account is not registered with this organisation, so its sessions and attendance are not shown. Ask the organisation's administrator to add you, or sign in with another account.",
+      "pulang": "Back to the home page"
+    },
+    "saya": {
+      "garis": "hadir · me",
+      "kosong": {
+        "tajuk": "No attendance recorded yet",
+        "teks": "When you check in to a session, your record will show up here."
+      }
+    },
     "nav": {
       "label": "Attendance sections",
       "sesi": "Sessions",
@@ -68,6 +92,7 @@
       "laporan": "Report"
     },
     "senarai": {
+      "garis": "hadir · sessions",
       "tajuk": "Sessions",
       "tajukPengguna": "Sessions to check in to",
       "buka": "Open a session",

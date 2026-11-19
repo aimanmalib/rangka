@@ -46,7 +46,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `servis/kod.ts` `pastikanKod` (select, then write transaction, `INSERT … ON CONFLICT DO NOTHING`, re-select, excludes the codes of `n−1` and `n+1`); `servis/denyut.ts` `bacaDenyut` (kod, window, `bakiMs`, x, y, extras, state; refuses a closed or not-started sesi without creating a code).
   - _Requirements: R4, R6, R9_
   - _Properties: P4, P5_
-- [ ] 12. Check-in service
+- [x] 12. Check-in service
   - `servis/daftarMasuk.ts` with the algorithm of the design: refusals before the insert, already-marked success, lockout without comparing, constant-time compare, `INSERT … ON CONFLICT DO NOTHING RETURNING`, audit without the kod, `sibuk` on SQLITE_BUSY. `kehadiranSaya` is P10.
   - _Requirements: R1, R5, R6, R7, R8, R14_
   - _Properties: P1, P2, P6, P7, P8, P9, P12, P14_

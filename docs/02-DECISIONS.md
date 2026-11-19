@@ -676,3 +676,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   window (P5 is tested with two connections in task 17); excluding neighbours keeps the grace window unambiguous (P4).
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir 21 files 267/267 (log `P9-16-kod-denyut-hadir.md`).
 - **Rollback:** revert the P9-16 commit (no route calls these services yet).
+
+## D48: Hadir check-in service in one write transaction (19 Nov 2026, P9-17, Hadir task 12)
+- **Decision:** `apps/hadir/src/servis/daftarMasuk.ts` `daftarMasuk` runs the seven design steps inside one `db.transaction`:
+  membership (`RalatAkses`, the only throw) → sesi scoped to the organisation (`tidakDijumpai`; expired = lazy close via
+  `tutupLuputSatu` then `sesiDitutup`; closed / not started refused before any insert) → already marked = success with the first
+  `pada` → lockout decided before any code is read → shape → current window ensured by `pastikanKod`, window `n−1` read only
+  (grace), constant-time compare over every accepted window → `INSERT … ON CONFLICT DO NOTHING RETURNING`, counter erased, audit
+  `kehadiran.daftar { status, dijangka }`. The attempt that reaches the limit is answered `kodSalah` and writes one `hadir.kunci`
+  entry; later attempts get `terkunci { saat }`. A busy database maps to `ralat.hadir.sibuk`.
+- **Why:** returned failures let the wrong-attempt counter and a lazy close commit; the unique index and the re-select make a retry
+  or a concurrent check-in land on `sudahHadir`, never a second row (R7, R14; P7 is tested with two connections in task 17).
+- **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir 23 files 290/290; skipping the already-marked or
+  lockout step makes 3 tests fail (log `P9-17-daftar-masuk-hadir.md`).
+- **Rollback:** revert the P9-17 commit (no route calls this service yet; the check-in page is task 21).

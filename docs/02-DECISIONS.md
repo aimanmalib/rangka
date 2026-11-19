@@ -883,3 +883,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   P9-40, `hadir_sesi.py` 30/30, `hadir_paparan.py` 42/42 before and after P9-40; `pagar semak` GAGAL → LULUS.
 - **Rollback:** revert the P9-39/P9-40 commit; list titles go back to the projector/check-in links and manual marks have no screen
   (the services of D61 stay).
+
+## D63: Hadir "my attendance" — own rows plus closed expected sesi as absent, read only (19 Nov 2026, P9-41, task 26)
+- **Decision:** `kehadiranSaya` (`servis/kehadiranSaya.ts`, action `lihatSendiri`, every role) returns only the actor's rows of this
+  organisation: each own kehadiran (hadir/lewat, time, manual flag) and each effectively closed sesi the actor was expected in with no
+  row ("tidak hadir"). An open sesi without a row is not listed (the sesi list offers the check-in); a sesi not started yet is never
+  "absent". It writes nothing: a sesi past its end reads as closed through the pure `keadaanSesi` rule (no lazy close here). The marker
+  column is never selected, so no other person's id or name leaves the service; the page shows "Ditanda manual" without a name. Newest
+  first, capped by `tetapan.senarai.hadSaya` in `apps/hadir/konfig.json`; totals count all rows. `o/[slug]/saya/` shows a summary
+  and the rows; the title links to the attendance page only for a role with `lihatSenarai`.
+- **Why:** R10 gives every role "see own kehadiran" and forbids names of others for a pengguna; an absence is the person's own record
+  and the thing a pupil or teacher most needs to see; a read path that wrote (lazy close) would make a page view change data.
+- **Measured:** tsc rc 0; vitest (kehadiranSaya, P15 akses, domain, messages) 263/263; `semak-i18n` 0 problems; `pagar semak` LULUS;
+  e2e WebKit `hadir_saya.py` 30/30 (iPhone 13 ms, 320 en, 1440 ms), DB clean afterwards.
+- **Rollback:** revert the P9-41 commit; `o/[slug]/saya/` returns to the empty placeholder.

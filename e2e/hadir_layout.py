@@ -105,7 +105,15 @@ def log_masuk(pg: Page, emel: str, kata: str) -> None:
             return
         except Exception:
             print(f"masuk cuba {cuba} gagal", flush=True)
-            pg.goto(pg.url, wait_until="networkidle", timeout=120_000)
+            # On a cold dev compile the sign-in can land after the 30 s wait: the reload is then interrupted by that late
+            # navigation. Signed in after all = done; otherwise reload and try again.
+            try:
+                pg.goto(pg.url, wait_until="networkidle", timeout=120_000)
+            except Exception as e:
+                print(f"masuk cuba {cuba}: muat semula terganggu ({type(e).__name__})", flush=True)
+            if "/masuk" not in pg.url:
+                pg.wait_for_load_state("networkidle")
+                return
     raise RuntimeError(f"tidak dapat masuk sebagai {emel}")
 
 

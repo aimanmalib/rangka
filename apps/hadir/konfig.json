@@ -19,7 +19,7 @@
   "tetapan": {
     "auth": { "urlAsasLalai": "http://localhost:3102" },
     "borang": { "panjangTajukMaks": 120 },
-    "senarai": { "hadSesi": 100 },
+    "senarai": { "hadSesi": 100, "hadSaya": 100 },
     "qr": { "ecc": "M", "zonSenyap": 4 },
     "paparan": { "segarMs": 250 },
     "daftar": { "segarKunciMs": 250 },

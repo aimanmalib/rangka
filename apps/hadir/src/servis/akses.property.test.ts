@@ -1,6 +1,6 @@
 // Property P15, service half, through the real services. Validates R10.
 // Entry points: bukaSesi, tutupSesi, bacaDenyut, bacaSesiPaparan, kiraanHadirSesi, senaraiAhli, senaraiKehadiran,
-// tandaManual, batalManual, simpanTetapanHadir.
+// kehadiranSaya (`lihatSendiri`, open to every role), tandaManual, batalManual, simpanTetapanHadir.
 // For every role and for a sesi the actor opened or one somebody else opened, each entry point throws `RalatAkses` exactly
 // when the R10 oracle says no, and a refusal writes nothing: no sesi, no kode, no audit row, the sesi stays `dibuka` and the
 // settings are unchanged. A pengguna's `senaraiSesi` never holds a closed sesi or one that has not started.
@@ -15,7 +15,7 @@ import { bilSesi, MINIT, paramBuka, salinanOrg, T, tetapanBerlainan } from "../u
 import { masukkanSesi, type OrganisasiContoh, sediakanDuaOrganisasi, tetapanHadirContoh } from "../ujian/fixture";
 import { senaraiAhli } from "./ahli";
 import { bacaDenyut } from "./denyut";
-import { batalManual, senaraiKehadiran, tandaManual } from "./kehadiran";
+import { batalManual, kehadiranSaya, senaraiKehadiran, tandaManual } from "./kehadiran";
 import { kiraanHadirSesi } from "./kiraanSenarai";
 import { bukaSesi, tutupSesi } from "./sesi";
 import { bacaSesiPaparan, senaraiSesi } from "./sesiBaca";
@@ -29,6 +29,7 @@ const SEMUA = {
   tutupSesi: ["pentadbir"],
   paparKod: ["pentadbir"],
   lihatSenarai: ["pentadbir", "staf"],
+  lihatSendiri: ["pentadbir", "staf", "pengguna"],
   urusTetapan: ["pentadbir"],
   tandaManual: ["pentadbir"],
 } as const;
@@ -96,6 +97,12 @@ describe("P15 each entry point refuses exactly what R10 refuses, and a refusal w
               tindakan: "lihatSenarai",
               milik: false,
               jalan: () => senaraiKehadiran(db, asas),
+            },
+            {
+              nama: "kehadiranSaya",
+              tindakan: "lihatSendiri",
+              milik: false,
+              jalan: () => kehadiranSaya(db, { organisasiId: o.id, aktorId, sekarang: SEKARANG, had: 10 }),
             },
             {
               nama: "tandaManual",

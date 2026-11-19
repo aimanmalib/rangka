@@ -1,33 +1,95 @@
 import a from "@rangka/aplikasi/kulit.module.css";
-import { GarisUkur } from "@rangka/ui/kerangka";
+import { RalatAkses } from "@rangka/teras/pelayan";
+import { GarisUkur, PanelTiadaAkses } from "@rangka/ui/kerangka";
 import { KeadaanKosong } from "@rangka/ui/komponen";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { kebenaran } from "@/domain/izin";
+import { bentukSaya, jumlahJikaDipotong } from "@/domain/saya";
 import { routing } from "@/i18n/routing";
-import { muatKonteksOrg } from "@/lib/pelayan";
+import SenaraiSaya from "@/komponen/SenaraiSaya";
+import s from "@/komponen/senaraiSaya.module.css";
+import { tetapanSenarai } from "@/konfig";
+import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
+import { kehadiranSaya } from "@/servis/kehadiran";
+import { bacaTetapanHadir } from "@/servis/tetapan";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-/** Placeholder body of "my attendance": task 26 replaces it. Queries no attendance now. */
+/**
+ * "My attendance" (R10): the signed-in member's own kehadiran and the closed sesi they were expected in and missed, with
+ * a short summary. Every role may open it. It shows no name of anybody else; the title links to the attendance page only
+ * for a role that may open that page (staf, pentadbir).
+ */
 export default async function KehadiranSaya({ params }: Props) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  // The layout refuses a non-member, but it can render at the same time as this page: show nothing unless the member is in.
+  // The layout refuses a non-member, but it can render at the same time as this page: read nothing unless the member is in.
   const konteks = await muatKonteksOrg(slug);
   if (konteks.jenis !== "ok") return null;
 
-  const t = await getTranslations("hadir");
+  const t = await getTranslations("hadir.saya");
+  const tNav = await getTranslations("hadir.nav");
+  const { organisasi, pengguna, peranan } = konteks;
+  const db = await dapatDb();
+
+  let hasil: Awaited<ReturnType<typeof kehadiranSaya>>;
+  try {
+    hasil = await kehadiranSaya(db, {
+      organisasiId: organisasi.id,
+      aktorId: pengguna.id,
+      sekarang: Date.now(),
+      had: tetapanSenarai.hadSaya,
+    });
+  } catch (e) {
+    if (!(e instanceof RalatAkses)) throw e;
+    const tIzin = await getTranslations("hadir.tiadaIzin");
+    return <PanelTiadaAkses garis={tIzin("garis")} tajuk={tIzin("tajuk")} teks={tIzin("teks")} />;
+  }
+
+  const tetapan = await bacaTetapanHadir(db, organisasi.id);
+  const pilihan = {
+    locale,
+    zonMasa: konteks.tetapan.zonMasa,
+    jenisSesi: tetapan.jenisSesi,
+    slugPautan: kebenaran(peranan).lihatSenarai ? slug : null,
+  };
+  const baris = hasil.baris.map((r) => bentukSaya(r, pilihan));
+  const semua = jumlahJikaDipotong(baris.length, hasil.jumlah);
+  const { jumlah } = hasil;
 
   return (
     <main className={a.lajur}>
-      <GarisUkur label={t("saya.garis")} />
-      <h1 className={a.tajuk}>{t("nav.saya")}</h1>
-      <KeadaanKosong tajuk={t("saya.kosong.tajuk")} teks={t("saya.kosong.teks")} />
+      <GarisUkur label={t("garis")} />
+      <h1 className={a.tajuk}>{tNav("saya")}</h1>
+      {baris.length === 0 ? (
+        <KeadaanKosong tajuk={t("kosong.tajuk")} teks={t("kosong.teks")} />
+      ) : (
+        <>
+          <p className={s.ringkasan} data-ringkasan>
+            <span className={s.jumlah} data-jumlah="hadir" data-n={jumlah.hadir}>
+              {t("jumlah.hadir", { n: jumlah.hadir })}
+            </span>
+            <span className={s.jumlah} data-jumlah="lewat" data-n={jumlah.lewat}>
+              {t("jumlah.lewat", { n: jumlah.lewat })}
+            </span>
+            <span className={s.jumlah} data-jumlah="tidakHadir" data-n={jumlah.tidakHadir}>
+              {t("jumlah.tidakHadir", { n: jumlah.tidakHadir })}
+            </span>
+          </p>
+          {semua !== null && (
+            <p className={s.bantuan} data-dipotong>
+              {t("dipotong", { bil: baris.length, jumlah: semua })}
+            </p>
+          )}
+          <SenaraiSaya baris={baris} label={t("labelSenarai")} />
+        </>
+      )}
     </main>
   );
 }

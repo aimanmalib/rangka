@@ -1,0 +1,136 @@
+/* "My attendance": ruled rows like the sesi list. Phone first: the title and the status label share the first line, the
+ * type and start go under them, then the check-in time and the manual flag. From 1024 px one column template lines the
+ * cells up. The status label, its tones and the manual flag are the ones of the attendance page; the row, heading and
+ * numbers come from the shared list-row styles. State is text first; the tint only supports it. Tokens only. No shadow,
+ * no blur, no gradient. */
+
+.ringkasan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1) var(--ruang-3);
+  margin: var(--ruang-2) 0 0;
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jumlah {
+  white-space: nowrap;
+}
+
+.bantuan {
+  margin: var(--ruang-2) 0 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.senarai {
+  display: block;
+  margin: var(--ruang-3) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--garis);
+  list-style: none;
+}
+
+.baris {
+  composes: baris from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.kepala {
+  composes: kepala from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.nama {
+  composes: tajuk from "@rangka/ui/komponen/senaraiBaris.module.css";
+  font-size: var(--saiz-sm);
+}
+
+.pautan {
+  composes: pautanTajuk from "./senaraiSesi.module.css";
+}
+
+.lencana {
+  composes: lencana from "./senaraiKehadiran.module.css";
+}
+
+.hadir {
+  composes: hadir from "./senaraiKehadiran.module.css";
+}
+
+.lewat {
+  composes: lewat from "./senaraiKehadiran.module.css";
+}
+
+.tidakHadir {
+  composes: tidakHadir from "./senaraiKehadiran.module.css";
+}
+
+.manual {
+  composes: manual from "./senaraiKehadiran.module.css";
+}
+
+.meta {
+  composes: butiran from "@rangka/ui/komponen/senaraiBaris.module.css";
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruang-2);
+}
+
+.masa {
+  composes: meta;
+}
+
+.masa:empty {
+  display: none;
+}
+
+.jenis {
+  min-width: 0;
+}
+
+.angka {
+  composes: angka from "@rangka/ui/komponen/senaraiBaris.module.css";
+  min-width: 0;
+}
+
+.label {
+  composes: label from "./senaraiSesi.module.css";
+}
+
+/* From 1024 px every row has the same four tracks, so title, status, sesi and check-in line up down the list. The status
+ * label takes its `order: 2` from the attendance page's label class, so the order is title, status, sesi, check-in. */
+@media (min-width: 1024px) {
+  .baris {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 2.2fr)
+      minmax(7rem, 0.9fr)
+      minmax(0, 2fr)
+      minmax(0, 1.8fr);
+    gap: var(--ruang-2);
+    align-items: center;
+  }
+
+  .kepala {
+    display: contents;
+  }
+
+  .nama {
+    order: 1;
+  }
+
+  .meta {
+    order: 3;
+    margin: 0;
+  }
+
+  .masa {
+    order: 4;
+    margin: 0;
+  }
+
+  .masa:empty {
+    display: block;
+  }
+}

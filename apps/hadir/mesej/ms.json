@@ -88,7 +88,17 @@
       "kosong": {
         "tajuk": "Belum ada kehadiran direkodkan",
         "teks": "Apabila anda menanda hadir dalam sesi, rekod anda akan muncul di sini."
-      }
+      },
+      "labelSenarai": "Kehadiran saya mengikut sesi",
+      "jumlah": {
+        "hadir": "Hadir {n}",
+        "lewat": "Lewat {n}",
+        "tidakHadir": "Tidak hadir {n}"
+      },
+      "dipotong": "Menunjukkan {bil} sesi terkini daripada {jumlah}.",
+      "mulaLabel": "Mula",
+      "masaLabel": "Direkodkan",
+      "manual": "Ditanda manual"
     },
     "nav": {
       "label": "Bahagian hadir",

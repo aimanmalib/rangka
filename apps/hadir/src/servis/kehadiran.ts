@@ -1,5 +1,5 @@
-// Attendance list, manual mark and undo of one sesi (R5, R7, R10). The code lives in two files to stay small:
-// `kehadiranManual.ts` (writes) and `kehadiranSenarai.ts` (the read). Import from here.
+// Attendance list, manual mark and undo of one sesi, and "my attendance" (R5, R7, R10). The code lives in three files to
+// stay small: `kehadiranManual.ts` (writes), `kehadiranSenarai.ts` and `kehadiranSaya.ts` (the reads). Import from here.
 
 export {
   batalManual,
@@ -8,6 +8,13 @@ export {
   type ParamManual,
   tandaManual,
 } from "./kehadiranManual";
+export {
+  type BarisSaya,
+  type HasilKehadiranSaya,
+  type JumlahSaya,
+  kehadiranSaya,
+  type ParamKehadiranSaya,
+} from "./kehadiranSaya";
 export {
   type BarisJangkaan,
   type BarisTambahan,

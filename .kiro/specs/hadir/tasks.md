@@ -98,7 +98,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 25. Attendance list and manual mark: `o/[slug]/sesi/[id]/` (names, status, manual flag, extras shown apart, close button) with `tandaManual` and `batalManual` (expected person or member only, open or within `hariTandaManual` days after `tamat`, audit with marker, person and sesi).
   - _Requirements: R5, R7, R10_
   - _Properties: P6, P16_
-- [ ] 26. My attendance: `kehadiranSaya` and `o/[slug]/saya/` (own kehadiran only, local time, status, no names of others).
+- [x] 26. My attendance: `kehadiranSaya` and `o/[slug]/saya/` (own kehadiran only, local time, status, no names of others).
   - _Requirements: R10_
 - [ ] 27. Settings screen `o/[slug]/tetapan/`: all R3 settings with translated field errors, type list editor, refusal of a type in use, the note that a change applies to new sesi only and nothing existing changes, refusal panel for non-pentadbir.
   - _Requirements: R12, R3_

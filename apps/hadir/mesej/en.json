@@ -88,7 +88,17 @@
       "kosong": {
         "tajuk": "No attendance recorded yet",
         "teks": "When you check in to a session, your record will show up here."
-      }
+      },
+      "labelSenarai": "My attendance by session",
+      "jumlah": {
+        "hadir": "Present {n}",
+        "lewat": "Late {n}",
+        "tidakHadir": "Not present {n}"
+      },
+      "dipotong": "Showing the latest {bil} of {jumlah} sessions.",
+      "mulaLabel": "Starts",
+      "masaLabel": "Recorded",
+      "manual": "Marked by hand"
     },
     "nav": {
       "label": "Attendance sections",

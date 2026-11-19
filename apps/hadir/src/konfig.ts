@@ -22,9 +22,10 @@ const skemaBorang = z.object({
 /** Parsed when this module loads, so a bad `tetapan.borang` fails loudly. */
 export const tetapanBorang = skemaBorang.parse(konfig.tetapan.borang);
 
-/** Limits of the lists: the most sesi the sesi list loads (newest first). Parsed when this module loads. */
+/** Limits of the lists: the most sesi the sesi list loads, and the most rows "my attendance" shows (newest first). */
 const skemaSenarai = z.object({
   hadSesi: z.number().int().min(1).max(1000),
+  hadSaya: z.number().int().min(1).max(1000),
 });
 
 export const tetapanSenarai = skemaSenarai.parse(konfig.tetapan.senarai);

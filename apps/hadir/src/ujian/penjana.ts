@@ -246,6 +246,8 @@ export interface PilihanOperasi {
   bilOrang?: number;
   bilSesi?: number;
   panjangMaks?: number;
+  /** Which kinds of operation to generate. Default: all of `jenisOperasi`, so existing callers draw the same operations. */
+  jenis?: ReadonlyArray<Operasi["jenis"]>;
 }
 
 /** A list of operations over a small pool of people, sesi, code choices and time steps. */
@@ -270,11 +272,15 @@ export function arbOperasi(pilihan: PilihanOperasi): fc.Arbitrary<Operasi[]> {
     ofset.map((o) => ({ tipe: "kePinggir" as const, ofset: o })),
     fc.tuple(sesi, ofset).map(([s, o]) => ({ tipe: "kePenghujung" as const, sesi: s, ofset: o })),
   );
-  const satu: fc.Arbitrary<Operasi> = fc.oneof(
-    { weight: 5, arbitrary: fc.record({ jenis: fc.constant("daftar" as const), sesi, orang, kod }) },
-    { weight: 1, arbitrary: fc.record({ jenis: fc.constant("tutup" as const), sesi }) },
-    { weight: 2, arbitrary: fc.record({ jenis: fc.constant("tanda" as const), sesi, sasaran: orang }) },
-    { weight: 4, arbitrary: fc.record({ jenis: fc.constant("majuMasa" as const), maju }) },
-  );
+  const semua: ReadonlyArray<{ jenis: Operasi["jenis"]; weight: number; arbitrary: fc.Arbitrary<Operasi> }> = [
+    { jenis: "daftar", weight: 5, arbitrary: fc.record({ jenis: fc.constant("daftar" as const), sesi, orang, kod }) },
+    { jenis: "tutup", weight: 1, arbitrary: fc.record({ jenis: fc.constant("tutup" as const), sesi }) },
+    { jenis: "tanda", weight: 2, arbitrary: fc.record({ jenis: fc.constant("tanda" as const), sesi, sasaran: orang }) },
+    { jenis: "majuMasa", weight: 4, arbitrary: fc.record({ jenis: fc.constant("majuMasa" as const), maju }) },
+  ];
+  const dibenar = new Set(pilihan.jenis ?? jenisOperasi);
+  const dipilih = semua.filter((s) => dibenar.has(s.jenis)).map(({ weight, arbitrary }) => ({ weight, arbitrary }));
+  if (dipilih.length === 0) throw new Error("arbOperasi: no operation kind allowed");
+  const satu: fc.Arbitrary<Operasi> = fc.oneof(...dipilih);
   return fc.array(satu, { minLength: 1, maxLength: panjangMaks });
 }

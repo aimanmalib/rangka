@@ -53,6 +53,19 @@ export function janaKod(panjang: number, acak: Acak, elak: Iterable<string> = []
 }
 
 /**
+ * The stored codes of the windows next to `n` (`n - 1` and `n + 1`) that exist in `peta` (window index to kod).
+ * The draw for window `n` excludes them, so adjacent windows never share a kod. Serves R6.
+ */
+export function kodJiran(peta: ReadonlyMap<number, string>, n: number): string[] {
+  const hasil: string[] = [];
+  for (const j of [n - 1, n + 1]) {
+    const kod = peta.get(j);
+    if (kod !== undefined) hasil.push(kod);
+  }
+  return hasil;
+}
+
+/**
  * Constant-time comparison of the typed value with a stored kod. Different lengths give `false` without throwing
  * (the length is not secret: it is the sesi's code length). Serves R7.
  */

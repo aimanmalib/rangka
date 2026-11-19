@@ -718,3 +718,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   real `pnpm seed` on a copy of the demo DB twice: 4 sesi / 20 kehadiran, then 0 / 0, one row per person and sesi.
 - **Rollback:** revert the P9-20 commit; the Hadir tables stay empty and the extra teras members disappear on a fresh seed (an
   already seeded DB keeps them; they belong to no Tempah data).
+
+## D51: Hadir domain property tests; neighbour rule as one pure helper (19 Nov 2026, P9-21, Hadir task 15)
+- **Decision:** P1, P2, P3 (`domain/tetingkap.property.test.ts`), P4 (`domain/kod.property.test.ts`) and P10
+  (`domain/kiraan.property.test.ts`) run on pure functions with the shared generators, no database and no clock read. The rule
+  "a new window's kod avoids the codes of windows n−1 and n+1" moves from an inline list in `servis/kod.ts` `pastikanKod` to
+  `kodJiran(peta, n)` in `domain/kod.ts`; the service builds the map from the same neighbour query and calls it, so the P4
+  adjacency test exercises the real rule. P1 is asserted as written for adjacent windows; for older windows the test asserts the
+  accepted window list (a code of n−2 may equal the code of n by chance, since only neighbours are forced to differ).
+- **Why:** task 15; P3 also shows the window index steps by one per window across every 2030 clock change of the test zones,
+  because `tetingkap.ts` takes no zone.
+- **Measured:** vitest `apps/hadir/src/domain` 94/94, with `servis/kod` + `servis/daftarMasuk` 128/128; sabotage, each restored:
+  grace accepts n−2 (1 red), `bakiMs` 0 on an edge (2 red), `kodJiran` without n+1 (2 red), extras counted as present (2 red),
+  `formatKod` without leading zeros (4 red). Typecheck rc 0, biome clean, pagar LULUS.
+- **Rollback:** revert the P9-21 commit; `pastikanKod` returns to the inline neighbour list with the same behaviour.

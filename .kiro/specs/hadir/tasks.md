@@ -58,7 +58,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - Tests: a second run adds nothing; no seeded sesi has two kehadiran for one person; the open sesi has a valid kod at the injected time.
   - _Requirements: R1, R2, R5_
   - _Properties: P6_
-- [ ] 15. Property tests, domain group (no DB), shared generators
+- [x] 15. Property tests, domain group (no DB), shared generators
   - `src/domain/tetingkap.property.test.ts` (P1, P2, P3), `kod.property.test.ts` (P4, `janaKod`), `kiraan.property.test.ts` (P10).
   - Each file states in a comment which properties and requirements it validates. `numRuns` default.
   - _Requirements: R4, R5, R6, R7, R13_

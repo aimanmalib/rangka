@@ -7,7 +7,7 @@
 import { randomInt } from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
 import { kodTetingkap } from "../db/skema";
-import { type Acak, janaKod } from "../domain/kod";
+import { type Acak, janaKod, kodJiran } from "../domain/kod";
 import { mulaTetingkap } from "../domain/tetingkap";
 import type { DbTulis, RekodSesi } from "./sesiTutup";
 
@@ -66,7 +66,7 @@ export async function pastikanKod(
   if (ada !== null) return ada;
 
   const jiran = await tx
-    .select({ kod: kodTetingkap.kod })
+    .select({ tetingkap: kodTetingkap.tetingkap, kod: kodTetingkap.kod })
     .from(kodTetingkap)
     .where(
       and(
@@ -75,11 +75,7 @@ export async function pastikanKod(
         inArray(kodTetingkap.tetingkap, [n - 1, n + 1]),
       ),
     );
-  const kod = janaKod(
-    sesi.panjang_kod,
-    acak,
-    jiran.map((j) => j.kod),
-  );
+  const kod = janaKod(sesi.panjang_kod, acak, kodJiran(new Map(jiran.map((j) => [j.tetingkap, j.kod])), n));
 
   const bermula = mulaTetingkap(sesi.mula, sesi.saat_putaran, n);
   await tx

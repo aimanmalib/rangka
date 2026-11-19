@@ -690,3 +690,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0, biome clean, `pagar semak` LULUS, vitest Hadir 23 files 290/290; skipping the already-marked or
   lockout step makes 3 tests fail (log `P9-17-daftar-masuk-hadir.md`).
 - **Rollback:** revert the P9-17 commit (no route calls this service yet; the check-in page is task 21).
+
+## D49: Hadir message files; refusal texts distinct per key (19 Nov 2026, P9-18, Hadir task 13)
+- **Decision:** `apps/hadir/mesej/{ms,en}.json` hold every `ralat.hadir.*` key of the design, `status.hadir.*`, and the screen texts
+  `hadir.{nav,senarai,buka,paparan,daftar}.*` for tasks 18–21. Placeholders only where a service passes a param. Each R7/R8 refusal
+  has its own text (`tidakDijumpai` "not found", `sesiDitutup` "already closed"); the one neutral view for unknown, other-organisation
+  and closed sesi on the check-in page is `hadir.daftar.tidakTersedia.*`, chosen by the page (task 21), not by sharing error text.
+  `apps/hadir/src/mesej.test.ts` checks key parity, every key literal used in `src`, the design key list, ICU argument parity and
+  that refusal texts differ; it asserts no wording.
+- **Why:** R14 asks for a distinct message per refusal, and `tutupSesi` / the projector payload return the same keys to staf, where
+  a check-in sentence would be wrong. The test turns a missing or misnamed key into a red test instead of a raw key on screen.
+- **Measured:** semak-i18n 0 problems, typecheck rc 0, vitest Hadir 296/296; sabotage of `en.json` makes all 6 new tests fail
+  (log `P9-18-mesej-hadir.md`).
+- **Rollback:** revert the P9-18 commit; the generator's placeholder message files come back (no screen reads `hadir.*` yet).

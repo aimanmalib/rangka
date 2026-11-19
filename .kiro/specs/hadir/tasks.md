@@ -50,7 +50,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - `servis/daftarMasuk.ts` with the algorithm of the design: refusals before the insert, already-marked success, lockout without comparing, constant-time compare, `INSERT … ON CONFLICT DO NOTHING RETURNING`, audit without the kod, `sibuk` on SQLITE_BUSY. `kehadiranSaya` is P10.
   - _Requirements: R1, R5, R6, R7, R8, R14_
   - _Properties: P1, P2, P6, P7, P8, P9, P12, P14_
-- [ ] 13. Messages: `mesej/{ms,en}.json` for `hadir.*`, `status.hadir.*` and every `ralat.hadir.*` key in the design (including `hariTandaManual` and the lockout text with seconds); `pnpm semak-i18n` passes.
+- [x] 13. Messages: `mesej/{ms,en}.json` for `hadir.*`, `status.hadir.*` and every `ralat.hadir.*` key in the design (including `hariTandaManual` and the lockout text with seconds); `pnpm semak-i18n` passes.
   - _Requirements: R1, R14_
 - [ ] 14. Fictional seed data for `sk-cempaka-biru`
   - `benih.json`: three or four sesi (one `dibuka`, the rest closed), an expected list from roles in one and a chosen subset in another, a dozen invented names already created by the teras seed (no new real-looking people), check-ins through `daftarMasuk` with a fixed `acak` and an injected `sekarang` relative to now, one extra outside the list.

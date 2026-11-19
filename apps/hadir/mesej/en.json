@@ -1,13 +1,145 @@
 {
   "aplikasi": {
     "nama": "Hadir",
-    "tajuk": "Your new app is running",
-    "pengenalan": "This is an empty app on the Rangka skeleton. Bilingual messages, design tokens and the shared shell are already in place. Add your first screen in src/app/[locale].",
+    "tajuk": "Attendance with a rotating code",
+    "pengenalan": "Open a session, show the code on the screen, and let everyone mark themselves present from their phone.",
     "garis": "rangka · hadir",
     "bahasa": "Language",
     "lokaliti": {
       "ms": "BM",
       "en": "EN"
+    }
+  },
+  "ralat": {
+    "hadir": {
+      "tidakDijumpai": "Session not found.",
+      "sesiDitutup": "This session is already closed.",
+      "belumMula": "This session has not started yet. Try again in a moment.",
+      "kodSalah": "The code was not accepted. Check the code on the screen and try again.",
+      "terkunci": "Too many wrong tries. Try again in {saat, plural, one {# second} other {# seconds}}.",
+      "sibuk": "The system is busy. Try again in a moment.",
+      "tidakBolehUbah": "An attendance record that has been made cannot be changed.",
+      "sesi": {
+        "tajuk": "The session title must be 1 to {had} characters.",
+        "jenis": "Choose a session type from the list.",
+        "panjang": "The session length must be a whole number of minutes between {min} and {maks}.",
+        "jangkaan": "The list of expected people contains a value that is not recognised: {tidakDikenali}."
+      },
+      "manual": {
+        "bukanAhli": "This person is not a member of the organisation.",
+        "sudahLepas": "The time for marking attendance by hand in this session has ended.",
+        "tidakWujud": "This manual mark was not found."
+      },
+      "tetapan": {
+        "umum": "The attendance settings are not valid.",
+        "panjangKod": "Code length must be a whole number within the allowed limits.",
+        "saatPutaran": "Rotation seconds must be a whole number within the allowed limits.",
+        "grace": "Choose whether the previous code is still accepted: no or yes.",
+        "hadSalah": "The wrong-code limit must be a whole number within the allowed limits.",
+        "saatKunci": "The lockout length must be a whole number of seconds within the allowed limits.",
+        "lewatMinit": "Late minutes must be a whole number, 0 or more, within the allowed limits.",
+        "panjangSesi": "The default session length must be a whole number of minutes within the allowed limits.",
+        "jenis": "The list of session types cannot be empty. Each type needs a unique key and a BM and an EN label.",
+        "jenisDiguna": "This type is still used by a session and cannot be removed.",
+        "peranan": "Choose at least one role that is expected to attend, with no repeats.",
+        "saatDenyut": "The projector refresh interval must be a whole number of seconds within the allowed limits.",
+        "hariTandaManual": "Manual-mark days must be a whole number, 0 or more, within the allowed limits."
+      }
+    }
+  },
+  "status": {
+    "hadir": {
+      "berjaya": "Your attendance has been recorded.",
+      "sudahHadir": "You were already marked present at {pada}.",
+      "hadir": "Present",
+      "lewat": "Late",
+      "dibuka": "Open",
+      "ditutup": "Closed",
+      "tidakTerkini": "Code is not current",
+      "menungguKod": "Waiting for a new code"
+    }
+  },
+  "hadir": {
+    "nav": {
+      "label": "Attendance sections",
+      "sesi": "Sessions",
+      "saya": "My attendance",
+      "tetapan": "Settings",
+      "laporan": "Report"
+    },
+    "senarai": {
+      "tajuk": "Sessions",
+      "tajukPengguna": "Sessions to check in to",
+      "buka": "Open a session",
+      "paparan": "Projector view",
+      "daftar": "Check in",
+      "kosong": {
+        "tajuk": "No open sessions",
+        "teks": "Open a session to start taking attendance.",
+        "tajukPengguna": "No sessions to check in to",
+        "teksPengguna": "When a teacher or staff member opens a session, it will show up here."
+      },
+      "lajur": {
+        "tajuk": "Title",
+        "jenis": "Type",
+        "mula": "Started",
+        "status": "Status",
+        "kiraan": "Present"
+      },
+      "kiraan": "{hadir} of {dijangka}"
+    },
+    "buka": {
+      "tajuk": "Open a session",
+      "tajukMedan": "Session title",
+      "tajukBantuan": "For example: Class 5 Cempaka, Mathematics.",
+      "jenis": "Session type",
+      "panjang": "Session length (minutes)",
+      "panjangBantuan": "The session closes by itself when this time is up. You can also close it earlier.",
+      "jangkaan": {
+        "tajuk": "Who is expected",
+        "peranan": "By role",
+        "pilihan": "Choose specific people",
+        "peranBantuan": "Every member with a chosen role is counted.",
+        "pilihBantuan": "Only the people you choose are counted.",
+        "nota": "This list is saved when the session opens. It does not change if members or roles change later."
+      },
+      "hantar": "Open session",
+      "sedang": "Opening session…",
+      "batal": "Cancel",
+      "gagalUmum": "The session could not be opened. Check your connection and try again."
+    },
+    "paparan": {
+      "tajuk": "Projector view",
+      "kod": "Code",
+      "baki": "Code changes in {saat, plural, one {# second} other {# seconds}}",
+      "arahan": "Scan the QR code or type this code",
+      "alamat": "Check-in address",
+      "qr": "QR code to check in to this session",
+      "kiraan": "{hadir}/{dijangka} present",
+      "tambahan": "+{tambahan} extra",
+      "tiadaNama": "Names are not shown on this screen.",
+      "tidakTerkiniTeks": "The code could not be refreshed. Do not use the code on screen until it updates.",
+      "ditutupTajuk": "Session closed",
+      "ditutupTeks": "The code is no longer shown. The final count is below.",
+      "tutup": "Close session",
+      "tutupSedang": "Closing session…",
+      "tutupGagal": "The session could not be closed. Try again."
+    },
+    "daftar": {
+      "tajuk": "Check in",
+      "kodLabel": "Code",
+      "kodBantuan": "Type the {panjang}-digit code shown on the screen.",
+      "hantar": "Check in",
+      "sedang": "Checking the code…",
+      "hasilLabel": "Check-in result",
+      "berjaya": "You have been marked present.",
+      "sudahHadir": "You were already marked present earlier. The first record stays.",
+      "gagalUmum": "The code could not be sent. Check your connection and try again.",
+      "tidakTersedia": {
+        "tajuk": "This session is not available",
+        "teks": "This link cannot be used to check in right now. Ask your teacher or staff member.",
+        "pautan": "See the list of sessions"
+      }
     }
   },
   "tiada": {

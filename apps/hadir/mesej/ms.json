@@ -1,13 +1,145 @@
 {
   "aplikasi": {
     "nama": "Hadir",
-    "tajuk": "Aplikasi baharu anda sudah berjalan",
-    "pengenalan": "Ini aplikasi kosong di atas rangka. Mesej dua bahasa, token reka bentuk dan kerangka dikongsi sudah tersedia. Tambah skrin pertama anda dalam src/app/[locale].",
+    "tajuk": "Tanda hadir dengan kod yang bertukar",
+    "pengenalan": "Buka satu sesi, paparkan kod di skrin, dan biar semua orang menanda hadir sendiri dari telefon mereka.",
     "garis": "rangka · hadir",
     "bahasa": "Bahasa",
     "lokaliti": {
       "ms": "BM",
       "en": "EN"
+    }
+  },
+  "ralat": {
+    "hadir": {
+      "tidakDijumpai": "Sesi tidak ditemui.",
+      "sesiDitutup": "Sesi ini sudah ditutup.",
+      "belumMula": "Sesi ini belum bermula. Cuba lagi sebentar lagi.",
+      "kodSalah": "Kod tidak diterima. Semak kod di skrin dan cuba lagi.",
+      "terkunci": "Terlalu banyak percubaan yang salah. Cuba lagi dalam {saat} saat.",
+      "sibuk": "Sistem sedang sibuk. Cuba lagi sebentar lagi.",
+      "tidakBolehUbah": "Rekod kehadiran yang sudah dibuat tidak boleh diubah.",
+      "sesi": {
+        "tajuk": "Tajuk sesi mesti 1 hingga {had} aksara.",
+        "jenis": "Pilih jenis sesi daripada senarai.",
+        "panjang": "Panjang sesi mesti nombor bulat antara {min} dan {maks} minit.",
+        "jangkaan": "Senarai orang yang dijangka hadir mengandungi nilai yang tidak dikenali: {tidakDikenali}."
+      },
+      "manual": {
+        "bukanAhli": "Orang ini bukan ahli organisasi.",
+        "sudahLepas": "Tempoh untuk menanda hadir secara manual bagi sesi ini sudah tamat.",
+        "tidakWujud": "Tanda hadir manual ini tidak dijumpai."
+      },
+      "tetapan": {
+        "umum": "Tetapan hadir tidak sah.",
+        "panjangKod": "Panjang kod mestilah nombor bulat dalam had yang dibenarkan.",
+        "saatPutaran": "Saat putaran mestilah nombor bulat dalam had yang dibenarkan.",
+        "grace": "Pilih sama ada kod sebelumnya masih diterima: tidak atau ya.",
+        "hadSalah": "Had kod salah mestilah nombor bulat dalam had yang dibenarkan.",
+        "saatKunci": "Tempoh kunci mestilah nombor bulat saat dalam had yang dibenarkan.",
+        "lewatMinit": "Minit lewat mestilah nombor bulat, sekurang-kurangnya 0, dalam had yang dibenarkan.",
+        "panjangSesi": "Panjang sesi lalai mestilah nombor bulat minit dalam had yang dibenarkan.",
+        "jenis": "Senarai jenis sesi tidak boleh kosong. Setiap jenis perlu kunci yang unik serta label BM dan EN.",
+        "jenisDiguna": "Jenis ini masih digunakan oleh sesi dan tidak boleh dibuang.",
+        "peranan": "Pilih sekurang-kurangnya satu peranan yang dijangka hadir, tanpa pengulangan.",
+        "saatDenyut": "Selang paparan mestilah nombor bulat saat dalam had yang dibenarkan.",
+        "hariTandaManual": "Hari tanda manual mestilah nombor bulat, sekurang-kurangnya 0, dalam had yang dibenarkan."
+      }
+    }
+  },
+  "status": {
+    "hadir": {
+      "berjaya": "Kehadiran anda sudah direkodkan.",
+      "sudahHadir": "Anda sudah ditanda hadir pada {pada}.",
+      "hadir": "Hadir",
+      "lewat": "Lewat",
+      "dibuka": "Dibuka",
+      "ditutup": "Ditutup",
+      "tidakTerkini": "Kod tidak terkini",
+      "menungguKod": "Menunggu kod baharu"
+    }
+  },
+  "hadir": {
+    "nav": {
+      "label": "Bahagian hadir",
+      "sesi": "Sesi",
+      "saya": "Kehadiran saya",
+      "tetapan": "Tetapan",
+      "laporan": "Laporan"
+    },
+    "senarai": {
+      "tajuk": "Sesi",
+      "tajukPengguna": "Sesi untuk tanda hadir",
+      "buka": "Buka sesi",
+      "paparan": "Paparan projektor",
+      "daftar": "Tanda hadir",
+      "kosong": {
+        "tajuk": "Tiada sesi dibuka",
+        "teks": "Buka satu sesi untuk mula menanda hadir.",
+        "tajukPengguna": "Tiada sesi untuk ditanda hadir",
+        "teksPengguna": "Apabila guru atau staf membuka sesi, ia akan muncul di sini."
+      },
+      "lajur": {
+        "tajuk": "Tajuk",
+        "jenis": "Jenis",
+        "mula": "Mula",
+        "status": "Status",
+        "kiraan": "Hadir"
+      },
+      "kiraan": "{hadir} daripada {dijangka}"
+    },
+    "buka": {
+      "tajuk": "Buka sesi",
+      "tajukMedan": "Tajuk sesi",
+      "tajukBantuan": "Contoh: Kelas 5 Cempaka, Matematik.",
+      "jenis": "Jenis sesi",
+      "panjang": "Panjang sesi (minit)",
+      "panjangBantuan": "Sesi ditutup sendiri apabila tempoh ini tamat. Anda juga boleh menutupnya lebih awal.",
+      "jangkaan": {
+        "tajuk": "Siapa dijangka hadir",
+        "peranan": "Mengikut peranan",
+        "pilihan": "Pilih orang tertentu",
+        "peranBantuan": "Semua ahli dengan peranan yang dipilih akan dikira.",
+        "pilihBantuan": "Hanya orang yang dipilih akan dikira.",
+        "nota": "Senarai ini disimpan semasa sesi dibuka. Ia tidak berubah walaupun ahli atau peranan ditukar kemudian."
+      },
+      "hantar": "Buka sesi",
+      "sedang": "Membuka sesi…",
+      "batal": "Batal",
+      "gagalUmum": "Sesi tidak dapat dibuka. Semak sambungan anda dan cuba lagi."
+    },
+    "paparan": {
+      "tajuk": "Paparan projektor",
+      "kod": "Kod",
+      "baki": "Kod bertukar dalam {saat} saat",
+      "arahan": "Imbas kod QR atau taip kod ini",
+      "alamat": "Alamat tanda hadir",
+      "qr": "Kod QR untuk tanda hadir sesi ini",
+      "kiraan": "{hadir}/{dijangka} hadir",
+      "tambahan": "+{tambahan} tambahan",
+      "tiadaNama": "Nama tidak dipaparkan di skrin ini.",
+      "tidakTerkiniTeks": "Kod tidak dapat disegarkan. Jangan guna kod di skrin sehingga ia dikemas kini.",
+      "ditutupTajuk": "Sesi ditutup",
+      "ditutupTeks": "Kod tidak lagi dipaparkan. Kiraan akhir ditunjukkan di bawah.",
+      "tutup": "Tutup sesi",
+      "tutupSedang": "Menutup sesi…",
+      "tutupGagal": "Sesi tidak dapat ditutup. Cuba lagi."
+    },
+    "daftar": {
+      "tajuk": "Tanda hadir",
+      "kodLabel": "Kod",
+      "kodBantuan": "Taip kod {panjang} digit yang ditunjukkan di skrin.",
+      "hantar": "Tanda hadir",
+      "sedang": "Menyemak kod…",
+      "hasilLabel": "Keputusan tanda hadir",
+      "berjaya": "Anda sudah ditanda hadir.",
+      "sudahHadir": "Anda sudah ditanda hadir tadi. Rekod pertama kekal.",
+      "gagalUmum": "Kod tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
+      "tidakTersedia": {
+        "tajuk": "Sesi ini tidak tersedia",
+        "teks": "Pautan ini tidak boleh digunakan untuk tanda hadir sekarang. Semak dengan guru atau staf anda.",
+        "pautan": "Lihat senarai sesi"
+      }
     }
   },
   "tiada": {

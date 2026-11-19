@@ -732,3 +732,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   grace accepts n−2 (1 red), `bakiMs` 0 on an edge (2 red), `kodJiran` without n+1 (2 red), extras counted as present (2 red),
   `formatKod` without leading zeros (4 red). Typecheck rc 0, biome clean, pagar LULUS.
 - **Rollback:** revert the P9-21 commit; `pastikanKod` returns to the inline neighbour list with the same behaviour.
+
+## D52: Hadir service property tests on the real services; one real `PelaksanaHadir` (19 Nov 2026, P9-22, Hadir task 16)
+- **Decision:** `ujian/pelaksanaDb.ts` implements the runner's `PelaksanaHadir` over `bukaSesi`, `tutupSesi`, `daftarMasuk` and
+  `bacaDenyut` on a fresh test database, and `pelaksanaDb.test.ts` runs generated operation lists against it and `ModelHadir` step
+  by step. `tandaManual` throws until task 25 (P10); `arbOperasi` gains an optional `jenis` filter (default all four kinds, so
+  existing runs are unchanged). The task 16 files cover P1/P2 through the service (including no stored row for window n−1), P6,
+  P8, P9, P11, P12, P13 (service half) and P14, `numRuns` 15–20 with a 120 s test timeout. Generated settings are clamped into the
+  `konfig.json` bounds (`penjanaDb.ts`), because `bacaTetapanHadir` falls back to defaults for stored settings outside them.
+- **Why:** task 16; the model-based runner written in task 8 had only an in-memory implementation until now.
+- **Measured:** vitest `apps/hadir/src/{servis,ujian,tetapan}` 184/184; model and services agree on 20 generated runs; sabotage,
+  each restored: no lockout check (P9 red), close keeps codes (P8 red), kod in audit (P12 red), everyone expected (P14 red), no
+  organisation filter on the sesi lookup (P11 red). Typecheck rc 0, biome clean, pagar LULUS, `legasi --lintas` 13/13.
+- **Rollback:** revert the P9-22 commits; only test files and test helpers change, no service behaviour.

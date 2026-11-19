@@ -16,6 +16,11 @@
   border: 0;
 }
 
+/* The group nested in another one (role list, member list): a clear gap under the help text above it. */
+.dalam {
+  margin-top: var(--ruang-2);
+}
+
 .legend {
   padding: 0;
   margin-bottom: 4px;

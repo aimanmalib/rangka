@@ -1,7 +1,7 @@
 // The open-a-sesi form (R2, R5): the raw form body to the values `bukaSesi` takes, and a service failure to the field it
 // belongs to. Pure: no DB, no React. A body from a browser is untrusted, so reading never throws and never trusts a shape.
 
-import type { ParamRalat } from "@rangka/teras";
+import { type ParamRalat, panjangAksara } from "@rangka/teras";
 
 export const medanBuka = ["tajuk", "jenis", "panjang", "jangkaan", "umum"] as const;
 export type MedanBuka = (typeof medanBuka)[number];
@@ -37,6 +37,33 @@ export function petakanRalatBuka(g: { ralat: string; param?: ParamRalat }): Rala
 /** The first field with an error in page order (the one that gets focus), or null. */
 export function medanPertama(ralat: readonly RalatBuka[]): MedanBuka | null {
   return medanBuka.find((m) => ralat.some((r) => r.medan === m)) ?? null;
+}
+
+/** The limits `bukaSesi` applies; the caller passes them from config so no number lives here. */
+export interface HadBorangSesi {
+  panjangTajukMaks: number;
+  panjangSesi: { min: number; maks: number };
+}
+
+/**
+ * Every field rule that can be checked without the DB, in page order, with the keys and ICU params `bukaSesi` uses.
+ * Empty list: the form may go to the service, which stays the authority (type must be in settings, expected list).
+ */
+export function semakBorangSesi(
+  b: Pick<BorangBersih, "tajuk" | "jenis" | "panjangMinit">,
+  had: HadBorangSesi,
+): RalatBuka[] {
+  const ralat: RalatBuka[] = [];
+  const tajuk = b.tajuk.trim();
+  if (tajuk === "" || panjangAksara(tajuk) > had.panjangTajukMaks) {
+    ralat.push({ medan: "tajuk", kunci: "ralat.hadir.sesi.tajuk", param: { had: had.panjangTajukMaks } });
+  }
+  if (b.jenis === "") ralat.push({ medan: "jenis", kunci: "ralat.hadir.sesi.jenis" });
+  const min = Math.max(had.panjangSesi.min, 1);
+  if (!Number.isSafeInteger(b.panjangMinit) || b.panjangMinit < min || b.panjangMinit > had.panjangSesi.maks) {
+    ralat.push({ medan: "panjang", kunci: "ralat.hadir.sesi.panjang", param: { min, maks: had.panjangSesi.maks } });
+  }
+  return ralat;
 }
 
 export type PilihanBorang = { mod: "peranan"; peranan: string[] | undefined } | { mod: "pilihan"; pengguna: string[] };

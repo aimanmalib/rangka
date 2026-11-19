@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Sesi list and open-a-sesi screen of Hadir (task 19, R2 R5 R14) — WebKit.
 
-Faces: iPhone 13 (ms), 320x640 (en) and 1440x900 (ms). Per face, each check is printed as LULUS/GAGAL with measurements:
+Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms) and 1440x900 (en). Per face, each check is printed as LULUS/GAGAL with measurements:
   (a) staf: the list has at least one sesi row showing a state text and an "x of y" count, the "open a sesi" link exists,
       and scrollWidth <= clientWidth;
   (b) staf opens sesi/baharu and submits an empty title: the translated title error is shown, named by the input's
       aria-describedby, the title input has focus and lies fully between the top bar's bottom edge and the bottom
       navigation's top edge (the viewport bottom where the navigation is a side rail), the length typed before stays,
-      and no sesi row is created;
+      and no sesi row is created; then an out-of-range length (above the config bound) with the title still empty shows
+      BOTH translated errors (title and length), focus stays on the title, and still no sesi is created;
   (c) staf fills a title starting `e2e-`, keeps the defaults, submits: lands on the list and the sesi is listed as open;
   (d) pengguna: no "open a sesi" link, no count text, every row open, and the sesi of (c) is listed;
   (e) at 320 px, the form and the list have no horizontal overflow and every input, select, button and link is >= 44 px
       tall (a checkbox or radio is measured by its row);
-  (f) at 1440 px, in every visible row the type, start, state and count cells start at the same x (+-1 px), and every
-      start time is one line high (height <= 1.5 x its line-height).
+  (f) at 1440 px (ms and en), in every visible row the type, start, state and count cells start at the same x (+-1 px),
+      every start time is one line high (height <= 1.5 x its line-height), every [data-lajur="kiraan-xy"] and every
+      [data-lajur="kiraan-tambahan"] is one line too, and at least one row with the extras span was measured (found by
+      the span, not by title); the measurements are printed.
 Every sesi this script creates (title prefix `e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod,
 kehadiran, cubaan and audit rows, so the demo database is left as it was. Sesi left by an earlier aborted run are removed first.
 
@@ -74,12 +77,14 @@ LAJUR_JS = """() => {
   const baris = [...document.querySelectorAll('main ul[aria-label] > li')].filter(li => li.getBoundingClientRect().height > 0);
   const kiri = Object.fromEntries(lajur.map(l => [l, baris.map(li => li.querySelector(`[data-lajur="${l}"]`))
     .filter(Boolean).map(e => e.getBoundingClientRect().left)]));
-  const mula = baris.map(li => li.querySelector('[data-lajur="mula"]')).filter(Boolean).map(e => {
+  const satuBaris = e => {
     const g = getComputedStyle(e), fs = parseFloat(g.fontSize);
     const lh = g.lineHeight === 'normal' ? 1.2 * fs : parseFloat(g.lineHeight);
-    return { tinggi: e.getBoundingClientRect().height, barisTinggi: lh };
-  });
-  return { baris: baris.length, kiri, mula, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
+    return { teks: e.innerText.replace(/\\s+/g, ' ').trim(), tinggi: e.getBoundingClientRect().height, barisTinggi: lh };
+  };
+  const sel = l => baris.map(li => li.querySelector(`[data-lajur="${l}"]`)).filter(Boolean).map(satuBaris);
+  return { baris: baris.length, kiri, mula: sel('mula'), kiraanXy: sel('kiraan-xy'), kiraanTambahan: sel('kiraan-tambahan'),
+           sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
 }"""
 
 
@@ -172,11 +177,18 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
         lj = pg.evaluate(LAJUR_JS)
         jarak = {k: round(max(v) - min(v), 1) for k, v in lj["kiri"].items() if v}
         sebaris = [m["tinggi"] <= 1.5 * m["barisTinggi"] for m in lj["mula"]]
+        xy_sebaris = [m["tinggi"] <= 1.5 * m["barisTinggi"] for m in lj["kiraanXy"]]
+        tambahan_sebaris = [m["tinggi"] <= 1.5 * m["barisTinggi"] for m in lj["kiraanTambahan"]]
         s.rekod(f"(f) {label} lajur sejajar (+-{TOL_LAJUR} px) dan masa mula satu baris",
                 lj["baris"] >= 2 and len(jarak) == 4 and all(j <= TOL_LAJUR for j in jarak.values())
                 and bool(sebaris) and all(sebaris) and lj["sw"] <= lj["cw"],
                 {"baris": lj["baris"], "beza_kiri": jarak, "kiri_mula": [round(x, 1) for x in lj["kiri"]["mula"]],
                  "tinggi_mula": [(round(m["tinggi"], 1), round(m["barisTinggi"], 1)) for m in lj["mula"]]})
+        s.rekod(f"(f) {label} kiraan 'x daripada y' dan '+n tambahan' satu baris, sekurang-kurangnya satu baris bertambahan",
+                bool(xy_sebaris) and all(xy_sebaris) and len(tambahan_sebaris) >= 1 and all(tambahan_sebaris),
+                {"xy": [(m["teks"], round(m["tinggi"], 1), round(m["barisTinggi"], 1)) for m in lj["kiraanXy"]],
+                 "tambahan": [(m["teks"], round(m["tinggi"], 1), round(m["barisTinggi"], 1))
+                              for m in lj["kiraanTambahan"]]})
 
     # (b) empty title: field error, aria-describedby, focus (fully visible between the bars), values kept, nothing created.
     sebelum = bil_sesi(db, slug)
@@ -204,6 +216,23 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     s.rekod(f"(b) {label} input tajuk difokus tampak: atas >= bawah bar, bawah <= nav bawah / innerHeight", tampak,
             bulat(kotak))
     gambar(pg, d, f"{label}-borang-ralat")
+    # (b) twice: an out-of-range length (bound from config) with the title still empty shows BOTH errors, title has focus.
+    had_p = baca_json(AKAR / "apps/hadir/konfig.json")["tetapan"]["hadirHad"]["panjangSesiMinit"]
+    ralat_panjang = (m["ralat"]["hadir"]["sesi"]["panjang"]
+                     .replace("{min}", str(max(had_p["min"], 1))).replace("{maks}", str(had_p["maks"])))
+    panjang.fill(str(had_p["maks"] + 1))
+    sebelum2 = bil_sesi(db, slug)
+    pg.get_by_role("button", name=h["buka"]["hantar"], exact=True).click()
+    pg.wait_for_function("() => document.querySelector('[id$=\"-panjang-ralat\"]') && "
+                         "document.querySelector('[id$=\"-tajuk-ralat\"]') && "
+                         "document.activeElement && document.activeElement.id.endsWith('-tajuk')", timeout=30_000)
+    t2 = pg.locator('[id$="-tajuk-ralat"]').first.inner_text().strip()
+    p2 = pg.locator('[id$="-panjang-ralat"]').first.inner_text().strip()
+    s.rekod(f"(b) {label} tajuk kosong + panjang di luar had -> kedua-dua ralat, fokus pada tajuk, tiada sesi baharu",
+            t2 == ralat_tajuk and p2 == ralat_panjang and pg.evaluate("() => document.activeElement.id") == medan.get_attribute("id")
+            and bil_sesi(db, slug) == sebelum2,
+            {"ralat_tajuk": t2, "ralat_panjang": p2, "dijangka_panjang": ralat_panjang, "panjang_dihantar": had_p["maks"] + 1})
+    panjang.fill("45")
     if opts.get("viewport", {}).get("width") == 320:
         ukur = pg.evaluate(UKUR_JS)
         s.rekod(f"(e) {label} borang: sentuh >= {TINGGI_SENTUH} px, tiada limpahan",
@@ -264,6 +293,7 @@ def main() -> int:
                 ("320-en", "en", dict(viewport={"width": 320, "height": 640}, device_scale_factor=2, is_mobile=True,
                                       has_touch=True)),
                 ("1440-ms", "ms", dict(viewport={"width": 1440, "height": 900})),
+                ("1440-en", "en", dict(viewport={"width": 1440, "height": 900})),
             ]
             for label, lang, opts in muka:
                 semak_muka(s, b, opts, label, lang, a, benih, d, run)

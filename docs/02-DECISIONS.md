@@ -784,3 +784,13 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `pagar` GAGAL → LULUS; vitest 354/354 on the touched packages; WebKit `e2e/hadir_sesi.py` 18/18 (focused field top
   91.2 ≥ header 56 at 320; 1440 columns aligned to 0.0 px); Tempah geometry 22/22 and `--aliran staf` 12/12 unchanged.
 - **Rollback:** revert the two P9-27 commits; Tempah's own `tatal.ts` helpers and row CSS return with the first one.
+
+## D56: Hadir sesi list count column and all-fields form check (19 Nov 2026, P9-29, review fixes for task 19)
+- **Decision:** the count cell is two `nowrap` units — "label x of y" and "+n extra" (which may drop below as a whole); the 1024 px+
+  count track is `minmax(11rem, 1.2fr)` (title track 2.4fr, start track min 14rem). The open-a-sesi action first runs the pure
+  `semakBorangSesi` (title, type present, length against the same config bounds as the service) and returns EVERY field error;
+  only a clean form reaches `bukaSesi`, which stays the authority. The nested role/member group has a `--ruang-2` gap under the help text.
+- **Why:** a reviewer saw every BM row break "Hadir 4 / daripada 9" at 1440 px and an empty title + length 9999 show only the title error.
+- **Measured:** `e2e/hadir_sesi.py` (new face 1440-en; (f) measures the count units) RED on the old CSS (2 of 30 fail: x-of-y 44 px
+  high on a 24 px line in ms, 44 px in one en row) → GREEN 30/30 (all count units 24 px; both errors shown with length 721).
+- **Rollback:** revert the P9-29 commit; D55 behaviour returns.

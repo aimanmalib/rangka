@@ -50,7 +50,13 @@
 .kiraan {
   margin: 4px 0 0;
   color: var(--dakwat);
-  overflow-wrap: anywhere;
+}
+
+/* "label x of y" is one unit on one line; the extras are another unit that may drop below as a whole. */
+.xy,
+.tambahan {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .tambahan {
@@ -109,11 +115,11 @@
   .baris {
     display: grid;
     grid-template-columns:
-      minmax(0, 3fr)
+      minmax(0, 2.4fr)
       minmax(0, 1.2fr)
-      minmax(15rem, 2fr)
+      minmax(14rem, 2fr)
       minmax(6rem, 0.8fr)
-      minmax(7rem, 1fr);
+      minmax(11rem, 1.2fr);
     gap: var(--ruang-2);
     align-items: baseline;
   }

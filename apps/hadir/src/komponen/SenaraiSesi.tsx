@@ -39,10 +39,14 @@ export default async function SenaraiSesi({ baris, label }: Props) {
           </p>
           {b.kiraan !== undefined && (
             <p className={s.kiraan} data-lajur="kiraan">
-              <span className={s.label}>{t("lajur.kiraan")}</span>
-              <span className={s.angka}>{t("kiraan", { hadir: b.kiraan.x, dijangka: b.kiraan.y })}</span>
+              <span className={s.xy} data-lajur="kiraan-xy">
+                <span className={s.label}>{t("lajur.kiraan")}</span>
+                <span className={s.angka}>{t("kiraan", { hadir: b.kiraan.x, dijangka: b.kiraan.y })}</span>
+              </span>
               {b.kiraan.tambahan > 0 && (
-                <span className={`${s.tambahan} ${s.angka}`}>{t("tambahan", { tambahan: b.kiraan.tambahan })}</span>
+                <span className={`${s.tambahan} ${s.angka}`} data-lajur="kiraan-tambahan">
+                  {t("tambahan", { tambahan: b.kiraan.tambahan })}
+                </span>
               )}
             </p>
           )}

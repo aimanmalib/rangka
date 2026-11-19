@@ -60,7 +60,7 @@ export default function PilihanJangkaan(p: Props) {
       </p>
 
       {p.mod === "peranan" ? (
-        <fieldset className={s.kumpulan}>
+        <fieldset className={`${s.kumpulan} ${s.dalam}`}>
           <legend className={s.legend}>{t("peranLabel")}</legend>
           {p.semuaPeranan.map((r) => (
             <div className={s.baris} key={r}>
@@ -76,7 +76,7 @@ export default function PilihanJangkaan(p: Props) {
           ))}
         </fieldset>
       ) : (
-        <fieldset className={s.kumpulan}>
+        <fieldset className={`${s.kumpulan} ${s.dalam}`}>
           <legend className={s.legend}>{t("ahliLabel")}</legend>
           {p.ahli.length === 0 ? (
             <p className={s.bantuan}>{t("tiadaAhli")}</p>

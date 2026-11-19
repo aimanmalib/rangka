@@ -8,9 +8,9 @@ import { adalahRalatSibuk, type Peranan, slugSah } from "@rangka/teras";
 import { RalatAkses } from "@rangka/teras/pelayan";
 import { revalidatePath } from "next/cache";
 import { hasLocale } from "next-intl";
-import { bacaBorangSesi, petakanRalatBuka, type RalatBuka } from "@/domain/borangSesi";
+import { bacaBorangSesi, petakanRalatBuka, type RalatBuka, semakBorangSesi } from "@/domain/borangSesi";
 import { routing } from "@/i18n/routing";
-import { tetapanBorang } from "@/konfig";
+import { hadTetapanHadir, tetapanBorang } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { bukaSesi } from "@/servis/sesi";
 
@@ -24,6 +24,11 @@ export async function bukaSesiTindakan(slug: string, locale: string, mentah: unk
   if (konteks.jenis !== "ok") return gagalUmum("ralat.tiadaAkses");
 
   const borang = bacaBorangSesi(mentah);
+  const ralatBorang = semakBorangSesi(borang, {
+    panjangTajukMaks: tetapanBorang.panjangTajukMaks,
+    panjangSesi: hadTetapanHadir.panjangSesiMinit,
+  });
+  if (ralatBorang.length > 0) return { ok: false, ralat: ralatBorang };
   try {
     const hasil = await bukaSesi(await dapatDb(), {
       organisasiId: konteks.organisasi.id,

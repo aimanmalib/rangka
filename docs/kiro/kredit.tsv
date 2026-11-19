@@ -81,3 +81,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-19	P9-26	1.22	3321.71	kiro-cli /usage	hadir tugas 18: e2e semakan (d) dipecah d1 log keluar → masuk, d2 ahli → 404 (auto, --agent rangka V2); 677.07 → 678.29/4000
 2026-11-19	P9-27	30.41	3291.30	kiro-cli /usage	hadir tugas 19: senarai sesi + skrin buka sesi (BorangSesi, tindakan pelayan, ralat medan diterjemah, kiraan x/y, e2e hadir_sesi.py) (auto, --agent rangka V2); 678.29 → 708.70/4000
 2026-11-19	P9-28	12.35	3278.95	kiro-cli /usage	hadir tugas 19: pembaikan semakan — CSS baris senarai dikongsi (pagar pendua), lajur 1440 sejajar, fokus medan tidak sah di bawah header melekat WebKit (fokusTampak) (auto, --agent rangka V2); 708.70 → 721.05/4000
+2026-11-19	P9-29	5.84	3273.11	kiro-cli /usage	hadir tugas 19: pembaikan semakan — lajur kiraan 1440 nowrap + trek lebar, semua ralat medan borang (semakBorangSesi), jarak kumpulan jangkaan, e2e (f) 1440-en (auto, --agent rangka V2); 721.05 → 726.89/4000

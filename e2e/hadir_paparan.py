@@ -40,9 +40,9 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import BrowserContext, Page
 
-from hadir_asas import jalan_suite, muka_biasa
+from hadir_asas import baris_sesi, buka_sesi, jalan_suite, kod_db, mengandungi_kod, muka_biasa, sambung
 from hadir_layout import AKAR, Semakan, baca_json, bulat
-from hadir_sesi import AWALAN, bersihkan, emel, hidrat_borang, masuk, sambung
+from hadir_sesi import AWALAN, bersihkan, emel, masuk
 from tempah_qr import dekod
 
 # Everything the layout checks need, measured in the browser.
@@ -74,27 +74,11 @@ TRANSISI_JS = "() => getComputedStyle(document.querySelector('[data-bar-isi]')).
 ADA_KOD_JS = "(n) => { const e = document.querySelector('[data-kod]'); return !!e && /^[0-9]+$/.test(e.textContent.trim()) && e.textContent.trim().length === n; }"
 
 
-def kod_db(db: Path, sid: str) -> list[str]:
-    with sambung(db) as c:
-        return [r[0] for r in c.execute("SELECT kod FROM kod_tetingkap WHERE sesi_id = ?", (sid,))]
-
-
-def baris_sesi(db: Path, sid: str) -> dict:
-    with sambung(db) as c:
-        r = c.execute("SELECT status, panjang_kod, saat_putaran FROM sesi_hadir WHERE id = ?", (sid,)).fetchone()
-    return {"status": r[0], "panjang_kod": r[1], "saat_putaran": r[2]}
-
-
 def nama_ahli(db: Path, slug: str) -> list[str]:
     with sambung(db) as c:
         return [r[0] for r in c.execute(
             "SELECT p.name FROM pengguna p JOIN ahli a ON a.pengguna_id = p.id "
             "WHERE a.organisasi_id = (SELECT id FROM organisasi WHERE slug = ?)", (slug,))]
-
-
-def mengandungi_kod(teks: str, kod: str) -> bool:
-    """The kod as its own run of characters (a 6-digit number inside a longer id or hash does not count)."""
-    return re.search(rf"(?<![0-9A-Za-z]){re.escape(kod)}(?![0-9A-Za-z])", teks) is not None
 
 
 def gambar(pg: Page, d: Path | None, nama: str) -> None:
@@ -104,24 +88,6 @@ def gambar(pg: Page, d: Path | None, nama: str) -> None:
 
 def ungkapan_kiraan(mesej: str) -> re.Pattern:
     return re.compile(re.escape(mesej).replace(re.escape("{hadir}"), r"\d+").replace(re.escape("{dijangka}"), r"\d+"))
-
-
-def buka_sesi(s: Semakan, pg: Page, lang: str, slug: str, url: str, m: dict, tajuk: str, label: str) -> str | None:
-    """(a) Open a sesi through the form; returns its id when the browser lands on its projector page."""
-    pg.goto(f"{url}/{lang}/o/{slug}/sesi/baharu", wait_until="networkidle", timeout=120_000)
-    hidrat_borang(pg)
-    pg.get_by_label(m["hadir"]["buka"]["tajukMedan"], exact=True).fill(tajuk)
-    pg.get_by_role("button", name=m["hadir"]["buka"]["hantar"], exact=True).click()
-    try:
-        pg.wait_for_url(re.compile(r"/sesi/[^/]+/paparan$"), timeout=60_000)
-        pg.wait_for_selector("h1", timeout=30_000)
-    except Exception:
-        pass
-    padanan = re.search(r"/sesi/([^/]+)/paparan$", urlparse(pg.url).path)
-    h1 = pg.locator("main h1").first.inner_text() if pg.locator("main h1").count() else ""
-    s.rekod(f"(a) {label} staf membuka sesi -> halaman paparan", padanan is not None and h1 == tajuk,
-            {"url": urlparse(pg.url).path, "h1": h1})
-    return padanan.group(1) if padanan else None
 
 
 def semak_html_dan_kod(s, ctx: BrowserContext, pg: Page, db: Path, sid: str, halaman: str, label: str) -> str:

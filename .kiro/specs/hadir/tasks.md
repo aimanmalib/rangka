@@ -82,7 +82,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - Reduced motion: the bar does not animate. Text states for current, not current, waiting, closed.
   - _Requirements: R6, R9_
   - _Properties: P18_
-- [ ] 21. Check-in page `o/[slug]/hadir/[id]/` and `tindakan.ts`
+- [x] 21. Check-in page `o/[slug]/hadir/[id]/` and `tindakan.ts`
   - `BorangKod` (`inputMode="numeric"`, `autoComplete="one-time-code"`, `maxLength = panjangKod`, digits only, `aria-live` result); the action reads the session, calls `daftarMasuk`, returns translated states: success, already marked with the original time, wrong code, locked with seconds, closed, busy. Unknown, other-organisation and closed sesi show the same "not available" panel. The URL carries no kod.
   - _Requirements: R7, R8, R14_
 - [ ] 22. Deploy plumbing: the image copies `apps/hadir/drizzle`; `RANGKA_MIGRASI_HADIR_DIR` and the `BETTER_AUTH_URL` use for the QR origin documented in `deploy/README.md`. Done in build phase P12 (deploy), together with Tempah's deploy task 13.

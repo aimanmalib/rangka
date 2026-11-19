@@ -807,3 +807,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `e2e/hadir_paparan.py` 30/36 before the header fix (all six = `private, no-cache, no-transform`) → 36/36;
   `konfig.test.ts` RED 1/12 on the old `pengepalaHttp` → 12/12; `hadir_sesi.py` 30/30; Tempah qr 15/15; vitest 822 + 275 green.
 - **Rollback:** revert the P9-30/P9-31 commits; the list loses its projector links and the open-a-sesi action returns to the list.
+
+## D58: Hadir check-in page and action (19 Nov 2026, P9-32 … P9-34, task 21)
+- **Decision:** `o/<slug>/hadir/<id>` renders the sesi title and `BorangKod`; unknown, other-organisation and closed sesi render the SAME
+  not-available panel (same status and text). A person already marked sees the already-marked result at once (read-only
+  `servis/daftarMuat.ts`). The server action (`lib/jawabDaftar.ts`) takes slug, locale, sesi id and the typed value, resolves the
+  session and org on the server, calls `daftarMasuk` and returns a small state that never holds the kod; `RalatAkses` → not-available.
+  The result region sits directly under the field, and after every result `tampakkan` (`@rangka/ui`, shared with `fokusTampak`)
+  scrolls field + result between the sticky header and the phone bottom bar (instant scroll). The back-link style is one CSS module.
+  Pengguna list rows of open, started sesi link to check-in. e2e helpers live once in `e2e/hadir_asas.py`.
+- **Why:** R7/R8/R14 — the QR target must work in under 30 s on a phone, refuse without telling closed from unknown, and never put
+  the kod in a URL, state or log; a message hidden behind the bottom bar is a failed answer.
+- **Measured:** `e2e/hadir_daftar.py` check (i) RED on the P9-32 layout (320×640: result bottom 606.9 / 582.9 > bar top 576) → 42/42
+  green; `hadir_sesi.py` 30/30, `hadir_paparan.py` 36/36; vitest 398/398; `pagar semak` GAGAL → LULUS.
+- **Rollback:** revert the P9-32 … P9-34 commits; the QR then points at a 404 again and pengguna rows lose their link.

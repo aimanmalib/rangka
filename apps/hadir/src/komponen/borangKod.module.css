@@ -1,0 +1,87 @@
+/* The check-in form. Phone first: one column, the field and the button as wide as the screen, both at least 44 px tall.
+ * The result is a plain block with a left rule; its words carry the meaning and the tint only supports them.
+ * Tokens only. No shadow, no blur, no gradient. */
+
+.borang {
+  display: grid;
+  gap: var(--ruang-3);
+  max-width: 28rem;
+  min-width: 0;
+  margin-top: var(--ruang-3);
+}
+
+/* The kod: large tabular figures, spaced so each digit is read on its own. It never grows wider than its column. */
+.borang .kod {
+  min-height: 56px;
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+.aksi {
+  display: grid;
+  min-width: 0;
+}
+
+.aksi > button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.hasil {
+  min-width: 0;
+}
+
+.hasil:empty {
+  display: none;
+}
+
+.isi {
+  padding: var(--ruang-2);
+  border-left: 4px solid var(--garis);
+  background: var(--kertas);
+  overflow-wrap: anywhere;
+}
+
+.isi p {
+  margin: 0;
+}
+
+.isi p + p {
+  margin-top: var(--ruang-1);
+}
+
+.tajukHasil {
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+}
+
+.berjaya,
+.sudahHadir {
+  border-left-color: var(--hijau-ok);
+  background: var(--hijau-ok-tint);
+}
+
+.kodSalah,
+.terkunci,
+.sibuk,
+.gagalUmum {
+  border-left-color: var(--semak);
+  background: var(--semak-tint);
+}
+
+.belumMula {
+  border-left-color: var(--pensel);
+  background: var(--pensel-tint);
+}
+
+.terkunci [data-baki] {
+  font-variant-numeric: tabular-nums;
+}
+
+.kembali {
+  composes: pautanKembali from "./kembali.module.css";
+}

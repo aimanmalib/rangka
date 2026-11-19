@@ -1,0 +1,15 @@
+/* The "back" link of the Hadir pages (check-in form and projector). One copy; both modules compose it. Tokens only. */
+
+.pautanKembali {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pautanKembali:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}

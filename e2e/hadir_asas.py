@@ -1,22 +1,111 @@
-"""Shared runner of the Hadir WebKit suites that create `e2e-` sesi (hadir_sesi.py, hadir_paparan.py).
+"""Shared helpers of the Hadir WebKit suites that create `e2e-` sesi (hadir_sesi.py, hadir_paparan.py, hadir_daftar.py).
 
 One place for: argument parsing, the SIGTERM cleanup, the face loop (a broken face becomes a failed check, the cleanup
-still runs), and the summary with the exit code.
+still runs), the summary with the exit code, and the small helpers more than one suite needs: the database connection,
+the stored kod and sesi row of an `e2e-` sesi, opening a sesi through the form, and waiting for a hydrated form.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import signal
+import sqlite3
 import sys
 import time
 from pathlib import Path
 from typing import Callable
+from urllib.parse import urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Page, sync_playwright
 
 from hadir_layout import AKAR, Semakan, baca_json
+
+
+def sambung(db: Path) -> sqlite3.Connection:
+    return sqlite3.connect(db, timeout=30)
+
+
+def hidrat_borang(pg: Page) -> None:
+    pg.wait_for_function("() => !!document.querySelector('main form') && "
+                         "Object.keys(document.querySelector('main form')).some(k => k.startsWith('__react'))",
+                         timeout=60_000)
+
+
+def kod_db(db: Path, sid: str) -> list[str]:
+    with sambung(db) as c:
+        return [r[0] for r in c.execute("SELECT kod FROM kod_tetingkap WHERE sesi_id = ?", (sid,))]
+
+
+def baris_sesi(db: Path, sid: str) -> dict:
+    with sambung(db) as c:
+        r = c.execute("SELECT status, panjang_kod, saat_putaran, had_salah, saat_kunci FROM sesi_hadir WHERE id = ?",
+                      (sid,)).fetchone()
+    return {"status": r[0], "panjang_kod": r[1], "saat_putaran": r[2], "had_salah": r[3], "saat_kunci": r[4]}
+
+
+def mengandungi_kod(teks: str, kod: str) -> bool:
+    """The kod as its own run of characters (a 6-digit number inside a longer id or hash does not count)."""
+    return re.search(rf"(?<![0-9A-Za-z]){re.escape(kod)}(?![0-9A-Za-z])", teks) is not None
+
+
+def buka_sesi(s: Semakan, pg: Page, lang: str, slug: str, url: str, m: dict, tajuk: str, label: str,
+              tanda: str = "a") -> str | None:
+    """Open a sesi through the form; returns its id when the browser lands on its projector page."""
+    pg.goto(f"{url}/{lang}/o/{slug}/sesi/baharu", wait_until="networkidle", timeout=120_000)
+    hidrat_borang(pg)
+    pg.get_by_label(m["hadir"]["buka"]["tajukMedan"], exact=True).fill(tajuk)
+    pg.get_by_role("button", name=m["hadir"]["buka"]["hantar"], exact=True).click()
+    try:
+        pg.wait_for_url(re.compile(r"/sesi/[^/]+/paparan$"), timeout=60_000)
+        pg.wait_for_selector("h1", timeout=30_000)
+    except Exception:
+        pass
+    padanan = re.search(r"/sesi/([^/]+)/paparan$", urlparse(pg.url).path)
+    h1 = pg.locator("main h1").first.inner_text() if pg.locator("main h1").count() else ""
+    s.rekod(f"({tanda}) {label} staf membuka sesi -> halaman paparan", padanan is not None and h1 == tajuk,
+            {"url": urlparse(pg.url).path, "h1": h1})
+    return padanan.group(1) if padanan else None
+
+
+# The result region (`[data-hasil="<jenis>"]`, the aria-live status of BorangKod) against the two shell bars: the sticky top
+# bar (`[data-bar-rangka]`) bottom edge, and the fixed bottom navigation (`[data-nav-rangka]`) top edge when it is fixed
+# (a phone); on a side rail the bottom is innerHeight. It waits (rAF, max 5 s, no fixed sleep) until the rect is the same
+# in two consecutive animation frames.
+HASIL_JS = """(jenis) => new Promise(selesai => {
+  const sama = (x, y) => x && y && ['top', 'bottom', 'left', 'right'].every(k => x[k] === y[k]);
+  const mula = performance.now();
+  let lalu = null;
+  const ukur = () => {
+    const e = document.querySelector(`[data-hasil="${jenis}"]`);
+    const r = e ? e.getBoundingClientRect() : null;
+    const stabil = sama(lalu, r);
+    if (stabil || performance.now() - mula > 5000) {
+      const bar = document.querySelector('[data-bar-rangka]').getBoundingClientRect();
+      const nav = document.querySelector('[data-nav-rangka]');
+      const tetap = !!nav && getComputedStyle(nav).position === 'fixed';
+      selesai({ ada: !!r, stabil, atas: r ? r.top : 0, bawah: r ? r.bottom : 0, barBawah: bar.bottom,
+                navAtas: tetap ? nav.getBoundingClientRect().top : null, tinggiTetingkap: innerHeight,
+                ruangBawah: tetap ? nav.getBoundingClientRect().top : innerHeight });
+      return;
+    }
+    lalu = r;
+    requestAnimationFrame(ukur);
+  };
+  requestAnimationFrame(ukur);
+})"""
+
+
+def semak_hasil_tampak(s: Semakan, pg: Page, jenis: str, label: str) -> None:
+    """(i) The whole result region lies between the bottom of the sticky header and the top of the bottom navigation."""
+    u = pg.evaluate(HASIL_JS, jenis)
+    ok = (u["ada"] and u["stabil"] and u["atas"] >= u["barBawah"] - 0.5 and u["bawah"] <= u["ruangBawah"] + 0.5)
+    s.rekod(f"(i) {label} keputusan {jenis} kelihatan penuh antara header dan nav bawah", ok,
+            {"header_bawah": round(u["barBawah"], 1),
+             "nav_atas": None if u["navAtas"] is None else round(u["navAtas"], 1),
+             "hasil_atas": round(u["atas"], 1), "hasil_bawah": round(u["bawah"], 1),
+             "innerHeight": u["tinggiTetingkap"], "stabil": u["stabil"]})
 
 
 def muka_biasa(p) -> list[tuple[str, str, dict]]:

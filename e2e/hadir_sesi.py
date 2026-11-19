@@ -32,14 +32,13 @@ from __future__ import annotations
 import argparse
 import os
 import re
-import sqlite3
 import sys
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
 from playwright.sync_api import Page
 
-from hadir_asas import jalan_suite, muka_biasa
+from hadir_asas import hidrat_borang, jalan_suite, muka_biasa, sambung
 from hadir_layout import AKAR, Semakan, baca_json, bulat, log_masuk
 
 AWALAN = "e2e-"
@@ -88,10 +87,6 @@ LAJUR_JS = """() => {
 }"""
 
 
-def sambung(db: Path) -> sqlite3.Connection:
-    return sqlite3.connect(db, timeout=30)
-
-
 def bil_sesi(db: Path, slug: str) -> int:
     with sambung(db) as c:
         return c.execute("SELECT count(*) FROM sesi_hadir WHERE organisasi_id = (SELECT id FROM organisasi WHERE slug = ?)",
@@ -99,16 +94,40 @@ def bil_sesi(db: Path, slug: str) -> int:
 
 
 def bersihkan(db: Path | None) -> int:
-    """Delete every sesi whose title starts with the e2e prefix, children first. The demo data is not touched."""
+    """Delete every sesi whose title starts with the e2e prefix, children first. The demo data is not touched.
+
+    A kehadiran row is immutable by trigger (no UPDATE; DELETE only when it was a manual mark), so the rows of an e2e
+    sesi can only be removed with those triggers set aside. That happens inside ONE transaction that also puts the same
+    triggers back from `sqlite_master`; if anything fails the transaction rolls back and the schema is as it was.
+    The audit rows of the check-ins (`kehadiran:<id>`) go first, while the ids are still known.
+    """
     if db is None or not db.exists():
         return 0
-    with sambung(db) as c:
+    c = sambung(db)
+    c.isolation_level = None  # explicit BEGIN/COMMIT: DDL and DML share one transaction
+    try:
+        c.execute("BEGIN IMMEDIATE")
         ids = [r[0] for r in c.execute("SELECT id FROM sesi_hadir WHERE tajuk LIKE ?", (f"{AWALAN}%",))]
+        pemicu = c.execute("SELECT name, sql FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'kehadiran'").fetchall()
         for i in ids:
-            for jadual in ("cubaan_kod", "kod_tetingkap", "jangkaan", "kehadiran"):
-                c.execute(f"DELETE FROM {jadual} WHERE sesi_id = ?", (i,))
-            c.execute("DELETE FROM audit WHERE sasaran = ?", (f"sesi:{i}",))
-            c.execute("DELETE FROM sesi_hadir WHERE id = ?", (i,))
+            c.execute("DELETE FROM audit WHERE sasaran = ? OR sasaran IN "
+                      "(SELECT 'kehadiran:' || id FROM kehadiran WHERE sesi_id = ?)", (f"sesi:{i}", i))
+        if ids:
+            for nama, _sql in pemicu:
+                c.execute(f'DROP TRIGGER "{nama}"')
+            for i in ids:
+                for jadual in ("cubaan_kod", "kod_tetingkap", "jangkaan", "kehadiran"):
+                    c.execute(f"DELETE FROM {jadual} WHERE sesi_id = ?", (i,))
+                c.execute("DELETE FROM sesi_hadir WHERE id = ?", (i,))
+            for _nama, sql in pemicu:
+                c.execute(sql)
+        c.execute("COMMIT")
+    except BaseException:
+        if c.in_transaction:
+            c.execute("ROLLBACK")
+        raise
+    finally:
+        c.close()
     return len(ids)
 
 
@@ -123,12 +142,6 @@ def masuk(b, opts: dict, url: str, lang: str, slug: str, akaun: str, kata: str):
     log_masuk(pg, akaun, kata)
     pg.wait_for_load_state("networkidle")
     return ctx, pg
-
-
-def hidrat_borang(pg: Page) -> None:
-    pg.wait_for_function("() => !!document.querySelector('main form') && "
-                         "Object.keys(document.querySelector('main form')).some(k => k.startsWith('__react'))",
-                         timeout=60_000)
 
 
 def gambar(pg: Page, d: Path | None, nama: str) -> None:

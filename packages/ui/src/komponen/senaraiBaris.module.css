@@ -1,0 +1,75 @@
+/* A ruled row of a list, like a line of an exercise book: title line, details, a small state label. Shared by the apps
+ * (Tempah's tempahan, Hadir's sesi) through `composes`. No card, no shadow, no blur. Tokens only. */
+
+.baris {
+  min-width: 0;
+  padding: var(--ruang-2) 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tajuk {
+  min-width: 0;
+  margin: 0;
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.butiran {
+  margin: var(--ruang-1) 0 0;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+
+.sebaris {
+  composes: angka;
+  white-space: nowrap;
+}
+
+/* The state label. Text carries the meaning; the tone classes below only support it. */
+.lencana {
+  display: inline-block;
+  padding: 2px var(--ruang-1);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.nadaPerhatian {
+  background: var(--pensel-tint);
+  border-color: var(--pensel);
+}
+
+.nadaOk {
+  background: var(--hijau-ok-tint);
+  border-color: var(--hijau-ok);
+}
+
+.nadaRalat {
+  background: var(--semak-tint);
+  border-color: var(--semak);
+}
+
+.nadaRedup {
+  background: var(--kapur-2);
+  border-color: var(--lembut);
+  color: var(--lembut);
+}

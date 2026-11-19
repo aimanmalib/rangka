@@ -20,7 +20,7 @@ export default function Medan({ id, label, petunjuk, ralat, wajib, tandaWajib, c
   const atribut = atributMedan(id, { petunjuk, ralat, wajib });
 
   return (
-    <div className={s.medan}>
+    <div className={s.medan} data-medan="">
       <label htmlFor={id} className={s.label}>
         {label}
         {wajib === true && adaTeks(tandaWajib) && (

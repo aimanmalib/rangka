@@ -1,33 +1,21 @@
-/* Status label. Text carries the meaning; the tint is support. Tokens only. */
+/* Status label. Text carries the meaning; the tint is support. Shape and tones come from `@rangka/ui`. Tokens only. */
 
 .lencana {
-  display: inline-block;
-  padding: 2px var(--ruang-1);
-  border: 1px solid var(--garis);
-  border-radius: var(--jejari-kecil);
-  color: var(--dakwat);
-  font-size: var(--saiz-xs);
-  font-weight: 700;
-  line-height: 1.4;
+  composes: lencana from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .menunggu {
-  background: var(--pensel-tint);
-  border-color: var(--pensel);
+  composes: nadaPerhatian from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .diluluskan {
-  background: var(--hijau-ok-tint);
-  border-color: var(--hijau-ok);
+  composes: nadaOk from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .ditolak {
-  background: var(--semak-tint);
-  border-color: var(--semak);
+  composes: nadaRalat from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .dibatalkan {
-  background: var(--kapur-2);
-  border-color: var(--lembut);
-  color: var(--lembut);
+  composes: nadaRedup from "@rangka/ui/komponen/senaraiBaris.module.css";
 }

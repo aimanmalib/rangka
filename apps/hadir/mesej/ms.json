@@ -62,6 +62,7 @@
       "lewat": "Lewat",
       "dibuka": "Dibuka",
       "ditutup": "Ditutup",
+      "belumMula": "Belum bermula",
       "tidakTerkini": "Kod tidak terkini",
       "menungguKod": "Menunggu kod baharu"
     }
@@ -111,9 +112,12 @@
         "status": "Status",
         "kiraan": "Hadir"
       },
-      "kiraan": "{hadir} daripada {dijangka}"
+      "kiraan": "{hadir} daripada {dijangka}",
+      "tambahan": "+{tambahan} tambahan",
+      "labelSenarai": "Senarai sesi"
     },
     "buka": {
+      "garis": "hadir · buka sesi",
       "tajuk": "Buka sesi",
       "tajukMedan": "Tajuk sesi",
       "tajukBantuan": "Contoh: Kelas 5 Cempaka, Matematik.",
@@ -123,6 +127,9 @@
       "jangkaan": {
         "tajuk": "Siapa dijangka hadir",
         "peranan": "Mengikut peranan",
+        "peranLabel": "Peranan yang dijangka hadir",
+        "ahliLabel": "Ahli organisasi",
+        "tiadaAhli": "Tiada ahli untuk dipilih.",
         "pilihan": "Pilih orang tertentu",
         "peranBantuan": "Semua ahli dengan peranan yang dipilih akan dikira.",
         "pilihBantuan": "Hanya orang yang dipilih akan dikira.",

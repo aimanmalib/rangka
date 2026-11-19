@@ -3,6 +3,7 @@
 // The day grid for a role that may book (R6, R8, R10): selection state, the action bar and the result of the server action.
 // The rules live in `domain/pilihan.ts`; the booking itself is the server action passed in as `tempah`.
 
+import { JARAK_LALAI, jarakTatal, panjangPx } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Julat } from "@/domain/bertindih";
@@ -11,7 +12,7 @@ import { julatPilihan, keadaanPilihan, ketuk as ketukPilihan, type Pilihan } fro
 import type { HasilTempah } from "@/servis/tempahanBorang";
 import BarTempah from "./BarTempah";
 import GridSlot, { type Interaksi } from "./GridSlot";
-import { atasPanelLekat, gabungKawasan, JARAK_LALAI, jarakTatal, panjangPx, sasaranTatal } from "./tatal";
+import { atasPanelLekat, gabungKawasan, sasaranTatal } from "./tatal";
 import { teksGrid } from "./teksGrid";
 
 interface Props {

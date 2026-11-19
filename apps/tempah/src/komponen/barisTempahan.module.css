@@ -1,39 +1,24 @@
-/* A tempahan as a ruled line, like a line of an exercise book. No card, no shadow, no blur. Tokens only. */
+/* A tempahan as a ruled line, like a line of an exercise book. The row, its heading and its tone come from the shared
+ * list-row styles in `@rangka/ui`. No card, no shadow, no blur. Tokens only. */
 
 .baris {
-  min-width: 0;
-  padding: var(--ruang-2) 0;
-  border-bottom: 1px solid var(--garis);
+  composes: baris from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .kepala {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ruang-1);
-  align-items: baseline;
-  justify-content: space-between;
+  composes: kepala from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .sumber {
-  min-width: 0;
-  margin: 0;
-  color: var(--dakwat);
-  font-family: var(--fon-tajuk);
-  font-size: var(--saiz-md);
-  font-weight: 700;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+  composes: tajuk from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .masa {
-  margin: var(--ruang-1) 0 0;
-  color: var(--dakwat);
-  overflow-wrap: anywhere;
+  composes: butiran from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .jam {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  composes: sebaris from "@rangka/ui/komponen/senaraiBaris.module.css";
 }
 
 .tajuk,

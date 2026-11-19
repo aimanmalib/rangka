@@ -1,5 +1,6 @@
 export { type AtributMedan, atributMedan, type PilihanMedan } from "./atributMedan";
 export { default as Butang, type JenisButang } from "./Butang";
+export { default as fokusTampak } from "./fokusTampak";
 export { default as Input } from "./Input";
 export { type BarisJadual, default as Jadual, type LajurJadual } from "./Jadual";
 export { default as KalendarBulan } from "./KalendarBulan";
@@ -10,3 +11,4 @@ export { default as Medan } from "./Medan";
 export { default as Memuat } from "./Memuat";
 export { default as Pilih } from "./Pilih";
 export { default as TeksTersembunyi } from "./TeksTersembunyi";
+export { JARAK_LALAI, jarakTatal, panjangPx, type Tepi } from "./tatal";

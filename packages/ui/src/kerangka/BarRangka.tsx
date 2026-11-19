@@ -12,7 +12,7 @@ interface Props {
 
 export default function BarRangka({ namaOrg, logo, children }: Props) {
   return (
-    <header className={s.bar}>
+    <header className={s.bar} data-bar-rangka="">
       <div className={s.sisiKiri}>
         {/* plain <img>: the logo URL is owner-set (any https host) and this package does not depend on next/image */}
         {logo && <img src={logo} alt="" width={32} height={32} className={s.logoOrg} />}

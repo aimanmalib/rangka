@@ -62,6 +62,7 @@
       "lewat": "Late",
       "dibuka": "Open",
       "ditutup": "Closed",
+      "belumMula": "Not started",
       "tidakTerkini": "Code is not current",
       "menungguKod": "Waiting for a new code"
     }
@@ -111,9 +112,12 @@
         "status": "Status",
         "kiraan": "Present"
       },
-      "kiraan": "{hadir} of {dijangka}"
+      "kiraan": "{hadir} of {dijangka}",
+      "tambahan": "+{tambahan} extra",
+      "labelSenarai": "List of sessions"
     },
     "buka": {
+      "garis": "hadir · open a session",
       "tajuk": "Open a session",
       "tajukMedan": "Session title",
       "tajukBantuan": "For example: Class 5 Cempaka, Mathematics.",
@@ -123,6 +127,9 @@
       "jangkaan": {
         "tajuk": "Who is expected",
         "peranan": "By role",
+        "peranLabel": "Roles expected to attend",
+        "ahliLabel": "Organisation members",
+        "tiadaAhli": "There are no members to choose from.",
         "pilihan": "Choose specific people",
         "peranBantuan": "Every member with a chosen role is counted.",
         "pilihBantuan": "Only the people you choose are counted.",

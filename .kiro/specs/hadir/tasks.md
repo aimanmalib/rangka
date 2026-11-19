@@ -95,7 +95,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 24. `domain/izin.ts` (one table per R10, `boleh`, `kebenaran`) and `servis/akses.ts`; every service entry point enforces it with `RalatAkses` (open, close, projector payload, list, manual mark, settings, report); the UI hides controls the role cannot use; `domain/navigasi.ts` filters by permission. "Own" means `pembuka_id`.
   - _Requirements: R10_
   - _Properties: P15_
-- [ ] 25. Attendance list and manual mark: `o/[slug]/sesi/[id]/` (names, status, manual flag, extras shown apart, close button) with `tandaManual` and `batalManual` (expected person or member only, open or within `hariTandaManual` days after `tamat`, audit with marker, person and sesi).
+- [x] 25. Attendance list and manual mark: `o/[slug]/sesi/[id]/` (names, status, manual flag, extras shown apart, close button) with `tandaManual` and `batalManual` (expected person or member only, open or within `hariTandaManual` days after `tamat`, audit with marker, person and sesi).
   - _Requirements: R5, R7, R10_
   - _Properties: P6, P16_
 - [ ] 26. My attendance: `kehadiranSaya` and `o/[slug]/saya/` (own kehadiran only, local time, status, no names of others).

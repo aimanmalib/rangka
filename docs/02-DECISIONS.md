@@ -866,3 +866,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0; vitest Hadir 54 files 566/566; sabotage on the service (window, own-sesi, undo of a self check-in,
   member) = 5 / 2 / 1 / 2 red of 27, restored green; `pagar semak` LULUS.
 - **Rollback:** revert the P9-38 commit; `pelaksanaDb.tandaManual` then throws again and the runner generates only daftar/tutup/majuMasa.
+
+## D62: Hadir attendance page — the list title opens attendance, the projector is one step further (19 Nov 2026, P9-39 + P9-40, task 25 part 2)
+- **Decision:** `o/[slug]/sesi/[id]/` shows one sesi's attendance over `senaraiKehadiran` (D61): header (type, local start, state badge,
+  "Hadir x daripada y" and "+n tambahan" as two nowrap units, projector link and two-step close by permission), expected people and
+  extras in separate sections with status as text and colour, local time, and a "Manual · <marker>" flag; per-row manual mark, two-step
+  undo of a manual row only (Escape cancels), an extra added from the member list. In the sesi list every `lihatSenarai` role's row
+  title now links here for every state (closed sesi included); a pengguna keeps the check-in link; the projector page's back link
+  returns here. Server actions read organisation and actor from the session; `lib/jawabManual.ts` maps a result to one message key.
+  Both sesi pages share `lib/halamanSesi.tsx` (`muatHalamanSesi`); the confirm styles live once in `komponen/sahkan.module.css`.
+  The e2e cleanup (`hadir_sesi.py` `bersihkan`, shared) also deletes audit rows whose `butiran.sesiId` names an e2e sesi.
+- **Why:** the list is where staf look first; a closed sesi still needs its names and the manual-mark window, which the projector page
+  (kod only, no names) cannot show. The pagar gate refused the two copies of the page start and the confirm CSS.
+- **Measured:** typecheck rc 0; vitest Hadir domain/lib/messages 280/280 and the whole project 582/583 (one untouched-file timeout under
+  load, 9/9 alone); `semak-i18n` 0 problems; e2e WebKit `hadir_kehadiran.py` 39/39 (iPhone 13 ms, 320 en, 1440 ms) before and after
+  P9-40, `hadir_sesi.py` 30/30, `hadir_paparan.py` 42/42 before and after P9-40; `pagar semak` GAGAL → LULUS.
+- **Rollback:** revert the P9-39/P9-40 commit; list titles go back to the projector/check-in links and manual marks have no screen
+  (the services of D61 stay).

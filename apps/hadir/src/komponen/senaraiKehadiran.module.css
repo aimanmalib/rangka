@@ -1,0 +1,281 @@
+/* The attendance page: sections of ruled rows (expected people, extras), the controls of a manual mark, the result text.
+ * Phone first: one column, the name wraps, the time and the manual flag go under the name, buttons are 44 px or more.
+ * From 1024 px every row has one column template so the cells line up. State is text first; the tint only supports it.
+ * Tokens only. No shadow, no blur, no gradient. */
+
+.bahagian {
+  min-width: 0;
+  margin-top: var(--ruang-4);
+}
+
+/* The head of the page: type and start, the state label, the count as two one-line units, the actions. */
+.ringkas {
+  margin: var(--ruang-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.keadaan {
+  composes: lencana from "@rangka/ui/komponen/senaraiBaris.module.css";
+  white-space: nowrap;
+}
+
+.dibuka {
+  composes: nadaOk from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.belumMula {
+  composes: nadaPerhatian from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.ditutup {
+  composes: nadaRedup from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.kiraan {
+  margin: var(--ruang-2) 0 0;
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.xy,
+.tambahanKiraan {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tambahanKiraan {
+  margin-left: var(--ruang-2);
+  color: var(--lembut);
+  font-size: var(--saiz-sm);
+  font-weight: 400;
+}
+
+.labelKiraan {
+  margin-right: var(--ruang-1);
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+  font-weight: 400;
+}
+
+.tindakan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  align-items: flex-start;
+  margin-top: var(--ruang-3);
+}
+
+.tindakan:empty {
+  display: none;
+}
+
+.pautanUtama {
+  composes: pautanUtama from "./senaraiSesi.module.css";
+}
+
+.kembali {
+  composes: pautanKembali from "./kembali.module.css";
+}
+
+.tajukBahagian {
+  margin: 0;
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bantuan {
+  margin: var(--ruang-1) 0 0;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.senarai {
+  display: block;
+  margin: var(--ruang-2) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--garis);
+  list-style: none;
+}
+
+.kosong {
+  margin: var(--ruang-2) 0 0;
+  color: var(--lembut);
+}
+
+.baris {
+  composes: baris from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.kepala {
+  composes: kepala from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.nama {
+  composes: tajuk from "@rangka/ui/komponen/senaraiBaris.module.css";
+  font-size: var(--saiz-sm);
+}
+
+.meta {
+  composes: butiran from "@rangka/ui/komponen/senaraiBaris.module.css";
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruang-2);
+}
+
+.meta:empty {
+  display: none;
+}
+
+.masa {
+  composes: angka from "@rangka/ui/komponen/senaraiBaris.module.css";
+  min-width: 0;
+}
+
+/* The manual flag is a small bordered label: its words say who marked, the border only supports them. */
+.manual {
+  display: inline-block;
+  min-width: 0;
+  padding: 0 var(--ruang-1);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  color: var(--papan);
+  font-size: var(--saiz-xs);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lencana {
+  composes: lencana from "@rangka/ui/komponen/senaraiBaris.module.css";
+  white-space: nowrap;
+}
+
+.hadir {
+  composes: nadaOk from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.lewat {
+  composes: nadaPerhatian from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.tidakHadir {
+  composes: nadaRedup from "@rangka/ui/komponen/senaraiBaris.module.css";
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  min-width: 0;
+  margin-top: var(--ruang-1);
+}
+
+.aksi:empty {
+  display: none;
+}
+
+.sahkan {
+  composes: sahkan from "./sahkan.module.css";
+}
+
+.soal {
+  composes: soal from "./sahkan.module.css";
+  overflow-wrap: anywhere;
+}
+
+.pilihan {
+  composes: pilihan from "./sahkan.module.css";
+}
+
+/* The result of the last action of a section: text first, a left rule and a tint support it. Empty = nothing shown. */
+.hasil {
+  min-width: 0;
+  margin-top: var(--ruang-2);
+}
+
+.hasil:empty {
+  display: none;
+}
+
+.hasilIsi {
+  margin: 0;
+  padding: var(--ruang-1) var(--ruang-2);
+  border-left: 4px solid var(--hijau-ok);
+  background: var(--hijau-ok-tint);
+  overflow-wrap: anywhere;
+}
+
+.hasilRalat {
+  border-left-color: var(--semak);
+  background: var(--semak-tint);
+}
+
+.tambah {
+  display: grid;
+  gap: var(--ruang-1);
+  max-width: 28rem;
+  min-width: 0;
+  margin-top: var(--ruang-3);
+}
+
+.tambah > button {
+  justify-self: start;
+}
+
+.nota {
+  margin: var(--ruang-3) 0 0;
+  padding: var(--ruang-1) var(--ruang-2);
+  border-left: 4px solid var(--pensel);
+  background: var(--pensel-tint);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .baris {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 2fr)
+      minmax(7rem, 0.9fr)
+      minmax(0, 2fr)
+      minmax(12rem, 1.3fr);
+    gap: var(--ruang-2);
+    align-items: center;
+  }
+
+  .kepala {
+    display: contents;
+  }
+
+  .meta:empty {
+    display: block;
+  }
+
+  .nama {
+    order: 1;
+  }
+
+  .lencana {
+    order: 2;
+    justify-self: start;
+  }
+
+  .meta {
+    order: 3;
+    margin: 0;
+  }
+
+  .aksi {
+    order: 4;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+
+  .aksi:empty {
+    display: block;
+  }
+}

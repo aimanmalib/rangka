@@ -1,26 +1,19 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { svgQr } from "@rangka/teras";
-import { RalatAkses } from "@rangka/teras/pelayan";
-import { GarisUkur, kelasPautan, PanelTiadaAkses, PanelTidakTersedia } from "@rangka/ui/kerangka";
-import { notFound } from "next/navigation";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { boleh } from "@/domain/izin";
+import { GarisUkur } from "@rangka/ui/kerangka";
+import { getTranslations } from "next-intl/server";
+import { boleh, kebenaran } from "@/domain/izin";
 import { formatMula, labelJenis } from "@/domain/senarai";
 import { urlDaftarMasuk } from "@/domain/urlDaftar";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import PapanKod from "@/komponen/PapanKod";
 import s from "@/komponen/papan.module.css";
 import { tetapanPaparan, tetapanQr } from "@/konfig";
-import { dapatDb, muatKonteksOrg, urlAsasAplikasi } from "@/lib/pelayan";
+import { muatHalamanSesi, type Props } from "@/lib/halamanSesi";
+import { dapatDb, urlAsasAplikasi } from "@/lib/pelayan";
 import { bacaSesiPaparan } from "@/servis/sesiBaca";
 import { bacaTetapanHadir } from "@/servis/tetapan";
 import { tutupSesiTindakan } from "./tindakan";
-
-interface Props {
-  params: Promise<{ locale: string; slug: string; id: string }>;
-}
 
 /**
  * Projector page of one sesi (R6, R9). The server HTML holds no kod: the client component fetches it from the polling
@@ -28,49 +21,18 @@ interface Props {
  * here, inline, from the check-in URL only. An unknown sesi or another organisation's sesi shows one "not available"
  * panel. A role that may not show this sesi's kod (R10) gets the refusal panel and nothing of the sesi. Names are never shown.
  */
-export default async function PaparanSesi({ params }: Props) {
-  const { locale, slug, id } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
-  // The layout refuses a non-member, but it can render at the same time as this page: read nothing unless the member is in.
-  const konteks = await muatKonteksOrg(slug);
-  if (konteks.jenis !== "ok") return null;
+export default async function PaparanSesi(props: Props) {
+  const halaman = await muatHalamanSesi(props, "hadir.paparan", bacaSesiPaparan);
+  if ("papar" in halaman) return halaman.papar;
+  const { konteks, locale, slug, hasil } = halaman;
   const { organisasi, pengguna, peranan } = konteks;
 
   const t = await getTranslations("hadir.paparan");
   const db = await dapatDb();
-  let hasil: Awaited<ReturnType<typeof bacaSesiPaparan>>;
-  try {
-    hasil = await bacaSesiPaparan(db, {
-      organisasiId: organisasi.id,
-      aktorId: pengguna.id,
-      sesiId: id,
-      sekarang: Date.now(),
-    });
-  } catch (e) {
-    if (!(e instanceof RalatAkses)) throw e;
-    // No title, no QR, no kod: the refusal panel holds nothing of the sesi.
-    const tIzin = await getTranslations("hadir.tiadaIzin");
-    return <PanelTiadaAkses garis={tIzin("garis")} tajuk={tIzin("tajuk")} teks={tIzin("teks")} />;
-  }
-  if (!hasil.ok) {
-    return (
-      <PanelTidakTersedia
-        garis={t("garis")}
-        tajuk={t("tidakTersedia.tajuk")}
-        teks={t("tidakTersedia.teks")}
-        pautan={
-          <Link href={`/o/${slug}`} className={kelasPautan}>
-            {t("tidakTersedia.pautan")}
-          </Link>
-        }
-      />
-    );
-  }
   const { sesi } = hasil;
   const tetapan = await bacaTetapanHadir(db, organisasi.id);
 
+  const lihatSenarai = kebenaran(peranan).lihatSenarai;
   const alamat = urlDaftarMasuk(urlAsasAplikasi(), slug, sesi.id);
   const svg = svgQr(alamat, { ecc: tetapanQr.ecc, zonSenyap: tetapanQr.zonSenyap, label: t("qr") });
   const qr = (
@@ -100,8 +62,11 @@ export default async function PaparanSesi({ params }: Props) {
         tutup={tutupSesiTindakan}
       />
       <p>
-        <Link href={`/o/${slug}`} className={s.kembali}>
-          {t("kembali")}
+        <Link
+          href={lihatSenarai ? `/o/${slug}/sesi/${encodeURIComponent(sesi.id)}` : `/o/${slug}`}
+          className={s.kembali}
+        >
+          {lihatSenarai ? t("kembaliKehadiran") : t("kembali")}
         </Link>
       </p>
     </main>

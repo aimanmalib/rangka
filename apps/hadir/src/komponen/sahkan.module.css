@@ -1,0 +1,23 @@
+/* The two-step confirm shared by the attendance list and the projector page: the fieldset, the question and the choices.
+ * Tokens only. No shadow, no blur, no gradient. */
+
+.sahkan {
+  display: grid;
+  gap: var(--ruang-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.soal {
+  max-width: 36rem;
+  margin-bottom: var(--ruang-1);
+  padding: 0;
+}
+
+.pilihan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+}

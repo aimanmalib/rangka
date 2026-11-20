@@ -7,6 +7,7 @@
     "./kerangka": "./src/kerangka/index.ts",
     "./komponen": "./src/komponen/index.ts",
     "./kerangka/panel.module.css": "./src/kerangka/panel.module.css",
+    "./komponen/borang.module.css": "./src/komponen/borang.module.css",
     "./komponen/senaraiBaris.module.css": "./src/komponen/senaraiBaris.module.css",
     "./tokens.css": "./tokens.css"
   },

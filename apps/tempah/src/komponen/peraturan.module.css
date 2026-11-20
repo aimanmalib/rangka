@@ -23,11 +23,9 @@
   }
 }
 
+/* The fieldset reset is shared: `@rangka/ui/komponen/borang.module.css`. */
 .jenis {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+  composes: kumpulan from "@rangka/ui/komponen/borang.module.css";
 }
 
 .jenisTajuk {

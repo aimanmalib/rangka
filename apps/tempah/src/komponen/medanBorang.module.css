@@ -1,5 +1,7 @@
 /* One field of the settings forms: label above, control, then help and the field's own error. Tokens only.
- * No shadow, no blur. Controls are at least 44 px high and never wider than their column. */
+ * No shadow, no blur. Controls are at least 44 px high and never wider than their column.
+ * The checkbox, help and error rules are shared with Hadir's forms: they live in
+ * `@rangka/ui/komponen/borang.module.css`; only the margins are set here. */
 
 .medan {
   display: grid;
@@ -47,32 +49,17 @@
 }
 
 .kotak {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  accent-color: var(--papan);
-}
-
-.kotak:focus-visible {
-  outline: 2px solid var(--pensel);
-  outline-offset: 2px;
+  composes: kotak from "@rangka/ui/komponen/borang.module.css";
 }
 
 .bantuan {
+  composes: bantuan from "@rangka/ui/komponen/borang.module.css";
   margin: 0;
-  color: var(--lembut);
-  font-size: var(--saiz-xs);
 }
 
 .ralat {
+  composes: ralat from "@rangka/ui/komponen/borang.module.css";
   margin: 0;
-  padding-left: var(--ruang-1);
-  border-left: 4px solid var(--semak);
-  color: var(--dakwat);
-  font-size: var(--saiz-xs);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 .senaraiRalat {

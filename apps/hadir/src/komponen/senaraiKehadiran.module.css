@@ -89,9 +89,8 @@
 }
 
 .bantuan {
+  composes: bantuan from "@rangka/ui/komponen/borang.module.css";
   margin: var(--ruang-1) 0 0;
-  color: var(--lembut);
-  font-size: var(--saiz-xs);
 }
 
 .senarai {

@@ -1,5 +1,7 @@
 /* The open-a-sesi form and its expected-people group. Tokens only. No shadow, no blur, no gradient.
- * Every control row is at least 44 px high; nothing is wider than its column (320 px safe). */
+ * Every control row is at least 44 px high; nothing is wider than its column (320 px safe).
+ * The group, legend, row, checkbox, help and error rules are shared: they live in
+ * `@rangka/ui/komponen/borang.module.css` (and `borangHadir.module.css` for the Hadir margins). Only the specific rules are here. */
 
 .borang {
   display: grid;
@@ -10,53 +12,23 @@
 }
 
 .kumpulan {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-/* The group nested in another one (role list, member list): a clear gap under the help text above it. */
-.dalam {
-  margin-top: var(--ruang-2);
+  composes: kumpulan from "@rangka/ui/komponen/borang.module.css";
 }
 
 .legend {
-  padding: 0;
-  margin-bottom: 4px;
-  color: var(--dakwat);
-  font-weight: 700;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  composes: legend from "@rangka/ui/komponen/borang.module.css";
+}
+
+.dalam {
+  composes: dalam from "@rangka/ui/komponen/borang.module.css";
 }
 
 .baris {
-  display: flex;
-  gap: var(--ruang-1);
-  align-items: center;
-  min-height: 44px;
-  min-width: 0;
-}
-
-.baris label {
-  flex: 1;
-  min-width: 0;
-  padding-block: 10px;
-  color: var(--dakwat);
-  overflow-wrap: anywhere;
+  composes: baris from "@rangka/ui/komponen/borang.module.css";
 }
 
 .kotak {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  accent-color: var(--papan);
-}
-
-.kotak:focus-visible {
-  outline: 2px solid var(--pensel);
-  outline-offset: 2px;
+  composes: kotak from "@rangka/ui/komponen/borang.module.css";
 }
 
 .kecil {
@@ -75,30 +47,20 @@
   border-radius: var(--jejari-kecil);
 }
 
-.bantuan,
+.bantuan {
+  composes: bantuan from "./borangHadir.module.css";
+}
+
 .nota {
-  margin: var(--ruang-1) 0 0;
-  color: var(--lembut);
-  font-size: var(--saiz-xs);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  composes: bantuan;
 }
 
 .ralat {
-  margin: 4px 0 0;
-  padding-left: var(--ruang-1);
-  border-left: 4px solid var(--semak);
-  color: var(--dakwat);
-  font-size: var(--saiz-xs);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  composes: ralat from "./borangHadir.module.css";
 }
 
 .aksi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ruang-2);
-  align-items: center;
+  composes: aksi from "@rangka/ui/komponen/borang.module.css";
 }
 
 .pautanBatal {

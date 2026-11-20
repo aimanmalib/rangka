@@ -1,0 +1,75 @@
+/* The form-field rules that Tempah's settings forms and Hadir's forms share: a fieldset reset, a legend, a checkbox row,
+ * help text and a field error. App modules take them with `composes` and add only what is specific to their form
+ * (a margin, a column count). The margins are left out on purpose, so a composing class can set its own.
+ * Tokens only. No shadow, no blur, no gradient. Every row is at least 44 px high (320 px safe). */
+
+.kumpulan {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A group nested in another one: a clear gap under the help text above it. */
+.dalam {
+  margin-top: var(--ruang-2);
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--dakwat);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.baris {
+  display: flex;
+  gap: var(--ruang-1);
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.baris label {
+  flex: 1;
+  min-width: 0;
+  padding-block: 10px;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.kotak {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--papan);
+}
+
+.kotak:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.bantuan {
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+}
+
+.ralat {
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-2);
+  align-items: center;
+}

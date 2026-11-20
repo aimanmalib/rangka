@@ -1,0 +1,15 @@
+/* The help text and field error of Hadir's two forms (open a sesi, settings). The rules themselves live in
+ * `@rangka/ui/komponen/borang.module.css`; this file adds the margins and wrapping both Hadir forms use.
+ * Tokens only. */
+
+.bantuan {
+  composes: bantuan from "@rangka/ui/komponen/borang.module.css";
+  margin: var(--ruang-1) 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ralat {
+  composes: ralat from "@rangka/ui/komponen/borang.module.css";
+  margin: 4px 0 0;
+}

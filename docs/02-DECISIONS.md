@@ -1088,3 +1088,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `audit.ts` `pada: new Date()`, `skema.ts` `lewat_minit` + CHECK ≥ 0, `sesi.ts` copies it). No product or test code changed.
   Kiro 5.11 credits (log `P9-64-keputusan-hadir.md`).
 - **Rollback:** revert the P9-64 commit (documentation and spec text only).
+
+## D77: P10 closed by verification; P11 accessibility measured by one committed Lighthouse check for both apps (20 Nov 2026, P11-1)
+- **Decision:** (1) P10 (Hadir roles, phone, settings screen, BM + EN, WebKit e2e) needs no new code: spec tasks 23–29 were built
+  in P9 (D59–D68); P10 is closed by running the six Hadir suites of those tasks on HEAD. (2) P11's bar "Lighthouse a11y ≥ 90" is
+  measured by `e2e/lighthouse_a11y.py` (written by Kiro), not by throw-away scripts: `--app hadir|tempah`, demo pentadbir and
+  pengguna signed in through the real form, every page in BM and EN, Hadir audited with an OPEN `e2e-` sesi (projector and
+  check-in form), exit 1 below `--min` (default 90). The page lists are data at the top of the script. Lighthouse 12 is a host tool,
+  not run in CI. Tempah's dev server needs `BETTER_AUTH_URL` equal to its URL (else sign-in is refused "Invalid origin").
+- **Why:** the juri score for polish and accessibility must be reproducible by a reviewer; D35's Tempah numbers came from a script
+  that was never committed. P11's other items (report, CSV, empty/error states) were already built and proved (D71–D75).
+- **Measured:** P10 on `3573c8d`: `hadir_layout` 16/16, `hadir_saya` 39/39, `hadir_tetapan` 36/36, `hadir_susun` 85/85,
+  `hadir_aliran` 30/30, `hadir_kehadiran` 39/39 (245/245, WebKit iPhone 13 + 320). Lighthouse mobile accessibility: Hadir 24 pages
+  all 100, Tempah 16 pages all 100. Control: the check-in kod field without its label → those two pages 96 (`label×1`), rc 1 with `--min 100` (one
+  missing label costs 4 points, so use `--min 100` to catch regressions from today's 100).
+  Kiro 2.26 credits.
+- **Rollback:** delete `e2e/lighthouse_a11y.py` (no product code depends on it).

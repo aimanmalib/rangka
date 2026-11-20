@@ -20,12 +20,14 @@
     "auth": { "urlAsasLalai": "http://localhost:3102" },
     "borang": { "panjangTajukMaks": 120, "panjangLabelJenisMaks": 40, "bilJenisMaks": 20 },
     "senarai": { "hadSesi": 100, "hadSaya": 100 },
+    "laporan": { "mulaMinggu": 1, "tempohLalai": "minggu", "hadSesi": 500 },
     "qr": { "ecc": "M", "zonSenyap": 4 },
     "paparan": { "segarMs": 250 },
     "daftar": { "segarKunciMs": 250 },
     "navigasi": [
       { "kunci": "sesi", "laluan": "", "ikon": "kalendar" },
       { "kunci": "saya", "laluan": "/saya", "ikon": "orang" },
+      { "kunci": "laporan", "laluan": "/laporan", "ikon": "carta", "perlu": "lihatLaporan" },
       { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "perlu": "urusTetapan" }
     ],
     "hadir": {

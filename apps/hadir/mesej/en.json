@@ -26,6 +26,7 @@
       "terkunci": "Too many wrong tries. Try again in {saat, plural, one {# second} other {# seconds}}.",
       "sibuk": "The system is busy. Try again in a moment.",
       "tidakBolehUbah": "An attendance record that has been made cannot be changed.",
+      "tarikhTidakSah": "The report date is not valid.",
       "sesi": {
         "tajuk": "The session title must be 1 to {had} characters.",
         "jenis": "Choose a session type from the list.",
@@ -104,6 +105,58 @@
       "mulaLabel": "Starts",
       "masaLabel": "Recorded",
       "manual": "Marked by hand"
+    },
+    "laporan": {
+      "garis": "hadir · report",
+      "tajuk": "Attendance report",
+      "tempohLabel": "Report period",
+      "minggu": "Week",
+      "bulan": "Month",
+      "sebelum": "Previous",
+      "selepas": "Next",
+      "tajukSesi": "By session",
+      "tajukOrang": "By person",
+      "kapsyenSesi": "Attendance by session, {tempoh}",
+      "kapsyenOrang": "Attendance by person, {tempoh}",
+      "labelSkrolSesi": "Attendance by session table, scrolls sideways",
+      "labelSkrolOrang": "Attendance by person table, scrolls sideways",
+      "lajur": {
+        "sesi": "Session",
+        "dijangka": "Expected",
+        "hadir": "Present",
+        "lewat": "Late",
+        "tidakHadir": "Absent",
+        "tambahan": "Extras",
+        "peratus": "%",
+        "nama": "Name",
+        "belumMuktamad": "Not final"
+      },
+      "lajurPenuh": {
+        "peratus": "Percentage",
+        "dijangkaOrang": "Expected (final sessions only)",
+        "hadirOrang": "Present (present and late)",
+        "lewatOrang": "Of which late",
+        "belumMuktamad": "Sessions not final"
+      },
+      "belumMuktamad": "Not final",
+      "jumlahMuktamad": "Total (final sessions only)",
+      "belumMuktamadBil": "{bil} sessions not final, not counted",
+      "tiadaNilai": "—",
+      "tiadaPeratus": "No percentage because nobody was expected",
+      "tiadaOrang": "Nobody was expected in a session in this period.",
+      "dipotong": "Only the first {had} sessions in this period are shown.",
+      "nota": "The percentage is the expected people who are present or late, divided by the expected people. Extras are not counted. Sessions that are not final are shown but not counted in the total or in the percentage of each person.",
+      "notaLajur": "Expected in the table by person counts final sessions only. Present in that table is present and late together; Late is part of it. Not final is the number of sessions that are still open.",
+      "kosong": {
+        "tajuk": "No sessions in this period",
+        "teks": "Pick another period, or open a session so its attendance shows up here.",
+        "pautan": "Open a session"
+      },
+      "tiadaAkses": {
+        "tajuk": "Only an administrator can see the report",
+        "teks": "The attendance report can only be seen by the organisation's administrator. Ask the administrator if you need it.",
+        "pulang": "Back to the sessions"
+      }
     },
     "nav": {
       "label": "Attendance sections",

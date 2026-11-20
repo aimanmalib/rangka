@@ -1,4 +1,5 @@
 import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth, muatTetapanQr } from "@rangka/aplikasi";
+import { jenisTempoh } from "@rangka/teras";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
@@ -33,6 +34,15 @@ const skemaSenarai = z.object({
 });
 
 export const tetapanSenarai = skemaSenarai.parse(konfig.tetapan.senarai);
+
+/** Report (R13): the weekday a week starts on (ISO, 1 = Monday), the period shown first, and the most sesi one report lists. */
+const skemaLaporan = z.object({
+  mulaMinggu: z.number().int().min(1).max(7),
+  tempohLalai: z.enum(jenisTempoh),
+  hadSesi: z.number().int().min(1).max(5000),
+});
+
+export const tetapanLaporan = skemaLaporan.parse(konfig.tetapan.laporan);
 
 /** QR of the projector page (R9): error correction and quiet zone. The schema is shared with Tempah. */
 export const tetapanQr = muatTetapanQr(konfig.tetapan.qr);

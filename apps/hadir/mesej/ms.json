@@ -26,6 +26,7 @@
       "terkunci": "Terlalu banyak percubaan yang salah. Cuba lagi dalam {saat} saat.",
       "sibuk": "Sistem sedang sibuk. Cuba lagi sebentar lagi.",
       "tidakBolehUbah": "Rekod kehadiran yang sudah dibuat tidak boleh diubah.",
+      "tarikhTidakSah": "Tarikh laporan tidak sah.",
       "sesi": {
         "tajuk": "Tajuk sesi mesti 1 hingga {had} aksara.",
         "jenis": "Pilih jenis sesi daripada senarai.",
@@ -104,6 +105,58 @@
       "mulaLabel": "Mula",
       "masaLabel": "Direkodkan",
       "manual": "Ditanda manual"
+    },
+    "laporan": {
+      "garis": "hadir · laporan",
+      "tajuk": "Laporan kehadiran",
+      "tempohLabel": "Tempoh laporan",
+      "minggu": "Minggu",
+      "bulan": "Bulan",
+      "sebelum": "Sebelum",
+      "selepas": "Seterusnya",
+      "tajukSesi": "Mengikut sesi",
+      "tajukOrang": "Mengikut orang",
+      "kapsyenSesi": "Kehadiran mengikut sesi, {tempoh}",
+      "kapsyenOrang": "Kehadiran mengikut orang, {tempoh}",
+      "labelSkrolSesi": "Jadual kehadiran mengikut sesi, boleh digulung ke tepi",
+      "labelSkrolOrang": "Jadual kehadiran mengikut orang, boleh digulung ke tepi",
+      "lajur": {
+        "sesi": "Sesi",
+        "dijangka": "Dijangka",
+        "hadir": "Hadir",
+        "lewat": "Lewat",
+        "tidakHadir": "Tidak hadir",
+        "tambahan": "Tambahan",
+        "peratus": "%",
+        "nama": "Nama",
+        "belumMuktamad": "Belum muktamad"
+      },
+      "lajurPenuh": {
+        "peratus": "Peratus",
+        "dijangkaOrang": "Dijangka (sesi muktamad sahaja)",
+        "hadirOrang": "Hadir (hadir dan lewat)",
+        "lewatOrang": "Daripadanya lewat",
+        "belumMuktamad": "Sesi belum muktamad"
+      },
+      "belumMuktamad": "Belum muktamad",
+      "jumlahMuktamad": "Jumlah (sesi muktamad sahaja)",
+      "belumMuktamadBil": "{bil} sesi belum muktamad tidak dikira",
+      "tiadaNilai": "—",
+      "tiadaPeratus": "Tiada peratus kerana tiada orang dijangka",
+      "tiadaOrang": "Tiada orang dijangka dalam sesi pada tempoh ini.",
+      "dipotong": "Hanya {had} sesi pertama dalam tempoh ini ditunjukkan.",
+      "nota": "Peratus ialah orang yang dijangka dan hadir atau lewat, dibahagi dengan orang yang dijangka. Orang tambahan tidak dikira. Sesi yang belum muktamad ditunjukkan tetapi tidak dikira dalam jumlah dan peratus setiap orang.",
+      "notaLajur": "Dijangka dalam jadual mengikut orang ialah sesi muktamad sahaja. Hadir dalam jadual itu ialah hadir dan lewat; Lewat ialah sebahagian daripadanya. Belum muktamad ialah bilangan sesi yang masih dibuka.",
+      "kosong": {
+        "tajuk": "Tiada sesi dalam tempoh ini",
+        "teks": "Pilih tempoh lain, atau buka satu sesi supaya kehadirannya muncul di sini.",
+        "pautan": "Buka satu sesi"
+      },
+      "tiadaAkses": {
+        "tajuk": "Hanya pentadbir boleh melihat laporan",
+        "teks": "Laporan kehadiran hanya boleh dilihat oleh pentadbir organisasi. Minta pentadbir jika anda memerlukannya.",
+        "pulang": "Kembali ke senarai sesi"
+      }
     },
     "nav": {
       "label": "Bahagian hadir",

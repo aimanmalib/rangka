@@ -5,10 +5,10 @@ import { tetapanLalai } from "@rangka/teras";
 import { RalatAkses } from "@rangka/teras/pelayan";
 import { tulisTetapanOrg } from "@rangka/teras/ujian";
 import { beforeEach, describe, expect, it } from "vitest";
-import { kehadiran } from "../db/skema";
 import { dbUjianHadir } from "../db/ujian";
+import { sesiLaporan, tandaLaporan } from "../ujian/bantuLaporan";
 import { bacaBaris, KOD_UJIAN, MINIT, masukKod, salinanOrg } from "../ujian/bantuSesi";
-import { type DuaOrganisasi, masukkanSesi, type OrganisasiContoh, sediakanDuaOrganisasi } from "../ujian/fixture";
+import { type DuaOrganisasi, type OrganisasiContoh, sediakanDuaOrganisasi } from "../ujian/fixture";
 import { type LaporanHadir, lihatLaporanHadir, type ParamLaporanHadir } from "./laporan";
 
 type Db = Awaited<ReturnType<typeof dbUjianHadir>>;
@@ -56,29 +56,11 @@ async function berjaya(ganti: Partial<ParamLaporanHadir> = {}, org = d.a): Promi
 
 /** A sesi closed by hand `PANJANG` minutes after it started, or one stored open. */
 function sesi(id: string, org: OrganisasiContoh, mula: number, jangkaan: string[] = [], buka = false) {
-  return masukkanSesi(db, {
-    id,
-    organisasiId: org.id,
-    pembukaId: org.staf,
-    mula,
-    jangkaan,
-    panjangMinit: PANJANG,
-    ...(buka ? {} : { tamat: mula + PANJANG * MINIT }),
-  });
+  return sesiLaporan(db, id, org, mula, jangkaan, buka);
 }
 
-async function tanda(org: OrganisasiContoh, sesiId: string, penggunaId: string, status: "hadir" | "lewat" = "hadir") {
-  await db.insert(kehadiran).values({
-    id: `k-${sesiId}-${penggunaId}`,
-    organisasi_id: org.id,
-    sesi_id: sesiId,
-    pengguna_id: penggunaId,
-    status,
-    pada: SELASA_PAGI + MINIT,
-    dijangka: true,
-    manual: false,
-    ditanda_oleh: null,
-  });
+function tanda(org: OrganisasiContoh, sesiId: string, penggunaId: string, status: "hadir" | "lewat" = "hadir") {
+  return tandaLaporan(db, org, sesiId, penggunaId, { status });
 }
 
 describe("lihatLaporanHadir: access (R10)", () => {

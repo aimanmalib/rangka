@@ -897,3 +897,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** tsc rc 0; vitest (kehadiranSaya, P15 akses, domain, messages) 263/263; `semak-i18n` 0 problems; `pagar semak` LULUS;
   e2e WebKit `hadir_saya.py` 30/30 (iPhone 13 ms, 320 en, 1440 ms), DB clean afterwards.
 - **Rollback:** revert the P9-41 commit; `o/[slug]/saya/` returns to the empty placeholder.
+
+## D64: Hadir "my attendance" — check-in time never splits; summary as three big status numbers (20 Nov 2026, P9-42, task 26 fix)
+- **Decision:** on `o/[slug]/saya/` the `<time>` of a check-in is `white-space: nowrap` and from 1024 px the 4th grid track keeps at
+  least 14rem (`1.8fr / minmax(6.5rem, 0.8fr) / 1.5fr / minmax(14rem, 1.8fr)`); the manual flag drops under the time instead of
+  splitting it. The summary is a list of three blocks (Hadir, Lewat, Tidak hadir), each a big tabular number in the heading font at a
+  new type-scale token `--saiz-xl` (1.953125rem, ratio 1.25 after `--saiz-lg`) above the word, tinted and edged with the tone of the
+  matching status label. Messages `hadir.saya.jumlah.*` hold only the word; `hadir.saya.labelRingkasan` names the list.
+- **Why:** the reviewer measured "…, 7:37" / "PG" split across two lines at 1440 in every manual or Lewat row, and a plain-text
+  summary where REKA.md makes the big number the identity of Hadir. State stays text first; colour supports the word.
+- **Measured:** e2e WebKit `hadir_saya.py` red on the old stylesheet (1440: 5/5 and 1/1 times split; summary number = word size),
+  green after: 39/39 on iPhone 13, 320 and 1440; tsc rc 0, `semak-i18n` 0 problems.
+- **Rollback:** revert the P9-42 commit (the page returns to the P9-41 layout; nothing else reads `--saiz-xl`).

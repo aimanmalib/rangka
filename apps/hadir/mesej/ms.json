@@ -90,10 +90,11 @@
         "teks": "Apabila anda menanda hadir dalam sesi, rekod anda akan muncul di sini."
       },
       "labelSenarai": "Kehadiran saya mengikut sesi",
+      "labelRingkasan": "Ringkasan kehadiran saya",
       "jumlah": {
-        "hadir": "Hadir {n}",
-        "lewat": "Lewat {n}",
-        "tidakHadir": "Tidak hadir {n}"
+        "hadir": "Hadir",
+        "lewat": "Lewat",
+        "tidakHadir": "Tidak hadir"
       },
       "dipotong": "Menunjukkan {bil} sesi terkini daripada {jumlah}.",
       "mulaLabel": "Mula",

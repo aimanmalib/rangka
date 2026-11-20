@@ -90,10 +90,11 @@
         "teks": "When you check in to a session, your record will show up here."
       },
       "labelSenarai": "My attendance by session",
+      "labelRingkasan": "My attendance summary",
       "jumlah": {
-        "hadir": "Present {n}",
-        "lewat": "Late {n}",
-        "tidakHadir": "Not present {n}"
+        "hadir": "Present",
+        "lewat": "Late",
+        "tidakHadir": "Not present"
       },
       "dipotong": "Showing the latest {bil} of {jumlah} sessions.",
       "mulaLabel": "Starts",

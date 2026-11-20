@@ -1,7 +1,8 @@
 // The rows of "my attendance" (R10): sesi title, type, local start, status as text, the local time of the check-in and,
 // for a mark made by hand, a flag without any name. The title links to the attendance page only where the row carries
-// `pautan` (a role that may open it). Server component, all text from messages. `data-lajur` names each cell for the
-// browser checks.
+// `pautan` (a role that may open it). The check-in date is one unbreakable `<time>`; the manual flag goes under it when
+// the cell is too narrow for both. Server component, all text from messages. `data-lajur` names each cell for the
+// browser checks. The summary above the list (three tinted number blocks) is rendered by the page.
 
 import { getTranslations } from "next-intl/server";
 import type { BarisSayaPaparan } from "@/domain/saya";

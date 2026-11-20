@@ -21,6 +21,7 @@ export const namaToken = [
   "--saiz-sm",
   "--saiz-md",
   "--saiz-lg",
+  "--saiz-xl",
   "--fon-tajuk",
   "--fon-badan",
   "--ruang-1",

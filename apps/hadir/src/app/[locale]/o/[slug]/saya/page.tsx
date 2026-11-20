@@ -71,17 +71,24 @@ export default async function KehadiranSaya({ params }: Props) {
         <KeadaanKosong tajuk={t("kosong.tajuk")} teks={t("kosong.teks")} />
       ) : (
         <>
-          <p className={s.ringkasan} data-ringkasan>
-            <span className={s.jumlah} data-jumlah="hadir" data-n={jumlah.hadir}>
-              {t("jumlah.hadir", { n: jumlah.hadir })}
-            </span>
-            <span className={s.jumlah} data-jumlah="lewat" data-n={jumlah.lewat}>
-              {t("jumlah.lewat", { n: jumlah.lewat })}
-            </span>
-            <span className={s.jumlah} data-jumlah="tidakHadir" data-n={jumlah.tidakHadir}>
-              {t("jumlah.tidakHadir", { n: jumlah.tidakHadir })}
-            </span>
-          </p>
+          <ul className={s.ringkasan} aria-label={t("labelRingkasan")} data-ringkasan>
+            {(
+              [
+                ["hadir", s.blokHadir],
+                ["lewat", s.blokLewat],
+                ["tidakHadir", s.blokTidakHadir],
+              ] as const
+            ).map(([kunci, kelas]) => (
+              <li key={kunci} className={kelas} data-jumlah={kunci} data-n={jumlah[kunci]}>
+                <span className={s.angkaBesar} data-angka>
+                  {jumlah[kunci]}
+                </span>
+                <span className={s.kata} data-kata>
+                  {t(`jumlah.${kunci}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
           {semua !== null && (
             <p className={s.bantuan} data-dipotong>
               {t("dipotong", { bil: baris.length, jumlah: semua })}

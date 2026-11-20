@@ -9,13 +9,16 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms). Per face, each check is prin
       organisation zone (the `<time datetime>` is that instant, the shown hour and minute are the local ones);
   (b) the row of sesi B reads "Tidak hadir"/"Not present" and shows no time and no manual flag;
   (c) the page HTML holds no name of another member listed in benih.json and no link to a `/sesi/` page;
-  (d) the summary counts equal the counts computed from the database for this pengguna in this organisation, and the rows
-      are exactly the database rows of that person (kehadiran + closed expected sesi without a row, capped by config);
+  (d) the summary: each `[data-jumlah=k] [data-kata]` reads the message word and each `[data-angka]` the number computed from
+      the database for this pengguna in this organisation; the rows are exactly the database rows of that person
+      (kehadiran + closed expected sesi without a row, capped by config). Also checked (h): the three blocks stand in one
+      row, the numbers use the heading font at >= 1.5x the size of the word, no block overflows, the list has its name;
   (e) as the staf: the page lists only the staf's own rows (none of the two e2e sesi: the staf is not expected), and the
       title of each row links to its attendance page;
   (f) layout: scrollWidth <= clientWidth at every face (also after scrolling to the end), touch targets >= 44 px, and at
       1440 the main content is <= 960 px wide (measured for the pengguna page and the staf page by the shared
-      `semak_susun` of hadir_kehadiran.py, which prints these checks as "(h)").
+      `semak_susun` of hadir_kehadiran.py, which prints these checks as "(h)"). Also (h), at every width: each check-in
+      `<time>` renders on one line (the pengguna page has the Lewat manual row of sesi A, so the measured count is > 0).
 Screenshots of (a)/(b) go to --gambar. Waits are by conditions, never fixed sleeps. Every sesi this script creates (title
 prefix `e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod, kehadiran, cubaan and audit rows.
 
@@ -117,6 +120,58 @@ def id_halaman(pg: Page) -> list[str]:
     return pg.eval_on_selector_all("main [data-baris]", "els => els.map(e => e.getAttribute('data-baris'))")
 
 
+MASA_JS = """() => [...document.querySelectorAll('main [data-lajur="masa"] time')].map(e => {
+  const r = document.createRange();
+  r.selectNodeContents(e);
+  const baris = e.closest('[data-baris]');
+  return {id: baris ? baris.getAttribute('data-baris') : null, teks: e.textContent,
+          rect_elemen: e.getClientRects().length, rect_julat: r.getClientRects().length};
+})"""
+
+RINGKASAN_JS = """() => {
+  const probe = document.createElement('span');
+  probe.style.fontFamily = 'var(--fon-tajuk)';
+  document.body.appendChild(probe);
+  const fonTajuk = getComputedStyle(probe).fontFamily;
+  probe.remove();
+  const blok = [...document.querySelectorAll('[data-ringkasan] [data-jumlah]')].map(b => {
+    const a = b.querySelector('[data-angka]'), k = b.querySelector('[data-kata]');
+    const ca = getComputedStyle(a), ck = getComputedStyle(k);
+    return {k: b.getAttribute('data-jumlah'), top: b.getBoundingClientRect().top, fon: ca.fontFamily,
+            fa: parseFloat(ca.fontSize), fk: parseFloat(ck.fontSize), tabular: ca.fontVariantNumeric,
+            berat: parseInt(ca.fontWeight, 10), sw: b.scrollWidth, cw: b.clientWidth};
+  });
+  return {fonTajuk, blok};
+}"""
+
+
+def semak_masa_sebaris(s: Semakan, pg: Page, lebar: int, label: str, apa: str, wajib_ada: bool = True) -> None:
+    """(h) Every check-in `<time>` renders on ONE line (one client rect for the element and for its text range), at every
+    width. On the pengguna page there must be at least one measured element, so the check cannot pass empty."""
+    ukur = pg.evaluate(MASA_JS)
+    gagal = [{"id": u["id"], "teks": u["teks"], "rect_elemen": u["rect_elemen"], "rect_julat": u["rect_julat"]}
+             for u in ukur if u["rect_elemen"] != 1 or u["rect_julat"] != 1]
+    s.rekod(f"(h) {label} {apa}: masa daftar masuk (<time>) sebaris, tidak terbelah ({lebar} px)",
+            (len(ukur) > 0 or not wajib_ada) and not gagal,
+            {"diukur": len(ukur), "gagal": gagal})
+
+
+def semak_ringkasan(s: Semakan, pg: Page, label: str, nama_akses: str) -> None:
+    """(h) The summary: three blocks in one row, heading-font numbers at least 1.5x the word, no block overflows, and the
+    list has its accessible name."""
+    r = pg.evaluate(RINGKASAN_JS)
+    blok = r["blok"]
+    nama = pg.locator("[data-ringkasan]").get_attribute("aria-label")
+    satu_baris = len(blok) == 3 and max(b["top"] for b in blok) - min(b["top"] for b in blok) <= 1
+    besar = len(blok) == 3 and all(b["fa"] >= 1.5 * b["fk"] and b["fon"] == r["fonTajuk"] and b["berat"] >= 700
+                                   and "tabular-nums" in b["tabular"] for b in blok)
+    muat_blok = len(blok) == 3 and all(b["sw"] <= b["cw"] for b in blok)
+    s.rekod(f"(h) {label} ringkasan: tiga blok sebaris, nombor fon tajuk >= 1.5x perkataan (tabular), tiada blok melimpah, nama akses",
+            satu_baris and besar and muat_blok and nama == nama_akses,
+            {"blok": blok, "fon_tajuk": r["fonTajuk"], "nama": nama, "satu_baris": satu_baris, "besar": besar,
+             "muat": muat_blok})
+
+
 def gambar(pg: Page, d: Path | None, nama: str) -> None:
     if d is not None:
         pg.screenshot(path=str(d / f"hadir-saya-{nama}.png"))
@@ -197,14 +252,17 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     # (d) the summary and the rows equal the database for this person.
     ids_db, jumlah_db = baris_db(db, org_id, p_id)
     jumlah_halaman = {k: int(pp.locator(f'[data-jumlah="{k}"]').get_attribute("data-n")) for k in jumlah_db}
-    teks_ok = all(pp.locator(f'[data-jumlah="{k}"]').inner_text().strip() == h["saya"]["jumlah"][k].replace("{n}", str(v))
+    teks_ok = all(pp.locator(f'[data-jumlah="{k}"] [data-kata]').inner_text().strip() == h["saya"]["jumlah"][k]
+                  and pp.locator(f'[data-jumlah="{k}"] [data-angka]').inner_text().strip() == str(v)
                   for k, v in jumlah_db.items())
     ids_halaman = id_halaman(pp)
     sama = set(ids_halaman) == ids_db if len(ids_db) <= had else (set(ids_halaman) <= ids_db and len(ids_halaman) == had)
     s.rekod(f"(d) {label} ringkasan dan baris = pangkalan data (hadir/lewat/tidak hadir), baris = baris pangkalan data orang ini",
             jumlah_halaman == jumlah_db and teks_ok and sama and len(ids_halaman) == len(set(ids_halaman)),
             {"halaman": jumlah_halaman, "db": jumlah_db, "baris_halaman": len(ids_halaman), "baris_db": len(ids_db)})
+    semak_ringkasan(s, pp, label, h["saya"]["labelRingkasan"])
     semak_susun(s, pp, lebar, label, "kehadiran saya (pengguna)")
+    semak_masa_sebaris(s, pp, lebar, label, "kehadiran saya (pengguna)")
     ctx_p.close()
 
     # (e) the staf sees only the staf's own rows; the title links to the attendance page.
@@ -217,6 +275,7 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
             sid_a not in ids_staf and sid_b not in ids_staf and sama_staf and pautan_staf == len(ids_staf),
             {"baris": len(ids_staf), "baris_db": len(ids_db_staf), "pautan": pautan_staf})
     semak_susun(s, pg, lebar, label, "kehadiran saya (staf)")
+    semak_masa_sebaris(s, pg, lebar, label, "kehadiran saya (staf)", wajib_ada=False)
     ctx.close()
 
 

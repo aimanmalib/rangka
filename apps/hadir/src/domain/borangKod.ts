@@ -14,6 +14,25 @@ export type KeadaanDaftar =
   | { jenis: "tidakTersedia" }
   | { jenis: "gagalUmum" };
 
+/** Every `jenis` a state can have, as a runtime list (tests walk it; the check below keeps it equal to the union). */
+export const JENIS_KEADAAN = [
+  "berjaya",
+  "sudahHadir",
+  "kodSalah",
+  "terkunci",
+  "ditutup",
+  "belumMula",
+  "sibuk",
+  "tidakTersedia",
+  "gagalUmum",
+] as const satisfies readonly KeadaanDaftar["jenis"][];
+
+// Compile-time only: this line stops compiling when a `jenis` is added to the union and not listed above.
+const semuaJenisDisenarai: [Exclude<KeadaanDaftar["jenis"], (typeof JENIS_KEADAAN)[number]>] extends [never]
+  ? true
+  : never = true;
+void semuaJenisDisenarai;
+
 /** The shape of a `daftarMasuk` result that the mapping reads (structural, so the domain imports no service). */
 export type HasilMentah =
   | { ok: true; sudahHadir: boolean; pada: number; status?: string }

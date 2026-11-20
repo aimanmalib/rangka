@@ -121,7 +121,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 33. CSV export `laporan/csv/route.ts`: per sesi, per person and per kehadiran rows, local-time columns, status, manual flag, labels in the user's locale, the shared `janaCsv`, no kod, audit `laporan.hadir.eksport`; 403 plain text for anyone else; export disabled on an empty period.
   - _Requirements: R13, R14_
   - _Properties: P12, P17_
-- [ ] 34. Empty and error states: every refusal of R7 and R8 has its own `ralat.*` or `status.*` key in both languages and an accessible text; empty states for no open sesi (with "open a sesi" for staf and pentadbir), an empty period, an expired or unknown sesi; a translated "try again" for a busy database and a check that a retry creates one row. `pnpm semak-i18n` passes.
+- [x] 34. Empty and error states: every refusal of R7 and R8 has its own `ralat.*` or `status.*` key in both languages and an accessible text; empty states for no open sesi (with "open a sesi" for staf and pentadbir), an empty period, an expired or unknown sesi; a translated "try again" for a busy database and a check that a retry creates one row. `pnpm semak-i18n` passes.
   - _Requirements: R14, R7, R8_
   - _Properties: P7_
 - [ ] 35. QR URL and sign checks: `urlDaftarMasuk` tests and decoding of the projector QR (jsqr, dev only), no kod in any URL or rendered HTML of the projector page.

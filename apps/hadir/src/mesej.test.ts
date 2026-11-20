@@ -3,6 +3,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { JENIS_KEADAAN, type KeadaanDaftar, mesejKeadaan } from "./domain/borangKod";
 
 type Pokok = { [kunci: string]: string | Pokok };
 
@@ -140,6 +141,110 @@ describe("mesej Hadir", () => {
     for (const fail of [ms, en]) {
       expect(argumen(fail.get("ralat.hadir.terkunci") as string)).toContain("saat");
       expect(argumen(fail.get("status.hadir.sudahHadir") as string)).toContain("pada");
+    }
+  });
+});
+
+// ---- R14: every refusal of R7 and R8 has its own key, in both languages, in text and never as a raw error ----
+
+const BAKI_CONTOH = 7;
+
+/** One sample state per `jenis`; typed as a Record so a new `jenis` cannot be left out. */
+const contohKeadaan: Record<(typeof JENIS_KEADAAN)[number], KeadaanDaftar> = {
+  berjaya: { jenis: "berjaya", pada: "t", status: "hadir" },
+  sudahHadir: { jenis: "sudahHadir", pada: "t" },
+  kodSalah: { jenis: "kodSalah" },
+  terkunci: { jenis: "terkunci", saat: BAKI_CONTOH },
+  ditutup: { jenis: "ditutup" },
+  belumMula: { jenis: "belumMula" },
+  sibuk: { jenis: "sibuk" },
+  tidakTersedia: { jenis: "tidakTersedia" },
+  gagalUmum: { jenis: "gagalUmum" },
+};
+
+const kunciKeadaan = (jenis: (typeof JENIS_KEADAAN)[number]): string =>
+  mesejKeadaan(contohKeadaan[jenis], BAKI_CONTOH).kunci;
+
+/** The namespace the shared layout reads for a non-member, taken from the layout the app really mounts. */
+function ruangAksesLayout(): string {
+  const teks = readFileSync(new URL("./kerangka/LayoutHadir.tsx", import.meta.url), "utf8");
+  const m = teks.match(/ruangAkses="([^"]+)"/);
+  if (m === null) throw new Error("LayoutHadir.tsx names no ruangAkses");
+  return m[1] as string;
+}
+
+/** True when some non-test source file names this namespace as a string literal (the key is really used). */
+function ruangDipakai(ruang: string): boolean {
+  const dasar = new URL("./", import.meta.url);
+  return readdirSync(dasar, { recursive: true, encoding: "utf8" }).some(
+    (fail) =>
+      /\.tsx?$/.test(fail) &&
+      !/\.test\.tsx?$/.test(fail) &&
+      readFileSync(new URL(fail, dasar), "utf8").includes(`"${ruang}"`),
+  );
+}
+
+/** Each refusal R14 lists, with the key the code uses. Wrong and expired kod are ONE key on purpose (R7). */
+const jadualTolak: ReadonlyArray<{ nama: string; kunci: string }> = [
+  { nama: "wrong or expired kod", kunci: kunciKeadaan("kodSalah") },
+  { nama: "locked out", kunci: kunciKeadaan("terkunci") },
+  { nama: "sesi closed", kunci: kunciKeadaan("ditutup") },
+  { nama: "sesi not started", kunci: kunciKeadaan("belumMula") },
+  { nama: "already marked", kunci: kunciKeadaan("sudahHadir") },
+  { nama: "not a member (layout panel)", kunci: `${ruangAksesLayout()}.tajuk` },
+  { nama: "no permission (hadir.tiadaIzin panel)", kunci: "hadir.tiadaIzin.tajuk" },
+  { nama: "server busy", kunci: kunciKeadaan("sibuk") },
+  { nama: "unexpected failure", kunci: kunciKeadaan("gagalUmum") },
+];
+
+describe("refusal keys of R14", () => {
+  const fail = [
+    ["ms", ms],
+    ["en", en],
+  ] as const;
+
+  it("the table names every refusal and each key exists, non-empty, in both languages", () => {
+    expect(jadualTolak.length).toBe(9);
+    for (const { nama, kunci } of jadualTolak) {
+      for (const [bahasa, katalog] of fail) {
+        const nilai = katalog.get(kunci);
+        expect(typeof nilai, `${bahasa}: ${nama} -> ${kunci}`).toBe("string");
+        expect((nilai as string).trim(), `${bahasa}: ${nama} -> ${kunci}`).not.toBe("");
+      }
+    }
+  });
+
+  it("the keys are pairwise distinct, and so are the texts within each language", () => {
+    const kunci = jadualTolak.map((b) => b.kunci);
+    expect(new Set(kunci).size).toBe(kunci.length);
+    for (const [bahasa, katalog] of fail) {
+      const teks = kunci.map((k) => katalog.get(k) as string);
+      expect(new Set(teks).size, `${bahasa}: two refusals share one text`).toBe(teks.length);
+    }
+  });
+
+  it("the namespaces the panels read are really used by the code", () => {
+    expect(ruangDipakai(ruangAksesLayout())).toBe(true);
+    expect(ruangDipakai("hadir.tiadaIzin")).toBe(true);
+  });
+
+  it("the busy and failure texts tell the person to try again, with the phrase of the catalogue", () => {
+    for (const [bahasa, katalog] of fail) {
+      const frasa = (katalog.get("keadaan.cubaLagi") as string).toLowerCase();
+      expect(frasa, `${bahasa}: keadaan.cubaLagi`).not.toBe("");
+      for (const jenis of ["sibuk", "gagalUmum"] as const) {
+        const kunci = kunciKeadaan(jenis);
+        expect((katalog.get(kunci) as string).toLowerCase(), `${bahasa}: ${kunci}`).toContain(frasa);
+      }
+    }
+  });
+
+  it("every KeadaanDaftar jenis maps through mesejKeadaan to a distinct key that exists in both languages", () => {
+    const kunci = JENIS_KEADAAN.map(kunciKeadaan);
+    expect(new Set(kunci).size).toBe(JENIS_KEADAAN.length);
+    for (const k of kunci) {
+      expect(ms.has(k), `ms is missing ${k}`).toBe(true);
+      expect(en.has(k), `en is missing ${k}`).toBe(true);
     }
   });
 });

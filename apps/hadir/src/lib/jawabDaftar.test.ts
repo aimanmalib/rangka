@@ -16,8 +16,9 @@ import {
   sesiDaftar,
   taruhKod,
 } from "../ujian/bantuDaftar";
+import { bahanDaftar, konteksAhli, sediakanDaftar } from "../ujian/bantuJawab";
 import { MINIT, T } from "../ujian/bantuSesi";
-import { type DuaOrganisasi, sediakanDuaOrganisasi } from "../ujian/fixture";
+import type { DuaOrganisasi } from "../ujian/fixture";
 import { type BahanDaftar, jawabDaftar } from "./jawabDaftar";
 
 type Db = Awaited<ReturnType<typeof dbUjianHadir>>;
@@ -29,28 +30,16 @@ const HAD_AUDIT = 1000;
 
 beforeEach(async () => {
   db = await dbUjianHadir();
-  d = await sediakanDuaOrganisasi(db);
-  const sesi = await sesiDaftar(db, d.a, { id: "s1" });
-  await taruhKod(db, sesi, 0, KOD_ACAK);
+  d = await sediakanDaftar(db);
 });
 
 afterEach(() => vi.restoreAllMocks());
 
-async function ahli(orgId: string, slug: string, penggunaId: string): Promise<KonteksOrg> {
-  return {
-    jenis: "ok",
-    pengguna: { id: penggunaId, name: "Contoh", email: "contoh@contoh.invalid" },
-    organisasi: { id: orgId, slug, nama: "Organisasi Contoh" },
-    peranan: "pengguna",
-    tetapan: await bacaTetapan(db, orgId),
-  };
-}
+const ahli = (orgId: string, slug: string, penggunaId: string): Promise<KonteksOrg> =>
+  konteksAhli(db, orgId, slug, penggunaId);
 
-const bahan = (konteks: () => Promise<KonteksOrg>, sekarang = SEKARANG): BahanDaftar => ({
-  muatKonteks: konteks,
-  dapatDb: async () => db,
-  sekarang: () => sekarang,
-});
+const bahan = (konteks: () => Promise<KonteksOrg>, sekarang = SEKARANG): BahanDaftar =>
+  bahanDaftar(db, konteks, sekarang);
 
 const sebagai = (penggunaId: string, sekarang = SEKARANG) => bahan(() => ahli(d.a.id, d.a.slug, penggunaId), sekarang);
 

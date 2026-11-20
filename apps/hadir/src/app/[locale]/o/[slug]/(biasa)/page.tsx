@@ -73,7 +73,7 @@ export default async function SenaraiSesiHalaman({ params }: Props) {
     <main className={a.lajur}>
       <GarisUkur label={t("garis")} />
       <h1 className={a.tajuk}>{semua ? t("tajuk") : t("tajukPengguna")}</h1>
-      {pautanBuka !== undefined && <div className={s.tindakan}>{pautanBuka}</div>}
+      {pautanBuka !== undefined && baris.length > 0 && <div className={s.tindakan}>{pautanBuka}</div>}
       {baris.length === 0 ? (
         <KeadaanKosong
           tajuk={semua ? t("kosong.tajuk") : t("kosong.tajukPengguna")}

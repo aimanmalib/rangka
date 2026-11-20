@@ -1031,3 +1031,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   (manual flag never written) → e2e rc 1, 6 of 105 checks GAGAL (both (e) checks on each of the 3 faces), 93 LULUS and vitest 1 failed / 32; restored → green.
   vitest touched files 82/82; Tempah `--aliran laporan` 34/34; typecheck rc 0; pagar LULUS; legasi --lintas LULUS. Kiro 49.29 credits for three runs (log `P9-57-laporan-csv-hadir.md`).
 - **Rollback:** revert the P9-57…P9-59 commit; Tempah's route and page go back to their own header block and CSS; no schema or data change.
+
+## D74: Hadir empty and error states are proved by one refusal-key table, a busy-retry test and a read-only e2e; the empty sesi list offers "open a sesi" once (20 Nov 2026, P9-60…P9-62, task 34)
+- **Decision:** the screens of R14 already existed (tasks 19–33), so task 34 adds proof, not new screens: `mesej.test.ts` holds one
+  table of every R14 refusal → the key the code uses (BM + EN, keys and texts distinct, busy/failure texts carry the catalogue's "try
+  again"); `JENIS_KEADAAN` in `domain/borangKod.ts` is the runtime list of check-in outcomes, checked against the union at compile time;
+  `jawabDaftarCuba.test.ts` injects SQLITE_BUSY at the write transaction (before, or after the commit) through `ujian/bantuJawab.ts`
+  `dbSibuk`; `e2e/hadir_kosong.py` reads the second demo organisation (no Hadir sesi) and cross-org cases and writes nothing. The only
+  product change: the sesi list shows its upper "open a sesi" link only when there are rows (the empty state carries its own).
+  `apps/hadir/vitest.config.ts` now includes `*.test.tsx`.
+- **Why:** R14 lists each refusal and the busy retry; a retry after a lost answer must read "already marked" with the first time,
+  never a second row (P7). Two identical buttons stacked on the empty list read as a layout mistake on a phone.
+- **Measured:** vitest touched files 75/75; sabotage busy→kodSalah 4/4 red, retry-as-new 3/4 red, equal busy/failure text 1/11 red,
+  no live region 11/13 red. e2e `hadir_kosong.py` WebKit iPhone 13 ms / 320 en / 1440 ms **67/67**; old page under the new check 6/67
+  red (`bil: 2`); `hadir_sesi.py` 30/30; tsc clean; pagar LULUS; legasi --lintas LULUS. Kiro 16.93 credits (log `P9-60-keadaan-kosong-hadir.md`).
+- **Rollback:** revert the P9-60…P9-62 commit; the list page shows the upper link again; no schema or data change.

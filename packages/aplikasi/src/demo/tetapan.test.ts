@@ -64,6 +64,11 @@ describe("the app override", () => {
     expect(tetapan.butang).toEqual(tetapanDemoLalai.butang);
   });
 
+  it("takes the e-mail domain of demo users from the settings and can override it", () => {
+    expect(tetapanDemoLalai.domainEmel).toMatch(/^[a-z0-9.-]+\.[a-z0-9-]+$/);
+    expect(muat({ domainEmel: "contoh.test" }).hasil().tetapan.domainEmel).toBe("contoh.test");
+  });
+
   it("merges `had` key by key and replaces lists whole", () => {
     const butang = [{ kunci: "satu", peranan: "staf", label: "demo.cubaGuru" }];
     const ganti = { had: { permulaan: had.permulaan.min }, butang, proksiDipercayai: ["10.0.0.0/8"] };
@@ -112,6 +117,12 @@ describe("the app override", () => {
     ["bad range (prefix too long)", { proksiDipercayai: ["10.0.0.0/8", "10.0.0.0/33"] }, /proksiDipercayai\.1/],
     ["range without a prefix", { proksiDipercayai: ["10.0.0.1"] }, /proksiDipercayai\.0/],
     ["sign-up flag not a boolean", { daftarAwam: "no" }, /tetapanDemo\.daftarAwam/],
+    ["e-mail domain with capitals", { domainEmel: "Demo.Invalid" }, /tetapanDemo\.domainEmel/],
+    ["e-mail domain of one label", { domainEmel: "localhost" }, /tetapanDemo\.domainEmel/],
+    ["e-mail domain with an address in it", { domainEmel: "a@demo.invalid" }, /tetapanDemo\.domainEmel/],
+    ["e-mail domain with an empty label", { domainEmel: "demo..invalid" }, /tetapanDemo\.domainEmel/],
+    ["e-mail domain empty", { domainEmel: "" }, /tetapanDemo\.domainEmel/],
+    ["e-mail domain not text", { domainEmel: 5 }, /tetapanDemo\.domainEmel/],
     ["override not an object", 5, /tetapanDemo/],
   ];
   it.each(salah)("throws for %s and names the field", (_nama, ganti, polanya) => {

@@ -33,6 +33,13 @@ export type { HasilSimpan, RalatMedan } from "./tetapan/servis";
 export { bacaTetapan, simpanTetapan } from "./tetapan/servis";
 
 // ---------------------------------------------------------------------------
+// Demo tenants (clone of the template; spec `demo`)
+// ---------------------------------------------------------------------------
+
+export type { BahagianDemoAplikasi, HasilKlon, KonteksKlon, PilihanKlon, TxDemo } from "./demo/klon";
+export { klonTenan } from "./demo/klon";
+
+// ---------------------------------------------------------------------------
 // Auth
 // ---------------------------------------------------------------------------
 

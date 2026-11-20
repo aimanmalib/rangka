@@ -46,6 +46,7 @@ const kunciAtas = [
   "umurJam",
   "awalanSlug",
   "panjangRawakByte",
+  "domainEmel",
   "had",
   "bilTenanMaks",
   "proksiDipercayai",
@@ -53,11 +54,27 @@ const kunciAtas = [
   "daftarAwam",
 ];
 
+/** Independent host-name rule: at least two dot-separated labels of 1 to 63 of a-z, 0-9, `-` (not first or last), 253 in all. */
+function domainSah(x: unknown): boolean {
+  if (typeof x !== "string" || x.length > 253) return false;
+  const label = x.split(".");
+  if (label.length < 2) return false;
+  return label.every(
+    (l) =>
+      l.length >= 1 &&
+      l.length <= 63 &&
+      [...l].every((c) => (c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c === "-") &&
+      !l.startsWith("-") &&
+      !l.endsWith("-"),
+  );
+}
+
 /** The R8 rules, from the spec text and the bounds file, with no code of the loader. */
 function sahMenurutAturan(o: Objek): boolean {
   if (!samaKunci(o, kunciAtas)) return false;
   const { awalanSlug, panjangRawakByte, butang } = o;
   if (typeof o.hidup !== "boolean" || typeof o.daftarAwam !== "boolean") return false;
+  if (!domainSah(o.domainEmel)) return false;
   if (!bulat(o.umurJam, had.umurJam) || !bulat(o.bilTenanMaks, had.bilTenanMaks)) return false;
   if (!bulat(panjangRawakByte, had.panjangRawakByte)) return false;
   if (typeof awalanSlug !== "string") return false;
@@ -137,6 +154,30 @@ const calon: Objek[] = [
   { hidup: true, butang: [] },
   ...[true, false, "true", 1, null].map((hidup) => ({ hidup })),
   ...[true, false, "no", 1].map((daftarAwam) => ({ daftarAwam })),
+  ...[
+    "demo.invalid",
+    "contoh.test",
+    "a.b",
+    "a-b.c-d.example",
+    "a".repeat(63).concat(".test"),
+    "a".repeat(64).concat(".test"),
+    `${"a".repeat(60)}.${"b".repeat(60)}.${"c".repeat(60)}.${"d".repeat(60)}.test`,
+    `${"a".repeat(60)}.${"b".repeat(60)}.${"c".repeat(60)}.${"d".repeat(60)}.${"e".repeat(20)}.test`,
+    "localhost",
+    "Demo.Invalid",
+    "demo..invalid",
+    ".demo.invalid",
+    "demo.invalid.",
+    "-demo.invalid",
+    "demo-.invalid",
+    "demo_x.invalid",
+    "demo invalid",
+    "user@demo.invalid",
+    "demo.invalid/x",
+    "",
+    5,
+    null,
+  ].map((domainEmel) => ({ domainEmel })),
   { lain: 1 },
   { had: { lain: 1 } },
   { had: 5 },

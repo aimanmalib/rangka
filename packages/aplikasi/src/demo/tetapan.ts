@@ -30,6 +30,11 @@ const skemaHad = z.strictObject({
 });
 
 export type HadDemo = z.infer<typeof skemaHad>;
+
+// Host name shape of the e-mail domain of demo users: lowercase labels of a-z, 0-9 and inner hyphens, at least two labels.
+// The length limits (63 per label, 253 in all) are the DNS limits, not business values.
+const polaDomainEmel = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/;
+const mesejDomainEmel = "must be a lowercase host name of at least two labels, like demo.invalid";
 type JulatDemo = z.infer<typeof skemaJulat>;
 
 function nombor(j: JulatDemo) {
@@ -55,6 +60,7 @@ export function binaSkemaTetapanDemo(had: HadDemo) {
         .max(had.awalanSlug.maks, mesejAwalan)
         .regex(/^[a-z0-9][a-z0-9-]*$/, mesejAwalan),
       panjangRawakByte: nombor(had.panjangRawakByte),
+      domainEmel: z.string(mesejDomainEmel).max(253, mesejDomainEmel).regex(polaDomainEmel, mesejDomainEmel),
       had: z.strictObject({ permulaan: nombor(had.permulaan), tetingkapMinit: nombor(had.tetingkapMinit) }),
       bilTenanMaks: nombor(had.bilTenanMaks),
       proksiDipercayai: z.array(

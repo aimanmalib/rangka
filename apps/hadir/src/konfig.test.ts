@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { semakPortLalaiAuth } from "@rangka/aplikasi/ujian";
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
+import { kunciPerlu } from "./domain/navigasi";
 import {
   hadTetapanHadir,
   konfig,
@@ -74,9 +75,12 @@ describe("konfig Hadir", () => {
 describe("navigasi Hadir", () => {
   const sah = { kunci: "satu", laluan: "", ikon: "kalendar" };
 
-  it("the shipped list is non-empty, in the configured order, and uses no permission key yet", () => {
-    expect(tetapanNavigasi.map((i) => i.kunci)).toEqual(["sesi", "saya"]);
-    expect(tetapanNavigasi.every((i) => i.perlu === undefined)).toBe(true);
+  it("the shipped list is non-empty, keeps its order, and names only permissions the table defines", () => {
+    const kunci = tetapanNavigasi.map((i) => i.kunci);
+    const fail = konfig as unknown as { tetapan: { navigasi: { kunci: string }[] } };
+    expect(kunci).toEqual(fail.tetapan.navigasi.map((i) => i.kunci));
+    expect(kunci.length).toBeGreaterThan(0);
+    for (const i of tetapanNavigasi) if (i.perlu !== undefined) expect(kunciPerlu).toContain(i.perlu);
   });
 
   it("every item has its label under hadir.nav in both message files", () => {

@@ -100,7 +100,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
   - _Properties: P6, P16_
 - [x] 26. My attendance: `kehadiranSaya` and `o/[slug]/saya/` (own kehadiran only, local time, status, no names of others).
   - _Requirements: R10_
-- [ ] 27. Settings screen `o/[slug]/tetapan/`: all R3 settings with translated field errors, type list editor, refusal of a type in use, the note that a change applies to new sesi only and nothing existing changes, refusal panel for non-pentadbir.
+- [x] 27. Settings screen `o/[slug]/tetapan/`: all R3 settings with translated field errors, type list editor, refusal of a type in use, the note that a change applies to new sesi only and nothing existing changes, refusal panel for non-pentadbir.
   - _Requirements: R12, R3_
   - _Properties: P13_
 - [ ] 28. Phone layout: 320 px with no horizontal overflow, 44 px targets, focus ring, sticky "Hadir" action, left rail at ≥ 1024 px with content ≤ 960 px. `KerangkaAplikasi` gains `lebarPenuh` (small change in `@rangka/ui`, with a test) so the projector page can use the full width; the code is the largest element at 1920 × 1080 and the page stacks at 320 px.

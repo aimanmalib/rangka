@@ -922,3 +922,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   moved the type-row reader (`bacaBarisBerlabel`), `ralatUnik`, `ralatTiadaAkses` and the server-only `jagaAkses` to teras, because
   pagar measured duplicated blocks between the two apps (GAGAL → LULUS).
 - **Rollback:** revert the P9-43 + P9-44 commit (Tempah's `komponen/ralatBorang.ts` and the helpers in `domain/borangTetapan.ts` return).
+
+## D66: Hadir settings screen — one page for the R3 rules, refusal before any read, shared form-field styles in `@rangka/ui` (20 Nov 2026, P9-45…P9-47, task 27)
+- **Decision:** `o/[slug]/tetapan/` (pentadbir only; `bacaTetapanHadirUntukSkrin` throws `RalatAkses` before reading, so staf and
+  pengguna get the refusal panel with a link back to the sesi list and no form or value) holds every R3 setting in five sections
+  (code, attempts, sesi, expected roles, sesi types), help texts with unit and range from `tetapan.hadirHad`, translated errors under
+  their own field (`domain/ralatTetapanSkrin.ts` maps error paths to places), a one-header type editor with hidden keys, and the note
+  "changes apply to new sesi only" above the form. Nav item `tetapan` with `perlu: urusTetapan` in `konfig.json`. Form-field rules
+  shared by Tempah's and Hadir's forms live once in `packages/ui/src/komponen/borang.module.css` (app modules `composes:`).
+- **Why:** R12 of the Hadir spec; pagar measured duplicated CSS between the three forms; the screenshots showed a flat hierarchy and two
+  error styles (P9-47).
+- **Measured:** e2e WebKit `hadir_tetapan.py` 36/36 (iPhone 13, 320, 1440); regressions Tempah `--aliran tetapan` 22/22, `hadir_sesi.py`
+  30/30; pagar LULUS; tsc rc 0. The refusal check searches labels in the shown text, because every page ships the whole message
+  catalogue to the client (`NextIntlClientProvider` without `messages`) — trimming that bundle per page is a later option, not a leak of values.
+- **Rollback:** revert the P9-45…P9-47 commit (the nav item and the page go; Tempah and the open-sesi form get their own CSS rules back).

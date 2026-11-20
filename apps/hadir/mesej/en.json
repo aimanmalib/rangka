@@ -120,7 +120,13 @@
       "sedang": "Saving…",
       "disimpan": "Settings saved.",
       "gagalUmum": "The settings could not be saved. Check your connection and try again.",
+      "kumpulan": {
+        "kod": "The code",
+        "cubaan": "Wrong tries",
+        "sesi": "Sessions"
+      },
       "tiadaAkses": {
+        "pulang": "Back to the sessions",
         "tajuk": "Only an administrator can change settings",
         "teks": "Attendance settings can only be viewed and changed by an administrator of the organisation. Ask an administrator if you need a change."
       },
@@ -178,6 +184,9 @@
         "tambah": "Add a type",
         "buang": "Remove",
         "buangLabel": "Remove the type {label}",
+        "inputMs": "Label (BM) of type {no}",
+        "inputEn": "Label (EN) of type {no}",
+        "penuh": "The most allowed is {had} types, so no more can be added.",
         "kosong": "There are no session types. Add at least one."
       }
     },

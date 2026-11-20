@@ -120,7 +120,13 @@
       "sedang": "Menyimpan…",
       "disimpan": "Tetapan sudah disimpan.",
       "gagalUmum": "Tetapan tidak dapat disimpan. Semak sambungan anda dan cuba lagi.",
+      "kumpulan": {
+        "kod": "Kod",
+        "cubaan": "Percubaan salah",
+        "sesi": "Sesi"
+      },
       "tiadaAkses": {
+        "pulang": "Kembali ke senarai sesi",
         "tajuk": "Hanya pentadbir boleh mengubah tetapan",
         "teks": "Tetapan hadir hanya boleh dilihat dan diubah oleh pentadbir organisasi. Minta pentadbir jika anda perlu mengubahnya."
       },
@@ -178,6 +184,9 @@
         "tambah": "Tambah jenis",
         "buang": "Buang",
         "buangLabel": "Buang jenis {label}",
+        "inputMs": "Label (BM) jenis {no}",
+        "inputEn": "Label (EN) jenis {no}",
+        "penuh": "Paling banyak {had} jenis dibenarkan, jadi tiada lagi boleh ditambah.",
         "kosong": "Tiada jenis sesi. Tambah sekurang-kurangnya satu."
       }
     },

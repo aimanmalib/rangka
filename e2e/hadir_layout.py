@@ -216,7 +216,8 @@ def main() -> int:
     ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
     a = ap.parse_args()
     demo = data_demo()
-    item = [i["kunci"] for i in baca_json(AKAR / "apps/hadir/konfig.json")["tetapan"]["navigasi"]]
+    # The signed-in member is a pengguna: an item that names a permission (`perlu`, e.g. "tetapan") is not in their navigation.
+    item = [i["kunci"] for i in baca_json(AKAR / "apps/hadir/konfig.json")["tetapan"]["navigasi"] if "perlu" not in i]
     d = Path(a.gambar) if a.gambar else None
     if d is not None:
         d.mkdir(parents=True, exist_ok=True)

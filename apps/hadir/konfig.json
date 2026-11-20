@@ -25,7 +25,8 @@
     "daftar": { "segarKunciMs": 250 },
     "navigasi": [
       { "kunci": "sesi", "laluan": "", "ikon": "kalendar" },
-      { "kunci": "saya", "laluan": "/saya", "ikon": "orang" }
+      { "kunci": "saya", "laluan": "/saya", "ikon": "orang" },
+      { "kunci": "tetapan", "laluan": "/tetapan", "ikon": "gear", "perlu": "urusTetapan" }
     ],
     "hadir": {
       "panjangKod": 6,

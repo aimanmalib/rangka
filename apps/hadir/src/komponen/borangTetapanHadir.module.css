@@ -1,0 +1,168 @@
+/* The Hadir settings screen: the note above the form, the form with its groups, and the sesi type list.
+ * Tokens only. No shadow, no blur, no gradient. Phone first: one column, every control row at least 44 px high,
+ * nothing wider than its column (320 px safe). From 1024 px the number fields sit two per row, in a column of at most 48rem.
+ * Each top-level group is a section: legend in the heading font with a rule above (`.legendKumpulan`), and a larger
+ * gap between sections than between fields. Every field error carries the same stripe (`.ralat`, `.angka p[id$="-ralat"]`).
+ * The group, legend, row, checkbox, help and error rules are shared: they live in
+ * `@rangka/ui/komponen/borang.module.css` (and `borangHadir.module.css` for the Hadir margins). Only the specific rules are here. */
+
+.nota {
+  max-width: 40rem;
+  margin: var(--ruang-2) 0 0;
+  padding: var(--ruang-1) var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.borang {
+  display: grid;
+  gap: var(--ruang-4);
+  max-width: 48rem;
+  min-width: 0;
+  margin-top: var(--ruang-3);
+}
+
+.legend {
+  composes: legend from "@rangka/ui/komponen/borang.module.css";
+}
+
+/* A top-level group (section): heading font, a thin rule above, and more space above it than between two fields.
+ * The rule is on the legend, not on the fieldset, because a fieldset border is cut where its legend sits.
+ * The nested grace group keeps the plain `.legend` (a field label). */
+.legendKumpulan {
+  composes: legend from "@rangka/ui/komponen/borang.module.css";
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: var(--ruang-2);
+  padding-top: var(--ruang-2);
+  border-top: 1px solid var(--garis);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  line-height: 1.25;
+}
+
+.angka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-2);
+  margin-top: var(--ruang-1);
+}
+
+/* The error that `Medan` of `@rangka/ui` prints under a number field is plain red text there. Here it gets the same
+ * stripe as `.ralat` (the type rows), so an error is never shown by colour alone. Scoped to this form; the shared
+ * `medan.module.css` is unchanged. `Medan` gives that paragraph an id ending in `-ralat`. */
+.angka p[id$="-ralat"] {
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--semak);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .angka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kumpulan {
+  composes: kumpulan from "@rangka/ui/komponen/borang.module.css";
+}
+
+.kotak {
+  composes: kotak from "@rangka/ui/komponen/borang.module.css";
+}
+
+.dalam {
+  composes: dalam from "@rangka/ui/komponen/borang.module.css";
+}
+
+.bantuan {
+  composes: bantuan from "./borangHadir.module.css";
+}
+
+.baris {
+  composes: baris from "@rangka/ui/komponen/borang.module.css";
+}
+
+.ralat {
+  composes: ralat from "./borangHadir.module.css";
+}
+
+.ralatUmum {
+  composes: ralat from "@rangka/ui/komponen/borang.module.css";
+  margin: 0;
+}
+
+.berjaya {
+  margin: 0;
+  padding-left: var(--ruang-1);
+  border-left: 4px solid var(--hijau-ok);
+  color: var(--dakwat);
+  line-height: 1.5;
+}
+
+/* The type list: one header row for the whole list, then a row per type. The columns are the same in both. */
+.jenisSel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  gap: var(--ruang-1);
+  align-items: center;
+}
+
+.kepala {
+  margin-top: var(--ruang-2);
+  color: var(--dakwat);
+  font-size: var(--saiz-xs);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.kepala span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.senaraiJenis {
+  display: grid;
+  gap: var(--ruang-1);
+  margin: 4px 0 var(--ruang-2);
+  padding: 0;
+  list-style: none;
+}
+
+.jenisBaris {
+  min-width: 0;
+}
+
+.jenisSel .inputJenis {
+  padding-inline: var(--ruang-1);
+}
+
+.buang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  cursor: pointer;
+}
+
+.buang:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.aksi {
+  composes: aksi from "@rangka/ui/komponen/borang.module.css";
+}

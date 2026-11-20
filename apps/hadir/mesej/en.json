@@ -68,7 +68,8 @@
       "ditutup": "Closed",
       "belumMula": "Not started",
       "tidakTerkini": "Code is not current",
-      "menungguKod": "Waiting for a new code"
+      "menungguKod": "Waiting for a new code",
+      "tidakHadir": "Absent"
     }
   },
   "hadir": {
@@ -151,6 +152,47 @@
         "tajuk": "No sessions in this period",
         "teks": "Pick another period, or open a session so its attendance shows up here.",
         "pautan": "Open a session"
+      },
+      "csv": {
+        "tajuk": "Download CSV",
+        "butang": {
+          "sesi": "Sessions",
+          "orang": "People",
+          "kehadiran": "Attendance"
+        },
+        "tempohTersembunyi": "(CSV, {tempoh})",
+        "nota": "Sessions: one row per session. People: one row per person. Attendance: one row per record, including absent people in final sessions. The file matches the tables above.",
+        "kosongSebab": "There are no sessions in this period, so there is no file to download.",
+        "tiadaAkses": "Only an administrator can download the report.",
+        "namaFail": "attendance-{slug}-{baris}-{dari}-{hingga}",
+        "ya": "Yes",
+        "muktamad": "Final",
+        "peserta": {
+          "dijangka": "Expected",
+          "tambahan": "Extra"
+        },
+        "lajur": {
+          "tarikh": "Date",
+          "mula": "Start",
+          "tamat": "End",
+          "tajuk": "Title",
+          "jenis": "Type",
+          "muktamad": "Final status",
+          "dijangka": "Expected",
+          "hadir": "Present",
+          "lewat": "Late",
+          "tidakHadir": "Absent",
+          "tambahan": "Extras",
+          "peratus": "Percentage",
+          "nama": "Name",
+          "sesiDijangka": "Sessions expected (final)",
+          "sesiHadir": "Sessions attended",
+          "sesiBelumMuktamad": "Sessions not final",
+          "status": "Status",
+          "masaDaftar": "Check-in time",
+          "peserta": "Expected or extra",
+          "manual": "Marked by hand"
+        }
       },
       "tiadaAkses": {
         "tajuk": "Only an administrator can see the report",

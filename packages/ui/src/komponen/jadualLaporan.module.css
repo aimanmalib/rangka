@@ -125,6 +125,55 @@
   line-height: 1.5;
 }
 
+/* CSV download area under the table: secondary buttons (plain links to a file), one column of items, the buttons
+ * wrap inside `.kumpulanMuat`. A control that cannot be used carries `aria-disabled="true"` and is text, not a link. */
+.eksport {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ruang-1);
+  margin: var(--ruang-2) 0 0;
+}
+
+.kumpulanMuat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+}
+
+.muatTurun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  color: var(--papan);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.muatTurun:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.muatTurun[aria-disabled="true"] {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--garis);
+  color: var(--lembut);
+  font-weight: 400;
+}
+
+.eksport p {
+  margin: 0;
+}
+
 @media (min-width: 768px) {
   .jadual {
     min-width: 0;

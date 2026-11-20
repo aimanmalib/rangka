@@ -68,7 +68,8 @@
       "ditutup": "Ditutup",
       "belumMula": "Belum bermula",
       "tidakTerkini": "Kod tidak terkini",
-      "menungguKod": "Menunggu kod baharu"
+      "menungguKod": "Menunggu kod baharu",
+      "tidakHadir": "Tidak hadir"
     }
   },
   "hadir": {
@@ -151,6 +152,47 @@
         "tajuk": "Tiada sesi dalam tempoh ini",
         "teks": "Pilih tempoh lain, atau buka satu sesi supaya kehadirannya muncul di sini.",
         "pautan": "Buka satu sesi"
+      },
+      "csv": {
+        "tajuk": "Muat turun CSV",
+        "butang": {
+          "sesi": "Sesi",
+          "orang": "Orang",
+          "kehadiran": "Kehadiran"
+        },
+        "tempohTersembunyi": "(CSV, {tempoh})",
+        "nota": "Sesi: satu baris setiap sesi. Orang: satu baris setiap orang. Kehadiran: satu baris setiap rekod, termasuk yang tidak hadir dalam sesi muktamad. Fail ini sama dengan jadual di atas.",
+        "kosongSebab": "Tiada sesi dalam tempoh ini, jadi tiada fail untuk dimuat turun.",
+        "tiadaAkses": "Hanya pentadbir boleh memuat turun laporan.",
+        "namaFail": "kehadiran-{slug}-{baris}-{dari}-{hingga}",
+        "ya": "Ya",
+        "muktamad": "Muktamad",
+        "peserta": {
+          "dijangka": "Dijangka",
+          "tambahan": "Tambahan"
+        },
+        "lajur": {
+          "tarikh": "Tarikh",
+          "mula": "Mula",
+          "tamat": "Tamat",
+          "tajuk": "Tajuk",
+          "jenis": "Jenis",
+          "muktamad": "Status akhir",
+          "dijangka": "Dijangka",
+          "hadir": "Hadir",
+          "lewat": "Lewat",
+          "tidakHadir": "Tidak hadir",
+          "tambahan": "Tambahan",
+          "peratus": "Peratus",
+          "nama": "Nama",
+          "sesiDijangka": "Sesi dijangka (muktamad)",
+          "sesiHadir": "Sesi dihadiri",
+          "sesiBelumMuktamad": "Sesi belum muktamad",
+          "status": "Status",
+          "masaDaftar": "Masa daftar",
+          "peserta": "Dijangka atau tambahan",
+          "manual": "Ditanda secara manual"
+        }
       },
       "tiadaAkses": {
         "tajuk": "Hanya pentadbir boleh melihat laporan",

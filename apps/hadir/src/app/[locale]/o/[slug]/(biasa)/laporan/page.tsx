@@ -17,6 +17,7 @@ import { formatMulaRingkas } from "@/domain/mulaRingkas";
 import { labelJenis } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { EksportLaporan } from "@/komponen/EksportLaporan";
 import { tetapanLaporan } from "@/konfig";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
 import { lihatLaporanHadir } from "@/servis/laporan";
@@ -79,6 +80,7 @@ export default async function LaporanHadir({ params, searchParams }: Props) {
   const { jenisSesi } = await bacaTetapanHadir(db, org.id);
   const teksTempoh = formatTempoh(locale, tempoh);
   const periode = { jenis, tarikh, sebelum, selepas, teks: teksTempoh };
+  const eksport = { locale, slug, jenis, tarikh, teksTempoh, kelasSubtajuk: s.subtajuk };
 
   const peratusSel = (peratus: number | null) => (
     <td
@@ -128,17 +130,20 @@ export default async function LaporanHadir({ params, searchParams }: Props) {
       <KepalaLaporan teks={t} kelasTajuk={a.tajuk} Pautan={Link} slug={slug} tempoh={periode} />
 
       {sesi.length === 0 ? (
-        <KeadaanKosong
-          tajuk={t("kosong.tajuk")}
-          teks={t("kosong.teks")}
-          tindakan={
-            kebenaran.bukaSesi ? (
-              <Link href={`/o/${slug}/sesi/baharu`} className={a.pautan}>
-                {t("kosong.pautan")}
-              </Link>
-            ) : undefined
-          }
-        />
+        <>
+          <KeadaanKosong
+            tajuk={t("kosong.tajuk")}
+            teks={t("kosong.teks")}
+            tindakan={
+              kebenaran.bukaSesi ? (
+                <Link href={`/o/${slug}/sesi/baharu`} className={a.pautan}>
+                  {t("kosong.pautan")}
+                </Link>
+              ) : undefined
+            }
+          />
+          <EksportLaporan {...eksport} ada={false} />
+        </>
       ) : (
         <>
           {dipotong && (
@@ -262,6 +267,8 @@ export default async function LaporanHadir({ params, searchParams }: Props) {
               </div>
             )}
           </section>
+
+          <EksportLaporan {...eksport} ada />
 
           <p className={j.nota}>{t("nota")}</p>
           <p className={j.nota}>{t("notaLajur")}</p>

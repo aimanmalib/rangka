@@ -1,6 +1,7 @@
 // GET /[locale]/o/[slug]/laporan/csv?tempoh=minggu|bulan&tarikh=YYYY-MM-DD — CSV download of the report period (R13).
 // Pentadbir only (R10). Anyone else gets 403 with a short plain-text body: no data is read and no audit row is written.
 
+import { jawabCsv, selamatFail, tolakTeks } from "@rangka/aplikasi";
 import { tarikhDiZon, tarikhLaporanDipilih, tempohDipilih } from "@rangka/teras";
 import { RalatAkses } from "@rangka/teras/pelayan";
 import { hasLocale } from "next-intl";
@@ -17,17 +18,12 @@ interface Konteks {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-const TEKS_BIASA = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } as const;
-
-/** Slug and ISO dates only, so the header value is plain ASCII whatever the message says. */
-const selamatFail = (nama: string): string => nama.replace(/[^A-Za-z0-9._-]/g, "-");
-
 export async function GET(permintaan: Request, { params }: Konteks): Promise<Response> {
   const sekarang = new Date(); // the only clock read of the request
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) return new Response(null, { status: 404 });
   const t = await getTranslations({ locale, namespace: "tempah.laporan.csv" });
-  const tolak = () => new Response(t("tiadaAkses"), { status: 403, headers: TEKS_BIASA });
+  const tolak = () => tolakTeks(t("tiadaAkses"));
 
   const konteks = await muatKonteksOrg(slug);
   if (konteks.jenis !== "ok" || !kebenaranUntuk(konteks.peranan).lihatLaporan) return tolak();
@@ -47,7 +43,7 @@ export async function GET(permintaan: Request, { params }: Konteks): Promise<Res
       tarikh,
       mulaMinggu,
     });
-    if (!hasil.ok) return new Response(null, { status: 400, headers: TEKS_BIASA }); // unreachable: date validated above
+    if (!hasil.ok) return tolakTeks("", 400); // unreachable: date validated above
     const label = await getTranslations({ locale, namespace: "tempah.laporan.csv.lajur" });
     const status = await getTranslations({ locale, namespace: "status" });
     const csv = barisCsvLaporan(hasil.baris, hasil.zonMasa, locale, {
@@ -62,18 +58,8 @@ export async function GET(permintaan: Request, { params }: Konteks): Promise<Res
       ],
       status: Object.fromEntries(semuaStatus.map((k) => [k, status(k)])),
     });
-    const nama = selamatFail(
-      `${t("namaFail", { slug: selamatFail(slug), dari: hasil.tempoh.dari, hingga: hasil.tempoh.hingga })}.csv`,
-    );
-    return new Response(csv, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${nama}"`,
-        "Cache-Control": "no-store",
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
+    const nama = `${t("namaFail", { slug: selamatFail(slug), dari: hasil.tempoh.dari, hingga: hasil.tempoh.hingga })}.csv`;
+    return jawabCsv(nama, csv);
   } catch (ralat) {
     if (ralat instanceof RalatAkses) return tolak();
     throw ralat;

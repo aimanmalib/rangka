@@ -152,9 +152,9 @@ export default async function Laporan({ params, searchParams }: Props) {
       )}
 
       {baris.length > 0 && (
-        <div className={s.eksport}>
+        <div className={j.eksport}>
           {/* A plain link: the response is a file, so no router, no prefetch. */}
-          <a href={pautanCsv(locale, slug, jenis, tarikh)} download className={s.muatTurun}>
+          <a href={pautanCsv(locale, slug, jenis, tarikh)} download className={j.muatTurun}>
             {tc("butang")}
             <TeksTersembunyi> {tc("tempohTersembunyi", { tempoh: teksTempoh })}</TeksTersembunyi>
           </a>

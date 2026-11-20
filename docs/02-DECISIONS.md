@@ -1061,3 +1061,30 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   WebKit iPhone 13 ms / 320 en / 1440 ms **45/45** (0 leaks over 119–129 URLs per face); control (poll URL carries the shown kod) → (k)
   red on all three faces; `gerbang-ujian.sh` rc 0 (vitest 1963/1963); tsc rc 0 ×3; pagar LULUS; legasi --lintas LULUS. Kiro 4.47 credits (log `P9-63-qr-url-hadir.md`).
 - **Rollback:** revert the P9-63 commit; the teras and Tempah QR tests return to their local helpers; no product, schema or data change.
+
+## D76: Hadir decision index closed — five unrecorded decisions stated, superseded "not yet" notes listed (20 Nov 2026, P9-64, task 36)
+- **Decision:** the ten items of `.kiro/specs/hadir/design.md` "Decisions the owner should know" now each end with "Recorded / Built /
+  Rollback" (written by Kiro after reading D36–D75 and the code). Five decisions had no record until now; they are stated here:
+  1. **`lewat_minit` is copied onto the sesi** (sixth snapshot column next to the five R3 lists), so a later settings change cannot
+     turn an on-time row into a late one mid-sesi (R3 "new sesi only"). Built: `apps/hadir/src/db/skema.ts`, `servis/sesi.ts`
+     `bukaSesi`, read by `domain/status.ts`.
+  2. **Already marked wins over a wrong code:** `daftarMasuk` checks for an existing row (step 3) before the lockout and the code
+     compare, so a marked person gets "already marked", never a wrong-attempt count, and learns nothing about the kod.
+  3. **Audit times are real time:** teras `catatAudit` stamps `new Date()`; sesi and kehadiran times use the injected `sekarang`.
+     The seed's audit rows therefore carry the seeding time.
+  4. **The seed closes its sesi with `tutupSesi`,** not the lazy sweep `tutupLuput` (design text corrected); the lazy close stays the
+     only close path at request time (D46).
+  5. **Hadir deploy is still open** (task 22, build phase P12 with Tempah task 13): the `Dockerfile` and `deploy/` have no Hadir
+     entries yet. The P9 reason "any member reads the projector code" is gone since D60 (`paparKod`: pentadbir any, staf own,
+     pengguna never).
+  Superseded text in older records (kept as history, not rewritten): D36 and D57 "not deployable before P10" → D60; D42 "no data
+  yet", D43 "no stored settings yet", D45/D46/D47/D48/D49 "nothing/no screen/no route calls this yet" → later tasks call them, so
+  reverting one of those commits alone now breaks its callers (revert the dependent commits first, newest first); D43/D48
+  `pastikanPeranan` → the R10 rights of D60 (`urusTetapan`, `daftarMasuk`); D52 "`tandaManual` throws until task 25" → D61. The
+  model-test method `tunjukKod` (`apps/hadir/src/ujian/jenis.ts`) is a harness name; the permission is `paparKod`.
+- **Why:** task 36 asks for every Hadir decision with a rollback note; the index lets a reviewer (and P13's sweep) find each one
+  without reading forty records, and the five gaps were decisions the code already makes.
+- **Measured:** each claim checked against the code (`daftarMasuk.ts` step 3 before step 4, `benih.ts` imports `tutupSesi` only,
+  `audit.ts` `pada: new Date()`, `skema.ts` `lewat_minit` + CHECK ≥ 0, `sesi.ts` copies it). No product or test code changed.
+  Kiro 5.11 credits (log `P9-64-keputusan-hadir.md`).
+- **Rollback:** revert the P9-64 commit (documentation and spec text only).

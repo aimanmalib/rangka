@@ -127,5 +127,5 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 35. QR URL and sign checks: `urlDaftarMasuk` tests and decoding of the projector QR (jsqr, dev only), no kod in any URL or rendered HTML of the projector page.
   - _Requirements: R9, R6_
   - _Properties: P18_
-- [ ] 36. Record the Hadir decisions (table `sesi_hadir`, code creation and neighbour rule, lazy close, sixth snapshot column, `hariTandaManual`, shared moves) in `docs/02-DECISIONS.md` with rollback notes; write the session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.
+- [x] 36. Record the Hadir decisions (table `sesi_hadir`, code creation and neighbour rule, lazy close, sixth snapshot column, `hariTandaManual`, shared moves) in `docs/02-DECISIONS.md` with rollback notes; write the session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.
   - _Requirements: R1, R3_

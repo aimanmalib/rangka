@@ -29,3 +29,6 @@ const pelayan = ciptaPelayan({
 });
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg, urlAsasAplikasi } = pelayan;
+
+/** The Hadir part of the demo clone and sweep (demo task 14 hands it to the shared start handler; nothing calls it yet). */
+export { demoHadir as demoAplikasi } from "@/demo";

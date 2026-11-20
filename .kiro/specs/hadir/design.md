@@ -72,7 +72,7 @@ CHECK `(status='dibuka' AND tamat IS NULL) OR (status='ditutup' AND tamat IS NOT
 `kehadiran`: `id` PK · `organisasi_id`, `sesi_id` (composite FK) · `pengguna_id` → pengguna · `status` CHECK in (`hadir`,`lewat`) · `pada` (check-in instant) ·
 `dijangka` bool (on the list at that moment, so "x" is a plain count) · `manual` bool · `ditanda_oleh` NULL, CHECK `manual = (ditanda_oleh IS NOT NULL)`.
 **UNIQUE (sesi_id, pengguna_id)** is the double-count guard (R7). Indexes: (organisasi_id, pengguna_id, pada) for "mine"; (sesi_id, status).
-Migration 0001 triggers: `BEFORE UPDATE` on kehadiran aborts (`ralat.hadir.tidakBolehUbah`: first row stays unchanged); `BEFORE DELETE WHEN OLD.manual = 0` aborts (only undo of a manual mark may delete).
+Migration 0001 triggers: `BEFORE UPDATE` on kehadiran aborts (`ralat.hadir.tidakBolehUbah`: first row stays unchanged); `BEFORE DELETE WHEN OLD.manual = 0` aborts (only undo of a manual mark may delete; one exemption, added by migration `0002_pemicu-demo` for the demo sweep: the delete is also allowed when the row's sesi belongs to an organisation present in the teras table `demo_organisasi`).
 `kod_tetingkap`: PK (sesi_id, tetingkap) · `organisasi_id` (composite FK) · `tetingkap` integer ≥ 0 · `bermula_pada` (UTC start of the window, R4) · `kod` text, CHECK digits only and non-empty · `dicipta_pada`. The code length of a row is checked by the service and P4.
 `cubaan_kod` (R8): PK (sesi_id, pengguna_id) · `organisasi_id` · `bil` ≥ 0 · `kunci_hingga` NULL · `dikemas_kini_pada`. Holds no code.
 `tetapan_hadir`: `organisasi_id` PK → organisasi CASCADE, `data` JSON, `dikemas_kini_pada` (a separate table for the reason Tempah gave: teras `simpanTetapan` strips unknown keys).

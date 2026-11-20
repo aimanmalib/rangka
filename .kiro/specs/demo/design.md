@@ -15,18 +15,18 @@ scripts/demo-set-semula.ts            root script (tsx); package.json "demo:set-
 ```
 Files stay under 300 lines.
 
-## Data model (teras migration `0002_demo`, same journal as the skeleton)
+## Data model (teras migration `0001_demo`, same journal as the skeleton)
 - `demo_templat` (`aplikasi` text PK, `organisasi_id` → organisasi RESTRICT, `disemai_pada` ms): the template of each app and the instant its relative times were seeded. Written once by the seed (insert if absent).
 - `demo_organisasi` (`organisasi_id` PK → organisasi CASCADE, `aplikasi` text, `dicipta_pada`, `tamat_pada`, index on `tamat_pada`): the demo marker and expiry.
 - `demo_pengguna` (`pengguna_id` PK → pengguna CASCADE, `organisasi_id` → organisasi CASCADE, `peranan`): lets the sweep delete users, because `ahli` cascades from the user, not to it.
 - `demo_had` (`kunci` text = keyed hash of (`aplikasi`, address), `tetingkap` integer = window index, `bil`, PK (`kunci`,`tetingkap`)): rate limit counter (below).
 App tables reference `organisasi` with RESTRICT, so the sweep deletes app rows first through the registered `padam` of that app, then the organisation. `tamat_pada` is checked by the layout too (R4).
 
-## Settings (`packages/aplikasi/demo.lalai.json`, key `demo`; app `konfig.json` may override with `tetapanDemo`)
+## Settings (`packages/aplikasi/demo.lalai.json`: key `demo` holds the values, top-level key `had` holds the bounds `{min, maks}` of each number, the longest slug (40) and the shortest secret (32); an app `konfig.json` may override values with `tetapan.tetapanDemo`, which the config parser keeps)
 ```
-hidup: true | umurJam: 24 (had.umurJamMaks: 24, min 1) | awalanSlug: "demo-" (a-z0-9-, ≤ 12) | panjangRawakByte: 10 (min 10)
+hidup: true | umurJam: 24 (bounds had.umurJam: min 1, maks 24) | awalanSlug: "demo-" (a-z0-9-, 1 to 12 characters) | panjangRawakByte: 10 (min 10)
 had: { permulaan: 10, tetingkapMinit: 60 } | bilTenanMaks: 200
-proksiDipercayai: [Cloudflare IPv4/IPv6 ranges…, "127.0.0.1/32", "172.16.0.0/12"]   // list is data, edited in config
+proksiDipercayai: [Cloudflare IPv4/IPv6 ranges…, "127.0.0.1/32", "::1/128"]   // list is data, edited in config; no 172.16.0.0/12: the peer is the last x-forwarded-for entry, never traefik itself
 butang: [ { kunci: "admin", peranan: "pentadbir", label: "demo.cubaAdmin" }, { kunci: "guru", peranan: "staf", label: "demo.cubaGuru" } ]
 daftarAwam: false
 ```
@@ -100,4 +100,4 @@ Generators in `packages/teras/src/demo/ujian/penjana.ts`: `arbTemplat` (small ra
 2. **Template = the seeded `sk-cempaka-biru`.** Clones read it; the demo juri account `demo@contoh.test` is a member of it, so it must not be shown as the entry point for visitors.
 3. **POST-only start route with an Origin check.** A state-creating GET would be fired by link prefetch, chat or social previews and crawlers, each creating a tenant and spending the visitor's budget before any click. So only `POST` works, from a form on the app's own sign-in page, and laman just links to that page (`?demo=1`). Cost: one extra page load for a visitor coming from laman, and a client that sends neither `Origin` nor `Referer` is refused (403).
 4. **Peer from the last `x-forwarded-for` entry.** Next route handlers do not expose the socket. This is right only while the app is reachable solely through traefik; the trusted list is data so it can change without code.
-5. **Rollback.** Each slice is its own commit set. Drop the migration `0002_demo` by a new migration; set `demo.hidup` to false to switch the feature off at once.
+5. **Rollback.** Each slice is its own commit set. Drop the migration `0001_demo` by a new migration; set `demo.hidup` to false to switch the feature off at once.

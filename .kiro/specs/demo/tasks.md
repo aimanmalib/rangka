@@ -6,15 +6,15 @@ Where a property exists the test file is written first, then the code. Tests rea
 
 ## P11b-a — data layer, clone, expiry, reset
 
-- [ ] 1. Settings: `packages/aplikasi/demo.lalai.json`, zod schema and loader `@rangka/aplikasi/demo` (`tetapanDemo`), app override key `tetapanDemo`, fail loudly on invalid (lifetime above max, prefix too long, bad role, empty buttons).
+- [x] 1. Settings: `packages/aplikasi/demo.lalai.json`, zod schema and loader `@rangka/aplikasi/demo` (`tetapanDemo`), app override key `tetapanDemo`, fail loudly on invalid (lifetime above max, prefix too long, bad role, empty buttons).
   - Tests first: schema accepts iff the R8 rules hold (independent predicate); the defaults file passes.
   - _Requirements: R8_
-- [ ] 2. Teras migration `0002_demo` with `demo_templat`, `demo_organisasi`, `demo_pengguna`, `demo_had` and Drizzle tables in `skema.ts`. Tests: cascades from organisation and user, journal coexists with the app journals, re-run is a no-op.
+- [x] 2. Teras migration `0001_demo` (the next index in the teras journal) with `demo_templat`, `demo_organisasi`, `demo_pengguna`, `demo_had` and Drizzle tables in `skema.ts`. Tests: cascades from organisation and user, journal coexists with the app journals, re-run is a no-op.
   - _Requirements: R1, R4_
-- [ ] 3. Pure helpers in `packages/teras/src/demo/`: `slug.ts` (prefix + base32 of ≥ 80 bits from an injected random source), `anjak.ts` (shift in ms and in local days), `ip.ts` (`dalamCidr`, `ipKlien`). Tests first (D3, D9 without DB).
+- [x] 3. Pure helpers in `packages/teras/src/demo/`: `slug.ts` (prefix + base32 of ≥ 80 bits from an injected random source), `anjak.ts` (shift in ms and in local days), `ip.ts` (`dalamCidr`, `ipKlien`). Tests first (D3, D9 without DB).
   - _Requirements: R1, R2, R5_
   - _Properties: D3, D9_
-- [ ] 4. Shared test generators and fixtures: `arbTemplat`, `arbSekarang`, `arbIp`, `arbProksi`, `arbKepala`, `arbOperasi`; a fixture that seeds a template for Tempah and for Hadir through the real services.
+- [x] 4. Shared test generators and fixtures: `arbTemplat`, `arbSekarang`, `arbIp`, `arbProksi`, `arbKepala`, `arbOperasi`; a fixture that seeds a template for Tempah and for Hadir through the real services.
   - _Requirements: R2_
 - [ ] 5. Clone, teras part: `klonTenan` (organisation, settings, members as new users, id map, `demo_*` rows) with a registration point for the app part. Test D2 for the teras tables, D1 for two clones.
   - _Requirements: R1, R2_

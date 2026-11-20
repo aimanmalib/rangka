@@ -1122,3 +1122,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   (log `P11b-1-spec-demo.md`). Open assumptions to prove in the build tasks: the peer is the last `x-forwarded-for` entry (traefik,
   verify in P12), better-auth server-side session creation (task 12 spike with a fallback), `disableSignUp` status code (task 10).
 - **Rollback:** delete `.kiro/specs/demo/` (no code depends on it yet).
+
+## D79: Demo data layer first: settings file with bounds, four teras tables, pure address and shift helpers (20 Nov 2026, P11b-3)
+- **Decision:** tasks 1–4 of the demo spec, written by Kiro. Every demo number and the trusted-proxy list live in
+  `packages/aplikasi/demo.lalai.json` (values under `demo`, bounds under `had`); `tetapanDemo` (`@rangka/aplikasi/demo`) merges an
+  app override `tetapan.tetapanDemo`, refuses invalid values naming the field, and turns the demo OFF (one log line, never the
+  value) when `RANGKA_DEMO_RAHSIA` is missing or shorter than the bound. The teras migration is `0001_demo` (the spec said `0002`;
+  the teras journal had only `0000`): `demo_templat`, `demo_organisasi`, `demo_pengguna`, `demo_had`. Pure helpers in
+  `packages/teras/src/demo/`: `slugDemo` (prefix + base32 of injected random bytes), `anjakMs`/`hariPenuh`/`anjakHariTempatan`
+  (a missing local time moves past the gap; a repeated hour takes the earlier instant), `dalamCidr`/`ipSah`/`peerDariXff`/`ipKlien`.
+  The trusted list is the Cloudflare ranges (cloudflare.com/ips, 20 Nov 2026) + loopback; `172.16.0.0/12` from the design draft
+  was dropped because the peer is the last `x-forwarded-for` entry, which traefik writes from its socket (Cloudflare edge or the
+  visitor), never traefik's own address.
+- **Why:** the clone, sweep and rate limit (tasks 5–11) build on these; keeping limits in a file follows "values outside code".
+- **Measured:** demo tests teras 127/127, aplikasi 38/38, Tempah 2/2, Hadir 2/2; tsc rc 0 in four packages; sabotage S1 (trust
+  `cf-connecting-ip` from any peer) 4/96 red, S2 (no lifetime upper bound) 4/38 red, S3 (slug length unchecked) 3/38 red. Kiro
+  40.59 credits for three sessions (log `P11b-3-demo-tetapan-data.md`).
+- **Rollback:** the tables are unused until task 5; drop them with a new teras migration, or revert the slice's commits before any
+  deploy (no deployed DB has run `0001_demo` yet). Cloudflare ranges change rarely; update the list in the JSON file, no code.

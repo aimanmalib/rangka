@@ -118,3 +118,53 @@ export const audit = sqliteTable(
   },
   (t) => [index("audit_org_pada_idx").on(t.organisasi_id, t.pada)],
 );
+
+// ---------------------------------------------------------------------------
+// Demo tenants (spec `demo`). Instants are plain integer epoch ms (they are compared and subtracted),
+// unlike the Date-mode columns above.
+// ---------------------------------------------------------------------------
+
+/** The template organisation of each app and the instant its relative times were seeded. Written once by the seed. */
+export const demoTemplat = sqliteTable("demo_templat", {
+  aplikasi: text("aplikasi").primaryKey(),
+  organisasi_id: text("organisasi_id")
+    .notNull()
+    .references(() => organisasi.id, { onDelete: "restrict" }),
+  disemai_pada: integer("disemai_pada").notNull(),
+});
+
+/** Marks an organisation as a demo tenant, with its expiry. A slug pattern alone never decides this. */
+export const demoOrganisasi = sqliteTable(
+  "demo_organisasi",
+  {
+    organisasi_id: text("organisasi_id")
+      .primaryKey()
+      .references(() => organisasi.id, { onDelete: "cascade" }),
+    aplikasi: text("aplikasi").notNull(),
+    dicipta_pada: integer("dicipta_pada").notNull(),
+    tamat_pada: integer("tamat_pada").notNull(),
+  },
+  (t) => [index("demo_organisasi_tamat_idx").on(t.tamat_pada)],
+);
+
+/** Lets the sweep delete demo users: `ahli` cascades from the user, not to it. */
+export const demoPengguna = sqliteTable("demo_pengguna", {
+  pengguna_id: text("pengguna_id")
+    .primaryKey()
+    .references(() => pengguna.id, { onDelete: "cascade" }),
+  organisasi_id: text("organisasi_id")
+    .notNull()
+    .references(() => organisasi.id, { onDelete: "cascade" }),
+  peranan: text("peranan", { enum: ["pentadbir", "staf", "pengguna"] }).notNull(),
+});
+
+/** Rate-limit counter per keyed hash of (app, address) and window index. Holds no address. */
+export const demoHad = sqliteTable(
+  "demo_had",
+  {
+    kunci: text("kunci").notNull(),
+    tetingkap: integer("tetingkap").notNull(),
+    bil: integer("bil").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.kunci, t.tetingkap] })],
+);

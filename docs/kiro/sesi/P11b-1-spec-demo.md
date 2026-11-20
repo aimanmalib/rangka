@@ -40,4 +40,4 @@ name (each app its own budget) and uses a dedicated secret `RANGKA_DEMO_RAHSIA` 
 - `legasi semak --ciptaan hk-2026-kiroween-2026 --kandidat` on each: LULUS.
 - Orchestrator review of the first draft: decisions 1–8 of the prompt present; GET start route replaced (P11b-2, reason above);
   `grep GET` after P11b-2: only the "GET answers 405" lines remain (plus the task 19 leftover, fixed by hand).
-- No product code changed, so `bash scripts/gerbang-ujian.sh` is not affected; run before commit: see the commit message.
+- `bash scripts/gerbang-ujian.sh` (Node 22) after the spec commit `05e3958`: rc 0 (lint + typecheck + vitest + BM/EN keys, `semak-i18n` 0 problems); `pagar semak`: LULUS. No product code changed.

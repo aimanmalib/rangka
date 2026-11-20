@@ -1104,3 +1104,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   missing label costs 4 points, so use `--min 100` to catch regressions from today's 100).
   Kiro 2.26 credits.
 - **Rollback:** delete `e2e/lighthouse_a11y.py` (no product code depends on it).
+
+## D78: The 10-second demo is specified first: one private tenant per visitor, POST-only start, sign-up off (20 Nov 2026, P11b-1)
+- **Decision:** P11b is built from a Kiro spec `.kiro/specs/demo/` (R1–R8, correctness properties D1–D10, tasks 1–19 in four
+  slices: a data layer + clone + expiry + reset script, b sign-up off + rate limit, c buttons + start route + laman links, d e2e).
+  Key choices: each "Try as admin/teacher" press with no live demo session creates a private tenant cloned in one transaction from
+  the fictional seed organisation, with times shifted to now (Tempah by whole local days, Hadir by milliseconds); a demo marker table
+  (not a slug pattern) decides what may be deleted; lifetime ≤ 24 h as a setting; one tenant per app host (no cross-domain cookie);
+  the start route is `POST` only with an `Origin` check (GET → 405), the buttons are forms on each app's sign-in page and laman links
+  to `/<lokal>/masuk?demo=1`; rate limit counted in a DB table keyed by an HMAC (dedicated secret `RANGKA_DEMO_RAHSIA`) of app +
+  client address, where `cf-connecting-ip` is used only when the peer is a trusted proxy; public sign-up answers 403 by a setting;
+  `pnpm demo:set-semula` deletes every demo tenant and re-seeds idempotently. All limits live in `packages/aplikasi/demo.lalai.json`.
+- **Why:** judges must get in without a password and must not see or dirty each other's data (plan P11b, juri §5 no. 3). Kiro's
+  first draft started the demo with a GET link; the orchestrator rejected it because prefetchers, chat previews and crawlers would
+  create tenants and spend the visitor's rate-limit budget before any click.
+- **Measured:** spec only; `legasi semak --lintas` and `--ciptaan hk-2026-kiroween-2026` LULUS on all three files. Kiro 5.35 credits
+  (log `P11b-1-spec-demo.md`). Open assumptions to prove in the build tasks: the peer is the last `x-forwarded-for` entry (traefik,
+  verify in P12), better-auth server-side session creation (task 12 spike with a fallback), `disableSignUp` status code (task 10).
+- **Rollback:** delete `.kiro/specs/demo/` (no code depends on it yet).

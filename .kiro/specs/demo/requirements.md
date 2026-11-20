@@ -1,0 +1,121 @@
+# Requirements — demo (the "10-second demo")
+
+A judge opens a live URL, presses **Try as admin** or **Try as teacher**, and is inside a working Tempah or Hadir in about 10 seconds,
+in a private copy of the fictional demo organisation that no other visitor sees. No password is typed and no account is created by the visitor.
+It reuses the skeleton requirements of `rangka-teras` (R3 tenancy, R4 roles and sign-in, R5 settings, R6 audit) and the Tempah and Hadir
+specs. In this file "skeleton R<n>" means a requirement of `rangka-teras`; plain R<n> means this spec.
+Source: owner's brief for P11b. Hosts: laman `rangka.sasateguh.com`, Tempah `tempah-rangka.sasateguh.com`, Hadir `hadir-rangka.sasateguh.com`.
+
+Terms: **tenan demo** a demo organisation owned by one visitor; **templat** the seeded fictional organisation `sk-cempaka-biru` (never edited
+by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles are the skeleton roles: "Try as admin" = `pentadbir`, "Try as teacher" = `staf`.
+
+## R1 — One private tenant per visitor
+**User story:** As a judge, I want my own copy of the demo, so that nothing another judge does changes what I see.
+- WHEN a visitor with no live demo session presses a butang demo THEN the system SHALL create one new tenan demo for the app they pressed it in,
+  and sign them in as that tenant's demo user for the chosen role.
+- The tenant SHALL have its own organisation, whose slug is the settings prefix (R8) plus a random part of at least 80 bits from a
+  cryptographically secure generator. The slug SHALL NOT be listed anywhere and SHALL NOT be derived from the IP or the time.
+- The demo user of a tenant SHALL be a member of that tenant only (skeleton R3, R4).
+- WHEN the same browser already holds a session of a live tenan demo and presses a butang demo THEN the system SHALL reuse that tenant and sign in
+  as the demo user of the other role in it. One browser SHALL NOT own two live tenants of one app.
+- Two visitors SHALL NEVER share a tenant, a demo user or a session. Every query stays scoped to the organisation (skeleton R3).
+- The tenan demo SHALL carry a demo marker in the database (R4). A slug pattern alone SHALL NOT decide whether an organisation is a demo.
+
+## R2 — Clone of the template, times shifted
+**User story:** As a judge, I want the demo to look current and full of data, so that I can judge the app without setting anything up.
+- WHEN a tenan demo is created THEN the system SHALL copy, in one database transaction: the organisation name and settings, the members
+  (as new demo users, never the template's accounts), and the data of the app: for Tempah the sumber, the Tempah settings and the tempahan; for Hadir the sesi,
+  their expected lists, the Hadir settings and the past kehadiran.
+- IF any step fails THEN the system SHALL leave nothing behind (no organisation, no user, no session).
+- Every copied row SHALL get a new id; every reference inside the copy (booker, opener, marker, expected person, sumber, sesi) SHALL point at the new ids.
+- Every instant SHALL be shifted by the time between the template's seed time and now, so that "today", "next few days" and an open sesi that started
+  minutes ago look current. Tempah shifts by whole local days of the organisation zone, so slot boundaries and weekdays stay valid; Hadir shifts
+  by exact milliseconds so the open sesi keeps its age.
+- Nothing is copied that is secret or per-run: no password, no stored kod, no wrong-attempt counter, no sessions, no audit rows.
+- The template itself SHALL stay unchanged by any clone.
+
+## R3 — Start route and buttons
+**User story:** As a judge, I want one press to get in, so that I see the product within 10 seconds.
+- The system SHALL show "Try as admin" and "Try as teacher" on the sign-in page of Tempah and of Hadir only, each as a small `<form method="post">`
+  that works without JavaScript; while a request runs the button shows a busy state and cannot be pressed twice. When the sign-in URL carries `?demo=1`
+  the buttons sit at the top, above the password form; otherwise below it. The labels, the explanation ("a private copy, deleted after the lifetime")
+  and every error SHALL come from the message files in BM and EN (skeleton R2).
+- Each demo card of laman SHALL link to the sign-in page of that app (`/<lokal>/masuk?demo=1`). Laman SHALL NOT start a demo, SHALL NOT call the start route
+  and SHALL NOT share a cookie across domains.
+- The start route SHALL be `POST /api/demo/mula` only (form fields `butang`, `lokal`), one shared handler in `@rangka/aplikasi`, mounted by Tempah and by Hadir
+  under their own host. It SHALL create the session cookie of that host. A GET (or any other method) SHALL answer 405 and create nothing, so link prefetch,
+  link previews and crawlers cannot start a demo or spend a visitor's rate-limit budget.
+- The handler SHALL check that `Origin` (or `Referer` when `Origin` is absent) equals the app's own origin, taken from the auth base URL. Otherwise it
+  SHALL answer 403 and create nothing. The response SHALL carry `Cache-Control: no-store` and `noindex`.
+- WHEN the start succeeds THEN the system SHALL redirect to the organisation home in the visitor's locale (`ms` default).
+- IF the start fails (rate limit R5, cap R5, demo off, server error) THEN the system SHALL redirect to the sign-in page with a translated message
+  and SHALL create nothing. Raw errors SHALL NOT be shown.
+- The route SHALL answer only for the roles listed in settings (R8), and SHALL be disabled when demo is off in settings.
+- The phone layout of skeleton R7 applies: buttons ≥ 44 px, no horizontal overflow at 320 px.
+
+## R4 — Lifetime and expiry
+**User story:** As the owner, I want demo data to disappear, so that the disk stays small and old visitors' data is not kept.
+- Each tenan demo SHALL have an expiry instant = creation + lifetime from settings (default 24 h, never more than the maximum in settings, 24 h).
+  A session of a demo user SHALL NOT outlive its tenant.
+- WHEN a demo is started THEN the system SHALL first delete every expired tenan demo of that app: its app rows, its organisation (cascade),
+  its demo users and their sessions.
+- An expired tenant SHALL be refused at once (the layout treats it as not found) even before it is swept.
+- The system SHALL delete only organisations carrying the demo marker. The templat and every non-demo organisation SHALL never be changed or deleted,
+  whatever their slug looks like.
+- The system SHALL NOT keep demo data longer than the lifetime. There is no extension.
+
+## R5 — Rate limit and capacity
+**User story:** As the owner, I want a script not to be able to fill the disk, so that the public demo stays up.
+- The system SHALL limit starts per client address: at most N in the window of M minutes (settings, e.g. N per hour). Every start attempt counts, including a reuse.
+- The client address SHALL be the `cf-connecting-ip` header only when the TCP peer is in the trusted proxy list of settings (Cloudflare ranges and the local reverse proxy).
+  Otherwise the system SHALL use the peer address itself and ignore every client-supplied forwarding header.
+- Over the limit, the system SHALL refuse with a translated message that names the wait in minutes, and SHALL create nothing.
+- The system SHALL cap the number of live tenan demo (settings). At the cap, after sweeping the expired ones, a start SHALL be refused with a translated message.
+- The counter SHALL be kept in the database, so that it applies across containers that share the file and survives a restart. It SHALL hold only a keyed hash.
+  The hashed value includes the app name (`aplikasi`) as well as the address, so Tempah and Hadir each have their own budget.
+- The hash key SHALL be a dedicated environment variable `RANGKA_DEMO_RAHSIA` of at least 32 characters, not `BETTER_AUTH_SECRET`. It is required while demo is on:
+  if it is missing or too short the app SHALL refuse to start any demo (the start answers as "demo off", the buttons are hidden) and log one clear line without the value.
+
+## R6 — Public sign-up off
+**User story:** As the owner, I want nobody to create accounts on the live hosts, so that the demo is not a free sign-up service.
+- WHILE the sign-up setting is off (default off) the endpoint `POST /api/auth/sign-up/*` SHALL answer 403 and create nothing, in every app. The setting is read at request time.
+- Demo users SHALL be created on the server only, by the start route (R1) or the seed. They SHALL have no password a person can use: the only way in is the start route.
+- Existing sign-in of seeded accounts (`POST /api/auth/sign-in/email`) SHALL keep working.
+
+## R7 — Reset script
+**User story:** As the owner, I want one command that returns the demo to a clean state, so that a nightly job can run it.
+- `pnpm demo:set-semula` SHALL delete every tenan demo of every app (with the cleanup of R4), then seed the templat if it is missing, and exit 0.
+- Running it twice SHALL give the same state: no tenant, the same template rows, exit 0. It SHALL NOT touch non-demo data except the idempotent template seed.
+- The script SHALL print counts only, never a slug of a visitor, a kod or an address. It SHALL exit non-zero with a plain message if the database or the migrations are missing.
+- The nightly host cron is part of build phase P12. Note for P12: cron runs with `PATH=/usr/bin:/bin`, so it must call Node 22 by an absolute path given in an environment variable, and `tsx` by repo path.
+
+## R8 — Settings and audit
+**User story:** As the owner, I want every demo limit to be a setting, so that I can tune it without a deploy.
+- These values SHALL live in config with a default and a schema, never in code: demo on/off, lifetime (≤ max), slug prefix, the rate limit (N, M), the cap on live tenants,
+  the trusted proxy list, the buttons (key, role, label key) and the sign-up on/off. Defaults are in one file in `packages/aplikasi`; an app may override in its `konfig.json`.
+- An invalid config SHALL stop the app at load with a clear message (as Hadir R3 does).
+- WHEN a demo is started, a rate limit is hit for the first time in a window, or tenants are cleaned THEN the system SHALL append an audit entry (skeleton R6).
+  The entry SHALL NOT contain an IP address, in clear or hashed; the hash lives only in the rate-limit table.
+- Audit rows cascade with their organisation, so entries about deleted or refused tenants SHALL be written under the templat organisation.
+
+## Out of scope
+- Real accounts, email verification, password reset and payments in the demo.
+- Keeping demo data longer than the lifetime, or exporting it.
+- Sharing a tenant between visitors, or between the Tempah and Hadir hosts of one visitor (each host has its own tenant).
+- A cross-domain session or single sign-on between laman, Tempah and Hadir.
+- Captcha or bot detection beyond the rate limit and the cap.
+- The nightly cron itself, the image and `deploy/` changes (P12).
+
+## Build phases
+
+| Requirement | Slice | Note |
+|---|---|---|
+| R1 One private tenant per visitor | P11b-a (data), P11b-c (route) | Marker tables, tenant creation, reuse |
+| R2 Clone of the template | P11b-a | One transaction, id remap, shift |
+| R3 Start route and buttons | P11b-c | Shared handler, both apps, laman links |
+| R4 Lifetime and expiry | P11b-a | Sweep on start; expired tenant refused |
+| R5 Rate limit and capacity | P11b-b | Table counter, trusted-proxy check, cap |
+| R6 Public sign-up off | P11b-b | 403 wrapper plus better-auth option |
+| R7 Reset script | P11b-a | Root script; cron in P12 |
+| R8 Settings and audit | P11b-a (schema, audit), P11b-b (limits) | One defaults file |
+| e2e of R1, R3, R5, R6 | P11b-d | Playwright WebKit iPhone 13 |

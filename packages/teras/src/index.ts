@@ -93,6 +93,14 @@ export { panjangAksara } from "./teks";
 export { asalHttp } from "./url";
 
 // ---------------------------------------------------------------------------
+// Demo tenants (pure: slug, time shift, client address; no DB)
+// ---------------------------------------------------------------------------
+
+export { anjakHariTempatan, anjakMs, hariPenuh } from "./demo/anjak";
+export { cidrSah, dalamCidr, ipKlien, ipSah, peerDariXff } from "./demo/ip";
+export { base32, panjangBase32, slugDemo } from "./demo/slug";
+
+// ---------------------------------------------------------------------------
 // Dates (pure, zone-aware helpers shared by laman, Tempah and Hadir)
 // ---------------------------------------------------------------------------
 

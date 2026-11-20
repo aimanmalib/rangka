@@ -1,5 +1,6 @@
 // Grid view model (R5, R8): the date parameter, the date strip, the type filter and the cells of the grid.
 
+import { satuNilai } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import { hadHariUjian, ISNIN, SEKARANG, SELASA, slotUjian, utc, waktuKerja } from "../ujian/dasarTempahan";
 import {
@@ -7,7 +8,6 @@ import {
   formatMinit,
   jenisDipilih,
   pautanHari,
-  satuNilai,
   senaraiTarikh,
   tarikhDipilih,
   tarikhPanjang,

@@ -1,8 +1,8 @@
 import { muatKonfig, muatNavigasiKonfig, muatTetapanAuth, muatTetapanQr } from "@rangka/aplikasi";
+import { jenisTempoh } from "@rangka/teras";
 import { z } from "zod";
 import konfigMentah from "../konfig.json" with { type: "json" };
 import { type ItemNavigasi, kunciPerlu } from "./domain/navigasi";
-import { jenisTempoh } from "./domain/penggunaan";
 import { skemaTetapanTempah } from "./tetapan/skema";
 
 export const konfig = muatKonfig(konfigMentah);

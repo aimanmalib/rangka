@@ -96,7 +96,20 @@ export { asalHttp } from "./url";
 // Dates (pure, zone-aware helpers shared by laman, Tempah and Hadir)
 // ---------------------------------------------------------------------------
 
+export type { JulatHari } from "./waktu/hari";
+export { julatHari } from "./waktu/hari";
 export { tahunBulan, tambahHari, tarikhDiZon, tarikhPendek } from "./waktu/tarikh";
+export type { JenisTempoh, Tempoh } from "./waktu/tempoh";
+export { jenisTempoh, tarikhDalamHad, tempohLaporan, tempohSebelum, tempohSelepas } from "./waktu/tempoh";
+export {
+  formatPeratus,
+  formatTempoh,
+  lebarBar,
+  pautanLaporan,
+  satuNilai,
+  tarikhLaporanDipilih,
+  tempohDipilih,
+} from "./waktu/tempohPaparan";
 export type { BacaanTempatan } from "./waktu/zon";
 export {
   bacaanTempatan,

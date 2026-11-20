@@ -4,11 +4,10 @@
 // - utilisation is within 0–100 when tempahan lie inside opening hours and do not overlap within one sumber.
 // The reference below is written from the R13 text, not from the implementation. Limits come from generated values.
 
-import { hariMingguTarikh, minitDariJam, type Tetapan, tambahHari, tempatanKeUtc } from "@rangka/teras";
+import { hariMingguTarikh, julatHari, minitDariJam, type Tetapan, tambahHari, tempatanKeUtc } from "@rangka/teras";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { arbStatus, arbTarikh, arbWaktuOperasi, arbZon } from "../ujian/penjana";
-import { julatHari } from "./hari";
 import { type HasilPenggunaan, hitungPenggunaan, type TempahanLaporan } from "./penggunaan";
 
 const MS_MINIT = 60_000;

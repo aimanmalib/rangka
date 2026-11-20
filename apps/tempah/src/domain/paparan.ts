@@ -1,13 +1,8 @@
 // View model of the day grid page (R5, R8). Pure: no DB, no React, no clock reads (today is a parameter).
 
-import { tambahHari, tarikhSah } from "@rangka/teras";
+import { satuNilai, tambahHari, tarikhSah } from "@rangka/teras";
 import { bertindih } from "./bertindih";
 import { type KeadaanSlot, keadaanSlot, type Slot } from "./slot";
-
-/** A search parameter as Next gives it: absent, one value, or repeated. The first value wins. */
-export function satuNilai(nilai: string | string[] | undefined): string | undefined {
-  return Array.isArray(nilai) ? nilai[0] : nilai;
-}
 
 /** `?tarikh` if it is a real date within today … today + `hariKeHadapan`, otherwise today. */
 export function tarikhDipilih(param: string | string[] | undefined, hariIni: string, hariKeHadapan: number): string {

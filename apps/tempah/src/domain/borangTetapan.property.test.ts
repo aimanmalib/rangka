@@ -1,12 +1,14 @@
 // Property of the resource type keys (R3, R2): whatever the labels, the derived keys are unique, non-empty and made of
 // `a-z`, `0-9` and `-`, and a key that already exists is never reused. Validates R3 (type keys the schema accepts).
 // The checks are plain predicates (not `expect` in loops) and the runs are few, so the file stays fast on a slow machine.
+// `turunSemuaKunci` and `nomborKetat` now live in `@rangka/teras`; teras has no fast-check, so their properties stay here.
 
+import { nomborKetat, turunSemuaKunci } from "@rangka/teras";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { skemaTetapanTempah } from "../tetapan/skema";
 import { tetapanTempahContoh } from "../ujian/fixture";
-import { bacaBorangTetapan, nomborKetat, turunSemuaKunci } from "./borangTetapan";
+import { bacaBorangTetapan } from "./borangTetapan";
 
 const MASA_HAD = 30_000;
 const RUNS = { numRuns: 40 };

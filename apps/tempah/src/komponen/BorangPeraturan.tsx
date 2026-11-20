@@ -5,6 +5,7 @@
 // A type keeps its key for life (sumber refer to it), so the key is never shown or edited: a new row sends an empty key
 // and the server derives it. The result is announced in the shared notice (`PenyediaNotis`).
 
+import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "@rangka/teras";
 import { Butang } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useId, useRef, useState } from "react";
@@ -13,7 +14,6 @@ import type { TetapanTempah } from "@/tetapan/skema";
 import MedanBorang, { SenaraiRalat } from "./MedanBorang";
 import { useNotis } from "./PenyediaNotis";
 import s from "./peraturan.module.css";
-import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "./ralatBorang";
 
 interface BarisJenis {
   /** Local id for React; not sent. */

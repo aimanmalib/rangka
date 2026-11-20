@@ -5,13 +5,13 @@
 // A sumber whose stored type is no longer in the settings keeps it as the selected option (labelled with its key), so
 // saving only the names never forces a type change.
 
+import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "@rangka/teras";
 import { Butang } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
 import type { HasilSumberBorang } from "@/servis/tetapanBorang";
 import MedanBorang, { SenaraiRalat } from "./MedanBorang";
 import { useNotis } from "./PenyediaNotis";
-import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "./ralatBorang";
 import s from "./sumberTetapan.module.css";
 
 export interface PilihanJenis {

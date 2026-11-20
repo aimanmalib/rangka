@@ -16,6 +16,7 @@ export * as skema from "./db/skema";
 // ---------------------------------------------------------------------------
 
 export { pastikanDibenarkan, pastikanPeranan, perananAhli, RalatAkses } from "./akses";
+export { jagaAkses } from "./borangAkses";
 
 // ---------------------------------------------------------------------------
 // Audit log

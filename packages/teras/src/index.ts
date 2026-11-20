@@ -39,6 +39,34 @@ export type { Gagal, ParamRalat } from "./hasil";
 export { adalahRalatSibuk, gagal, teksRalat } from "./hasil";
 
 // ---------------------------------------------------------------------------
+// Settings form readers and field-error helpers (pure; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export type {
+  Badan,
+  BarisBerlabel,
+  HasilBarisBerlabel,
+  NilaiRalat,
+  PetaMedan,
+  PilihanBarisBerlabel,
+  RalatBorang,
+} from "./borang";
+export {
+  bacaBarisBerlabel,
+  badanDari,
+  kotakTanda,
+  nomborKetat,
+  paramRalat,
+  petaRalat,
+  ralatMedan,
+  ralatTiadaAkses,
+  ralatUnik,
+  slugKunci,
+  teksPangkas,
+  turunSemuaKunci,
+} from "./borang";
+
+// ---------------------------------------------------------------------------
 // QR code as SVG (pure, no network; shared by Tempah and Hadir)
 // ---------------------------------------------------------------------------
 

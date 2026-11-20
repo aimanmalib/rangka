@@ -2,19 +2,10 @@
 // object) becomes a candidate for `skemaTetapanTempah`, or the arguments of the sumber service. No DB, no Next, no
 // clock. Nothing here decides whether a value is allowed by the booking rules: that is the schema and the services.
 // A value that does not parse is kept as it came, so the schema rejects it under the field's own key, never as `NaN`.
+// The generic readers (body, numbers, checkbox, text, type rows with their form limits) and the error types live in
+// `@rangka/teras`.
 
-import { panjangAksara } from "@rangka/teras";
-
-/** Values that fill the placeholders of an error message. */
-export type NilaiRalat = Readonly<Record<string, string | number>>;
-
-/** A field error the screen shows under the field. `medan` is a path such as `panjangSlotMinit` or `jenisSumber.2.label.ms`. */
-export interface RalatBorang {
-  medan: string;
-  /** A `ralat.*` message key. */
-  kunci: string;
-  nilai?: NilaiRalat;
-}
+import { bacaBarisBerlabel, badanDari, kotakTanda, nomborKetat, type RalatBorang, teksPangkas } from "@rangka/teras";
 
 /** Form limits, read from `konfig.json` by the caller. */
 export interface HadBorangTetapan {
@@ -30,89 +21,6 @@ const kunciRalat = {
   kapasiti: "ralat.tempah.sumber.kapasiti",
   tidakDijumpai: "ralat.tempah.tidakDijumpai",
 } as const;
-
-// ---------------------------------------------------------------------------
-// Reading the body
-// ---------------------------------------------------------------------------
-
-interface Badan {
-  satu(nama: string): unknown;
-  banyak(nama: string): unknown[];
-}
-
-/** A `FormData` or a plain object as one reader. Anything else reads as an empty body. */
-function badanDari(mentah: unknown): Badan {
-  if (typeof FormData !== "undefined" && mentah instanceof FormData) {
-    return { satu: (n) => mentah.get(n) ?? undefined, banyak: (n) => mentah.getAll(n) };
-  }
-  const objek: Record<string, unknown> =
-    typeof mentah === "object" && mentah !== null && !Array.isArray(mentah) ? (mentah as Record<string, unknown>) : {};
-  return {
-    satu: (n) => objek[n],
-    banyak: (n) => {
-      const nilai = objek[n];
-      if (Array.isArray(nilai)) return nilai;
-      return nilai === undefined ? [] : [nilai];
-    },
-  };
-}
-
-/** Longest run of digits read as a number: stays below `Number.MAX_SAFE_INTEGER`. */
-const digitMaks = 15;
-const hanyaDigit = new RegExp(`^[0-9]{1,${digitMaks}}$`);
-
-/**
- * A whole number from text. "30" and " 30 " give 30; "", "3.5", "1e2", "-1", "30x" and anything longer than 15 digits
- * stay as the original text, so the schema refuses them. A number is passed on as it is (the schema checks it).
- */
-export function nomborKetat(nilai: unknown): unknown {
-  if (typeof nilai !== "string") return nilai;
-  const teks = nilai.trim();
-  return hanyaDigit.test(teks) ? Number(teks) : nilai;
-}
-
-/** A checkbox: ticked when present as `true`, "on", "true" or "1". Absent means not ticked. */
-function kotakTanda(nilai: unknown): boolean {
-  return nilai === true || nilai === "on" || nilai === "true" || nilai === "1";
-}
-
-function teksPangkas(nilai: unknown): string {
-  return typeof nilai === "string" ? nilai.trim() : "";
-}
-
-// ---------------------------------------------------------------------------
-// Resource type keys
-// ---------------------------------------------------------------------------
-
-/** Lowercase `a-z0-9-` from a label: accents dropped, any other run of characters becomes one hyphen. Can be empty. */
-export function slugKunci(teks: string): string {
-  return teks
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/**
- * One key per label, in order. A key is the label's slug, `jenis-<n>` when that is empty (`n` is the row number in
- * `nomor`, or the position in `label` when not given), and gets a numeric suffix until it is unused. The result is
- * unique, never empty, matches `^[a-z0-9-]+$` and differs from every key in `sedia`.
- */
-export function turunSemuaKunci(
-  label: readonly string[],
-  sedia: readonly string[] = [],
-  nomor: readonly number[] = [],
-): string[] {
-  const guna = new Set(sedia);
-  return label.map((teks, i) => {
-    const asas = slugKunci(teks) || `jenis-${nomor[i] ?? i + 1}`;
-    let kunci = asas;
-    for (let n = 2; guna.has(kunci); n++) kunci = `${asas}-${n}`;
-    guna.add(kunci);
-    return kunci;
-  });
-}
 
 // ---------------------------------------------------------------------------
 // Booking rules form
@@ -132,44 +40,11 @@ export interface CalonTetapan {
  */
 export function bacaBorangTetapan(mentah: unknown, had: HadBorangTetapan): CalonTetapan {
   const badan = badanDari(mentah);
-  const kunci = badan.banyak("jenisKunci").map(teksPangkas);
-  const ms = badan.banyak("jenisMs").map(teksPangkas);
-  const en = badan.banyak("jenisEn").map(teksPangkas);
-  const bil = Math.max(kunci.length, ms.length, en.length);
-
-  const baris = Array.from({ length: bil }, (_, i) => ({
-    nombor: i + 1,
-    kunci: kunci[i] ?? "",
-    ms: ms[i] ?? "",
-    en: en[i] ?? "",
-  }));
-  const diberi = baris.map((b) => b.kunci).filter((k) => k !== "");
-  const baharu = baris.filter((b) => b.kunci === "");
-  const diturunkan = turunSemuaKunci(
-    baharu.map((b) => (slugKunci(b.ms) !== "" ? b.ms : b.en)),
-    diberi,
-    baharu.map((b) => b.nombor),
-  );
-  let ke = 0;
-  const jenisSumber = baris.map((b) => ({
-    kunci: b.kunci !== "" ? b.kunci : (diturunkan[ke++] ?? ""),
-    label: { ms: b.ms, en: b.en },
-  }));
-
-  const ralat: RalatBorang[] = [];
-  if (bil > had.bilJenisMaks) {
-    ralat.push({ medan: "jenisSumber", kunci: kunciRalat.jenisBanyak, nilai: { had: had.bilJenisMaks } });
-  }
-  baris.forEach((b, i) => {
-    for (const bahasa of ["ms", "en"] as const) {
-      if (panjangAksara(b[bahasa]) > had.panjangLabelJenisMaks) {
-        ralat.push({
-          medan: `jenisSumber.${i}.label.${bahasa}`,
-          kunci: kunciRalat.jenisLabelPanjang,
-          nilai: { had: had.panjangLabelJenisMaks },
-        });
-      }
-    }
+  const { baris, ralat } = bacaBarisBerlabel(badan, {
+    badan: { kunci: "jenisKunci", ms: "jenisMs", en: "jenisEn" },
+    medan: "jenisSumber",
+    had: { bilMaks: had.bilJenisMaks, panjangLabelMaks: had.panjangLabelJenisMaks },
+    kunciRalat: { banyak: kunciRalat.jenisBanyak, labelPanjang: kunciRalat.jenisLabelPanjang },
   });
 
   return {
@@ -178,7 +53,7 @@ export function bacaBorangTetapan(mentah: unknown, had: HadBorangTetapan): Calon
       panjangMaksMinit: nomborKetat(badan.satu("panjangMaksMinit")),
       hariKeHadapan: nomborKetat(badan.satu("hariKeHadapan")),
       perluKelulusan: kotakTanda(badan.satu("perluKelulusan")),
-      jenisSumber,
+      jenisSumber: baris,
     },
     ralat,
   };

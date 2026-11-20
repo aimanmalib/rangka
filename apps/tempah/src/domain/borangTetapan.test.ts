@@ -1,18 +1,10 @@
-// The settings forms as pure functions (R3, R12): strict numbers, checkbox, type rows with their keys, the sumber form.
-// Bodies are built from fixture settings; no default number is asserted.
+// The settings forms as pure functions (R3, R12): checkbox, type rows with their keys, the sumber form.
+// Bodies are built from fixture settings; no default number is asserted. The generic readers are tested in teras.
 
 import { describe, expect, it } from "vitest";
 import { kunciRalatTetapan, skemaTetapanTempah, type TetapanTempah } from "../tetapan/skema";
 import { tetapanTempahContoh } from "../ujian/fixture";
-import {
-  bacaBorangSumber,
-  bacaBorangTetapan,
-  bacaBorangTogol,
-  type HadBorangTetapan,
-  nomborKetat,
-  slugKunci,
-  turunSemuaKunci,
-} from "./borangTetapan";
+import { bacaBorangSumber, bacaBorangTetapan, bacaBorangTogol, type HadBorangTetapan } from "./borangTetapan";
 
 const had: HadBorangTetapan = { panjangLabelJenisMaks: 12, bilJenisMaks: 4 };
 
@@ -33,29 +25,6 @@ function badanDari(t: TetapanTempah, ganti: Record<string, unknown> = {}): Recor
 const jenisA = { kunci: "jenis-a", label: { ms: "Jenis A", en: "Type A" } };
 const jenisB = { kunci: "jenis-b", label: { ms: "Jenis B", en: "Type B" } };
 const tetapan = () => tetapanTempahContoh({ jenisSumber: [jenisA, jenisB] });
-
-describe("nomborKetat", () => {
-  it.each([
-    ["30", 30],
-    [" 30 ", 30],
-    ["0", 0],
-    ["007", 7],
-    [42, 42],
-  ])("reads %j as %j", (masuk, jangka) => {
-    expect(nomborKetat(masuk)).toBe(jangka);
-  });
-
-  it.each(["", "  ", "3.5", "1e2", " 30x", "-1", "+5", "0x10", "1,000", "٣٠", "9999999999999999"])(
-    "keeps %j as it is, so the schema refuses it",
-    (masuk) => {
-      expect(nomborKetat(masuk)).toBe(masuk);
-    },
-  );
-
-  it("never produces NaN", () => {
-    for (const masuk of ["", "x", "1e2", undefined, null]) expect(Number.isNaN(nomborKetat(masuk))).toBe(false);
-  });
-});
 
 describe("bacaBorangTetapan: numbers and checkbox", () => {
   it("turns a valid body into settings the schema accepts, unchanged", () => {
@@ -188,25 +157,6 @@ describe("bacaBorangTetapan: resource type rows", () => {
   it("a label exactly at the limit is fine, counted in characters", () => {
     const sempadan = "é".repeat(had.panjangLabelJenisMaks);
     expect(baca({ jenisKunci: ["jenis-a"], jenisMs: [sempadan], jenisEn: ["A"] }).ralat).toEqual([]);
-  });
-});
-
-describe("slugKunci", () => {
-  it.each([
-    ["Bilik Darjah", "bilik-darjah"],
-    ["  Dewan  Besar!! ", "dewan-besar"],
-    ["Café Ré", "cafe-re"],
-    ["A_B/C", "a-b-c"],
-    ["???", ""],
-    ["", ""],
-  ])("%j gives %j", (masuk, jangka) => {
-    expect(slugKunci(masuk)).toBe(jangka);
-  });
-});
-
-describe("turunSemuaKunci", () => {
-  it("adds a numeric suffix for a repeated label and avoids the keys already used", () => {
-    expect(turunSemuaKunci(["Bilik", "Bilik", "bilik"], ["bilik"])).toEqual(["bilik-2", "bilik-3", "bilik-4"]);
   });
 });
 

@@ -1,10 +1,9 @@
 // Tempah settings service. Stored in `tetapan_tempah` (not in teras `tetapan`, which would strip unknown keys on save).
 
-import { bezaTetapan, gabungDenganLalai, ralatDariIsu } from "@rangka/teras";
+import { bezaTetapan, gabungDenganLalai, type RalatBorang, ralatDariIsu } from "@rangka/teras";
 import { catatAudit, type Db } from "@rangka/teras/pelayan";
 import { and, eq, inArray } from "drizzle-orm";
 import { sumber, tetapanTempah } from "../db/skema";
-import type { RalatBorang } from "../domain/borangTetapan";
 import { skemaTetapanTempah, type TetapanTempah, tetapanTempahLalai } from "../tetapan/skema";
 import { pastikanIzin } from "./akses";
 

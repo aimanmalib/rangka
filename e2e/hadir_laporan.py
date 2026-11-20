@@ -23,8 +23,10 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms). Per face, each check is prin
   (g) look of the tables: at 1440 each `[data-skrol]` region has scrollWidth <= clientWidth + 1; at every face each
       `[data-lajur="mula"] time` is on one line (height < 1.6 x line-height); on phone faces each row header is >= 150 px
       wide and has `position: sticky`.
+  (CSV) at the end of each face `hadir_csv.py` checks the CSV export of the same week with the same two sesi (task 33).
 Screenshots of (a) go to --gambar. Waits are by conditions, never fixed sleeps. Every sesi this script creates (title prefix
-`e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod, kehadiran, cubaan and audit rows.
+`e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod, kehadiran, cubaan and audit rows; the CSV check
+removes the rows it adds itself (see `hadir_csv_data.bersih_tambahan`).
 
 Usage (through the browser queue on the host):
   ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/hadir_laporan.py [--url http://localhost:3102] [--db state/rangka.db]
@@ -38,14 +40,16 @@ from __future__ import annotations
 import re
 import sys
 import time
-from datetime import date, datetime, time as jam, timedelta
-from decimal import ROUND_HALF_UP, Decimal
+from datetime import date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from playwright.sync_api import Page, expect
 
-from hadir_asas import buka_sesi, jalan_suite, muka_biasa, sambung
+import hadir_csv
+from hadir_asas import (bil_sesi_dalam, buka_sesi, jalan_suite, julat_minggu, muka_biasa, rajah_orang, rajah_sesi,
+                        sambung)
 from hadir_kehadiran import id_dan_nama, semak_susun
 from hadir_layout import AKAR, Semakan, baca_json
 from hadir_saya import ada_jangkaan, id_org, sisip_kehadiran, tutup_db, zon_org
@@ -59,62 +63,8 @@ NOMBOR_JS = """(nama) => [...document.querySelectorAll('main [data-jadual] [data
   .map(e => { const g = getComputedStyle(e); return { l: e.dataset.lajur, a: g.textAlign, v: g.fontVariantNumeric }; })"""
 
 
-# ---- the independent oracle: SQL and arithmetic written here, not taken from the service -----------------------------
-
-def peratus(x: int, y: int) -> Decimal | None:
-    """One decimal, halves up, as the page shows it; None when nobody was expected."""
-    return None if y == 0 else (Decimal(100 * x) / Decimal(y)).quantize(Decimal("0.1"), ROUND_HALF_UP)
-
-
-def muktamad(status: str, mula: int, panjang_minit: int, sekarang: int) -> bool:
-    return status == "ditutup" or mula + panjang_minit * 60_000 <= sekarang
-
-
-def rajah_sesi(db: Path, sid: str, sekarang: int) -> dict:
-    with sambung(db) as c:
-        status, mula, panjang = c.execute("SELECT status, mula, panjang_minit FROM sesi_hadir WHERE id = ?", (sid,)).fetchone()
-        jangka = {r[0] for r in c.execute("SELECT pengguna_id FROM jangkaan WHERE sesi_id = ?", (sid,))}
-        baris = c.execute("SELECT pengguna_id, status FROM kehadiran WHERE sesi_id = ?", (sid,)).fetchall()
-    dalam = [r for r in baris if r[0] in jangka]
-    hadir, lewat = sum(1 for r in dalam if r[1] == "hadir"), sum(1 for r in dalam if r[1] == "lewat")
-    return {"y": len(jangka), "hadir": hadir, "lewat": lewat, "tidakHadir": len(jangka) - hadir - lewat,
-            "tambahan": len(baris) - len(dalam), "peratus": peratus(hadir + lewat, len(jangka)),
-            "muktamad": muktamad(status, mula, panjang, sekarang)}
-
-
-def rajah_orang(db: Path, org_id: str, pid: str, dari: int, hingga: int, sekarang: int) -> dict:
-    with sambung(db) as c:
-        sesi = c.execute("SELECT s.id, s.status, s.mula, s.panjang_minit FROM sesi_hadir s JOIN jangkaan j "
-                         "ON j.sesi_id = s.id AND j.organisasi_id = s.organisasi_id "
-                         "WHERE s.organisasi_id = ? AND j.pengguna_id = ? AND s.mula >= ? AND s.mula < ?",
-                         (org_id, pid, dari, hingga)).fetchall()
-        status = {r[0]: r[1] for r in c.execute(
-            "SELECT sesi_id, status FROM kehadiran WHERE organisasi_id = ? AND pengguna_id = ?", (org_id, pid))}
-    dijangka = hadir = lewat = belum = 0
-    for sid, st, mula, panjang in sesi:
-        if not muktamad(st, mula, panjang, sekarang):
-            belum += 1
-            continue
-        dijangka += 1
-        hadir += status.get(sid) == "hadir"
-        lewat += status.get(sid) == "lewat"
-    return {"dijangka": dijangka, "hadirJumlah": hadir + lewat, "lewat": lewat, "belumMuktamad": belum,
-            "peratus": peratus(hadir + lewat, dijangka)}
-
-
-def julat_minggu(zon: str, mula_minggu: int, hari: date) -> tuple[date, int, int]:
-    """First local day of the week of `hari` and its UTC range [dari, hingga) in ms, cut at local midnight."""
-    awal = hari - timedelta(days=(hari.isoweekday() - mula_minggu) % 7)
-    z = ZoneInfo(zon)
-    ms = lambda d: int(datetime.combine(d, jam(0), tzinfo=z).timestamp() * 1000)
-    return awal, ms(awal), ms(awal + timedelta(days=7))
-
-
-def bil_sesi_dalam(db: Path, org_id: str, dari: int, hingga: int) -> int:
-    with sambung(db) as c:
-        return c.execute("SELECT count(*) FROM sesi_hadir WHERE organisasi_id = ? AND mula >= ? AND mula < ?",
-                         (org_id, dari, hingga)).fetchone()[0]
-
+# The independent oracle (peratus, rajah_sesi, rajah_orang, julat_minggu, bil_sesi_dalam) lives in hadir_asas.py, shared
+# with hadir_csv.py.
 
 def bulan_lain(hari: date, tambah: int) -> date:
     """First day of the month `tambah` months from the month of `hari`."""
@@ -346,9 +296,17 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     ctx_u.close()
     ctx_s.close()
 
+    # (CSV) the export of the same week, with the same two sesi (hadir_csv.py): its own checks and its own rows.
+    hadir_csv.semak_csv(s, b, opts, label, lang, a, benih, d, sid_a, sid_b)
+
+
+def bersih_semua(db: Path) -> int:
+    """The shared cleanup: the CSV check's own rows (a formula-titled sesi is not found by the `e2e-` prefix), then the rest."""
+    return hadir_csv.bersih_tambahan(db) + bersihkan(db)
+
 
 def main() -> int:
-    return jalan_suite(__doc__, bersihkan, muka_biasa, semak_muka)
+    return jalan_suite(__doc__, bersih_semua, muka_biasa, semak_muka)
 
 
 if __name__ == "__main__":

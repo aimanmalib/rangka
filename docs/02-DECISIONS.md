@@ -1015,3 +1015,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   line; sticky row headers ≥ 150 px on phones); Tempah `--aliran laporan` 34/34; vitest teras + Tempah + Hadir + ui 1609/1609 before the
   last two head-only runs, 696/696 on ui + Hadir + Tempah domain after; pagar LULUS. Kiro 24.75 + 8.97 + 6.18 + 2.53 credits.
 - **Rollback:** revert the P9-53…P9-56 commits; Tempah's page returns to its own controls and CSS; no schema or data change.
+
+## D73: Hadir CSV export = three row kinds of exactly the sesi the report page shows; response helpers shared with Tempah (20 Nov 2026, P9-57…P9-59, task 33)
+- **Decision:** `GET o/<slug>/laporan/csv?tempoh&tarikh&baris=sesi|orang|kehadiran` (missing or unknown `baris` → `sesi`). Pentadbir only;
+  anyone else gets 403 plain text, nothing read, no audit. The file holds the same sesi as the page (same `hadSesi` cut and order);
+  `kehadiran` rows = every kehadiran plus one absent row per expected person without a record in a FINAL sesi. Percentages are written
+  with a point (`33.3`) for spreadsheets and left empty for a not-final sesi or nobody expected. One audit `laporan.hadir.eksport`
+  per download (`sasaran` = period, `butiran.baris` = kind; no kod, no names). An empty period renders disabled export text (no link);
+  the route still answers 200 with the header row only, so an old link is not an error. `jawabCsv`/`tolakTeks`/`selamatFail` live in
+  `@rangka/aplikasi` and the export-area CSS in `@rangka/ui` `jadualLaporan.module.css`; Tempah uses both with unchanged behaviour.
+  `lihatLaporanHadir` and the export share one reader (`servis/laporanBaca.ts`).
+- **Why:** R13 names the three row kinds and the formula guard (the same `janaCsv` as Tempah); R14 asks for a disabled export on an
+  empty period; a file that matches the screen avoids two different answers to "how many were present".
+- **Measured:** e2e `hadir_laporan.py` with `hadir_csv.py` (a)–(j), WebKit iPhone 13 ms / 320 en / 1440 ms: **99/99**; sabotage
+  (manual flag never written) → e2e rc 1, 6 of 105 checks GAGAL (both (e) checks on each of the 3 faces), 93 LULUS and vitest 1 failed / 32; restored → green.
+  vitest touched files 82/82; Tempah `--aliran laporan` 34/34; typecheck rc 0; pagar LULUS; legasi --lintas LULUS. Kiro 49.29 credits for three runs (log `P9-57-laporan-csv-hadir.md`).
+- **Rollback:** revert the P9-57…P9-59 commit; Tempah's route and page go back to their own header block and CSS; no schema or data change.

@@ -14,9 +14,12 @@ import signal
 import sqlite3
 import sys
 import time
+from datetime import date, datetime, time as jam, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import Page, sync_playwright
 
@@ -25,6 +28,64 @@ from hadir_layout import AKAR, Semakan, baca_json
 
 def sambung(db: Path) -> sqlite3.Connection:
     return sqlite3.connect(db, timeout=30)
+
+
+# ---- the independent report oracle (hadir_laporan.py, hadir_csv.py): SQL and arithmetic written here, not taken from the
+# ---- service. A sesi is final when stored `ditutup` or past its planned end.
+
+def peratus(x: int, y: int) -> Decimal | None:
+    """One decimal, halves up, as the page shows it; None when nobody was expected."""
+    return None if y == 0 else (Decimal(100 * x) / Decimal(y)).quantize(Decimal("0.1"), ROUND_HALF_UP)
+
+
+def muktamad(status: str, mula: int, panjang_minit: int, sekarang: int) -> bool:
+    return status == "ditutup" or mula + panjang_minit * 60_000 <= sekarang
+
+
+def rajah_sesi(db: Path, sid: str, sekarang: int) -> dict:
+    with sambung(db) as c:
+        status, mula, panjang = c.execute("SELECT status, mula, panjang_minit FROM sesi_hadir WHERE id = ?", (sid,)).fetchone()
+        jangka = {r[0] for r in c.execute("SELECT pengguna_id FROM jangkaan WHERE sesi_id = ?", (sid,))}
+        baris = c.execute("SELECT pengguna_id, status FROM kehadiran WHERE sesi_id = ?", (sid,)).fetchall()
+    dalam = [r for r in baris if r[0] in jangka]
+    hadir, lewat = sum(1 for r in dalam if r[1] == "hadir"), sum(1 for r in dalam if r[1] == "lewat")
+    return {"y": len(jangka), "hadir": hadir, "lewat": lewat, "tidakHadir": len(jangka) - hadir - lewat,
+            "tambahan": len(baris) - len(dalam), "peratus": peratus(hadir + lewat, len(jangka)),
+            "muktamad": muktamad(status, mula, panjang, sekarang)}
+
+
+def rajah_orang(db: Path, org_id: str, pid: str, dari: int, hingga: int, sekarang: int) -> dict:
+    with sambung(db) as c:
+        sesi = c.execute("SELECT s.id, s.status, s.mula, s.panjang_minit FROM sesi_hadir s JOIN jangkaan j "
+                         "ON j.sesi_id = s.id AND j.organisasi_id = s.organisasi_id "
+                         "WHERE s.organisasi_id = ? AND j.pengguna_id = ? AND s.mula >= ? AND s.mula < ?",
+                         (org_id, pid, dari, hingga)).fetchall()
+        status = {r[0]: r[1] for r in c.execute(
+            "SELECT sesi_id, status FROM kehadiran WHERE organisasi_id = ? AND pengguna_id = ?", (org_id, pid))}
+    dijangka = hadir = lewat = belum = 0
+    for sid, st, mula, panjang in sesi:
+        if not muktamad(st, mula, panjang, sekarang):
+            belum += 1
+            continue
+        dijangka += 1
+        hadir += status.get(sid) == "hadir"
+        lewat += status.get(sid) == "lewat"
+    return {"dijangka": dijangka, "hadirJumlah": hadir + lewat, "lewat": lewat, "belumMuktamad": belum,
+            "peratus": peratus(hadir + lewat, dijangka)}
+
+
+def julat_minggu(zon: str, mula_minggu: int, hari: date) -> tuple[date, int, int]:
+    """First local day of the week of `hari` and its UTC range [dari, hingga) in ms, cut at local midnight."""
+    awal = hari - timedelta(days=(hari.isoweekday() - mula_minggu) % 7)
+    z = ZoneInfo(zon)
+    ms = lambda d: int(datetime.combine(d, jam(0), tzinfo=z).timestamp() * 1000)
+    return awal, ms(awal), ms(awal + timedelta(days=7))
+
+
+def bil_sesi_dalam(db: Path, org_id: str, dari: int, hingga: int) -> int:
+    with sambung(db) as c:
+        return c.execute("SELECT count(*) FROM sesi_hadir WHERE organisasi_id = ? AND mula >= ? AND mula < ?",
+                         (org_id, dari, hingga)).fetchone()[0]
 
 
 def hidrat_borang(pg: Page) -> None:

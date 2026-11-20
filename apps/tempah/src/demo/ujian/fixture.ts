@@ -5,9 +5,7 @@ import type { Db } from "@rangka/teras/pelayan";
 import { semaiTemplatTeras, type TemplatDisemai } from "@rangka/teras/ujian/demo";
 import benihMentah from "../../../benih.json" with { type: "json" };
 import { semaiTempah, skemaBenihTempah } from "../../benih/benih";
-
-/** Value of `demo_templat.aplikasi` for Tempah. */
-export const aplikasiTemplatTempah = "tempah";
+import { aplikasiTemplatTempah } from "../index";
 
 /**
  * Seed the template of Tempah into `db` (teras and Tempah migrations applied) and write its `demo_templat` row.

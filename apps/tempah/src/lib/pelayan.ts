@@ -29,3 +29,6 @@ const pelayan = ciptaPelayan({
 });
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg, urlAsasAplikasi } = pelayan;
+
+/** The Tempah part of the demo clone and sweep (demo task 14 hands it to the shared start handler; nothing calls it yet). */
+export { demoTempah as demoAplikasi } from "@/demo";

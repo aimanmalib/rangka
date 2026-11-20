@@ -68,13 +68,14 @@ def ada_jangkaan(db: Path, sid: str, pengguna_id: str) -> bool:
                          (sid, pengguna_id)).fetchone()[0] == 1
 
 
-def sisip_kehadiran(db: Path, sid: str, pengguna_id: str, status: str, pada: int, oleh: str | None) -> None:
-    """A kehadiran row as the services would write it: `manual` follows the marker."""
+def sisip_kehadiran(db: Path, sid: str, pengguna_id: str, status: str, pada: int, oleh: str | None,
+                    dijangka: int = 1) -> None:
+    """A kehadiran row as the services would write it: `manual` follows the marker; `dijangka` is 0 for an extra."""
     with sambung(db) as c:
         org = c.execute("SELECT organisasi_id FROM sesi_hadir WHERE id = ?", (sid,)).fetchone()[0]
         c.execute("INSERT INTO kehadiran (id, organisasi_id, sesi_id, pengguna_id, status, pada, dijangka, manual, ditanda_oleh) "
-                  "VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)",
-                  (f"e2e-{uuid.uuid4()}", org, sid, pengguna_id, status, pada, 0 if oleh is None else 1, oleh))
+                  "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                  (f"e2e-{uuid.uuid4()}", org, sid, pengguna_id, status, pada, dijangka, 0 if oleh is None else 1, oleh))
         c.commit()
 
 

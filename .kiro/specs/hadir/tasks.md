@@ -115,7 +115,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 31. Move `domain/csv.ts` (`selCsv`, `janaCsv`, with `csv.test.ts` and `csv.property.test.ts`) from Tempah to `packages/teras/src/csv.ts`, export from `@rangka/teras`; point Tempah at it.
   - _Requirements: R1, R13_
   - _Properties: P17_
-- [ ] 32. Report: `domain/laporan*.ts` and `servis/laporan.ts` (per sesi: expected, hadir, lewat, absent, extras, percentage or none; per person: sesi expected in, attended, percentage; `dibuka` sesi shown as not final and left out of the per-person percentage; week or month cut at local midnight with `zonMasa`). Page `o/[slug]/laporan/` with right-aligned tabular figures; pentadbir only.
+- [x] 32. Report: `domain/laporan*.ts` and `servis/laporan.ts` (per sesi: expected, hadir, lewat, absent, extras, percentage or none; per person: sesi expected in, attended, percentage; `dibuka` sesi shown as not final and left out of the per-person percentage; week or month cut at local midnight with `zonMasa`). Page `o/[slug]/laporan/` with right-aligned tabular figures; pentadbir only.
   - _Requirements: R13, R4, R10_
   - _Properties: P10, P19_
 - [ ] 33. CSV export `laporan/csv/route.ts`: per sesi, per person and per kehadiran rows, local-time columns, status, manual flag, labels in the user's locale, the shared `janaCsv`, no kod, audit `laporan.hadir.eksport`; 403 plain text for anyone else; export disabled on an empty period.

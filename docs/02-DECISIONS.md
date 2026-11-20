@@ -985,3 +985,33 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** typecheck rc 0; vitest teras + Tempah 74 files 750/750 (same count as before the move; the CSV tests now run under
   teras); biome clean; pagar LULUS. Kiro 1.05 credits (log `P9-51-csv-ke-teras.md`).
 - **Rollback:** revert the P9-51 commit (three renames, one import line, two devDependencies); no behaviour, schema or data change.
+
+## D71: Hadir report = pure domain over shared period helpers; totals and per-person figures count final sesi only (20 Nov 2026, P9-52, task 32)
+- **Decision:** `julatHari` (Tempah `domain/hari.ts`, now `packages/teras/src/waktu/hari.ts` with its own `JulatHari` type) and the
+  week/month period helpers `jenisTempoh`, `Tempoh`, `tempohLaporan`, `tempohSebelum`, `tempohSelepas`, `tarikhDalamHad`
+  (`packages/teras/src/waktu/tempoh.ts`) are exported from `@rangka/teras`; Tempah imports them. Hadir `domain/laporan.ts` builds the
+  report from `kiraKehadiran` + `keadaanBerkesan`: a sesi is FINAL when closed by hand or by its length; open and not-yet-started sesi are
+  listed with `muktamad: false`, never enter a per-person percentage, and are left out of the total row (counted in `bilBelumMuktamad`).
+  A sesi belongs to the period of the local date of its `mula` (`sesiDalamTempoh`, cut at local midnight in `zonMasa`).
+  `servis/laporan.ts` `lihatLaporanHadir` is read-only (no lazy-close write, no audit), pentadbir only, permission checked first, one query
+  per table with `inArray`, at most `tetapan.laporan.hadSesi` sesi (`dipotong` beyond, earliest kept).
+- **Why:** R13 asks for local-midnight cuts with `zonMasa` and both apps already cut periods the same way; one copy keeps the pagar
+  duplicate check green. An open sesi's "absent" count is not real yet, so a total that included it would drop as people arrive.
+- **Measured:** typecheck rc 0; vitest 14 files 162/162 on the moved and new files; three sabotages of the domain → 6, 6, 14 failed;
+  pagar LULUS. Kiro 20.78 credits (log `P9-52-laporan-domain-servis.md`).
+- **Rollback:** revert the P9-52 commit (two renames, moved helpers, new Hadir files, one config key); no schema or data change.
+
+## D72: Hadir report page shares its period controls and table CSS with Tempah (20 Nov 2026, P9-53…P9-56, task 32)
+- **Decision:** the pure view helpers (`tempohDipilih`, `tarikhLaporanDipilih`, `pautanLaporan`, `formatTempoh`, `formatPeratus`,
+  `lebarBar`, `satuNilai`) live in `packages/teras/src/waktu/tempohPaparan.ts`; `@rangka/ui` holds `PemilihTempoh` (week/month switch,
+  previous/next), `KepalaLaporan` (garis + h1 + `PemilihTempoh`, texts through one `teks(kunci)` prop) and `jadualLaporan.module.css`
+  (scroll region, sticky first column, right-aligned tabular figures, percentage bar). `@rangka/ui` now depends on `@rangka/teras`.
+  Hadir `o/[slug]/(biasa)/laporan` is pentadbir only (refusal panel with a back link for others, no query); per-sesi rows put type and a
+  compact local start time under the title; short column headers carry the full name as hidden text; nav item `laporan`
+  (`perlu: lihatLaporan`).
+- **Why:** R13 + `docs/REKA.md` (figures right-aligned, tabular); one copy of the controls keeps both apps identical and the pagar
+  duplicate check green (it failed twice, at 12 and 18 lines, before the head became one component with a short call).
+- **Measured:** e2e `hadir_laporan.py` 54/54 (oracle from the database; at 1440 both table regions sw = cw = 894; start time on one
+  line; sticky row headers ≥ 150 px on phones); Tempah `--aliran laporan` 34/34; vitest teras + Tempah + Hadir + ui 1609/1609 before the
+  last two head-only runs, 696/696 on ui + Hadir + Tempah domain after; pagar LULUS. Kiro 24.75 + 8.97 + 6.18 + 2.53 credits.
+- **Rollback:** revert the P9-53…P9-56 commits; Tempah's page returns to its own controls and CSS; no schema or data change.

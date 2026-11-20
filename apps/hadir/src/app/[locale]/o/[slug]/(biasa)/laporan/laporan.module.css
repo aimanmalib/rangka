@@ -1,0 +1,96 @@
+/* Attendance report page: only what Hadir has. The period controls are `PemilihTempoh` and the table rules are
+ * `@rangka/ui/komponen/jadualLaporan.module.css`; the rules below sit on the Hadir tables (`jadualHadir`) and use a
+ * higher specificity than the shared ones, so Tempah's report is untouched. Tokens only. No shadow, no blur, no gradient. */
+
+.bahagian {
+  margin: var(--ruang-3) 0 0;
+}
+
+.subtajuk {
+  margin: 0 0 var(--ruang-1);
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Column sizes. Figure columns take the width of their content; the row header takes the rest and is never narrower than
+ * a readable title; the percentage cell keeps room for "100.0%" and its bar. */
+table.jadualHadir th:first-child {
+  width: auto;
+  min-width: 12rem;
+  max-width: none;
+  padding-left: var(--ruang-2);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+}
+
+table.jadualHadir thead th,
+table.jadualHadir th.nombor,
+table.jadualHadir td.nombor {
+  width: 1%;
+  white-space: nowrap;
+  hyphens: manual;
+}
+
+table.jadualHadir td.nombor.peratusSel,
+table.jadualHadir th.nombor[data-lajur="peratus"] {
+  min-width: 6.5rem;
+}
+
+/* Figures align with the first line of the title block, not the middle of the row. */
+table.jadualHadir tbody th,
+table.jadualHadir tbody td,
+table.jadualHadir tfoot th,
+table.jadualHadir tfoot td {
+  vertical-align: top;
+}
+
+@media (min-width: 640px) {
+  table.jadualHadir th:first-child {
+    min-width: 16rem;
+  }
+}
+
+.tajukSesi {
+  display: block;
+  font-weight: 600;
+}
+
+/* Second line of the row header: type, local start, and the "not final" tag, all text. */
+.kedua {
+  display: block;
+  color: var(--lembut);
+  font-size: var(--saiz-xs);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.mula,
+.mula time {
+  white-space: nowrap;
+}
+
+/* "Not final": a word in a bordered tag, never colour alone. */
+.tag {
+  display: inline-block;
+  padding: 0 var(--ruang-1);
+  border: 1px solid var(--lembut);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+table.jadualHadir tfoot td.catatanJumlah {
+  border-top: none;
+  color: var(--lembut);
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}

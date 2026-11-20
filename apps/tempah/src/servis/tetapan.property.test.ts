@@ -3,13 +3,13 @@
 // of `zonMasa` and opening hours: after every save the tempahan rows are unchanged (`id`, `sumber_id`, `mula`, `tamat`,
 // `status`). A saved zone changes only how an instant is read, never the instant. Settings come from the generators.
 
+import { tempatanKeUtc } from "@rangka/teras";
 import { type Db, simpanTetapan } from "@rangka/teras/pelayan";
 import { asc, eq } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
-import { tempatanKeUtc } from "../domain/waktu";
 import { tetapanOrgContoh } from "../ujian/fixture";
 import { arbOperasi, arbTetapanTempah, arbWaktuOperasi, arbZon } from "../ujian/penjana";
 import { arbDasar, sediakanOrg, waktuSemuaHari } from "../ujian/servis";

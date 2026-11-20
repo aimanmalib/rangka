@@ -1,6 +1,7 @@
 // Tests of the Tempah demo seed (R1, R2). The organisation and users are fixtures; the seed data is the real benih.json
 // with the fixture e-mail addresses. Limits that the seed depends on (approval on) are written into the fixture, not assumed.
 
+import { hariMingguTarikh } from "@rangka/teras";
 import { bacaTetapan, type Db } from "@rangka/teras/pelayan";
 import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
 import { and, eq } from "drizzle-orm";
@@ -8,7 +9,6 @@ import { describe, expect, it } from "vitest";
 import benihMentah from "../../benih.json" with { type: "json" };
 import { semuaStatus, sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
-import { hariMingguTarikh } from "../domain/waktu";
 import { bacaTetapanTempah } from "../servis/tetapan";
 import { tetapanOrgContoh, tetapanTempahContoh, tulisTetapanTempahMentah } from "../ujian/fixture";
 import { barisAudit } from "../ujian/servis";

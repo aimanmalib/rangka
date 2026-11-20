@@ -1,7 +1,6 @@
-import type { Tetapan } from "@rangka/teras";
+import { type Tetapan, tempatanKeUtc } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import { type ParamHad, semakHad } from "./had";
-import { tempatanKeUtc } from "./waktu";
 
 const hari = { buka: "08:00", tutup: "17:00" };
 const waktuOperasi: Tetapan["waktuOperasi"] = {

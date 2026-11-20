@@ -2,12 +2,11 @@
 // receive. Kept apart from `app/**/tindakan.ts` so it can be tested with a DB and no request. The caller reads the
 // session and passes `aktorId` and `organisasiId`; nothing from the client decides who is booking.
 
-import type { ParamRalat } from "@rangka/teras";
+import { bacaanTempatan, type ParamRalat } from "@rangka/teras";
 import { type Db, RalatAkses } from "@rangka/teras/pelayan";
 import type { Julat } from "../domain/bertindih";
 import { semakInputTempahan } from "../domain/borang";
 import { formatMinit } from "../domain/paparan";
-import { bacaanTempatan } from "../domain/waktu";
 import { buatTempahan } from "./tempahan";
 
 export interface ParamTempahDariBorang {

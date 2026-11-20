@@ -1,7 +1,7 @@
 // Local date/time <-> UTC instant for an IANA zone. Pure: `Intl` only, no clock reads, no DB.
 // Instants are epoch milliseconds. A local time is a calendar date ("YYYY-MM-DD") plus minutes since local midnight.
 
-import { type HariMinggu, hariMinggu } from "@rangka/teras";
+import { type HariMinggu, hariMinggu } from "../tetapan/skema";
 
 const MS_MINIT = 60_000;
 const MS_JAM = 3_600_000;

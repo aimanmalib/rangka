@@ -5,14 +5,13 @@
 //      `param.had` equals the settings value.
 // Each run uses a fresh in-memory database. Limits come from the generated settings; no default number is asserted.
 
-import { tambahHari } from "@rangka/teras";
+import { tambahHari, tempatanKeUtc } from "@rangka/teras";
 import { and, eq, inArray } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
 import { menyekat, statusMenyekat } from "../domain/bertindih";
-import { tempatanKeUtc } from "../domain/waktu";
 import { arbStatus } from "../ujian/penjana";
 import {
   arbDasar,

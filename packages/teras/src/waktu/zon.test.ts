@@ -7,7 +7,7 @@ import {
   ofsetZon,
   tarikhSah,
   tempatanKeUtc,
-} from "./waktu";
+} from "./zon";
 
 const JAM = 3_600_000;
 const MINIT = 60_000;

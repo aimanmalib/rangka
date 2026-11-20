@@ -2,13 +2,12 @@
 // arithmetic that turns a generated range into a valid request. Invented data only. No default setting is asserted:
 // every limit comes from the generated or fixture settings.
 
-import { type Tetapan, tambahHari } from "@rangka/teras";
+import { julatTanpaUbahJam, type Tetapan, tambahHari, tempatanKeUtc } from "@rangka/teras";
 import { type Db, skema } from "@rangka/teras/pelayan";
 import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
 import { eq } from "drizzle-orm";
 import fc from "fast-check";
 import { type StatusTempahan, tempahan } from "../db/skema";
-import { julatTanpaUbahJam, tempatanKeUtc } from "../domain/waktu";
 import { type ParamBuat, ubahStatus } from "../servis/tempahan";
 import type { TetapanTempah } from "../tetapan/skema";
 import { buatSumber, tetapanOrgContoh, tetapanTempahContoh, tulisTetapanTempahMentah } from "./fixture";

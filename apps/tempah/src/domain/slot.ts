@@ -1,9 +1,8 @@
 // Bookable slots of one local day (R4, R5). Pure: the current instant is a parameter.
 
 import type { Tetapan } from "@rangka/teras";
-import { tambahHari, tarikhDiZon } from "@rangka/teras";
+import { hariMingguTarikh, minitDariJam, tambahHari, tarikhDiZon, tempatanKeUtc } from "@rangka/teras";
 import { bertindih, type Julat } from "./bertindih";
-import { hariMingguTarikh, minitDariJam, tempatanKeUtc } from "./waktu";
 
 export interface Slot extends Julat {
   /** Local start and end as minutes since local midnight. */

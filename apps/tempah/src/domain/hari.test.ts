@@ -1,6 +1,6 @@
+import { tempatanKeUtc } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import { julatHari } from "./hari";
-import { tempatanKeUtc } from "./waktu";
 
 const jam = 3_600_000;
 

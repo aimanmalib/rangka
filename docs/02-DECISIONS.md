@@ -964,3 +964,13 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** 30/30 checks, rc 0 (380 s); sabotage (projector shows the kod reversed) 12/30 red; `hadir_daftar.py` 42/42 after the helper move; projector count reached 1 in 2.6 s / 1.5 s (limit 2 × `saatDenyut` + 5 = 11 s); no
   horizontal overflow on five pages per face; 3 audit rows, none holding any of the 4–5 kods shown or typed.
 - **Rollback:** delete `e2e/hadir_aliran.py`; the two moved helpers can stay shared (no behaviour change).
+
+## D69: Zone conversion helpers live in `@rangka/teras` (20 Nov 2026, P9-50, task 30)
+- **Decision:** `tempatanKeUtc`, `bacaanTempatan`, `ofsetZon`, `tarikhSah`, `julatTanpaUbahJam`, `hariMingguTarikh`, `minitDariJam`
+  and the type `BacaanTempatan` moved unchanged from Tempah `domain/waktu.ts` to `packages/teras/src/waktu/zon.ts` (with its unit
+  test), exported from `@rangka/teras` next to `waktu/tarikh`. Tempah imports them from the package; the P7 property test stays in
+  Tempah because it drives Tempah's generators and `janaSlot`.
+- **Why:** Hadir task 32 cuts report weeks and months at local midnight with the organisation's `zonMasa`; one copy keeps the DST
+  handling (gap → `null`, repeat → earlier instant) the same in both apps and keeps the pagar duplicate check green.
+- **Measured:** typecheck rc 0; vitest teras + Tempah 750/750; biome clean; pagar LULUS. Kiro 7.58 credits (log `P9-50-zon-ke-teras.md`).
+- **Rollback:** revert the P9-50 commit (two renames + import lines); no behaviour, schema or data change.

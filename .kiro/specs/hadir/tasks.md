@@ -110,7 +110,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 
 ## Phase P11
 
-- [ ] 30. Move `domain/waktu.ts` (`tempatanKeUtc`, `bacaanTempatan`, `ofsetZon`, with tests) from Tempah to `packages/teras/src/waktu/zon.ts`, export from `@rangka/teras`; point Tempah at it. Needed for the local-midnight cuts.
+- [x] 30. Move `domain/waktu.ts` (`tempatanKeUtc`, `bacaanTempatan`, `ofsetZon`, with tests) from Tempah to `packages/teras/src/waktu/zon.ts`, export from `@rangka/teras`; point Tempah at it. Needed for the local-midnight cuts.
   - _Requirements: R1, R4_
 - [ ] 31. Move `domain/csv.ts` (`selCsv`, `janaCsv`, with `csv.test.ts` and `csv.property.test.ts`) from Tempah to `packages/teras/src/csv.ts`, export from `@rangka/teras`; point Tempah at it.
   - _Requirements: R1, R13_

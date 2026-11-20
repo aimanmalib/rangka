@@ -1,10 +1,17 @@
-// Utilisation report maths (R13). Pure: no DB, no React, no clock reads. Zone maths comes from `hari.ts` and `waktu.ts`.
+// Utilisation report maths (R13). Pure: no DB, no React, no clock reads. Zone maths comes from `hari.ts` and `packages/teras/src/waktu/zon.ts`.
 // Only `diluluskan` tempahan count as used. The period is cut at LOCAL midnight of the first day and of the day after the last.
 
-import { hariMinggu, type Tetapan, tambahHari } from "@rangka/teras";
+import {
+  hariMinggu,
+  hariMingguTarikh,
+  minitDariJam,
+  type Tetapan,
+  tambahHari,
+  tarikhSah,
+  tempatanKeUtc,
+} from "@rangka/teras";
 import type { StatusTempahan } from "../db/skema";
 import { julatHari } from "./hari";
-import { hariMingguTarikh, minitDariJam, tarikhSah, tempatanKeUtc } from "./waktu";
 
 const MS_MINIT = 60_000;
 

@@ -1,8 +1,7 @@
 // The UTC range of one local calendar day (R4). Pure: `Intl` only.
 
-import { tambahHari } from "@rangka/teras";
+import { tambahHari, tarikhSah, tempatanKeUtc } from "@rangka/teras";
 import type { Julat } from "./bertindih";
-import { tarikhSah, tempatanKeUtc } from "./waktu";
 
 /** First instant of a local date: local midnight, or the first time that exists if midnight falls in a clock gap. */
 function awalHari(tarikh: string, zon: string): number {

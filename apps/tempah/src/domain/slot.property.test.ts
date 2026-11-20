@@ -3,12 +3,11 @@
 // buka + k·panjang, has the slot length, slots are sorted and pairwise non-overlapping, none starts or ends in a nonexistent
 // local time, and a closed (null) weekday gives []. Also: on zones without DST nothing is dropped, and `boleh` follows now and days-ahead.
 
-import { tambahHari, tarikhDiZon } from "@rangka/teras";
+import { bacaanTempatan, hariMingguTarikh, minitDariJam, tambahHari, tarikhDiZon } from "@rangka/teras";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { arbTarikh, arbTetapanTempah, arbWaktuOperasi, arbZon } from "../ujian/penjana";
 import { janaSlot } from "./slot";
-import { bacaanTempatan, hariMingguTarikh, minitDariJam } from "./waktu";
 
 const asas = new Date(Date.UTC(2020, 0, 1));
 

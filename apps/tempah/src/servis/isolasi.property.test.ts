@@ -4,13 +4,13 @@
 // never contain a row of B, and a member of B has no access in A. Calls are generated with `arbOperasi`: the same operation
 // is run once against A's own ids and once with the ids replaced by ids of B.
 
+import { tempatanKeUtc } from "@rangka/teras";
 import { type Db, RalatAkses, skema } from "@rangka/teras/pelayan";
 import { eq } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { type StatusTempahan, sumber, tempahan, tetapanTempah } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
-import { tempatanKeUtc } from "../domain/waktu";
 import { tetapanTempahContoh } from "../ujian/fixture";
 import { arbOperasi } from "../ujian/penjana";
 import { arbDasar, type Persediaan, sediakanOrg, waktuSemuaHari } from "../ujian/servis";

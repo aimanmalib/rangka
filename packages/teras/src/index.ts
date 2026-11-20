@@ -86,7 +86,17 @@ export { panjangAksara } from "./teks";
 export { asalHttp } from "./url";
 
 // ---------------------------------------------------------------------------
-// Dates (pure, zone-aware helpers shared by laman and Tempah)
+// Dates (pure, zone-aware helpers shared by laman, Tempah and Hadir)
 // ---------------------------------------------------------------------------
 
 export { tahunBulan, tambahHari, tarikhDiZon, tarikhPendek } from "./waktu/tarikh";
+export type { BacaanTempatan } from "./waktu/zon";
+export {
+  bacaanTempatan,
+  hariMingguTarikh,
+  julatTanpaUbahJam,
+  minitDariJam,
+  ofsetZon,
+  tarikhSah,
+  tempatanKeUtc,
+} from "./waktu/zon";

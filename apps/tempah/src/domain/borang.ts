@@ -1,8 +1,7 @@
 // Validation of a booking request coming from the browser (R6). Pure: no DB, no clock reads.
 // Everything the client sends is untrusted. This checks shape only; the rules (hours, limits, overlap) stay in the service.
 
-import { panjangAksara } from "@rangka/teras";
-import { tarikhSah } from "./waktu";
+import { panjangAksara, tarikhSah } from "@rangka/teras";
 
 export interface InputTempahan {
   sumberId: string;

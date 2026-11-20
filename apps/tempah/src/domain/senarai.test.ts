@@ -1,8 +1,8 @@
 // View model helpers of the list screens.
 
+import { tempatanKeUtc } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import { bolehBatalBaris, kumpulMasa, pautanOrg, rentangTempatan } from "./senarai";
-import { tempatanKeUtc } from "./waktu";
 
 const ZON = "Asia/Kuala_Lumpur";
 const TARIKH = "2030-01-07";

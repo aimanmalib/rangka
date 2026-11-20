@@ -6,12 +6,12 @@
 // it does not call the domain code. Ranges that would cross a clock change are discarded: the DST rules have their own
 // properties (P4, P7), and inside one local day without a clock change instants and minutes since midnight agree.
 
+import { tempatanKeUtc } from "@rangka/teras";
 import { eq } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { type StatusTempahan, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
-import { tempatanKeUtc } from "../domain/waktu";
 import { arbOperasi } from "../ujian/penjana";
 import { arbDasar, sediakanOrg, tanpaUbahJam, waktuSemuaHari } from "../ujian/servis";
 import { buatTempahan, ubahStatus } from "./tempahan";

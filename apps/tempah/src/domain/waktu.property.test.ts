@@ -4,11 +4,11 @@
 // the conversion). For every slot start, UTC → local → UTC returns the same instant. A stored instant does not depend on
 // the zone it is displayed in.
 
+import { bacaanTempatan, ofsetZon, tempatanKeUtc } from "@rangka/teras";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { arbMinitHari, arbTarikh, arbWaktuOperasi, arbZon } from "../ujian/penjana";
 import { janaSlot } from "./slot";
-import { bacaanTempatan, ofsetZon, tempatanKeUtc } from "./waktu";
 
 const MINIT = 60_000;
 const JAM = 3_600_000;

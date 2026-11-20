@@ -1,9 +1,8 @@
 // Limits a new tempahan must respect (R3, R6). Pure: the first violated rule wins and its limit comes from settings.
 
 import type { Tetapan } from "@rangka/teras";
-import { tambahHari, tarikhDiZon } from "@rangka/teras";
+import { hariMingguTarikh, minitDariJam, tambahHari, tarikhDiZon, tarikhSah } from "@rangka/teras";
 import type { TetapanTempah } from "../tetapan/skema";
-import { hariMingguTarikh, minitDariJam, tarikhSah } from "./waktu";
 
 /** A translated error: `kunci` is a `ralat.*` message key, `param` fills its placeholders. */
 export interface RalatDomain {

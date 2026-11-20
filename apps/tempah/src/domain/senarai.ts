@@ -1,9 +1,9 @@
 // View model of the list screens: "my tempahan" and approvals (R9, R10). Pure: no DB, no React, no clock reads.
-// Dates and times are formatted by the helpers of `paparan.ts` and `waktu.ts`; this file only composes them.
+// Dates and times are formatted by the helpers of `paparan.ts` and `packages/teras/src/waktu/zon.ts`; this file only composes them.
 
+import { bacaanTempatan } from "@rangka/teras";
 import type { StatusTempahan } from "../db/skema";
 import { formatMinit, tarikhPanjang } from "./paparan";
-import { bacaanTempatan } from "./waktu";
 
 /** Path of an organisation page. The locale prefix is added by the router link. `bahagian` is `saya` or `kelulusan`. */
 export function pautanOrg(slug: string, bahagian?: "saya" | "kelulusan" | "tetapan"): string {

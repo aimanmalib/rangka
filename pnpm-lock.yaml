@@ -450,6 +450,10 @@ importers:
         version: 4.1.12(@types/node@22.18.0)(vite@7.3.7(@types/node@22.18.0)(tsx@4.23.15))
 
   packages/ui:
+    dependencies:
+      '@rangka/teras':
+        specifier: workspace:*
+        version: link:../teras
     devDependencies:
       '@types/react':
         specifier: 19.2.2

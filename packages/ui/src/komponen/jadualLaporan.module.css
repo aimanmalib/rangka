@@ -1,0 +1,179 @@
+/* Shared report table: a bordered region that scrolls sideways inside itself (so the page never overflows at 320 px),
+ * a table with a sticky first column, right-aligned tabular figures and a thin percentage bar. Tokens only.
+ * Numeric cells carry `.nombor`; the first cell of a row is a `th scope="row"`. */
+
+.bungkus {
+  max-width: 100%;
+}
+
+.skrol {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-panel);
+}
+
+.skrol:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.jadual {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  line-height: 1.5;
+}
+
+/* The caption names the table for assistive technology; the period is already shown above the table. */
+.kapsyen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jadual th,
+.jadual td {
+  padding: var(--ruang-1) var(--ruang-2);
+  vertical-align: top;
+  border-bottom: 1px solid var(--garis);
+  text-align: left;
+}
+
+.jadual thead th {
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.jadual tbody tr:last-child th,
+.jadual tbody tr:last-child td {
+  border-bottom: 1px solid var(--garis);
+}
+
+/* The first column stays visible while the numbers scroll. */
+.jadual th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 9rem;
+  max-width: 14rem;
+  background: var(--kertas);
+  border-right: 1px solid var(--garis);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.jadual tbody th:first-child {
+  font-weight: 400;
+}
+
+.jadual th.nombor,
+.jadual td.nombor {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.jadual td.nombor {
+  white-space: nowrap;
+}
+
+.jadual tfoot th,
+.jadual tfoot td {
+  border-bottom: none;
+  border-top: 2px solid var(--papan);
+  font-weight: 700;
+}
+
+.nilai {
+  display: block;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  min-width: 6rem;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--kapur-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.isi {
+  display: block;
+  height: 100%;
+  background: var(--hijau-ok);
+}
+
+.nota {
+  max-width: 72ch;
+  margin: var(--ruang-2) 0 0;
+  color: var(--lembut);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .jadual {
+    min-width: 0;
+  }
+}
+
+/* Phone (< 640 px): a table that fits 390 px. At 320 px the first column and the first two figures show; the rest
+ * scrolls inside .skrol. */
+@media (max-width: 639px) {
+  .jadual {
+    min-width: 0;
+    font-size: var(--saiz-xs);
+    line-height: 1.4;
+  }
+
+  .jadual th,
+  .jadual td {
+    padding: var(--ruang-1) calc(var(--ruang-1) / 2);
+  }
+
+  .jadual thead th {
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    font-weight: 600;
+  }
+
+  .jadual th.nombor,
+  .jadual td.nombor {
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* The last figure column: wide enough for "100.0%" in the small step. */
+  .jadual th.nombor:last-child,
+  .jadual td.nombor:last-child {
+    min-width: 6ch;
+  }
+
+  .jadual th:first-child {
+    width: 5rem;
+    min-width: 4.75rem;
+    max-width: 5rem;
+    padding-left: var(--ruang-1);
+    overflow-wrap: anywhere;
+  }
+
+  .bar {
+    min-width: 0;
+  }
+}

@@ -6,9 +6,11 @@ export { type BarisJadual, default as Jadual, type LajurJadual } from "./Jadual"
 export { default as KalendarBulan } from "./KalendarBulan";
 export { default as KeadaanKosong } from "./KeadaanKosong";
 export { default as KeadaanRalat } from "./KeadaanRalat";
+export { default as KepalaLaporan } from "./KepalaLaporan";
 export { gridBulan, type HariKalendar, type HariMula, namaHari, tajukBulan } from "./kalendar";
 export { default as Medan } from "./Medan";
 export { default as Memuat } from "./Memuat";
+export { default as PemilihTempoh, type PautanTempoh, type PilihanTempoh, type PindahTempoh } from "./PemilihTempoh";
 export { default as Pilih } from "./Pilih";
 export { default as TeksTersembunyi } from "./TeksTersembunyi";
 export { gabungTepi, JARAK_LALAI, jarakTatal, panjangPx, type Tepi } from "./tatal";

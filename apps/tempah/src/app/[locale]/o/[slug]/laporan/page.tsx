@@ -1,22 +1,22 @@
 import a from "@rangka/aplikasi/kulit.module.css";
-import { tarikhDiZon } from "@rangka/teras";
-import { GarisUkur, PanelTiadaAkses } from "@rangka/ui/kerangka";
-import { KeadaanKosong, TeksTersembunyi } from "@rangka/ui/komponen";
+import {
+  formatPeratus,
+  formatTempoh,
+  lebarBar,
+  tarikhDiZon,
+  tarikhLaporanDipilih,
+  tempohDipilih,
+  tempohSebelum,
+  tempohSelepas,
+} from "@rangka/teras";
+import { PanelTiadaAkses } from "@rangka/ui/kerangka";
+import { KeadaanKosong, KepalaLaporan, TeksTersembunyi } from "@rangka/ui/komponen";
+import j from "@rangka/ui/komponen/jadualLaporan.module.css";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran as kebenaranUntuk } from "@/domain/izin";
-import {
-  formatJam,
-  formatPeratus,
-  formatTempoh,
-  lebarBar,
-  pautanCsv,
-  pautanLaporan,
-  tarikhLaporanDipilih,
-  tempohDipilih,
-} from "@/domain/laporanPaparan";
-import { jenisTempoh, tempohSebelum, tempohSelepas } from "@/domain/penggunaan";
+import { formatJam, pautanCsv } from "@/domain/laporanPaparan";
 import { pautanOrg } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -28,27 +28,6 @@ import s from "./laporan.module.css";
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
-
-/** Line chevron for the period links; shown on phone only (CSS), the link text is the accessible name. */
-function chevron(arah: "kiri" | "kanan") {
-  return (
-    <svg
-      className={s.chevron}
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d={arah === "kiri" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
-    </svg>
-  );
 }
 
 /** Utilisation per sumber for a week or a month (R13). Pentadbir only (R10): any other role gets a refusal and no figures. */
@@ -90,6 +69,7 @@ export default async function Laporan({ params, searchParams }: Props) {
   const sebelum = tempohSebelum(jenis, tempoh);
   const selepas = tempohSelepas(jenis, tempoh);
   const teksTempoh = formatTempoh(locale, tempoh);
+  const periode = { jenis, tarikh, sebelum, selepas, teks: teksTempoh };
   const tiadaNilai = (
     <>
       <span aria-hidden="true">{t("tiadaNilai")}</span>
@@ -98,13 +78,13 @@ export default async function Laporan({ params, searchParams }: Props) {
   );
   const sel = (b: { bil: number; minitDitempah: number; minitTersedia: number; peratus: number | null }) => (
     <>
-      <td className={s.nombor}>{b.bil}</td>
-      <td className={s.nombor}>{formatJam(locale, b.minitDitempah)}</td>
-      <td className={s.nombor}>{formatJam(locale, b.minitTersedia)}</td>
-      <td className={s.nombor}>
-        <span className={s.nilai}>{b.peratus === null ? tiadaNilai : formatPeratus(locale, b.peratus)}</span>
-        <span className={s.bar} aria-hidden="true">
-          <span className={s.isi} style={{ width: `${lebarBar(b.peratus)}%` }} />
+      <td className={j.nombor}>{b.bil}</td>
+      <td className={j.nombor}>{formatJam(locale, b.minitDitempah)}</td>
+      <td className={j.nombor}>{formatJam(locale, b.minitTersedia)}</td>
+      <td className={j.nombor}>
+        <span className={j.nilai}>{b.peratus === null ? tiadaNilai : formatPeratus(locale, b.peratus)}</span>
+        <span className={j.bar} aria-hidden="true">
+          <span className={j.isi} style={{ width: `${lebarBar(b.peratus)}%` }} />
         </span>
       </td>
     </>
@@ -112,52 +92,7 @@ export default async function Laporan({ params, searchParams }: Props) {
 
   return (
     <main className={a.lajur}>
-      <GarisUkur label={t("garis")} />
-      <h1 className={a.tajuk}>{t("tajuk")}</h1>
-
-      <nav aria-label={t("tempohLabel")}>
-        <ul className={s.suis}>
-          {jenisTempoh.map((j) => (
-            <li key={j}>
-              <Link
-                href={pautanLaporan(slug, j, tarikh)}
-                className={s.pilihan}
-                aria-current={j === jenis ? "page" : undefined}
-              >
-                {t(j)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className={s.pindah}>
-        {sebelum === null ? (
-          <span className={s.pautanPindah} aria-disabled="true">
-            {chevron("kiri")}
-            <span className={s.teksPindah}>{t("sebelum")}</span>
-          </span>
-        ) : (
-          <Link href={pautanLaporan(slug, jenis, sebelum.dari)} className={s.pautanPindah} rel="prev">
-            {chevron("kiri")}
-            <span className={s.teksPindah}>{t("sebelum")}</span>
-          </Link>
-        )}
-        <p className={s.tempoh} aria-live="polite">
-          {teksTempoh}
-        </p>
-        {selepas === null ? (
-          <span className={s.pautanPindah} aria-disabled="true">
-            <span className={s.teksPindah}>{t("selepas")}</span>
-            {chevron("kanan")}
-          </span>
-        ) : (
-          <Link href={pautanLaporan(slug, jenis, selepas.dari)} className={s.pautanPindah} rel="next">
-            <span className={s.teksPindah}>{t("selepas")}</span>
-            {chevron("kanan")}
-          </Link>
-        )}
-      </div>
+      <KepalaLaporan teks={t} kelasTajuk={a.tajuk} Pautan={Link} slug={slug} tempoh={periode} />
 
       {baris.length === 0 ? (
         <KeadaanKosong
@@ -172,24 +107,24 @@ export default async function Laporan({ params, searchParams }: Props) {
           }
         />
       ) : (
-        <div className={s.bungkus}>
+        <div className={j.bungkus}>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable (WCAG 2.1.1; axe scrollable-region-focusable) */}
-          <section tabIndex={0} aria-label={t("labelSkrol")} className={s.skrol}>
-            <table className={s.jadual}>
-              <caption className={s.kapsyen}>{t("kapsyen", { tempoh: teksTempoh })}</caption>
+          <section tabIndex={0} aria-label={t("labelSkrol")} className={j.skrol}>
+            <table className={j.jadual}>
+              <caption className={j.kapsyen}>{t("kapsyen", { tempoh: teksTempoh })}</caption>
               <thead>
                 <tr>
                   <th scope="col">{t("lajur.sumber")}</th>
-                  <th scope="col" className={s.nombor}>
+                  <th scope="col" className={j.nombor}>
                     {t("lajur.bil")}
                   </th>
-                  <th scope="col" className={s.nombor}>
+                  <th scope="col" className={j.nombor}>
                     {t("lajur.jamDitempah")}
                   </th>
-                  <th scope="col" className={s.nombor}>
+                  <th scope="col" className={j.nombor}>
                     {t("lajur.jamTersedia")}
                   </th>
-                  <th scope="col" className={s.nombor}>
+                  <th scope="col" className={j.nombor}>
                     {t("lajur.penggunaan")}
                   </th>
                 </tr>
@@ -223,11 +158,11 @@ export default async function Laporan({ params, searchParams }: Props) {
             {tc("butang")}
             <TeksTersembunyi> {tc("tempohTersembunyi", { tempoh: teksTempoh })}</TeksTersembunyi>
           </a>
-          <p className={s.nota}>{tc("nota")}</p>
+          <p className={j.nota}>{tc("nota")}</p>
         </div>
       )}
 
-      <p className={s.nota}>{t("nota")}</p>
+      <p className={j.nota}>{t("nota")}</p>
     </main>
   );
 }

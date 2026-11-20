@@ -8,11 +8,15 @@
     "./komponen": "./src/komponen/index.ts",
     "./kerangka/panel.module.css": "./src/kerangka/panel.module.css",
     "./komponen/borang.module.css": "./src/komponen/borang.module.css",
+    "./komponen/jadualLaporan.module.css": "./src/komponen/jadualLaporan.module.css",
     "./komponen/senaraiBaris.module.css": "./src/komponen/senaraiBaris.module.css",
     "./tokens.css": "./tokens.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rangka/teras": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.2.2",

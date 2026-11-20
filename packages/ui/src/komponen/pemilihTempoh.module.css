@@ -1,0 +1,120 @@
+/* Period controls of a report page: week/month switch, previous/next links, the period text. Tokens only.
+ * No shadow, no blur, no gradient. */
+
+.suis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruang-1);
+  margin: 0 0 var(--ruang-2);
+  padding: 0;
+  list-style: none;
+}
+
+.pilihan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 var(--ruang-2);
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  color: var(--dakwat);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  text-decoration: none;
+}
+
+.pilihan[aria-current="page"] {
+  background: var(--papan);
+  border-color: var(--papan);
+  color: var(--kapur);
+  font-weight: 700;
+}
+
+/* One row at every width: previous | range | next. */
+.pindah {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ruang-1);
+  margin: 0 0 var(--ruang-2);
+}
+
+.chevron {
+  display: none;
+  flex: none;
+}
+
+.teksPindah {
+  white-space: nowrap;
+}
+
+.pautanPindah {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--ruang-2);
+  border: 1px solid var(--garis);
+  border-radius: var(--jejari-kecil);
+  background: var(--kertas);
+  color: var(--papan);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pautanPindah[aria-disabled="true"] {
+  color: var(--lembut);
+  background: transparent;
+  font-weight: 400;
+}
+
+.tempoh {
+  min-width: 0;
+  margin: 0;
+  color: var(--dakwat);
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Phone (< 640 px): compact chevron links, smaller range text. The link text stays as the accessible name. */
+@media (max-width: 639px) {
+  .pautanPindah {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+
+  .chevron {
+    display: block;
+  }
+
+  .teksPindah {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tempoh {
+    font-size: var(--saiz-sm);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}

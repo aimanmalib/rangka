@@ -74,6 +74,13 @@ export type { ArasEcc, PilihanQr } from "./qr";
 export { arasEcc, matriksQr, svgQr } from "./qr";
 
 // ---------------------------------------------------------------------------
+// CSV text for report exports (pure; shared by Tempah and Hadir)
+// ---------------------------------------------------------------------------
+
+export type { NilaiSel } from "./csv";
+export { janaCsv, selCsv } from "./csv";
+
+// ---------------------------------------------------------------------------
 // Text helpers (pure; shared by Tempah and Hadir)
 // ---------------------------------------------------------------------------
 

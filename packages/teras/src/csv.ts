@@ -1,4 +1,4 @@
-// CSV text for the report export (R13). Pure: no DB, no clock, no Node-only API.
+// CSV text for report exports (R13), shared by Tempah and Hadir. Pure: no DB, no clock, no Node-only API.
 // Two rules: a text cell that a spreadsheet could read as a formula gets a leading quote (OWASP CSV injection),
 // then RFC 4180 quoting. Numbers are plain decimal text and never guarded.
 

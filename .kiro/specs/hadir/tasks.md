@@ -112,7 +112,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 
 - [x] 30. Move `domain/waktu.ts` (`tempatanKeUtc`, `bacaanTempatan`, `ofsetZon`, with tests) from Tempah to `packages/teras/src/waktu/zon.ts`, export from `@rangka/teras`; point Tempah at it. Needed for the local-midnight cuts.
   - _Requirements: R1, R4_
-- [ ] 31. Move `domain/csv.ts` (`selCsv`, `janaCsv`, with `csv.test.ts` and `csv.property.test.ts`) from Tempah to `packages/teras/src/csv.ts`, export from `@rangka/teras`; point Tempah at it.
+- [x] 31. Move `domain/csv.ts` (`selCsv`, `janaCsv`, with `csv.test.ts` and `csv.property.test.ts`) from Tempah to `packages/teras/src/csv.ts`, export from `@rangka/teras`; point Tempah at it.
   - _Requirements: R1, R13_
   - _Properties: P17_
 - [ ] 32. Report: `domain/laporan*.ts` and `servis/laporan.ts` (per sesi: expected, hadir, lewat, absent, extras, percentage or none; per person: sesi expected in, attended, percentage; `dibuka` sesi shown as not final and left out of the per-person percentage; week or month cut at local midnight with `zonMasa`). Page `o/[slug]/laporan/` with right-aligned tabular figures; pentadbir only.

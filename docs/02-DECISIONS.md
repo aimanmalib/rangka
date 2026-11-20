@@ -974,3 +974,14 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   handling (gap → `null`, repeat → earlier instant) the same in both apps and keeps the pagar duplicate check green.
 - **Measured:** typecheck rc 0; vitest teras + Tempah 750/750; biome clean; pagar LULUS. Kiro 7.58 credits (log `P9-50-zon-ke-teras.md`).
 - **Rollback:** revert the P9-50 commit (two renames + import lines); no behaviour, schema or data change.
+
+## D70: CSV text for report exports lives in `@rangka/teras` (20 Nov 2026, P9-51, task 31)
+- **Decision:** `selCsv`, `janaCsv` and the type `NilaiSel` moved unchanged from Tempah `domain/csv.ts` to `packages/teras/src/csv.ts`
+  (with `csv.test.ts` and the P14 property test `csv.property.test.ts`), exported from `@rangka/teras`. Tempah `domain/laporanCsv.ts`
+  imports `janaCsv` from the package. `csv-parse` 7.0.3 and `fast-check` 4.10.2 are now also devDependencies of teras (same pins as
+  Tempah, which keeps them for `laporanCsv.test.ts` and its other property tests).
+- **Why:** Hadir task 33 exports its report with the same formula guard (OWASP CSV injection), RFC 4180 quoting, BOM and CRLF; one copy
+  keeps both exports identical and keeps the pagar duplicate check green.
+- **Measured:** typecheck rc 0; vitest teras + Tempah 74 files 750/750 (same count as before the move; the CSV tests now run under
+  teras); biome clean; pagar LULUS. Kiro 1.05 credits (log `P9-51-csv-ke-teras.md`).
+- **Rollback:** revert the P9-51 commit (three renames, one import line, two devDependencies); no behaviour, schema or data change.

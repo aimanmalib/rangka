@@ -1,6 +1,6 @@
 /* kerangka.module.css — shell around an app's pages
  * Phone: content above a fixed 64 px bottom bar (+ safe area).
- * Desktop ≥ 1024 px: 240 px left rail, content max 960 px, left-aligned.
+ * Desktop ≥ 1024 px: 240 px left rail, content max 960 px, left-aligned (`kandunganPenuh`: no cap, for the projector page).
  */
 
 .kerangka {
@@ -23,6 +23,12 @@
 .kandungan {
   min-width: 0;
   max-width: 960px;
+}
+
+/* Projector page: no 960 px cap. The column still starts beside the rail and ends at the right edge, and min-width: 0
+ * keeps wide content from pushing the page wider than the screen. */
+.kandunganPenuh {
+  max-width: none;
 }
 
 @media (min-width: 1024px) {

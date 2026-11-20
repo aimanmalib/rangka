@@ -10,8 +10,8 @@ import { Butang, Medan, Pilih } from "@rangka/ui/komponen";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import type { HasilManual } from "@/app/[locale]/o/[slug]/sesi/[id]/tindakan";
 import type { BarisOrang } from "@/domain/kehadiran";
+import type { HasilManual } from "@/lib/jawabManual";
 import s from "./senaraiKehadiran.module.css";
 
 type Tindakan = (slug: string, locale: string, sesiId: string, penggunaId: string) => Promise<HasilManual>;

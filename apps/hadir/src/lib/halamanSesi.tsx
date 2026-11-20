@@ -58,7 +58,20 @@ export async function muatHalamanSesi<R extends { ok: boolean }>(
     if (!(e instanceof RalatAkses)) throw e;
     // No title, no names, no counts, no kod: the refusal panel holds nothing of the sesi.
     const tIzin = await getTranslations("hadir.tiadaIzin");
-    return { papar: <PanelTiadaAkses garis={tIzin("garis")} tajuk={tIzin("tajuk")} teks={tIzin("teks")} /> };
+    return {
+      papar: (
+        <PanelTiadaAkses
+          garis={tIzin("garis")}
+          tajuk={tIzin("tajuk")}
+          teks={tIzin("teks")}
+          pautan={
+            <Link href={`/o/${slug}`} className={kelasPautan}>
+              {tIzin("pulang")}
+            </Link>
+          }
+        />
+      ),
+    };
   }
   if (!hasil.ok) {
     return {

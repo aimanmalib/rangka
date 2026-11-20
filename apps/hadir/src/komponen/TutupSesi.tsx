@@ -6,7 +6,7 @@
 import { Butang } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import type { HasilTutupPaparan } from "@/app/[locale]/o/[slug]/sesi/[id]/paparan/tindakan";
+import type { HasilTutupPaparan } from "@/app/[locale]/o/[slug]/(penuh)/sesi/[id]/paparan/tindakan";
 import s from "./papan.module.css";
 
 interface Props {

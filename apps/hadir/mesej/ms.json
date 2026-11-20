@@ -84,7 +84,8 @@
     "tiadaIzin": {
       "garis": "hadir · tiada kebenaran",
       "tajuk": "Anda tiada kebenaran untuk ini",
-      "teks": "Peranan anda dalam organisasi ini tidak membenarkan skrin atau tindakan ini. Minta pentadbir organisasi jika anda memerlukannya."
+      "teks": "Peranan anda dalam organisasi ini tidak membenarkan skrin atau tindakan ini. Minta pentadbir organisasi jika anda memerlukannya.",
+      "pulang": "Kembali ke senarai sesi"
     },
     "saya": {
       "garis": "hadir · saya",

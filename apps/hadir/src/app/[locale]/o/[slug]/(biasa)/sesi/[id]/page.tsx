@@ -1,6 +1,7 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { getTranslations } from "next-intl/server";
+import { tutupSesiTindakan } from "@/app/[locale]/o/[slug]/(penuh)/sesi/[id]/paparan/tindakan";
 import { bentukOrang, hariNota } from "@/domain/kehadiran";
 import { formatMula, kunciKeadaan, kunciTeksKeadaan, labelJenis } from "@/domain/senarai";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +12,6 @@ import { muatHalamanSesi, type Props } from "@/lib/halamanSesi";
 import { dapatDb } from "@/lib/pelayan";
 import { senaraiKehadiran } from "@/servis/kehadiran";
 import { bacaTetapanHadir } from "@/servis/tetapan";
-import { tutupSesiTindakan } from "./paparan/tindakan";
 import { batalManualTindakan, tandaManualTindakan } from "./tindakan";
 
 /**

@@ -2,12 +2,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import KerangkaAplikasi from "./KerangkaAplikasi";
 
-function render(warna?: string, nav?: string) {
+function render(warna?: string, nav?: string, lebarPenuh?: boolean) {
   return renderToStaticMarkup(
     <KerangkaAplikasi
       warna={warna}
       bar={<header>Bar-Ujian</header>}
       nav={nav === undefined ? undefined : <nav>{nav}</nav>}
+      lebarPenuh={lebarPenuh}
     >
       <main>Isi-Ujian</main>
     </KerangkaAplikasi>,
@@ -38,5 +39,23 @@ describe("KerangkaAplikasi", () => {
     expect(tanpaNav).toContain("Isi-Ujian");
     expect(tanpaNav).not.toContain("<nav");
     expect(render(undefined, "Nav-Ujian")).toContain("Nav-Ujian");
+  });
+
+  describe("lebarPenuh", () => {
+    it("adds the full-width class to the content column only when true", () => {
+      expect(render(undefined, "Nav-Ujian", true)).toMatch(/class="[^"]*kandunganPenuh[^"]*"/);
+      expect(render(undefined, "Nav-Ujian", true)).toMatch(/class="[^"]*kandungan[^"]*"/);
+    });
+
+    it("is absent by default and when false", () => {
+      expect(render(undefined, "Nav-Ujian")).not.toContain("kandunganPenuh");
+      expect(render(undefined, "Nav-Ujian", false)).not.toContain("kandunganPenuh");
+    });
+
+    it("has no effect without nav (no content column exists)", () => {
+      const html = render(undefined, undefined, true);
+      expect(html).not.toContain("kandunganPenuh");
+      expect(html).toContain("Isi-Ujian");
+    });
   });
 });

@@ -127,4 +127,17 @@ describe("LayoutOrganisasiApp", () => {
     const el = (await LayoutOrganisasiApp(props)) as Pokok;
     expect(el.props.nav).toBe("NAV-ASYNC");
   });
+
+  it("member: passes lebarPenuh to the shell (undefined by default)", async () => {
+    const lalai = (await LayoutOrganisasiApp(buat(ok).props)) as Pokok;
+    expect(lalai.props.lebarPenuh).toBeUndefined();
+    const penuh = (await LayoutOrganisasiApp(buat(ok, { lebarPenuh: true }).props)) as Pokok;
+    expect(penuh.props.lebarPenuh).toBe(true);
+  });
+
+  it("non-member: the refusal shell ignores lebarPenuh", async () => {
+    const { props } = buat({ jenis: "tiada-akses", pengguna }, { lebarPenuh: true });
+    const el = (await LayoutOrganisasiApp(props)) as Pokok;
+    expect(el.props.lebarPenuh).toBeUndefined();
+  });
 });

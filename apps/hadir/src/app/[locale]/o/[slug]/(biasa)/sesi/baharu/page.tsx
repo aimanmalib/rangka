@@ -1,11 +1,12 @@
 import a from "@rangka/aplikasi/kulit.module.css";
 import { peranan } from "@rangka/teras";
-import { GarisUkur, PanelTiadaAkses } from "@rangka/ui/kerangka";
+import { GarisUkur, kelasPautan, PanelTiadaAkses } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { kebenaran } from "@/domain/izin";
 import { labelJenis } from "@/domain/senarai";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import BorangSesi from "@/komponen/BorangSesi";
 import { dapatDb, muatKonteksOrg } from "@/lib/pelayan";
@@ -33,7 +34,18 @@ export default async function BukaSesi({ params }: Props) {
   // Hiding is not enforcement (`bukaSesi` and `senaraiAhli` refuse too), but a role with no right sees no form and no member list.
   if (!kebenaran(konteks.peranan).bukaSesi) {
     const tIzin = await getTranslations("hadir.tiadaIzin");
-    return <PanelTiadaAkses garis={tIzin("garis")} tajuk={tIzin("tajuk")} teks={tIzin("teks")} />;
+    return (
+      <PanelTiadaAkses
+        garis={tIzin("garis")}
+        tajuk={tIzin("tajuk")}
+        teks={tIzin("teks")}
+        pautan={
+          <Link href={`/o/${slug}`} className={kelasPautan}>
+            {tIzin("pulang")}
+          </Link>
+        }
+      />
+    );
   }
 
   const t = await getTranslations("hadir.buka");

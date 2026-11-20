@@ -936,3 +936,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   30/30; pagar LULUS; tsc rc 0. The refusal check searches labels in the shown text, because every page ships the whole message
   catalogue to the client (`NextIntlClientProvider` without `messages`) — trimming that bundle per page is a later option, not a leak of values.
 - **Rollback:** revert the P9-45…P9-47 commit (the nav item and the page go; Tempah and the open-sesi form get their own CSS rules back).
+
+## D67: Hadir phone layout — two route groups so only the projector drops the 960 px cap; sticky check-in band; localised 404 (20 Nov 2026, P9-48, task 28)
+- **Decision:** `KerangkaAplikasi` takes `lebarPenuh` (class `kandunganPenuh`, no 960 px cap; rail, bottom bar and print rules
+  unchanged) and `LayoutOrganisasiApp` passes it to the member shell. Hadir's org pages sit in two route groups:
+  `o/[slug]/(biasa)/` (every page) and `o/[slug]/(penuh)/sesi/[id]/paparan/` (projector), each with a thin layout over one
+  `kerangka/LayoutHadir.tsx` (error/loading bodies shared too). The "Hadir" button sits in a sticky band above the bottom bar on a phone
+  (in flow from 1024 px); `tampakkan`/`fokusTampak` treat a band marked `data-pita-bawah` as part of the bottom edge. A
+  `[locale]/[...lainnya]` catch-all in Hadir and Tempah renders the localised not-found instead of the root one (BM on `/en` before).
+- **Why:** task 28 / R12. A layout persists across client navigation, so a width chosen from the request path in one shared layout
+  would go stale; a route group gets its own layout and is rendered fresh when entering the projector.
+- **Measured:** e2e WebKit `hadir_susun.py` 85/85 (iPhone 13, 320, 1440, 1920); red control on the old CSS without the catch-all 6/85
+  failed (320 after a wrong kod: button bottom 606.9 > bottom bar top 576; 404 `lang="ms"` on `/en`; projector kod 147 px / box 688 px);
+  `hadir_paparan.py` 42/42, `hadir_daftar.py` 42/42, `hadir_kehadiran.py` 39/39; vitest ui + aplikasi 194/194; pagar LULUS.
+- **Rollback:** revert the P9-48 commit; moving the pages back out of `(biasa)`/`(penuh)` restores one layout (URLs never changed).

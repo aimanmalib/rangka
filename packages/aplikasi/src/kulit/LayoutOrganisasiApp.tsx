@@ -30,6 +30,8 @@ export interface PropsLayoutOrganisasiApp {
   togol: ReactNode;
   /** Builds the app's navigation for a member. May read the DB (e.g. a count badge). */
   nav: (konteks: KonteksOrgOk, slug: string) => ReactNode | Promise<ReactNode>;
+  /** Member shell only: the content column has no 960 px cap (a projector page). The refusal shell is unchanged. */
+  lebarPenuh?: boolean;
 }
 
 export async function LayoutOrganisasiApp({
@@ -41,6 +43,7 @@ export async function LayoutOrganisasiApp({
   Pautan,
   togol,
   nav,
+  lebarPenuh,
 }: PropsLayoutOrganisasiApp) {
   const { locale, slug } = await params;
   if (!hasLocale(locales, locale)) notFound();
@@ -97,6 +100,7 @@ export async function LayoutOrganisasiApp({
         />
       }
       nav={await nav(konteks, slug)}
+      lebarPenuh={lebarPenuh}
     >
       {children}
     </KerangkaAplikasi>

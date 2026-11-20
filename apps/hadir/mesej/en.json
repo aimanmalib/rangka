@@ -84,7 +84,8 @@
     "tiadaIzin": {
       "garis": "hadir · no permission",
       "tajuk": "You do not have permission for this",
-      "teks": "Your role in this organisation does not allow this screen or action. Ask the organisation's administrator if you need it."
+      "teks": "Your role in this organisation does not allow this screen or action. Ask the organisation's administrator if you need it.",
+      "pulang": "Back to the sessions"
     },
     "saya": {
       "garis": "hadir · me",

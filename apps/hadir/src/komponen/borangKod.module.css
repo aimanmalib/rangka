@@ -1,5 +1,6 @@
 /* The check-in form. Phone first: one column, the field and the button as wide as the screen, both at least 44 px tall.
  * The result is a plain block with a left rule; its words carry the meaning and the tint only supports them.
+ * On a phone the button sits in a sticky band above the bottom bar; from 1024 px it is in flow.
  * Tokens only. No shadow, no blur, no gradient. */
 
 .borang {
@@ -20,9 +21,27 @@
   letter-spacing: 0.2em;
 }
 
+/* The "Hadir" button sits in a solid band stuck above the bottom bar on a phone, so it is reachable whatever the page
+ * height is (a focused field, a tall result). `--ofset-bawah` is the height of the fixed bottom bar, set by the shell; it
+ * is 0 where there is none (≥ 1024 px, the left rail), and then the band is in flow. `data-pita-bawah` tells the scroll
+ * helper of `@rangka/ui` to keep the field and the result above the band. */
 .aksi {
+  position: sticky;
+  bottom: calc(var(--ofset-bawah, 0px) + env(safe-area-inset-bottom));
+  z-index: 1;
   display: grid;
   min-width: 0;
+  padding-block: var(--ruang-1);
+  background: var(--kapur);
+  border-top: 1px solid var(--garis);
+}
+
+@media (min-width: 1024px) {
+  .aksi {
+    position: static;
+    padding-block: 0;
+    border-top: 0;
+  }
 }
 
 .aksi > button {

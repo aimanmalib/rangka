@@ -41,7 +41,7 @@ export default async function PaparanSesi(props: Props) {
   );
 
   return (
-    <main className={a.lajur}>
+    <main className={s.halaman}>
       <title>{`${sesi.tajuk} · ${t("tajuk")}`}</title>
       <GarisUkur label={t("garis")} />
       <h1 className={a.tajuk}>{sesi.tajuk}</h1>

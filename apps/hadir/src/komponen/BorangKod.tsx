@@ -161,7 +161,7 @@ export default function BorangKod({ slug, sesiId, panjangKod, awal, segarMs, han
       </div>
 
       {!selesai && (
-        <div className={s.aksi}>
+        <div className={s.aksi} data-pita-bawah="">
           <Butang type="submit" sedang={sedang} labelSedang={t("sedang")} disabled={terkunci !== null}>
             {t("hantar")}
           </Butang>

@@ -1,6 +1,20 @@
-/* The projector page. Phone first: one column, the kod on one line (sized from its digit count and the width of its own
- * box), the QR below. From 1024 px the kod, countdown and count are the main column and the QR and address sit beside it.
+/* The projector page. It sits in the `(penuh)` route group: the shell gives it the whole width beside the rail, so this
+ * page sets its own side padding and no 960 px cap (`.halaman`, the same padding as the shared `lajur`).
+ * Phone first: one column, the kod on one line (sized from its digit count and the width of its own box), the QR below.
+ * From 1024 px the kod, countdown and count are the main column and the QR and address sit beside it. The kod is the
+ * largest type on the page at every width: its size follows its box, the rest stays at body and heading sizes.
  * Tokens only. No shadow, no blur, no gradient. The state is text first; colour only supports it. */
+
+.halaman {
+  margin: 0;
+  padding: var(--ruang-6) var(--ruang-2);
+}
+
+@media (min-width: 768px) {
+  .halaman {
+    padding-inline: var(--ruang-4);
+  }
+}
 
 .papan {
   display: grid;
@@ -35,7 +49,7 @@
 .kodKosong {
   margin: 0;
   font-family: var(--fon-tajuk);
-  font-size: min(10rem, calc(100cqw / (var(--n, 6) * 0.74)));
+  font-size: min(16rem, calc(100cqw / (var(--n, 6) * 0.74)));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -200,8 +214,12 @@
 
 @media (min-width: 1024px) {
   .papan {
-    grid-template-columns: minmax(0, 1fr) 15rem;
-    gap: var(--ruang-4);
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--ruang-6);
     align-items: start;
+  }
+
+  .qr {
+    width: min(100%, 18rem);
   }
 }

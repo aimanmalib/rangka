@@ -2,7 +2,8 @@
 // on a phone, the fixed bottom navigation. Browsers scroll a focused control only to the viewport edge, which leaves it
 // under the sticky bar, and WebKit ignores `scroll-margin-top`; so focus without scrolling, measure the bars, then scroll.
 // `tampakkan` does the same for any elements without focus (a result message). Extra elements given to `fokusTampak`
-// are kept in view together with the field. Browser only: call from an event handler or an effect.
+// are kept in view together with the field. A sticky band marked `data-pita-bawah` (a primary action above the bottom
+// bar) counts as part of the bottom edge. Browser only: call from an event handler or an effect.
 
 import { gabungTepi, JARAK_LALAI, jarakTatal, panjangPx } from "./tatal";
 
@@ -19,7 +20,14 @@ export function tampakkan(...elemen: HTMLElement[]): void {
   const atas = bar?.getBoundingClientRect().bottom ?? 0;
   // The navigation is a fixed bar only on a phone; from 1024 px it is a side rail and takes no height.
   const navBawah = nav !== null && getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().top : null;
-  const bawah = Math.min(window.innerHeight, navBawah ?? window.innerHeight);
+  // A band stuck above the bottom bar (`data-pita-bawah`, e.g. the "Hadir" button) also covers the bottom of the view.
+  const pita = document.querySelector<HTMLElement>("[data-pita-bawah]");
+  const pitaTetap = pita !== null && ["sticky", "fixed"].includes(getComputedStyle(pita).position);
+  const bawah = Math.min(
+    window.innerHeight,
+    navBawah ?? window.innerHeight,
+    pitaTetap ? pita.getBoundingClientRect().top : window.innerHeight,
+  );
   const kotak = gabungTepi(
     elemen.map((e) => {
       const r = e.getBoundingClientRect();

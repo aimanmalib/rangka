@@ -1046,3 +1046,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   no live region 11/13 red. e2e `hadir_kosong.py` WebKit iPhone 13 ms / 320 en / 1440 ms **67/67**; old page under the new check 6/67
   red (`bil: 2`); `hadir_sesi.py` 30/30; tsc clean; pagar LULUS; legasi --lintas LULUS. Kiro 16.93 credits (log `P9-60-keadaan-kosong-hadir.md`).
 - **Rollback:** revert the P9-60…P9-62 commit; the list page shows the upper link again; no schema or data change.
+
+## D75: Hadir QR target proved by property P18 and an e2e "no kod in any URL" check; one shared test-only QR decoder (20 Nov 2026, P9-63, task 35)
+- **Decision:** `apps/hadir/src/domain/urlDaftar.property.test.ts` states P18 over generated bases (scheme, host, port, a base
+  path/query/fragment that must be dropped), slugs of the real `slugSah` rule and UUID sesi ids: the URL is exactly
+  `<origin>/o/<slug>/hadir/<id>`, has no query or fragment, never holds a kod made by the real generator, and its QR (ECC and quiet zone
+  read from config like the projector page) decodes with jsqr to the same URL. The QR draw + decode helper lives once in
+  `packages/teras/src/ujian/qr.ts` (export `@rangka/teras/ujian/qr`, test-only; jsqr stays a devDependency); the teras and Tempah tests
+  use it instead of their own copies. `e2e/hadir_paparan.py` check (k) records every request of the staf projector page from sign-in
+  onward, plus `page.url`, URL-bearing and `data-*` attributes and the decoded QR, and looks for every stored kod of the sesi.
+- **Why:** R9 requires the QR to carry only the check-in page; R6/R7 forbid the kod outside the projector's polled body. Examples alone
+  do not cover base URLs with paths or queries; the e2e (b) check covered the server HTML but not request URLs.
+- **Measured:** vitest 32/32; sabotage (query appended / base path kept / base query appended) 1/4 red each; e2e `hadir_paparan.py`
+  WebKit iPhone 13 ms / 320 en / 1440 ms **45/45** (0 leaks over 119–129 URLs per face); control (poll URL carries the shown kod) → (k)
+  red on all three faces; `gerbang-ujian.sh` rc 0 (vitest 1963/1963); tsc rc 0 ×3; pagar LULUS; legasi --lintas LULUS. Kiro 4.47 credits (log `P9-63-qr-url-hadir.md`).
+- **Rollback:** revert the P9-63 commit; the teras and Tempah QR tests return to their local helpers; no product, schema or data change.

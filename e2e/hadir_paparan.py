@@ -24,7 +24,10 @@ Faces: iPhone 13 (ms), 320x640 (en), 1440x900 (ms). Per face, each check is prin
   (i) no name of a member of the organisation appears in the main content of the page;
   (j) R10 "own": a second staf of the same organisation opening the first staf's projector URL sees the refusal panel
       (no QR, no kod element, no overflow); its denyut call is 403, no-store, no kod; the sesi list row does not link to
-      /paparan; a pengguna opening `sesi/baharu` sees the refusal panel, no form input, no overflow.
+      /paparan; a pengguna opening `sesi/baharu` sees the refusal panel, no form input, no overflow;
+  (k) no stored kod (every row of `kod_tetingkap`) in any URL: every request the staf page made since the sesi was opened
+      (after at least one more poll with the kod on screen), `page.url`, every href/src/action/formaction/data-* value in
+      the DOM and the decoded QR text; the counts are printed.
 Every sesi this script creates (title prefix `e2e-`) is deleted at the end and on SIGTERM, with its jangkaan, kod,
 kehadiran, cubaan and audit rows. Sesi left by an earlier aborted run are removed first.
 
@@ -46,7 +49,17 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import BrowserContext, Page
 
-from hadir_asas import ADA_KOD_JS, baris_sesi, buka_sesi, jalan_suite, kod_db, mengandungi_kod, muka_biasa, sambung
+from hadir_asas import (
+    ADA_KOD_JS,
+    PerekamUrl,
+    baris_sesi,
+    buka_sesi,
+    jalan_suite,
+    kod_db,
+    mengandungi_kod,
+    muka_biasa,
+    sambung,
+)
 from hadir_layout import AKAR, Semakan, baca_json, bulat
 from hadir_sesi import AWALAN, bersihkan, emel, masuk
 from tempah_qr import dekod
@@ -303,6 +316,22 @@ def semak_tutup(s, pg: Page, ctx: BrowserContext, db: Path, a, lang, slug, sid, 
             {"poll_selepas_tutup": len(permintaan), "kod_tersimpan": len(kod_db(db, sid)), "keadaan": j.get("keadaan")})
 
 
+def semak_url_tanpa_kod(s, pg: Page, perekam: PerekamUrl, db: Path, sid: str, selang: int, label: str) -> None:
+    """(k) No stored kod in any URL: requests since the page was opened, page.url, URL-bearing attributes, the QR text."""
+    panjang = baris_sesi(db, sid)
+    pg.wait_for_function(ADA_KOD_JS, arg=panjang["panjang_kod"], timeout=60_000)
+    sejak = perekam.bil_denyut()
+    berdenyut = perekam.tunggu_denyut_baharu(pg, sejak, (selang + panjang["saat_putaran"] + 5) * 1000)
+    pg.locator("[data-kod]").first.wait_for(timeout=60_000)  # at a window edge the kod is hidden until the next poll
+    url = [*perekam.kumpul(pg), dekod(pg).get("teks") or ""]
+    simpan = kod_db(db, sid)
+    bocor = [(k, u[:80]) for k in simpan for u in url if mengandungi_kod(u, k)]
+    s.rekod(f"(k) {label} tiada kod tersimpan dalam mana-mana URL (permintaan, page.url, atribut, QR)",
+            berdenyut and len(simpan) >= 1 and len(url) >= 1 and not bocor,
+            {"url_diperiksa": len(url), "permintaan": len(perekam.url), "kod_diperiksa": len(simpan),
+             "denyut_dilihat": perekam.bil_denyut(), "bocor": len(bocor)})
+
+
 def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict, d: Path | None, run: int) -> None:
     segar = baca_json(AKAR / "apps/hadir/konfig.json")["tetapan"]["paparan"]["segarMs"]
     slug, db = benih["organisasi"][0]["slug"], Path(a.db)
@@ -315,6 +344,7 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     lebar = opts.get("viewport", {}).get("width", 0)
 
     ctx, pg = masuk(b, opts, a.url, lang, slug, emel(benih, "staf"), benih["kataLaluanDemo"])
+    perekam = PerekamUrl(pg)  # from here on: every request of the staf page, the opening of the sesi included
     sid = buka_sesi(s, pg, lang, slug, a.url, m, tajuk, label)
     if sid is None:
         ctx.close()
@@ -324,6 +354,7 @@ def semak_muka(s: Semakan, b, opts: dict, label: str, lang: str, a, benih: dict,
     selang = semak_denyut(s, b, opts, ctx, a, benih, lang, slug, lain, sid, label)
     semak_qr(s, pg, a, slug, sid, kod, label)
     semak_susun(s, pg, lebar, label, d)
+    semak_url_tanpa_kod(s, pg, perekam, db, sid, selang, label)
     semak_nama(s, pg, db, slug, label)
     semak_gagal_poll(s, pg, db, sid, m, selang, label)
     semak_gerak(s, b, opts, a, benih, lang, slug, sid, pg, label)

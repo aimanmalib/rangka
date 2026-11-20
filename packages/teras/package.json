@@ -6,7 +6,8 @@
     ".": "./src/index.ts",
     "./pelayan": "./src/pelayan.ts",
     "./mesej/*": "./mesej/*",
-    "./ujian": "./src/db/ujian.ts"
+    "./ujian": "./src/db/ujian.ts",
+    "./ujian/qr": "./src/ujian/qr.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

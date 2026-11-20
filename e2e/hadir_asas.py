@@ -123,6 +123,40 @@ def mengandungi_kod(teks: str, kod: str) -> bool:
     return re.search(rf"(?<![0-9A-Za-z]){re.escape(kod)}(?![0-9A-Za-z])", teks) is not None
 
 
+# Every attribute value a page can turn into a request or a link: href, src, action, formaction and all data-*.
+ATRIBUT_URL_JS = """() => {
+  const nilai = [];
+  for (const e of document.querySelectorAll('*'))
+    for (const a of e.attributes)
+      if (['href', 'src', 'action', 'formaction'].includes(a.name) || a.name.startsWith('data-')) nilai.push(a.value);
+  return nilai;
+}"""
+
+
+class PerekamUrl:
+    """Records the URL of every request a page makes from the moment it is created (`page.on("request")`)."""
+
+    def __init__(self, pg: Page) -> None:
+        self.url: list[str] = []
+        pg.on("request", lambda r: self.url.append(r.url))
+
+    def bil_denyut(self) -> int:
+        return sum(1 for u in self.url if u.split("?")[0].endswith("/paparan/denyut"))
+
+    def tunggu_denyut_baharu(self, pg: Page, sejak: int, tamat_ms: int) -> bool:
+        """True once more than `sejak` polling requests were seen. Waits on the condition (events pumped), no fixed sleep."""
+        akhir = time.monotonic() + tamat_ms / 1000
+        while self.bil_denyut() <= sejak:
+            if time.monotonic() > akhir:
+                return False
+            pg.wait_for_timeout(50)
+        return True
+
+    def kumpul(self, pg: Page) -> list[str]:
+        """Request URLs so far, the page URL, and every URL-bearing or data-* attribute value now in the DOM."""
+        return [*self.url, pg.url, *[v for v in pg.evaluate(ATRIBUT_URL_JS) if v]]
+
+
 def buka_sesi(s: Semakan, pg: Page, lang: str, slug: str, url: str, m: dict, tajuk: str, label: str,
               tanda: str = "a") -> str | None:
     """Open a sesi through the form; returns its id when the browser lands on its projector page."""

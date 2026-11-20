@@ -124,7 +124,7 @@ Hadir is not deployable publicly until P10 is done (design decision 6).
 - [x] 34. Empty and error states: every refusal of R7 and R8 has its own `ralat.*` or `status.*` key in both languages and an accessible text; empty states for no open sesi (with "open a sesi" for staf and pentadbir), an empty period, an expired or unknown sesi; a translated "try again" for a busy database and a check that a retry creates one row. `pnpm semak-i18n` passes.
   - _Requirements: R14, R7, R8_
   - _Properties: P7_
-- [ ] 35. QR URL and sign checks: `urlDaftarMasuk` tests and decoding of the projector QR (jsqr, dev only), no kod in any URL or rendered HTML of the projector page.
+- [x] 35. QR URL and sign checks: `urlDaftarMasuk` tests and decoding of the projector QR (jsqr, dev only), no kod in any URL or rendered HTML of the projector page.
   - _Requirements: R9, R6_
   - _Properties: P18_
 - [ ] 36. Record the Hadir decisions (table `sesi_hadir`, code creation and neighbour rule, lazy close, sixth snapshot column, `hariTandaManual`, shared moves) in `docs/02-DECISIONS.md` with rollback notes; write the session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.

@@ -47,7 +47,10 @@
         "lewatMinit": "Late minutes must be a whole number, 0 or more, within the allowed limits.",
         "panjangSesi": "The default session length must be a whole number of minutes within the allowed limits.",
         "jenis": "The list of session types cannot be empty. Each type needs a unique key and a BM and an EN label.",
-        "jenisDiguna": "This type is still used by a session and cannot be removed.",
+        "jenisDiguna": "The type \"{label}\" is still used by a session and cannot be removed.",
+        "jenisBanyak": "Too many session types. The most allowed is {had}.",
+        "labelPanjang": "The label is too long. The most allowed is {had} characters.",
+        "labelKosong": "This label cannot be empty.",
         "peranan": "Choose at least one role that is expected to attend, with no repeats.",
         "saatDenyut": "The projector refresh interval must be a whole number of seconds within the allowed limits.",
         "hariTandaManual": "Manual-mark days must be a whole number, 0 or more, within the allowed limits."
@@ -107,6 +110,76 @@
       "saya": "My attendance",
       "tetapan": "Settings",
       "laporan": "Report"
+    },
+    "tetapan": {
+      "garis": "hadir · settings",
+      "tajuk": "Attendance settings",
+      "pengenalan": "Set the attendance rules: the code, wrong tries, session types and who is expected.",
+      "nota": "Changes apply to new sessions only. Existing sessions and attendance stay as they are.",
+      "simpan": "Save settings",
+      "sedang": "Saving…",
+      "disimpan": "Settings saved.",
+      "gagalUmum": "The settings could not be saved. Check your connection and try again.",
+      "tiadaAkses": {
+        "tajuk": "Only an administrator can change settings",
+        "teks": "Attendance settings can only be viewed and changed by an administrator of the organisation. Ask an administrator if you need a change."
+      },
+      "medan": {
+        "panjangKod": {
+          "label": "Code length (digits)",
+          "bantuan": "The number of digits in the code shown on screen. Between {min} and {maks} digits."
+        },
+        "saatPutaran": {
+          "label": "Time one code lasts (seconds)",
+          "bantuan": "How long one code is valid before it changes. Between {min} and {maks} seconds."
+        },
+        "grace": {
+          "label": "Previous code",
+          "bantuan": "Choose whether the previous code is still accepted for a moment after it changes, for people who are still typing.",
+          "pilihan": {
+            "tidak": "No previous code is accepted",
+            "ya": "One previous code is still accepted"
+          }
+        },
+        "hadSalah": {
+          "label": "Wrong-code limit",
+          "bantuan": "How many wrong codes one person may try in one session before being locked out. Between {min} and {maks} tries."
+        },
+        "saatKunci": {
+          "label": "Lockout length (seconds)",
+          "bantuan": "How long a person cannot try again after reaching the limit. Between {min} and {maks} seconds."
+        },
+        "lewatMinit": {
+          "label": "Late after (minutes)",
+          "bantuan": "A check-in later than this after the session starts counts as late. Between {min} and {maks} minutes."
+        },
+        "panjangSesiMinit": {
+          "label": "Default session length (minutes)",
+          "bantuan": "The length of a session when it is opened. It can be changed for each session. Between {min} and {maks} minutes."
+        },
+        "saatDenyut": {
+          "label": "Projector refresh interval (seconds)",
+          "bantuan": "How often the projector page asks for the latest code and count. Between {min} and {maks} seconds."
+        },
+        "hariTandaManual": {
+          "label": "Manual-mark days after a session closes",
+          "bantuan": "After a session closes, staff or an administrator can still mark someone present by hand during this time. Between {min} and {maks} days. 0 means not allowed."
+        }
+      },
+      "peranan": {
+        "label": "Roles expected to attend",
+        "bantuan": "When a session is opened, members with these roles are expected, unless the opener chooses specific people."
+      },
+      "jenis": {
+        "label": "Session types",
+        "bantuan": "An existing type stays linked to old sessions even if its label changes. A type that a session still uses cannot be removed.",
+        "labelMs": "Label (BM)",
+        "labelEn": "Label (EN)",
+        "tambah": "Add a type",
+        "buang": "Remove",
+        "buangLabel": "Remove the type {label}",
+        "kosong": "There are no session types. Add at least one."
+      }
     },
     "senarai": {
       "garis": "hadir · sessions",

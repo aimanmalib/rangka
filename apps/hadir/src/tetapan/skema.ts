@@ -20,6 +20,10 @@ export const kunciRalatTetapanHadir = {
   peranan: "ralat.hadir.tetapan.peranan",
   saatDenyut: "ralat.hadir.tetapan.saatDenyut",
   hariTandaManual: "ralat.hadir.tetapan.hariTandaManual",
+  /** Form limits of the settings screen (`tetapan.borang` in the config); the limit travels as `{had}`. */
+  jenisBanyak: "ralat.hadir.tetapan.jenisBanyak",
+  labelPanjang: "ralat.hadir.tetapan.labelPanjang",
+  labelKosong: "ralat.hadir.tetapan.labelKosong",
 } as const;
 
 const k = kunciRalatTetapanHadir;

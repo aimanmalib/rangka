@@ -909,3 +909,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** e2e WebKit `hadir_saya.py` red on the old stylesheet (1440: 5/5 and 1/1 times split; summary number = word size),
   green after: 39/39 on iPhone 13, 320 and 1440; tsc rc 0, `semak-i18n` 0 problems.
 - **Rollback:** revert the P9-42 commit (the page returns to the P9-41 layout; nothing else reads `--saiz-xl`).
+
+## D65: Shared settings-form helpers in `@rangka/teras`; Hadir settings form service checks the role first (20 Nov 2026, P9-43 + P9-44, task 27 part 1)
+- **Decision:** the app-neutral pieces of Tempah's settings form — `RalatBorang`/`NilaiRalat`, `nomborKetat`, checkbox and trimmed-text
+  readers, the FormData/plain-object body reader, `slugKunci`, `turunSemuaKunci`, `petaRalat`/`ralatMedan`/`paramRalat` — moved to
+  `packages/teras/src/borang.ts` (pure, with its tests); Tempah imports them, no re-export shims. Hadir gets
+  `domain/borangTetapan.ts` (form → candidate settings + form-limit errors; limits in `konfig.json` `tetapan.borang`) and
+  `servis/tetapanBorang.ts`, which checks `urusTetapan` before reading the body and saves only through `simpanTetapanHadir`.
+- **Why:** R1 of the Hadir spec — anything Tempah already has is moved to a package, not duplicated; a role without access must learn
+  nothing from field errors.
+- **Measured:** tsc rc 0 (hadir, tempah, teras), vitest 261/261 on the touched files, sabotage of the role check red; P9-44 then
+  moved the type-row reader (`bacaBarisBerlabel`), `ralatUnik`, `ralatTiadaAkses` and the server-only `jagaAkses` to teras, because
+  pagar measured duplicated blocks between the two apps (GAGAL → LULUS).
+- **Rollback:** revert the P9-43 + P9-44 commit (Tempah's `komponen/ralatBorang.ts` and the helpers in `domain/borangTetapan.ts` return).

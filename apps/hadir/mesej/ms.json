@@ -47,7 +47,10 @@
         "lewatMinit": "Minit lewat mestilah nombor bulat, sekurang-kurangnya 0, dalam had yang dibenarkan.",
         "panjangSesi": "Panjang sesi lalai mestilah nombor bulat minit dalam had yang dibenarkan.",
         "jenis": "Senarai jenis sesi tidak boleh kosong. Setiap jenis perlu kunci yang unik serta label BM dan EN.",
-        "jenisDiguna": "Jenis ini masih digunakan oleh sesi dan tidak boleh dibuang.",
+        "jenisDiguna": "Jenis \"{label}\" masih digunakan oleh sesi dan tidak boleh dibuang.",
+        "jenisBanyak": "Terlalu banyak jenis sesi. Paling banyak {had} jenis.",
+        "labelPanjang": "Label terlalu panjang. Paling panjang {had} aksara.",
+        "labelKosong": "Label ini tidak boleh kosong.",
         "peranan": "Pilih sekurang-kurangnya satu peranan yang dijangka hadir, tanpa pengulangan.",
         "saatDenyut": "Selang paparan mestilah nombor bulat saat dalam had yang dibenarkan.",
         "hariTandaManual": "Hari tanda manual mestilah nombor bulat, sekurang-kurangnya 0, dalam had yang dibenarkan."
@@ -107,6 +110,76 @@
       "saya": "Kehadiran saya",
       "tetapan": "Tetapan",
       "laporan": "Laporan"
+    },
+    "tetapan": {
+      "garis": "hadir · tetapan",
+      "tajuk": "Tetapan hadir",
+      "pengenalan": "Atur peraturan tanda hadir: kod, percubaan salah, jenis sesi dan siapa dijangka hadir.",
+      "nota": "Perubahan hanya terpakai pada sesi baharu. Sesi dan kehadiran sedia ada tidak berubah.",
+      "simpan": "Simpan tetapan",
+      "sedang": "Menyimpan…",
+      "disimpan": "Tetapan sudah disimpan.",
+      "gagalUmum": "Tetapan tidak dapat disimpan. Semak sambungan anda dan cuba lagi.",
+      "tiadaAkses": {
+        "tajuk": "Hanya pentadbir boleh mengubah tetapan",
+        "teks": "Tetapan hadir hanya boleh dilihat dan diubah oleh pentadbir organisasi. Minta pentadbir jika anda perlu mengubahnya."
+      },
+      "medan": {
+        "panjangKod": {
+          "label": "Panjang kod (digit)",
+          "bantuan": "Bilangan digit pada kod yang dipaparkan. Antara {min} dan {maks} digit."
+        },
+        "saatPutaran": {
+          "label": "Tempoh satu kod (saat)",
+          "bantuan": "Berapa lama satu kod sah sebelum bertukar. Antara {min} dan {maks} saat."
+        },
+        "grace": {
+          "label": "Kod sebelumnya",
+          "bantuan": "Pilih sama ada kod sebelumnya masih diterima sebentar selepas kod bertukar, untuk mereka yang sedang menaip.",
+          "pilihan": {
+            "tidak": "Tiada kod sebelumnya diterima",
+            "ya": "Satu kod sebelumnya masih diterima"
+          }
+        },
+        "hadSalah": {
+          "label": "Had kod salah",
+          "bantuan": "Bilangan kod salah bagi seorang dalam satu sesi sebelum dia dikunci. Antara {min} dan {maks} kali."
+        },
+        "saatKunci": {
+          "label": "Tempoh kunci (saat)",
+          "bantuan": "Berapa lama seseorang tidak boleh mencuba lagi selepas mencapai had. Antara {min} dan {maks} saat."
+        },
+        "lewatMinit": {
+          "label": "Lewat selepas (minit)",
+          "bantuan": "Tanda hadir selepas tempoh ini dari permulaan sesi dikira lewat. Antara {min} dan {maks} minit."
+        },
+        "panjangSesiMinit": {
+          "label": "Panjang sesi lalai (minit)",
+          "bantuan": "Panjang sesi apabila dibuka. Ia boleh diubah bagi setiap sesi. Antara {min} dan {maks} minit."
+        },
+        "saatDenyut": {
+          "label": "Selang segar paparan (saat)",
+          "bantuan": "Seberapa kerap paparan projektor meminta kod dan kiraan terkini. Antara {min} dan {maks} saat."
+        },
+        "hariTandaManual": {
+          "label": "Hari tanda manual selepas sesi ditutup",
+          "bantuan": "Selepas sesi ditutup, staf atau pentadbir masih boleh menanda hadir secara manual dalam tempoh ini. Antara {min} dan {maks} hari. Nilai 0 bermaksud tidak boleh."
+        }
+      },
+      "peranan": {
+        "label": "Peranan yang dijangka hadir",
+        "bantuan": "Apabila sesi dibuka, ahli dengan peranan ini dikira dijangka hadir, kecuali pembuka memilih orang tertentu."
+      },
+      "jenis": {
+        "label": "Jenis sesi",
+        "bantuan": "Jenis yang sudah ada kekal berkait dengan sesi lama walaupun labelnya diubah. Jenis yang masih digunakan oleh sesi tidak boleh dibuang.",
+        "labelMs": "Label (BM)",
+        "labelEn": "Label (EN)",
+        "tambah": "Tambah jenis",
+        "buang": "Buang",
+        "buangLabel": "Buang jenis {label}",
+        "kosong": "Tiada jenis sesi. Tambah sekurang-kurangnya satu."
+      }
     },
     "senarai": {
       "garis": "hadir · sesi",

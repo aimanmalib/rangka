@@ -14,9 +14,13 @@ export function muatNavigasi(mentah: unknown): ItemNavigasi[] {
 
 export const tetapanNavigasi = muatNavigasi(konfig.tetapan.navigasi);
 
-/** Limits of the forms. The title length is a form limit, not an attendance rule, so it lives in config, not in code. */
+/** Limits of the forms. Lengths and counts here are form limits, not attendance rules, so they live in config, not in code. */
 const skemaBorang = z.object({
   panjangTajukMaks: z.number().int().min(1).max(500),
+  /** Longest label of a sesi type, per language, on the settings screen. */
+  panjangLabelJenisMaks: z.number().int().min(1).max(200),
+  /** Most sesi types one organisation may list. */
+  bilJenisMaks: z.number().int().min(1).max(100),
 });
 
 /** Parsed when this module loads, so a bad `tetapan.borang` fails loudly. */

@@ -18,7 +18,7 @@
   },
   "tetapan": {
     "auth": { "urlAsasLalai": "http://localhost:3102" },
-    "borang": { "panjangTajukMaks": 120 },
+    "borang": { "panjangTajukMaks": 120, "panjangLabelJenisMaks": 40, "bilJenisMaks": 20 },
     "senarai": { "hadSesi": 100, "hadSaya": 100 },
     "qr": { "ecc": "M", "zonSenyap": 4 },
     "paparan": { "segarMs": 250 },

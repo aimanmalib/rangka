@@ -5,7 +5,8 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { jangkaan, kehadiran, sesiHadir } from "../../db/skema";
 import { dbUjianHadir } from "../../db/ujian";
-import { aplikasiTemplatHadir, semaiTemplatHadir } from "./fixture";
+import { aplikasiTemplatHadir } from "../index";
+import { semaiTemplatHadir } from "./fixture";
 
 const SEKARANG = Date.UTC(2030, 0, 7, 6, 0, 0);
 const LEWAT = SEKARANG + 5 * 60_000;

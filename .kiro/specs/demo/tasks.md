@@ -16,13 +16,13 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Properties: D3, D9_
 - [x] 4. Shared test generators and fixtures: `arbTemplat`, `arbSekarang`, `arbIp`, `arbProksi`, `arbKepala`, `arbOperasi`; a fixture that seeds a template for Tempah and for Hadir through the real services.
   - _Requirements: R2_
-- [ ] 5. Clone, teras part: `klonTenan` (organisation, settings, members as new users, id map, `demo_*` rows) with a registration point for the app part. Test D2 for the teras tables, D1 for two clones.
+- [x] 5. Clone, teras part: `klonTenan` (organisation, settings, members as new users, id map, `demo_*` rows) with a registration point for the app part. Test D2 for the teras tables, D1 for two clones.
   - _Requirements: R1, R2_
   - _Properties: D1, D2_
-- [ ] 6. Clone, Tempah part `apps/tempah/src/demo/klon.ts` and `padam.ts` (sumber, tempahan, settings; whole-day shift) registered in `lib/pelayan.ts`. Tests: D2 and D3 on Tempah rows; the overlap trigger holds.
+- [x] 6. Clone, Tempah part `apps/tempah/src/demo/klon.ts` and `padam.ts` (sumber, tempahan, settings; whole-day shift) registered in `lib/pelayan.ts`. Tests: D2 and D3 on Tempah rows; the overlap trigger holds.
   - _Requirements: R2_
   - _Properties: D2, D3_
-- [ ] 7. Clone, Hadir part `apps/hadir/src/demo/klon.ts` and `padam.ts` (sesi, jangkaan, kehadiran, settings; no kod or counter; ms shift). Tests: D2 and D3 on Hadir rows; immutability triggers allow the inserts; an open template sesi stays open.
+- [x] 7. Clone, Hadir part `apps/hadir/src/demo/klon.ts` and `padam.ts` (sesi, jangkaan, kehadiran, settings; no kod or counter; ms shift). Tests: D2 and D3 on Hadir rows; immutability triggers allow the inserts; an open template sesi stays open.
   - _Requirements: R2_
   - _Properties: D2, D3_
 - [ ] 8. Expiry `bersihLuput` and `bersihSemua` with audit `demo.tamat` under the template organisation. Tests first: D4 (non-demo slug with the prefix, other app's tenant, users and sessions gone), D10 audit contents.

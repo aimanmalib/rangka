@@ -1140,3 +1140,28 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   40.59 credits for three sessions (log `P11b-3-demo-tetapan-data.md`).
 - **Rollback:** the tables are unused until task 5; drop them with a new teras migration, or revert the slice's commits before any
   deploy (no deployed DB has run `0001_demo` yet). Cloudflare ranges change rarely; update the list in the JSON file, no code.
+
+## D80: Demo clone in one transaction; app parts register `klon` + `padam`; Hadir delete trigger exempts demo tenants (20 Nov 2026, P11b-6)
+- **Decision:** tasks 5–7 of the demo spec, written by Kiro. `klonTenan` (`packages/teras/src/demo/klon.ts`) copies the template
+  organisation, its settings and its members (as new users with email `<new id>@<demo.domainEmel>`, `demo.invalid`, and no `akaun`,
+  so no password) plus the `demo_organisasi`/`demo_pengguna` markers, then calls the app part `BahagianDemoAplikasi.klon` inside the
+  SAME write transaction; any throw leaves nothing. Clock, random bytes and ids are injected. Tempah (`apps/tempah/src/demo`) shifts
+  by whole local days of the organisation zone; Hadir (`apps/hadir/src/demo`) by exact ms and never copies `kod_tetingkap` or
+  `cubaan_kod`. Rows that point at a non-member of the template are skipped, not invented. Each app re-exports its part as
+  `demoAplikasi` from `lib/pelayan.ts` (used by the handler, task 14). New Hadir migration `0002_pemicu-demo` re-creates
+  `kehadiran_padam_manual_sahaja` so a non-manual kehadiran may be deleted ONLY when its sesi's organisation is in `demo_organisasi`;
+  every other organisation keeps the old rule and the UPDATE trigger is untouched.
+- **Why:** the sweep (task 8) must remove a whole demo tenant, and the 0001 trigger refused every non-manual delete. Keying the
+  exemption on the demo marker (not a slug) keeps R4 "a slug never decides". Whole-day shift keeps slot boundaries and the
+  "today" view; it does NOT keep the weekday (a booking can land on a closed day — it is shown as past/future data and the
+  booking rules are not re-checked on copy; accepted). A booking shifted into a skipped spring-forward hour could overlap its
+  neighbour and the overlap trigger would abort the clone (`?demo=gagal`); the template's school hours are far from 01:00–03:00,
+  so accepted and noted in `klon.ts`.
+- **Open for task 13:** the real template `sk-cempaka-biru` has the jury account as a member; the clone copies it as another
+  `pentadbir`. The start handler must pick the demo user by role excluding that copy (or the seed must keep the jury account out
+  of the template); the test fixture seeds without it, so tests do not cover this.
+- **Measured:** `src/demo` tests teras 130/130, Tempah 9/9, Hadir 17/17 (with `src/db`: Hadir 49/49, Tempah 23/23); aplikasi
+  45/45; tsc rc 0 in four packages. Sabotage (`state/kiro/sabotaj-P11b6.sh`): S1 trigger allows every delete → Hadir 4/17 red;
+  S2 Tempah no shift → 3/9 red. Kiro 40.06 credits for three sessions (P11b-6 build; P11b-7 and P11b-8 test-only: shared-DB slug clash, duplicate test helper moved to teras). `pagar semak` LULUS; `legasi semak --lintas` LULUS on the 12 Hadir files.
+- **Rollback:** nothing calls the clone before task 13. Revert the slice's commits; for a DB that already ran `0002_pemicu-demo`,
+  add a Hadir migration that re-creates the 0001 trigger body (`WHEN OLD.manual = 0` only).

@@ -46,7 +46,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import BrowserContext, Page
 
-from hadir_asas import baris_sesi, buka_sesi, jalan_suite, kod_db, mengandungi_kod, muka_biasa, sambung
+from hadir_asas import ADA_KOD_JS, baris_sesi, buka_sesi, jalan_suite, kod_db, mengandungi_kod, muka_biasa, sambung
 from hadir_layout import AKAR, Semakan, baca_json, bulat
 from hadir_sesi import AWALAN, bersihkan, emel, masuk
 from tempah_qr import dekod
@@ -75,9 +75,6 @@ UKUR_JS = """() => {
 }"""
 
 TRANSISI_JS = "() => getComputedStyle(document.querySelector('[data-bar-isi]')).transitionDuration"
-
-# The kod is shown, with `n` digits.
-ADA_KOD_JS = "(n) => { const e = document.querySelector('[data-kod]'); return !!e && /^[0-9]+$/.test(e.textContent.trim()) && e.textContent.trim().length === n; }"
 
 
 def nama_ahli(db: Path, slug: str) -> list[str]:

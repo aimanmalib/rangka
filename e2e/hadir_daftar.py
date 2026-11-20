@@ -47,7 +47,7 @@ from zoneinfo import ZoneInfo
 from playwright.sync_api import Page
 
 from hadir_asas import (baris_sesi, buka_sesi, hidrat_borang, jalan_suite, kod_db, mengandungi_kod, muka_biasa, sambung,
-                        semak_hasil_tampak)
+                        semak_hasil_tampak, tutup_paparan)
 from hadir_layout import AKAR, Semakan, baca_json, bulat
 from hadir_sesi import AWALAN, FOKUS_JS, bersihkan, emel, masuk
 
@@ -321,10 +321,7 @@ def semak_tutup(s, b, opts, a, lang, slug, benih, db, sid, tajuk, emel_c, m, lab
     """(f) Staf closes; a form left open answers "closed"; the page is then the same panel as for an unknown id."""
     h, hd = m["hadir"]["paparan"], m["hadir"]["daftar"]
     kumpul.update(kod_db(db, sid))
-    pg_staf.get_by_role("button", name=h["tutup"], exact=True).click()
-    pg_staf.get_by_text(h["tutupSoal"], exact=True).wait_for(timeout=15_000)
-    pg_staf.get_by_role("button", name=h["tutupSahkan"], exact=True).click()
-    pg_staf.wait_for_function("() => document.querySelector('[data-keadaan]').dataset.keadaan === 'ditutup'", timeout=60_000)
+    tutup_paparan(pg_staf, h)
     hantar(pg_c, "0" * baris_sesi(db, sid)["panjang_kod"])
     ada = tunggu_hasil(pg_c, "ditutup")
     teks = teks_hasil(pg_c) if ada else ""

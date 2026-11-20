@@ -33,6 +33,18 @@ def hidrat_borang(pg: Page) -> None:
                          timeout=60_000)
 
 
+# The kod is shown on the projector page, with `n` digits.
+ADA_KOD_JS = "(n) => { const e = document.querySelector('[data-kod]'); return !!e && /^[0-9]+$/.test(e.textContent.trim()) && e.textContent.trim().length === n; }"
+
+
+def tutup_paparan(pg: Page, h: dict) -> None:
+    """The two-step close on the projector page (`h` = messages `hadir.paparan`); returns once the closed state shows."""
+    pg.get_by_role("button", name=h["tutup"], exact=True).click()
+    pg.get_by_text(h["tutupSoal"], exact=True).wait_for(timeout=15_000)
+    pg.get_by_role("button", name=h["tutupSahkan"], exact=True).click()
+    pg.wait_for_function("() => document.querySelector('[data-keadaan]').dataset.keadaan === 'ditutup'", timeout=60_000)
+
+
 def kod_db(db: Path, sid: str) -> list[str]:
     with sambung(db) as c:
         return [r[0] for r in c.execute("SELECT kod FROM kod_tetingkap WHERE sesi_id = ?", (sid,))]

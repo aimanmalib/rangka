@@ -950,3 +950,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   failed (320 after a wrong kod: button bottom 606.9 > bottom bar top 576; 404 `lang="ms"` on `/en`; projector kod 147 px / box 688 px);
   `hadir_paparan.py` 42/42, `hadir_daftar.py` 42/42, `hadir_kehadiran.py` 39/39; vitest ui + aplikasi 194/194; pagar LULUS.
 - **Rollback:** revert the P9-48 commit; moving the pages back out of `(biasa)`/`(penuh)` restores one layout (URLs never changed).
+
+## D68: Hadir end-to-end flow test reads the kod from the projector screen, not the database (20 Nov 2026, P9-49, task 29)
+- **Decision:** one WebKit script `e2e/hadir_aliran.py` (iPhone 13 BM, 320×640 EN) drives three browser contexts — staf, pengguna,
+  second pengguna — through the whole flow: open a sesi by the form → projector shows a kod → pengguna reaches the check-in page from
+  the sesi list and types the kod READ FROM THE STAF'S PROJECTOR (`[data-kod]`) → a wrong kod is refused → "already marked" on reload
+  and from the list with the same time → the projector count moves 0 → 1 by its own polling → staf sees the name on the sesi page →
+  two-step close → the second pengguna's open form answers "closed" and a reload shows the not-available panel. The database is read
+  only to verify (rows, audit without any kod) and to delete the `e2e-` sesi. The two-step close and the "kod shown" probe moved into
+  `e2e/hadir_asas.py` (`tutup_paparan`, `ADA_KOD_JS`) and `hadir_daftar.py`/`hadir_paparan.py` import them.
+- **Why:** task 29. `hadir_daftar.py` already covers each refusal in depth but takes the right kod from `kod_tetingkap`; only a test
+  that copies the kod off the projector proves the screen a class actually sees and the check-in page agree (window, grace, polling).
+- **Measured:** 30/30 checks, rc 0 (380 s); sabotage (projector shows the kod reversed) 12/30 red; `hadir_daftar.py` 42/42 after the helper move; projector count reached 1 in 2.6 s / 1.5 s (limit 2 × `saatDenyut` + 5 = 11 s); no
+  horizontal overflow on five pages per face; 3 audit rows, none holding any of the 4–5 kods shown or typed.
+- **Rollback:** delete `e2e/hadir_aliran.py`; the two moved helpers can stay shared (no behaviour change).

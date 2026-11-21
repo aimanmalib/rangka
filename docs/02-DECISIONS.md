@@ -1423,3 +1423,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   Crew's agents cannot run tests themselves; with steps 6 and 7 in parallel, step 6's commit was dropped from the final branch.
 - **Rollback:** revert the P13b commits (`apps/pinjam` returns to the catalogue-only app, spec R4 goes away); Crew itself is outside the
   repo (`~/.kiro/crew`, `~/.local/bin/kirocrew`) and touches nothing else.
+
+## D95: Jury package v1 — numbers from one script, screenshots from the live demo, CI that waits for the public repo (21 Nov 2026, P14, Kiro P14-1)
+- **Decision:** README.md (English) + README.ms.md (Malay, same header), `docs/HOW-WE-USED-KIRO.md`, `docs/GLOSSARY.md`, MIT `LICENSE`
+  (holder Sasa Teguh), Contributor Covenant 2.1, CONTRIBUTING, SECURITY, CHANGELOG 0.1.0, issue and PR templates. Every count in those
+  texts comes from `node scripts/angka.mjs --md` (written by Kiro in P14-1) or from a named test run; credits per slice are sums of
+  `docs/kiro/kredit.tsv`. Screenshots in `docs/images/` are WebKit captures of the live demo (fictional tenant, demo buttons only); the
+  logo is the site's own icon. `.github/workflows/ci.yml` (lint, typecheck, vitest, BM/EN keys) has `if: !github.event.repository.private`,
+  so it does nothing until the owner makes the repo public (P17). Contact address in CoC/SECURITY = the studio's public address. Tag
+  `v0.1.0` is local only; the GitHub release is P18.
+- **Why:** judging gap 10 (presentation): a house-pattern README with a three-step judge path, a Kiro feature → evidence table, measured
+  numbers and honest limits; GitHub detects the licence and the community files; a private-repo CI run would spend minutes and could fail
+  for reasons unrelated to the code.
+- **Measured:** `gilap readme` LULUS with 0 warnings; `gilap sumbang --gaya` passes on every new text; `legasi semak --kandidat` and
+  `--lintas` pass on README.md, README.ms.md, HOW-WE-USED-KIRO.md, GLOSSARY.md; the local run in README/CONTRIBUTING was executed from a
+  clean `git archive` (install, seed, demo reset, Tempah dev, "Try as admin" POST → 303 to a new `demo-…` tenant); Depot gate on `c3a2d4c`:
+  2,582 tests in 258 files.
+- **Limits:** test numbers in the README are pinned to the commit they were measured on and go stale with new tests; rerun the gate and
+  `node scripts/angka.mjs --md` before submission (P18). P16b rewrites history, so the local tag must be re-pointed after it.
+- **Rollback:** revert the P14 commits; nothing in `apps/` or `packages/` depends on them.

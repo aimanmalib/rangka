@@ -87,9 +87,15 @@ export function bersihLuput(
   db: Db,
   pilihan: { bahagian: BahagianDemoAplikasi; sekarang: number },
 ): Promise<HasilBersihLuput> {
-  return db.transaction(async (tx) => ({
-    bil: await sapuAplikasi(tx, pilihan.bahagian, "luput", pilihan.sekarang),
-  }));
+  return db.transaction((tx) => bersihLuputTx(tx, pilihan));
+}
+
+/** The same sweep inside a transaction the caller already holds (the demo start: sweep, cap check, clone in one step). */
+export async function bersihLuputTx(
+  tx: TxDemo,
+  pilihan: { bahagian: BahagianDemoAplikasi; sekarang: number },
+): Promise<HasilBersihLuput> {
+  return { bil: await sapuAplikasi(tx, pilihan.bahagian, "luput", pilihan.sekarang) };
 }
 
 /**

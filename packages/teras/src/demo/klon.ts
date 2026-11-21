@@ -68,94 +68,100 @@ export interface HasilKlon {
  * Create one demo tenant from the template in ONE write transaction. If anything throws (including the app part),
  * the transaction rolls back and nothing is left behind.
  */
-export async function klonTenan(db: Db, pilihan: PilihanKlon): Promise<HasilKlon> {
+export function klonTenan(db: Db, pilihan: PilihanKlon): Promise<HasilKlon> {
+  return db.transaction((tx) => klonDalamTx(tx, pilihan));
+}
+
+/**
+ * The same clone inside a transaction the caller already holds (the demo start does the sweep, the cap check and the
+ * clone as one write step). If it throws, the caller's transaction must roll back.
+ */
+export async function klonDalamTx(tx: TxDemo, pilihan: PilihanKlon): Promise<HasilKlon> {
   const { templat, sekarang, rawak, baruId, tetapan: tp, bahagian } = pilihan;
 
-  return db.transaction(async (tx) => {
-    const [asal] = await tx
-      .select({ nama: organisasi.nama })
-      .from(organisasi)
-      .where(eq(organisasi.id, templat.organisasiId))
-      .limit(1);
-    if (asal === undefined) throw new Error("Demo template organisation not found");
+  const [asal] = await tx
+    .select({ nama: organisasi.nama })
+    .from(organisasi)
+    .where(eq(organisasi.id, templat.organisasiId))
+    .limit(1);
+  if (asal === undefined) throw new Error("Demo template organisation not found");
 
-    const { zonMasa } = await bacaTetapan(tx, templat.organisasiId);
-    const [barisTetapan] = await tx
-      .select({ data: tetapan.data })
-      .from(tetapan)
-      .where(eq(tetapan.organisasi_id, templat.organisasiId))
-      .limit(1);
-    const ahliAsal = await tx
-      .select({ id: pengguna.id, nama: pengguna.name, peranan: ahli.peranan, dicipta: ahli.dicipta_pada })
-      .from(ahli)
-      .innerJoin(pengguna, eq(pengguna.id, ahli.pengguna_id))
-      .where(eq(ahli.organisasi_id, templat.organisasiId))
-      .orderBy(asc(ahli.dicipta_pada), asc(pengguna.id));
+  const { zonMasa } = await bacaTetapan(tx, templat.organisasiId);
+  const [barisTetapan] = await tx
+    .select({ data: tetapan.data })
+    .from(tetapan)
+    .where(eq(tetapan.organisasi_id, templat.organisasiId))
+    .limit(1);
+  const ahliAsal = await tx
+    .select({ id: pengguna.id, nama: pengguna.name, peranan: ahli.peranan, dicipta: ahli.dicipta_pada })
+    .from(ahli)
+    .innerJoin(pengguna, eq(pengguna.id, ahli.pengguna_id))
+    .where(eq(ahli.organisasi_id, templat.organisasiId))
+    .orderBy(asc(ahli.dicipta_pada), asc(pengguna.id));
 
-    // 1. Organisation, settings and the demo marker.
-    const baharuOrgId = baruId();
-    const slug = slugDemo(tp.awalanSlug, tp.panjangRawakByte, rawak);
-    const tamatPada = sekarang + tp.umurJam * MS_JAM;
-    await tx.insert(organisasi).values({ id: baharuOrgId, slug, nama: asal.nama, dicipta_pada: new Date(sekarang) });
-    if (barisTetapan !== undefined) {
-      await tx.insert(tetapan).values({
-        organisasi_id: baharuOrgId,
-        data: barisTetapan.data,
-        dikemas_kini_pada: new Date(sekarang),
-      });
-    }
-    await tx.insert(demoOrganisasi).values({
+  // 1. Organisation, settings and the demo marker.
+  const baharuOrgId = baruId();
+  const slug = slugDemo(tp.awalanSlug, tp.panjangRawakByte, rawak);
+  const tamatPada = sekarang + tp.umurJam * MS_JAM;
+  await tx.insert(organisasi).values({ id: baharuOrgId, slug, nama: asal.nama, dicipta_pada: new Date(sekarang) });
+  if (barisTetapan !== undefined) {
+    await tx.insert(tetapan).values({
       organisasi_id: baharuOrgId,
-      aplikasi: bahagian.aplikasi,
-      dicipta_pada: sekarang,
-      tamat_pada: tamatPada,
+      data: barisTetapan.data,
+      dikemas_kini_pada: new Date(sekarang),
     });
-
-    // 2. Members as new demo users. No `akaun` row: nobody can sign in to them with a password.
-    const petaPengguna = new Map<string, string>();
-    const ikutPeranan = new Map<Peranan, string[]>();
-    const baris = ahliAsal.map((a) => {
-      const id = baruId();
-      petaPengguna.set(a.id, id);
-      ikutPeranan.set(a.peranan, [...(ikutPeranan.get(a.peranan) ?? []), id]);
-      return { ...a, idBaharu: id };
-    });
-    if (baris.length > 0) {
-      const masa = new Date(sekarang);
-      await tx.insert(pengguna).values(
-        baris.map((b) => ({
-          id: b.idBaharu,
-          name: b.nama,
-          email: `${b.idBaharu}@${tp.domainEmel}`,
-          emailVerified: true,
-          createdAt: masa,
-          updatedAt: masa,
-        })),
-      );
-      // The membership keeps the creation time of the template's, so the order of the template carries over.
-      await tx.insert(ahli).values(
-        baris.map((b) => ({
-          organisasi_id: baharuOrgId,
-          pengguna_id: b.idBaharu,
-          peranan: b.peranan,
-          dicipta_pada: b.dicipta,
-        })),
-      );
-      await tx
-        .insert(demoPengguna)
-        .values(baris.map((b) => ({ pengguna_id: b.idBaharu, organisasi_id: baharuOrgId, peranan: b.peranan })));
-    }
-
-    // 3. The app part.
-    await bahagian.klon(tx, {
-      templatOrgId: templat.organisasiId,
-      baharuOrgId,
-      zon: zonMasa,
-      delta: sekarang - templat.disemaiPada,
-      peta: { pengguna: petaPengguna },
-      baruId,
-    });
-
-    return { organisasiId: baharuOrgId, slug, pengguna: ikutPeranan, tamatPada };
+  }
+  await tx.insert(demoOrganisasi).values({
+    organisasi_id: baharuOrgId,
+    aplikasi: bahagian.aplikasi,
+    dicipta_pada: sekarang,
+    tamat_pada: tamatPada,
   });
+
+  // 2. Members as new demo users. No `akaun` row: nobody can sign in to them with a password.
+  const petaPengguna = new Map<string, string>();
+  const ikutPeranan = new Map<Peranan, string[]>();
+  const baris = ahliAsal.map((a) => {
+    const id = baruId();
+    petaPengguna.set(a.id, id);
+    ikutPeranan.set(a.peranan, [...(ikutPeranan.get(a.peranan) ?? []), id]);
+    return { ...a, idBaharu: id };
+  });
+  if (baris.length > 0) {
+    const masa = new Date(sekarang);
+    await tx.insert(pengguna).values(
+      baris.map((b) => ({
+        id: b.idBaharu,
+        name: b.nama,
+        email: `${b.idBaharu}@${tp.domainEmel}`,
+        emailVerified: true,
+        createdAt: masa,
+        updatedAt: masa,
+      })),
+    );
+    // The membership keeps the creation time of the template's, so the order of the template carries over.
+    await tx.insert(ahli).values(
+      baris.map((b) => ({
+        organisasi_id: baharuOrgId,
+        pengguna_id: b.idBaharu,
+        peranan: b.peranan,
+        dicipta_pada: b.dicipta,
+      })),
+    );
+    await tx
+      .insert(demoPengguna)
+      .values(baris.map((b) => ({ pengguna_id: b.idBaharu, organisasi_id: baharuOrgId, peranan: b.peranan })));
+  }
+
+  // 3. The app part.
+  await bahagian.klon(tx, {
+    templatOrgId: templat.organisasiId,
+    baharuOrgId,
+    zon: zonMasa,
+    delta: sekarang - templat.disemaiPada,
+    peta: { pengguna: petaPengguna },
+    baruId,
+  });
+
+  return { organisasiId: baharuOrgId, slug, pengguna: ikutPeranan, tamatPada };
 }

@@ -37,12 +37,21 @@ export { bacaTetapan, simpanTetapan } from "./tetapan/servis";
 // ---------------------------------------------------------------------------
 
 export type { HasilBersihLuput, HasilBersihSemua, SebabBersih } from "./demo/bersih";
-export { bersihLuput, bersihSemua } from "./demo/bersih";
+export { bersihLuput, bersihLuputTx, bersihSemua } from "./demo/bersih";
 export type { HasilHad, HasilPenuh, PilihanSemakHad } from "./demo/had";
 export { semakHad, semakPenuh } from "./demo/had";
 export { kunciHad, minitTinggal, tetingkapHad } from "./demo/hadMurni";
 export type { BahagianDemoAplikasi, HasilKlon, KonteksKlon, PilihanKlon, TxDemo } from "./demo/klon";
-export { klonTenan } from "./demo/klon";
+export { klonDalamTx, klonTenan } from "./demo/klon";
+export type { HasilTenanBaharu, PilihanTenanBaharu, TenanDemo } from "./demo/mulaDb";
+export {
+  cariTemplat,
+  cariTenanHidup,
+  catatMulaDemo,
+  mulaTenanBaharu,
+  pilihPenggunaDemo,
+  RalatTemplatDemo,
+} from "./demo/mulaDb";
 export { semaiTerasPenuh } from "./demo/semaiTeras";
 export type { HasilSetSemula, PilihanSetSemula, TemplatDemo } from "./demo/setSemula";
 export { setSemulaDemo } from "./demo/setSemula";

@@ -286,6 +286,40 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  apps/pinjam:
+    dependencies:
+      '@rangka/aplikasi':
+        specifier: workspace:*
+        version: link:../../packages/aplikasi
+      '@rangka/teras':
+        specifier: workspace:*
+        version: link:../../packages/teras
+      '@rangka/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: 16.4.3
+        version: 16.4.3(@types/node@22.18.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      next-intl:
+        specifier: 4.14.9
+        version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.2.2)(next@16.4.3(@types/node@22.18.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react@19.2.3)
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: 19.2.3
+        version: 19.2.3(react@19.2.3)
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.2
+        version: 19.2.2
+      '@types/react-dom':
+        specifier: 19.2.2
+        version: 19.2.2(@types/react@19.2.2)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   apps/tempah:
     dependencies:
       '@libsql/client':

@@ -143,3 +143,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-21	P12b-10	1.84	2526.55	kiro-cli /usage	ujian penempatan dinyatakan semula (auto, --agent rangka V2); 1471.61 → 1473.45/4000
 2026-11-21	P12b-11	0.94	2525.61	kiro-cli /usage	X-ray: perkataan sifat larangan dibuang dari ulasan + ujian (auto, --agent rangka V2); 1473.45 → 1474.39/4000
 2026-11-21	P12c-1	0.95	2524.66	kiro-cli /usage	penyewa ketiga rumah hantu (benih teras sahaja) (auto, --agent rangka V2); 1474.39 → 1475.34/4000
+2026-11-21	P12c-2	5.73	2518.93	kiro-cli /usage	aplikasi ketiga Pinjam dari pnpm rangka baharu, sesi dirakam asciinema 8 min 6 s (auto, --agent rangka V2); 1475.34 → 1481.07/4000

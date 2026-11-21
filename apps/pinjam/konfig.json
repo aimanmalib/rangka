@@ -1,0 +1,16 @@
+{
+  "nama": "pinjam",
+  "lokaliti": { "lalai": "ms" },
+  "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
+  "pwa": {
+    "nama": "Pinjam",
+    "namaPendek": "Pinjam",
+    "keterangan": {
+      "ms": "Pinjam di atas rangka.",
+      "en": "Lend on the Rangka skeleton."
+    },
+    "warnaTema": "#1F3A33",
+    "warnaLatar": "#F3F5F2"
+  },
+  "tetapan": {}
+}

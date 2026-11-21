@@ -17,6 +17,7 @@
         "git status.*",
         "git diff.*",
         "pnpm install",
+        "pnpm rangka baharu [a-z][a-z0-9-]*( --tajuk-(ms|en) [A-Za-z]+)*",
         "pnpm -s --filter @rangka/[a-z-]+ db:jana.*"
       ]
     }

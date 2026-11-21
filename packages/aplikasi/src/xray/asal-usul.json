@@ -335,6 +335,11 @@
           "id": "P12b-3",
           "kredit": 26.35,
           "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "P12c-2",
+          "kredit": 5.73,
+          "log": "docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md"
         }
       ],
       "spec": "rangka-teras R7"

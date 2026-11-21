@@ -1,0 +1,31 @@
+{
+  "aplikasi": {
+    "nama": "Lend",
+    "tajuk": "Lend your organisation's things",
+    "pengenalan": "Lab, workshop or haunted house: keep a list of things members can borrow. For now only the item catalogue is available.",
+    "keKatalog": "Open the item catalogue",
+    "garis": "rangka · pinjam",
+    "bahasa": "Language",
+    "lokaliti": {
+      "ms": "BM",
+      "en": "EN"
+    }
+  },
+  "tiada": {
+    "tajuk": "Page not found",
+    "penerangan": "This link does not exist or has been moved.",
+    "utama": "Go to the home page"
+  },
+  "skrin": {
+    "barang": {
+      "garis": "rangka · barang",
+      "tajuk": "Item catalogue",
+      "keterangan": "The list of items that members of the organisation can borrow.",
+      "kosong": {
+        "tajuk": "No items in the catalogue yet",
+        "teks": "This catalogue will hold the lab kits, workshop tools and props that can be borrowed. An administrator will add items here."
+      },
+      "balik": "Back to the home page"
+    }
+  }
+}

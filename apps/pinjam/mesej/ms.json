@@ -1,0 +1,31 @@
+{
+  "aplikasi": {
+    "nama": "Pinjam",
+    "tajuk": "Pinjam barang organisasi anda",
+    "pengenalan": "Makmal, bengkel atau rumah hantu: simpan senarai barang yang boleh dipinjam oleh ahli. Buat masa ini hanya katalog barang tersedia.",
+    "keKatalog": "Buka katalog barang",
+    "garis": "rangka · pinjam",
+    "bahasa": "Bahasa",
+    "lokaliti": {
+      "ms": "BM",
+      "en": "EN"
+    }
+  },
+  "tiada": {
+    "tajuk": "Halaman tidak dijumpai",
+    "penerangan": "Pautan ini tidak wujud atau sudah dialihkan.",
+    "utama": "Ke halaman utama"
+  },
+  "skrin": {
+    "barang": {
+      "garis": "rangka · barang",
+      "tajuk": "Katalog barang",
+      "keterangan": "Senarai barang yang boleh dipinjam oleh ahli organisasi.",
+      "kosong": {
+        "tajuk": "Belum ada barang dalam katalog",
+        "teks": "Katalog ini akan memuatkan kit makmal, alat bengkel dan prop yang boleh dipinjam. Pentadbir akan menambah barang di sini."
+      },
+      "balik": "Kembali ke halaman utama"
+    }
+  }
+}

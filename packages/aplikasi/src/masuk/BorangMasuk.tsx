@@ -9,12 +9,16 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
+import ButangDemo from "./ButangDemo";
+import { keadaanDemo } from "./keadaanDemo";
 import styles from "./masuk.module.css";
 import { sasaranSelamat } from "./sasaran";
 import { semakMasuk } from "./semakMasuk";
 
 interface Props {
   locale: string;
+  /** Demo buttons (label = full message key) and the lifetime in hours and the rate-limit window in minutes. Absent: no demo block. */
+  demo?: { butang: readonly { kunci: string; label: string }[]; umurJam: number; tetingkapMinit: number };
 }
 
 interface RalatMedan {
@@ -22,7 +26,7 @@ interface RalatMedan {
   kataLaluan?: string;
 }
 
-export default function BorangMasuk({ locale }: Props) {
+export default function BorangMasuk({ locale, demo }: Props) {
   const t = useTranslations("masuk");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -89,7 +93,7 @@ export default function BorangMasuk({ locale }: Props) {
     }
   }
 
-  return (
+  const borang = (
     <form onSubmit={hantar} className={styles.borang} noValidate>
       <div className={styles.medan}>
         <label htmlFor="emel" className={styles.label}>
@@ -159,5 +163,29 @@ export default function BorangMasuk({ locale }: Props) {
         {sedang ? t("sedang") : t("hantar")}
       </button>
     </form>
+  );
+
+  // No demo prop (laman): the form alone, as before. / Without the demo prop the form renders alone.
+  if (!demo) return borang;
+
+  // The demo block is a sibling of the password form, never inside it (no nested forms).
+  const keadaan = keadaanDemo(searchParams);
+  const blok = (
+    <ButangDemo
+      lokal={locale}
+      butang={demo.butang}
+      umurJam={demo.umurJam}
+      tetingkapMinit={demo.tetingkapMinit}
+      ralat={keadaan.ralat}
+      minit={keadaan.minit}
+      diAtas={keadaan.diAtas}
+    />
+  );
+  return (
+    <div className={styles.pembungkus}>
+      {keadaan.diAtas ? blok : null}
+      {borang}
+      {keadaan.diAtas ? null : blok}
+    </div>
   );
 }

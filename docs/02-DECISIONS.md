@@ -1239,3 +1239,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   entry); `gerbang-ujian.sh` rc 0 (vitest 2319/2319, before P11b-19); pagar LULUS; legasi --lintas LULUS. Kiro 12.73 credits (log `P11b-17-demo-laluan-mula.md`).
 - **Rollback:** delete the two `app/api/demo/mula/route.ts` files (the demo is also off unless `tetapanDemo.hidup` and
   `RANGKA_DEMO_RAHSIA` are set); `cariKonteksOrg` without the `tenanDemoLuput` line restores the old layout rule.
+
+## D85: Demo buttons on the Tempah and Hadir sign-in pages; app-facing teras barrels must not read `import.meta.url` at load (21 Nov 2026, P11b-20)
+- **Decision:** task 15 of the demo spec, written by Kiro. `ButangDemo` (`@rangka/aplikasi/masuk`) renders one
+  `<form method="post" action="/api/demo/mula">` per configured button; `butang` and `lokal` travel in hidden inputs and the submit
+  button has no name, so the busy state (button disabled after the first press, reset on bfcache `pageshow`) cannot drop the field.
+  `BorangMasuk` shows the block only when given the `demo` prop (Tempah and Hadir pass it, laman does not): above the password form
+  for `?demo=1` or a `?demo=<error>` redirect, below otherwise, never nested. The pages read the settings per request
+  (`await connection()` + `propsDemo`, which passes only button keys, labels, lifetime and rate-limit window). Messages `demo.*` and
+  `ralat.demo.*` in the teras files. Separately, `semaiTerasPenuh` left `@rangka/teras/pelayan` for `@rangka/teras/ujian/demo`.
+- **Why:** R3 (works without JS, no double start, position by `?demo=1`, text from BM/EN files). The re-export crashed every page that
+  imports `lib/pelayan` in `next dev` (org pages and sign-in, HTTP 500) because its module calls `fileURLToPath(new URL(…,
+  import.meta.url))` at load and Turbopack rewrites `import.meta.url`; present since P11b-9/11, found by this slice's live check.
+- **Measured:** tsc rc 0 teras + aplikasi + Tempah + Hadir; vitest aplikasi masuk + demo 183/183, auth 25/25, guard 4/4 (red with the
+  old re-export); semak-i18n 0 problems; WebKit iPhone 13 + 320: no overflow, 44 px buttons, positions and alerts as specified, a real
+  double-pressed "Try as teacher" created one tenant and landed in it in 6.6 s; `gerbang-ujian.sh` rc 0 (vitest 2389/2389). Kiro 12.95 credits (log `P11b-20-demo-butang.md`).
+- **Rollback:** drop the `demo` prop from the two sign-in pages (the block disappears; the start route stays POST-only). The
+  `semaiTerasPenuh` move is not to be undone: `pelayan.bundel.test.ts` rejects it.

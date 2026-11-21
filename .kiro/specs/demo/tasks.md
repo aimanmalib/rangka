@@ -50,7 +50,7 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Properties: D1, D5, D10_
 - [x] 14. Mount in Tempah and Hadir (`app/api/demo/mula/route.ts`: `POST` = handler, `GET` answers 405 and creates nothing, `Cache-Control: no-store`, `noindex`), registrations in `lib/pelayan.ts`, layout treats an expired tenant as not found. Test with the real app DB and the seed.
   - _Requirements: R3, R4_
-- [ ] 15. Messages `demo.*` and `ralat.demo.*` in `packages/teras/mesej/{ms,en}.json`; `ButangDemo` in `@rangka/aplikasi/masuk` shown by `BorangMasuk` when demo is on: one `<form method="post">` per button, busy state against double press, above the password form with `?demo=1` and below it otherwise, with the `?demo=` alert; tokens only, ≥ 44 px, `pnpm semak-i18n` passes. Render tests for on, off, both positions and each error.
+- [x] 15. Messages `demo.*` and `ralat.demo.*` in `packages/teras/mesej/{ms,en}.json`; `ButangDemo` in `@rangka/aplikasi/masuk` shown by `BorangMasuk` when demo is on: one `<form method="post">` per button, busy state against double press, above the password form with `?demo=1` and below it otherwise, with the `?demo=` alert; tokens only, ≥ 44 px, `pnpm semak-i18n` passes. Render tests for on, off, both positions and each error.
   - _Requirements: R3, R8_
 - [ ] 16. Laman: each demo card in `apps/laman` links to the app's sign-in page `<url>/<lokal>/masuk?demo=1` and starts nothing (no call to the start route); set `sedia` true only after the public check (P12). Test the link targets for ms and en.
   - _Requirements: R3_

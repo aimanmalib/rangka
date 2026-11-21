@@ -37,10 +37,22 @@
     "staf": "Staf",
     "pengguna": "Pengguna"
   },
+  "demo": {
+    "tajuk": "Cuba tanpa akaun",
+    "terangan": "Salinan peribadi khas untuk anda, dipadam selepas {jam} jam. Tiada pendaftaran.",
+    "cubaAdmin": "Cuba sebagai pentadbir",
+    "cubaGuru": "Cuba sebagai guru",
+    "sedang": "Menyediakan salinan anda…",
+    "atau": "atau"
+  },
   "ralat": {
     "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
     "demo": {
-      "daftarTutup": "Pendaftaran awam ditutup."
+      "daftarTutup": "Pendaftaran awam ditutup.",
+      "mati": "Demo dimatikan buat masa ini.",
+      "had": "Terlalu banyak percubaan dari sambungan anda. Cuba lagi dalam {minit} minit.",
+      "penuh": "Semua salinan demo sedang digunakan. Cuba lagi nanti.",
+      "gagal": "Salinan demo tidak dapat disediakan. Cuba lagi."
     },
     "tetapan": {
       "nama": "Nama mesti antara 1 hingga 80 aksara.",

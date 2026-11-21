@@ -1,0 +1,94 @@
+/* demo.module.css: blok "Cuba tanpa akaun" pada halaman log masuk. Token sahaja.
+ * The "Try it without an account" block on the sign-in page. Tokens only. */
+
+.blok {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-2);
+}
+
+.tajuk {
+  font-family: var(--fon-tajuk);
+  font-size: var(--saiz-md);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dakwat);
+  margin: 0;
+}
+
+.terangan {
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  line-height: 1.5;
+  color: var(--lembut);
+  margin: 0;
+}
+
+.ralat {
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  line-height: 1.5;
+  color: var(--semak);
+  padding-left: var(--ruang-2);
+  border-left: 2px solid var(--semak);
+  margin: 0;
+}
+
+.senarai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+}
+
+.borang {
+  margin: 0;
+}
+
+.butang {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ruang-1) var(--ruang-2);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--papan);
+  background-color: var(--kapur);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+  cursor: pointer;
+}
+
+.butang:not(:disabled):hover {
+  background-color: var(--kapur-2);
+}
+
+.butang:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.butang:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Garis "atau" antara blok demo dan borang kata laluan. / The "or" line between the demo block and the password form. */
+.pemisah {
+  display: flex;
+  align-items: center;
+  gap: var(--ruang-2);
+  margin: 0;
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 1.5;
+  color: var(--lembut);
+}
+
+.pemisah::before,
+.pemisah::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--garis);
+}

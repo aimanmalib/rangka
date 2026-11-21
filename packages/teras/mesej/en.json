@@ -37,10 +37,22 @@
     "staf": "Staff",
     "pengguna": "User"
   },
+  "demo": {
+    "tajuk": "Try it without an account",
+    "terangan": "A private copy just for you, deleted after {jam} hours. No sign-up.",
+    "cubaAdmin": "Try as admin",
+    "cubaGuru": "Try as teacher",
+    "sedang": "Preparing your copy…",
+    "atau": "or"
+  },
   "ralat": {
     "tiadaAkses": "You do not have permission to perform this action.",
     "demo": {
-      "daftarTutup": "Public sign-up is closed."
+      "daftarTutup": "Public sign-up is closed.",
+      "mati": "The demo is switched off right now.",
+      "had": "Too many starts from your connection. Try again in {minit} minutes.",
+      "penuh": "All demo copies are in use. Try again later.",
+      "gagal": "Could not prepare the demo. Try again."
     },
     "tetapan": {
       "nama": "Name must be between 1 and 80 characters.",

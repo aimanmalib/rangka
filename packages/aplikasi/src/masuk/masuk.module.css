@@ -7,6 +7,13 @@
   gap: var(--ruang-3);
 }
 
+/* Bungkus blok demo + borang, hanya bila blok demo ada. / Wraps the demo block and the form, only when the demo block is on. */
+.pembungkus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-3);
+}
+
 .medan {
   display: flex;
   flex-direction: column;

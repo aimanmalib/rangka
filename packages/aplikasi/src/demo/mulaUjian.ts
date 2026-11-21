@@ -5,9 +5,9 @@
 // No default of the demo settings is asserted: every test passes its own small values.
 
 import { peerDariXff } from "@rangka/teras";
-import { type BahagianDemoAplikasi, ciptaAuth, type Db, semaiTerasPenuh, skema } from "@rangka/teras/pelayan";
+import { type BahagianDemoAplikasi, ciptaAuth, type Db, skema } from "@rangka/teras/pelayan";
 import { dbUjian } from "@rangka/teras/ujian";
-import { bahagianUji, ciptaRawakUjian } from "@rangka/teras/ujian/demo";
+import { bahagianUji, ciptaRawakUjian, semaiTerasPenuh } from "@rangka/teras/ujian/demo";
 import { expect } from "vitest";
 import { pengendaliMula } from "./mula";
 import { type TetapanDemo, tetapanDemo } from "./tetapan";

@@ -1,5 +1,7 @@
 // Test-only entry `@rangka/teras/ujian/demo`: generators and the template fixture of the demo feature.
 
+// Not in `pelayan.ts`: `semaiTeras.ts` reads `import.meta.url` at load, which bundlers rewrite.
+export { semaiTerasPenuh } from "../semaiTeras";
 export { bahagianUji, buatTenanUji, tambahLogin, tebukTeras } from "./bersihUjian";
 export { orgIkutSlugUji, tandaDemoIkutSlugUji, templatDanAhliUji, tetapkanTamatDemoUji } from "./carianLaluan";
 export {

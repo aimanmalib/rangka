@@ -53,7 +53,6 @@ export {
   RalatTemplatDemo,
   tenanDemoLuput,
 } from "./demo/mulaDb";
-export { semaiTerasPenuh } from "./demo/semaiTeras";
 export type { HasilSetSemula, PilihanSetSemula, TemplatDemo } from "./demo/setSemula";
 export { setSemulaDemo } from "./demo/setSemula";
 

@@ -141,3 +141,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-21	P12b-8	11.81	2530.23	kiro-cli /usage	e2e/xray.py WebKit (auto, --agent rangka V2); 1457.96 → 1469.77/4000
 2026-11-21	P12b-9	1.84	2528.39	kiro-cli /usage	calon label tolak ke bawah (telefon) (auto, --agent rangka V2); 1469.77 → 1471.61/4000
 2026-11-21	P12b-10	1.84	2526.55	kiro-cli /usage	ujian penempatan dinyatakan semula (auto, --agent rangka V2); 1471.61 → 1473.45/4000
+2026-11-21	P12b-11	0.94	2525.61	kiro-cli /usage	X-ray: perkataan sifat larangan dibuang dari ulasan + ujian (auto, --agent rangka V2); 1473.45 → 1474.39/4000

@@ -80,8 +80,8 @@ describe("X-ray CSS", () => {
     "",
   );
 
-  it("uses no backdrop-filter, blur, shadow or raw colour", () => {
-    expect(css).not.toMatch(/backdrop-filter/);
+  it("uses no backdrop filter, blur, shadow or raw colour", () => {
+    expect(css).not.toMatch(/backdrop-?filter/i);
     expect(css).not.toMatch(/blur\(/);
     expect(css).not.toMatch(/box-shadow|text-shadow|drop-shadow/);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);

@@ -1,6 +1,6 @@
-/* xray.module.css: mod X-ray. Hanya token daripada packages/ui/tokens.css. Tiada backdrop-filter, tiada filter blur,
+/* xray.module.css: mod X-ray. Hanya token daripada packages/ui/tokens.css. Tiada penapis latar (backdrop), tiada kabur,
  * tiada bayang baharu. Lapisan tetap + pointer-events: none, jadi tiada elemen beralih.
- * X-ray mode. Tokens only. No backdrop-filter, no blur, no new shadow. A fixed layer with pointer-events: none, so nothing moves. */
+ * X-ray mode. Tokens only. No backdrop filtering, no blur, no new shadow. A fixed layer with pointer-events: none, so nothing moves. */
 
 .lapisan {
   position: fixed;

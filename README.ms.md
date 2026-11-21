@@ -59,7 +59,7 @@ Kemudian buka <http://localhost:3101/ms/masuk> dan tekan "Cuba sebagai pentadbir
 
 ## Ujian
 
-Diukur pada 21 November 2026 atas komit `c3a2d4c` (gerbang di Depot CI): lint, semakan jenis dan **2,582 ujian vitest dalam 258 fail
+Diukur pada 21 November 2026 atas komit `3b854f0` (gerbang di Depot CI): lint, semakan jenis dan **2,595 ujian vitest dalam 259 fail
 lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 31 skrip ujian pelayar WebKit (iPhone 13, 320 px,
 1440 px, BM dan EN). Ujian sifat menemui pepijat sebenar, contohnya tempahan merentas pertukaran waktu musim panas yang diterima walaupun
 slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/angka.mjs --md` atau dari larian yang dinamakan.

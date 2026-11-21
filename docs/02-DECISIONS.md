@@ -1437,8 +1437,8 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   for reasons unrelated to the code.
 - **Measured:** `gilap readme` LULUS with 0 warnings; `gilap sumbang --gaya` passes on every new text; `legasi semak --kandidat` and
   `--lintas` pass on README.md, README.ms.md, HOW-WE-USED-KIRO.md, GLOSSARY.md; the local run in README/CONTRIBUTING was executed from a
-  clean `git archive` (install, seed, demo reset, Tempah dev, "Try as admin" POST → 303 to a new `demo-…` tenant); Depot gate on `c3a2d4c`:
-  2,582 tests in 258 files.
+  clean `git archive` (install, seed, demo reset, Tempah dev, "Try as admin" POST → 303 to a new `demo-…` tenant); Depot gate on `3b854f0`:
+  2,595 tests in 259 files (2,582 in 258 on `c3a2d4c` before the slice).
 - **Limits:** test numbers in the README are pinned to the commit they were measured on and go stale with new tests; rerun the gate and
   `node scripts/angka.mjs --md` before submission (P18). P16b rewrites history, so the local tag must be re-pointed after it.
 - **Rollback:** revert the P14 commits; nothing in `apps/` or `packages/` depends on them.

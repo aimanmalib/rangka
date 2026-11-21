@@ -102,8 +102,8 @@ The short version. The long one, with numbers and files, is [docs/HOW-WE-USED-KI
 
 ## Tests
 
-Measured on 21 November 2026 on commit `c3a2d4c` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
-**2,582 vitest tests in 258 files passed**, BM/EN message check 0 problems.
+Measured on 21 November 2026 on commit `3b854f0` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
+**2,595 vitest tests in 259 files passed**, BM/EN message check 0 problems.
 
 - **Property-based tests:** 45 `*.property.test.ts` files with fast-check, one or more per correctness property in the specs. They
   found real bugs. Tempah P10 (two bookings at once on two connections) showed that the libsql driver kept a lock after `SQLITE_BUSY`,

@@ -1316,3 +1316,33 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Known gap (spec text, not code):** the design "UI" section says the buttons sit above the password form only for `?demo=1`; the
   code and D85 also put them above after a `?demo=<error>` redirect. D85 is right.
 - **Rollback:** revert the two commits (spec text and one test option only).
+
+## D90: Three live URLs, the demo reset inside each image, nightly reset + uptime cron (21 Nov 2026, P12, Kiro P12-1…P12-5)
+- **Decision:** Tempah and Hadir deploy like the landing app (D11): own container `rangka-<app>`, own named volume
+  `rangka-<app>-data`, own traefik file, `deploy/apl.<app>.env` (`deploy/deploy.sh --apl <app>`). `DEMO=1` in those files makes
+  `deploy.sh` add `RANGKA_DEMO_RAHSIA` (`openssl rand -hex 32`, once, never printed) to the secrets file and run the demo reset after the
+  health check (failure = rollback). The reset runs **inside the image**: `scripts/bina-alat.mjs` bundles `scripts/demo-set-semula.ts`
+  with esbuild (ESM, fails on any warning) plus the native `@libsql/linux-x64-gnu` package into `/app/alat`; every image carries the
+  teras, Tempah and Hadir migrations (`RANGKA_MIGRASI_{,TEMPAH_,HADIR_}DIR`). The three seed modules now import `benih.json`
+  statically (a bundle has one `import.meta.url`). Host cron (`crontab -l`, comment "rangka (Kiroween 2026 …)"):
+  `0 19 * * *` `deploy/demo-set-semula.sh` (03:00 Malaysia; `docker exec` per DEMO app, `warn` alert per failure) and `*/5 * * * *`
+  `deploy/uptime.sh` (the `deploy/urls.txt` lines; `warn` after 2 failures in a row, `info` on recovery, stops after 2027-01-29), both
+  with `PATH=/usr/bin:/bin`, log `~/.config/rangka/cron.log` + `demo-set-semula.log`. Landing cards `sedia: true`.
+- **Why:** separate DBs keep one app's failure or lock away from the other (the reset seeds both apps into each DB — harmless, a few
+  unused rows); running the reset through `docker exec` uses the same code and DB as the live app and needs no Node or repo state on
+  the host. The host monitor follows the house pattern (`~/sasateguh/deploy/uptime.sh`): alert on change only.
+- **Measured:** bundle green twice in a plain `node:22-bookworm-slim` (`--network none`, fresh DB): 2 organisations, templates
+  `hadir,tempah`, 16 users, run 2 idempotent. `deploy/uji-skrip.sh` (fake docker/curl/notify) `ok 12/12`; shellcheck clean.
+  Deploys: tempah `4aed90f`, hadir `7b7c1c4`, then all three at `8ce7d9e` (each 3 × 200 on `/en`, `X-Robots-Tag: noindex`,
+  `Cache-Control: private, no-cache, no-transform`, gzip through Cloudflare; `--status` all `undur: ada`). GET `/api/demo/mula` 405.
+  WebKit in production (`state/tangkap/P12/prod_demo.py`, `prod_laman.py`, not committed): iPhone 13 ms + 320 en, both apps, press →
+  fresh tenant `/<locale>/o/<slug>` in 1.8–2.6 s, no horizontal overflow; landing cards link to `<app>/<locale>/masuk?demo=1` and the
+  card → sign-in → demo press path works. The redeploy reset removed the smoke tenants (`tenan dipadam: 2`). Both cron scripts rc 0
+  under `env -i HOME=$HOME PATH=/usr/bin:/bin`.
+- **Found on the way:** the landing image could not be built since P7-1: `sesiSemasa` built auth (production secret required) before
+  `headers()`, so prerendering `/ms` threw. P12-5 reads `headers()` first; regression test red on the old order (1/10), green 10/10.
+- **Open (P13):** a visitor on a weekend lands on Tempah's "closed on this date" panel (Saturday 21 Nov, screenshot
+  `tempah-iphone13-selepas.png`) — the demo should open on the next open day.
+- **Rollback:** `deploy/deploy.sh --apl <app> --rollback` (image `rangka-<app>:undur`, holder `rangka-<app>-undur`); remove a host
+  name = delete `/traefik/dynamic/rangka-<app>.yaml` in `coolify-proxy`; demo off = `hidup: false` (D89); cards off = `sedia: false`
+  in `apps/laman/konfig.json` + laman deploy; cron = delete the two lines under the "rangka (Kiroween 2026 …)" comment.

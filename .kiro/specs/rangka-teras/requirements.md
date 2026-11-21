@@ -59,3 +59,18 @@ so that I never need a developer.
 
 ## R9 — Demo data
 - `pnpm seed` SHALL create fictional organisations, users and settings only (no real personal data).
+
+## R10 — X-ray mode (visible skeleton)
+**User story:** As a judge or developer, I want to see which parts of a screen come from the shared skeleton, so that I can tell what
+is reused and what is specific to the app.
+- WHEN the user presses the key `X` (outside a text field) or uses the X-ray toggle THEN the system SHALL draw a measuring line (`--pensel`)
+  and a label around every skeleton block on the current screen of Tempah and of Hadir, and SHALL show a short summary of how much of the
+  code the app loads comes from the skeleton.
+- A label SHALL name the block, the requirement it implements, the Kiro session that first built it and the credits spent on it
+  (for example "rangka · navigasi · R7 · sesi P4b-1 · 9.12 kredit"). Credits that no log or ledger gives SHALL be left out, never estimated.
+- The percentage and every label SHALL come from generated files (`asal-usul.json`, `peratus.json`) built by scripts in the repo from the source
+  tree, the session logs and the credit ledger. No number or session id SHALL be typed by hand in a component or a message file.
+- X-ray mode SHALL be off by default and SHALL NOT change the layout: the lines and labels are an overlay, so no element moves or reflows.
+- All text of the mode SHALL come from the message files in BM and EN (R2). The mode SHALL NOT use `backdrop-filter` or `filter: blur` (R7),
+  and with `prefers-reduced-motion` it SHALL NOT animate.
+- IF a generated file no longer matches the repo THEN `pnpm xray:jana --semak` style checks SHALL fail with the message "run pnpm xray:jana".

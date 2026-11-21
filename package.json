@@ -12,7 +12,8 @@
     "semak-i18n": "node scripts/semak-i18n.mjs",
     "seed": "pnpm --filter @rangka/teras seed && pnpm --filter @rangka/tempah seed && pnpm --filter @rangka/hadir seed",
     "demo:set-semula": "tsx scripts/demo-set-semula.ts",
-    "rangka": "node packages/penjana/bin/rangka.mjs"
+    "rangka": "node packages/penjana/bin/rangka.mjs",
+    "xray:jana": "node scripts/asal-usul.mjs && node scripts/peratus-rangka.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.4",

@@ -19,3 +19,5 @@
 - [x] 10. Generator `pnpm rangka baharu` (P5) — _R8_
 - [x] 11. MCP server `packages/mcp-rangka` (P5) — _R8_
 - [x] 12. `apps/laman` content: what Rangka is, how to use, links to both demos (P5) — _R7_
+- [ ] 13. X-ray data (P12b-1): `packages/aplikasi/src/xray/kawasan.json`, `scripts/asal-usul.mjs`, `scripts/peratus-rangka.mjs` (+ shared `scripts/xray-bersama.mjs`), root script `xray:jana`, tests in the `scripts` project, generated `asal-usul.json` and `peratus.json` — _R10_
+- [ ] 14. X-ray UI (P12b-2): overlay in Tempah and Hadir (key `X` and a toggle, off by default, lines and labels from the generated files, BM/EN messages, no layout shift, no blur) — _R10_

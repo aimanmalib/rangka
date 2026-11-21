@@ -1,0 +1,74 @@
+[
+  {
+    "kunci": "akaun",
+    "fail": ["packages/ui/src/kerangka/MenuAkaun.tsx", "packages/aplikasi/src/akaun/MenuAkaunApp.tsx"],
+    "cari": ["MenuAkaun", "MenuAkaunApp"],
+    "spec": "rangka-teras R4"
+  },
+  {
+    "kunci": "akses",
+    "fail": ["packages/ui/src/kerangka/PanelTiadaAkses.tsx", "packages/ui/src/kerangka/PanelTidakTersedia.tsx"],
+    "cari": ["PanelTiadaAkses", "PanelTidakTersedia"],
+    "spec": "rangka-teras R4"
+  },
+  {
+    "kunci": "bahasa",
+    "fail": ["packages/ui/src/kerangka/TogolBahasa.tsx", "packages/aplikasi/src/kulit/TogolBahasaApp.tsx"],
+    "cari": ["TogolBahasa", "TogolBahasaApp"],
+    "spec": "rangka-teras R2"
+  },
+  {
+    "kunci": "bar",
+    "fail": ["packages/ui/src/kerangka/BarRangka.tsx", "packages/aplikasi/src/kulit/BarRangkaApp.tsx"],
+    "cari": ["BarRangka", "BarRangkaApp"],
+    "spec": "rangka-teras R7"
+  },
+  {
+    "kunci": "borang",
+    "fail": ["packages/ui/src/komponen/Medan.tsx"],
+    "cari": ["Medan"],
+    "spec": "rangka-teras R7"
+  },
+  {
+    "kunci": "demo",
+    "fail": ["packages/aplikasi/src/masuk/ButangDemo.tsx"],
+    "cari": ["ButangDemo"],
+    "spec": "demo R3"
+  },
+  {
+    "kunci": "jadual",
+    "fail": ["packages/ui/src/komponen/Jadual.tsx"],
+    "cari": ["Jadual"],
+    "spec": "rangka-teras R7"
+  },
+  {
+    "kunci": "keadaan",
+    "fail": ["packages/ui/src/komponen/KeadaanKosong.tsx", "packages/ui/src/komponen/KeadaanRalat.tsx"],
+    "cari": ["KeadaanKosong", "KeadaanRalat"],
+    "spec": "rangka-teras R7"
+  },
+  {
+    "kunci": "laporan",
+    "fail": ["packages/ui/src/komponen/KepalaLaporan.tsx"],
+    "cari": ["KepalaLaporan"],
+    "spec": "tempah R13"
+  },
+  {
+    "kunci": "masuk",
+    "fail": ["packages/aplikasi/src/masuk/BorangMasuk.tsx"],
+    "cari": ["BorangMasuk"],
+    "spec": "rangka-teras R4"
+  },
+  {
+    "kunci": "navigasi",
+    "fail": ["packages/ui/src/kerangka/NavRangka.tsx", "packages/aplikasi/src/kulit/NavRangkaApp.tsx"],
+    "cari": ["NavRangka", "NavRangkaApp"],
+    "spec": "rangka-teras R7"
+  },
+  {
+    "kunci": "tempoh",
+    "fail": ["packages/ui/src/komponen/PemilihTempoh.tsx"],
+    "cari": ["PemilihTempoh"],
+    "spec": "tempah R13"
+  }
+]

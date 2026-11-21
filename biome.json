@@ -8,6 +8,8 @@
       "**/*.mjs",
       "**/*.json",
       "!**/node_modules",
+      "!packages/aplikasi/src/xray/asal-usul.json",
+      "!packages/aplikasi/src/xray/peratus.json",
       "!**/.next",
       "!**/dist",
       "!**/coverage",

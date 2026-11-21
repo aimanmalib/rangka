@@ -37,3 +37,28 @@ apps/tempah, apps/hadir created by the generator in P6/P9 (decision D5)
 
 ## Rollback
 - Each task is one commit; revert the commit. Stack swaps are recorded as new decisions in `docs/02-DECISIONS.md`.
+
+## X-ray (R10)
+Data flow, all inputs in the repo and no number typed by hand:
+```
+packages/aplikasi/src/xray/kawasan.json   hand-curated: regions { kunci, fail[], cari[], spec }      (input)
+docs/kiro/sesi/*.md + docs/kiro/kredit.tsv ──► scripts/asal-usul.mjs ──► packages/aplikasi/src/xray/asal-usul.json
+apps/{tempah,hadir}/src + import graph     ──► scripts/peratus-rangka.mjs ──► packages/aplikasi/src/xray/peratus.json
+pnpm xray:jana runs both; `--semak` recomputes and compares with the committed file ("run pnpm xray:jana" when different)
+```
+- **Regions.** Only blocks that render visible UI on at least one Tempah or Hadir screen. `cari` tokens are file basenames (whole words, case-sensitive)
+  looked for in the part of each session log before its `## Prompt` heading, because a prompt names files Kiro did not write.
+  A region's first session is the earliest match in chronological order (phase number, phase suffix letters, session number, file name);
+  its credits come from the log, else from the `kredit.tsv` row whose `potongan` equals the session id, else `null`.
+  No total is written: some logs state one figure shared by several sessions (P6-1 and P6-2 both say 9.61), so a sum would double-count. The UI shows only the first session's own credits.
+- **Percentage.** Per app, start from every non-test `.ts`, `.tsx`, `.css` file under `apps/<app>/src`, follow static import specifiers
+  (relative, `@/`, `@rangka/<pkg>[/sub]` through the package `exports`), count non-blank lines of each reached file.
+  Skeleton = reached files under `packages/`, app = under `apps/<app>/`. `peratusRangka = round(100 × skeletonLines / (skeletonLines + appLines))`.
+  An import that cannot be resolved stops the script, so a miss is never silent.
+- **Shared helper.** `scripts/xray-bersama.mjs` holds the sorted-key JSON writer and the `--semak` logic used by both scripts (no copy).
+  The two generated JSON files are excluded from the Biome formatter in `biome.json` because they are machine output.
+- **Correctness properties** (tests in the `scripts` vitest project):
+  - **X1** `peratusRangka` equals `round(100 × rangka.baris / (rangka.baris + aplikasi.baris))`, and both line counts are recomputable from the tree by walking the imports again.
+  - **X2** Every file named by a region exists, and every region resolves to at least one session log (otherwise the script fails with a message naming the region).
+  - **X3** Regenerating the JSON gives byte-identical output (sorted keys, no timestamps), and the committed files equal a fresh run.
+- Not in this data task: the overlay components, the key `X`, the toggle and the messages. They are task 14 (P12b-2).

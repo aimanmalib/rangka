@@ -1346,3 +1346,26 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** `deploy/deploy.sh --apl <app> --rollback` (image `rangka-<app>:undur`, holder `rangka-<app>-undur`); remove a host
   name = delete `/traefik/dynamic/rangka-<app>.yaml` in `coolify-proxy`; demo off = `hidup: false` (D89); cards off = `sedia: false`
   in `apps/laman/konfig.json` + laman deploy; cron = delete the two lines under the "rangka (Kiroween 2026 …)" comment.
+
+## D91: X-ray mode — provenance from the session logs, skeleton share from an import walk (21 Nov 2026, P12b, Kiro P12b-1…P12b-10)
+- **Decision:** spec `rangka-teras` R10 + design "X-ray (R10)" (properties X1–X3), tasks 13–14, all by Kiro. Data: hand-curated
+  `packages/aplikasi/src/xray/kawasan.json` (region key, files, log tokens, spec requirement) → `scripts/asal-usul.mjs` writes
+  `asal-usul.json` (per region the FIRST session log that names it, before its "## Prompt" heading, with that session's own credits from the
+  log or the exact `kredit.tsv` row, `null` when unknown — no totals, because some logs share one figure across sessions) and
+  `scripts/peratus-rangka.mjs` writes `peratus.json` (import walk from every non-test file of `apps/<app>/src` through relative, `@/` and
+  `@rangka/*` package exports; non-blank lines under `packages/` vs the app). `pnpm xray:jana` regenerates both; the generated files are
+  committed and a vitest freshness test fails with "run pnpm xray:jana" when they drift. UI: client entry `@rangka/aplikasi/xray`, mounted
+  once in `LayoutLokaliti`; `data-rangka` markers on 14 shared components; X key, bar toggle or `?xray=1`, kept in `sessionStorage`; one
+  fixed overlay (pointer-events none, aria-hidden, print hidden) with pencil frames and labels placed by a pure function (outside the
+  frame, never overlapping each other or the summary, avoiding other regions when possible, full label once per region key); summary =
+  one compact line on phones, a panel at the bottom of the left rail at ≥ 1024 px.
+- **Why:** the judges' brief asks for the skeleton to be visible on every screen with numbers that come from a script, not from text;
+  logs are the honest record of what Kiro wrote (git authorship is the orchestrator's commit), and an import walk counts what an app
+  really loads rather than every package file.
+- **Measured:** scripts + tests 48/48; xray unit tests 100/100; `e2e/xray.py` (WebKit, Tempah and Hadir, iPhone 13 / 320 / 1440, BM + EN,
+  home + sign-in + every org screen) 540/540 before the final regeneration and 90/90 on two faces after it. Current output: Tempah 57 %
+  skeleton (8 027 of 14 134 lines), Hadir 48 % (8 027 of 16 726) — the X-ray code itself counts as skeleton. Kiro credits P12b: 85.05 (P12b-1…10).
+- **Limits:** "first session that names the file" is a log-text rule: a session that only mentioned a component is credited if it came
+  first. Regions whose component has no root element (`KepalaLaporan`, `PemilihTempoh`) are marked on the h1 / the period nav.
+- **Rollback:** remove the `XRay` mount in `LayoutLokaliti` and the toggle in `BarRangkaApp`/home headers; markers are inert attributes.
+  The kill switch without code is not provided (X-ray is off by default for every user).

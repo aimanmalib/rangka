@@ -30,6 +30,11 @@
           "id": "P12b-1",
           "kredit": 14.93,
           "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R4"
@@ -69,6 +74,11 @@
           "id": "P9-7",
           "kredit": 2.81,
           "log": "docs/kiro/sesi/P9-7-panel-ke-ui.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R4"
@@ -103,6 +113,11 @@
           "id": "P12b-1",
           "kredit": 14.93,
           "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R2"
@@ -157,6 +172,11 @@
           "id": "P12b-1",
           "kredit": 14.93,
           "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R7"
@@ -185,6 +205,11 @@
           "id": "P9-60",
           "kredit": 16.93,
           "log": "docs/kiro/sesi/P9-60-keadaan-kosong-hadir.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R7"
@@ -203,6 +228,11 @@
           "id": "P11b-20",
           "kredit": 12.95,
           "log": "docs/kiro/sesi/P11b-20-demo-butang.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "demo R3"
@@ -261,6 +291,16 @@
           "id": "P6-12",
           "kredit": 1.43,
           "log": "docs/kiro/sesi/P6-12-sembunyi-dikongsi.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "P12b-4",
+          "kredit": 1.93,
+          "log": "docs/kiro/sesi/P12b-4-baiki-semak-xray.md"
         }
       ],
       "spec": "rangka-teras R7"
@@ -290,6 +330,11 @@
           "id": "P8-9",
           "kredit": 4.71,
           "log": "docs/kiro/sesi/P8-9-kontras-dan-keadaan.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R7"
@@ -308,6 +353,16 @@
           "id": "P9-55",
           "kredit": 6.18,
           "log": "docs/kiro/sesi/P9-55-kepala-laporan.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "P12b-4",
+          "kredit": 1.93,
+          "log": "docs/kiro/sesi/P12b-4-baiki-semak-xray.md"
         }
       ],
       "spec": "tempah R13"
@@ -341,6 +396,11 @@
           "id": "P11b-20",
           "kredit": 12.95,
           "log": "docs/kiro/sesi/P11b-20-demo-butang.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R4"
@@ -380,6 +440,11 @@
           "id": "P9-9",
           "kredit": 2.98,
           "log": "docs/kiro/sesi/P9-9-layout-ke-aplikasi.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "rangka-teras R7"
@@ -403,6 +468,11 @@
           "id": "P9-55",
           "kredit": 6.18,
           "log": "docs/kiro/sesi/P9-55-kepala-laporan.md"
+        },
+        {
+          "id": "P12b-3",
+          "kredit": 26.35,
+          "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
         }
       ],
       "spec": "tempah R13"

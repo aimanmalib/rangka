@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tetapanPinjaman } from "../konfig";
-import { hariPinjamSah, statusPinjaman, tarikhPulang } from "./tempoh";
+import { hariLewat, hariPinjamSah, statusPinjaman, tarikhPulang } from "./tempoh";
 
 const { hariMaks } = tetapanPinjaman;
 const JAM = 3_600_000;
@@ -70,5 +70,33 @@ describe("statusPinjaman", () => {
   it("is lewat when returned after due and read between due and return", () => {
     const pinjaman = { tarikhPulang: tamat, dipulangkanPada: tamat + 5 * JAM };
     expect(statusPinjaman(pinjaman, tamat + JAM)).toBe("lewat");
+  });
+});
+
+describe("hariLewat", () => {
+  // Due at 2030-06-11 00:00 Kuala Lumpur; the last loan day is 2030-06-10.
+  const tamat = Date.UTC(2030, 5, 10, 16);
+  const pinjaman = { tarikhPulang: tamat };
+
+  it("is 0 while the loan is dipinjam", () => {
+    expect(hariLewat(pinjaman, tamat - 1, KL)).toBe(0);
+  });
+
+  it("is 1 exactly at the due instant (00:00 local)", () => {
+    expect(hariLewat(pinjaman, tamat, KL)).toBe(1);
+  });
+
+  it("is 1 on the first local day after the due date", () => {
+    expect(hariLewat(pinjaman, tamat + 12 * JAM, KL)).toBe(1);
+  });
+
+  it("is 3 two days later at 23:59 local", () => {
+    // 2030-06-13 23:59 local (UTC+8) = 2030-06-13 15:59 UTC.
+    expect(hariLewat(pinjaman, Date.UTC(2030, 5, 13, 15, 59), KL)).toBe(3);
+  });
+
+  it("is 0 once the item is returned", () => {
+    const pulang = { tarikhPulang: tamat, dipulangkanPada: tamat + 5 * JAM };
+    expect(hariLewat(pulang, tamat + 30 * JAM, KL)).toBe(0);
   });
 });

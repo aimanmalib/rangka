@@ -1267,3 +1267,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** vitest laman 115/115, `gerbang-ujian.sh` rc 0 (vitest 2398/2398) (3 red with the `?demo=1` removed; guard red with a planted reference), tsc rc 0, live `next dev`
   links for `/ms` and `/en` as above. Kiro 2.38 credits (log `P11b-24-demo-pautan-laman.md`).
 - **Rollback:** put back `url` per entry and `href={d.url}` in `CubaDemo` (one commit revert); the apps are unaffected.
+
+## D87: Demo e2e — one browser context = one client address from the documentation range; cleanup by the real reset (21 Nov 2026, P11b-25)
+- **Decision:** task 17 of the demo spec, written by Kiro. `e2e/tempah_demo.py` and `e2e/hadir_demo.py` share `e2e/demo_asas.py`.
+  Each browser context sends `x-forwarded-for` with a random address in 198.51.100.0/24 (the start route trusts loopback as a proxy, so
+  this header is the client address); button texts and the slug prefix come from `demo.lalai.json` and the teras message files. Cleanup
+  is `pnpm demo:set-semula` on the same database at the end and on SIGTERM (deletes every demo tenant; idempotent, D6), not raw SQL.
+  The scripts refuse (rc 2) a database without demo tables.
+- **Why:** reruns from one machine would otherwise meet the per-address start limit (10 per 60 min) and fail for the wrong reason;
+  deleting tenants through the product's own reset keeps the clone's app tables and immutability triggers consistent.
+- **Measured:** Tempah 6/6 (D1: A's booking absent from B's grid and organisation; D5: same slug, no new row), Hadir 10/10 (projector
+  kod = stored kod, no overflow at 390 and 320); sabotage of the reuse step → Tempah 1/6 red. Kiro 6.26 credits (log `P11b-25-demo-e2e.md`).
+- **Rollback:** delete the three files and untick task 17; no product code changed. Do not point `--db` at a database whose demo tenants
+  must survive.

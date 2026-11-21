@@ -57,7 +57,7 @@ Where a property exists the test file is written first, then the code. Tests rea
 
 ## P11b-d — e2e
 
-- [ ] 17. Playwright WebKit iPhone 13, one file per app: (Tempah) open `/ms/masuk?demo=1` (as from a laman card), press "Try as teacher" (a real form POST), land in the org home within the time budget of the test, book a free slot; open a second browser context, press "Try as admin", see none of the first visitor's booking (D1); same context presses the other button and stays in the same tenant (D5). (Hadir) "Try as admin", open a sesi, projector shows a kod.
+- [x] 17. Playwright WebKit iPhone 13, one file per app: (Tempah) open `/ms/masuk?demo=1` (as from a laman card), press "Try as teacher" (a real form POST), land in the org home within the time budget of the test, book a free slot; open a second browser context, press "Try as admin", see none of the first visitor's booking (D1); same context presses the other button and stays in the same tenant (D5). (Hadir) "Try as admin", open a sesi, projector shows a kod.
   - _Requirements: R1, R3_
   - _Properties: D1, D5_
 - [ ] 18. e2e for refusals: sign-up request answers 403 (D7); `GET /api/demo/mula` answers 405 and creates no tenant; a `POST` with a foreign `Origin` answers 403 and creates no tenant; a double press sends one request; the (N+1)th start from one address shows the translated rate-limit message and creates no tenant (D8, limits taken from the loaded settings); 320 px no horizontal overflow on both sign-in pages with the buttons.

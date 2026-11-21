@@ -39,9 +39,21 @@ No database tables exist yet, so the catalogue cannot hold items and the screen 
 - Every message key used in `apps/pinjam/src` SHALL exist in both message files.
 - Any number or list an owner may want to change SHALL live in `apps/pinjam/konfig.json`, not in code.
 
+## R4 -- Loan period and status (domain only)
+**User story:** As a pentadbir, I want a clear rule for when a loan is due and what state it is in, so that borrowers and staff read the same answer.
+- WHEN a loan starts on a local date D in the organisation time zone with a loan period of N days THEN the due instant SHALL be the END of
+  local day D + N, that is the exclusive end = the start of local day D + N + 1, computed with the skeleton time-zone helpers
+  (`packages/teras/src/waktu`) and correct across DST changes.
+- N SHALL default to `tetapan.pinjaman.hariLalai` and SHALL be rejected WHEN it is not an integer in 1 ... `tetapan.pinjaman.hariMaks`
+  (both in `apps/pinjam/konfig.json`).
+- A loan SHALL have exactly one status at an instant T: `dipulangkan` WHEN it has a return instant <= T, otherwise `lewat` WHEN T >= the due
+  instant, otherwise `dipinjam`.
+- Days overdue SHALL be 0 unless the status is `lewat`, and then SHALL be the number of local days from the due date to the local date of T,
+  at least 1.
+
 ## Out of scope
 - Database tables and migrations for barang.
-- Adding or editing items, borrowing, returns and due dates.
+- Adding or editing items and borrowing. The due-date and status rules are now in R4; storing loans and showing them on screens stay out of scope.
 - Reminders and notifications.
 - Sign-in, roles and the organisation-scoped routes (`o/[slug]`).
 - Seed and demo data.

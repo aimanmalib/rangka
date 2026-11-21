@@ -1256,3 +1256,14 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   double-pressed "Try as teacher" created one tenant and landed in it in 6.6 s; `gerbang-ujian.sh` rc 0 (vitest 2389/2389). Kiro 12.95 credits (log `P11b-20-demo-butang.md`).
 - **Rollback:** drop the `demo` prop from the two sign-in pages (the block disappears; the start route stays POST-only). The
   `semaiTerasPenuh` move is not to be undone: `pelayan.bundel.test.ts` rejects it.
+
+## D86: Laman demo cards link to the app's sign-in page in the visitor's language; laman never starts a demo (21 Nov 2026, P11b-24)
+- **Decision:** task 16 of the demo spec, written by Kiro. Each demo entry of `apps/laman/konfig.json` holds `urlAsas` (an https
+  origin without a path, validated) instead of a full `url` ending in `/en`; the card link is `urlDemoLaman` =
+  `<urlAsas>/<locale>/masuk?demo=1`, with the locale of the laman page. `sedia` stays `false` for both cards until the public check
+  of P12 (the owner-editable flag in the same file). A guard test fails if any file in `apps/laman/src` mentions `demo/mula`.
+- **Why:** R3 + design decision 3 — the start route is POST-only from the app's own sign-in page, so laman can only link there; the old
+  fixed `/en` sent Malay visitors to English and skipped the demo buttons.
+- **Measured:** vitest laman 115/115, `gerbang-ujian.sh` rc 0 (vitest 2398/2398) (3 red with the `?demo=1` removed; guard red with a planted reference), tsc rc 0, live `next dev`
+  links for `/ms` and `/en` as above. Kiro 2.38 credits (log `P11b-24-demo-pautan-laman.md`).
+- **Rollback:** put back `url` per entry and `href={d.url}` in `CubaDemo` (one commit revert); the apps are unaffected.

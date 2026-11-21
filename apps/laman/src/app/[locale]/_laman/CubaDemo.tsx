@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { demoUntukLaman } from "@/lib/konfigLaman";
+import { demoUntukLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import r from "../rangka.module.css";
 
-export default async function CubaDemo() {
+export default async function CubaDemo({ locale }: { locale: string }) {
   const t = await getTranslations("laman.demo");
   const senarai = demoUntukLaman();
 
@@ -22,7 +22,7 @@ export default async function CubaDemo() {
               {d.sedia ? (
                 <a
                   id={`demo-${d.kunci}-pautan`}
-                  href={d.url}
+                  href={urlDemoLaman(d, locale)}
                   className={r.pautanDemo}
                   aria-labelledby={`demo-${d.kunci}-pautan demo-${d.kunci}-nama`}
                 >

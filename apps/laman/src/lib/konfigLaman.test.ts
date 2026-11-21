@@ -9,6 +9,7 @@ import {
   pengepalaLaman,
   sahkanKonfigLaman,
   urlAsasTempah,
+  urlDemoLaman,
   urlTetapanTempah,
 } from "./konfigLaman";
 
@@ -24,8 +25,8 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
     ],
     aplikasi: { tempah: { urlAsas: "https://tempah.example.test" } },
     demo: [
-      { kunci: "ujianA", url: "https://a.example.test/en", sedia: true },
-      { kunci: "ujianB", url: "https://b.example.test/en", sedia: false },
+      { kunci: "ujianA", urlAsas: "https://a.example.test", sedia: true },
+      { kunci: "ujianB", urlAsas: "https://b.example.test", sedia: false },
     ],
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
@@ -107,7 +108,7 @@ describe("sahkanKonfigLaman: navigasi", () => {
   });
 });
 
-const demoSah = { kunci: "ujianA", url: "https://a.example.test/en", sedia: true };
+const demoSah = { kunci: "ujianA", urlAsas: "https://a.example.test", sedia: true };
 
 function demo(...item: unknown[]): Record<string, unknown> {
   return mentah({ demo: item });
@@ -129,19 +130,56 @@ describe("sahkanKonfigLaman: demo", () => {
     expect(() => sahkanKonfigLaman(demo({ ...demoSah, kunci }))).toThrow(/kunci/);
   });
   it("rejects duplicated kunci", () => {
-    expect(() => sahkanKonfigLaman(demo(demoSah, { ...demoSah, url: "https://b.example.test" }))).toThrow(/duplicated/);
+    expect(() => sahkanKonfigLaman(demo(demoSah, { ...demoSah, urlAsas: "https://b.example.test" }))).toThrow(
+      /duplicated/,
+    );
   });
-  it.each(["http://a.example.test", "a.example.test", "https://", "ftp://a.example.test", "", 5, null])(
-    "rejects url %j",
-    (url) => {
-      expect(() => sahkanKonfigLaman(demo({ ...demoSah, url }))).toThrow(/url/);
-    },
-  );
+  it.each([
+    "http://a.example.test",
+    "a.example.test",
+    "https://",
+    "ftp://a.example.test",
+    "https://a.example.test/en",
+    "https://a.example.test/",
+    "https://a.example.test?x=1",
+    "",
+    5,
+    null,
+  ])("rejects urlAsas %j", (urlAsas) => {
+    expect(() => sahkanKonfigLaman(demo({ ...demoSah, urlAsas }))).toThrow(/demo\[0\]\.urlAsas.*origin without a path/);
+  });
+  it("rejects an entry that still has only the old url field", () => {
+    expect(() => sahkanKonfigLaman(demo({ kunci: "ujianA", url: "https://a.example.test", sedia: true }))).toThrow(
+      /urlAsas/,
+    );
+  });
   it.each(["true", 1, null, undefined])("rejects sedia %j", (sedia) => {
     expect(() => sahkanKonfigLaman(demo({ ...demoSah, sedia }))).toThrow(/sedia/);
   });
   it("demoUntukLaman returns the entries of the given config", () => {
     expect(demoUntukLaman(fixture()).map((d) => d.kunci)).toEqual(["ujianA", "ujianB"]);
+  });
+});
+
+describe("urlDemoLaman", () => {
+  it("links to the sign-in page of the app in the given locale", () => {
+    expect(urlDemoLaman({ urlAsas: "https://a.example.test" }, "ms")).toBe("https://a.example.test/ms/masuk?demo=1");
+    expect(urlDemoLaman({ urlAsas: "https://a.example.test" }, "en")).toBe("https://a.example.test/en/masuk?demo=1");
+  });
+  it("encodes the locale as one path segment", () => {
+    expect(urlDemoLaman({ urlAsas: "https://a.example.test" }, "a/b")).toBe(
+      "https://a.example.test/a%2Fb/masuk?demo=1",
+    );
+  });
+  it("for the shipped config, every entry links to its own origin in every locale", () => {
+    for (const d of konfigLaman.demo) {
+      expect(typeof d.sedia).toBe("boolean");
+      for (const l of lokaliti) {
+        const url = urlDemoLaman(d, l);
+        expect(url.startsWith(d.urlAsas)).toBe(true);
+        expect(url.endsWith(`/${l}/masuk?demo=1`)).toBe(true);
+      }
+    }
   });
 });
 

@@ -23,7 +23,7 @@ export type PwaLaman = {
 
 export type DemoLaman = {
   kunci: string;
-  url: string;
+  urlAsas: string;
   sedia: boolean;
 };
 
@@ -31,7 +31,7 @@ export type KonfigLaman = {
   audit: { had: number };
   papan: { hadAudit: number };
   navigasi: ItemNavigasi[];
-  /** Where the other apps live, for links from this site (not the demo entries, which end in a locale). */
+  /** Where the other apps live, for links from this site (the demo cards carry their own `urlAsas`). */
   aplikasi: { tempah: { urlAsas: string } };
   demo: DemoLaman[];
   lokaliti: { lalai: string };
@@ -98,15 +98,17 @@ function sahkanDemo(mentah: unknown): DemoLaman[] {
   return mentah.map((item: unknown, i): DemoLaman => {
     const lokasi = `konfig.json: demo[${i}]`;
     if (!ialahObjek(item)) throw new Error(`${lokasi} must be an object`);
-    const { kunci, url, sedia } = item;
+    const { kunci, urlAsas, sedia } = item;
     if (typeof kunci !== "string" || !/^[A-Za-z][A-Za-z0-9]*$/.test(kunci)) {
       throw new Error(`${lokasi}.kunci must be a message key (letters and digits, starting with a letter)`);
     }
     if (kunciTerpakai.has(kunci)) throw new Error(`${lokasi}.kunci "${kunci}" is duplicated`);
     kunciTerpakai.add(kunci);
-    if (!urlHttps(url)) throw new Error(`${lokasi}.url must be a valid URL starting with https://`);
+    if (!urlHttps(urlAsas) || !asalHttps.test(urlAsas)) {
+      throw new Error(`${lokasi}.urlAsas must be an https:// origin without a path`);
+    }
     if (typeof sedia !== "boolean") throw new Error(`${lokasi}.sedia must be a boolean`);
-    return { kunci, url, sedia };
+    return { kunci, urlAsas, sedia };
   });
 }
 
@@ -204,6 +206,12 @@ export function navigasiUntuk(peranan: Peranan, konfig: KonfigLaman = konfigLama
 // Demo list for the home page, in config order.
 export function demoUntukLaman(konfig: KonfigLaman = konfigLaman): DemoLaman[] {
   return konfig.demo;
+}
+
+// Pautan kad demo ke halaman log masuk aplikasi itu, dalam bahasa laman semasa. Laman tidak memulakan demo.
+// Link of a demo card to that app's sign-in page, in the current laman locale. Laman never starts a demo.
+export function urlDemoLaman(demo: Pick<DemoLaman, "urlAsas">, locale: string): string {
+  return `${demo.urlAsas}/${encodeURIComponent(locale)}/masuk?demo=1`;
 }
 
 export function lokalitiLalaiLaman(konfig: KonfigLaman = konfigLaman): Lokaliti {

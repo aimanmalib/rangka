@@ -86,7 +86,7 @@ export default async function LamanUtama({ params }: Props) {
         <Rajah />
         <ApaDapat />
         <CaraMula />
-        <CubaDemo />
+        <CubaDemo locale={locale} />
       </main>
     </div>
   );

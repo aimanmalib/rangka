@@ -1,6 +1,7 @@
 {
   "aplikasi": {
     "nama": "Lend",
+    "keterangan": "Keep a list of things the members of your organisation can borrow, such as lab kits and workshop tools.",
     "tajuk": "Lend your organisation's things",
     "pengenalan": "Lab, workshop or haunted house: keep a list of things members can borrow. For now only the item catalogue is available.",
     "keKatalog": "Open the item catalogue",

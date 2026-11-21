@@ -27,10 +27,10 @@ const fonBadan = Atkinson_Hyperlegible({
 /** Props yang Next beri kepada layout dan generateMetadata. / Props Next gives to the layout and generateMetadata. */
 export type PropsLayout = { children: ReactNode; params: Promise<{ locale: string }> };
 
-/** Tajuk tab daripada `aplikasi.nama` dalam lokaliti permintaan. / Tab title from `aplikasi.nama` in the request locale. */
+/** Tajuk dan penerangan tab daripada `aplikasi.nama` dan `aplikasi.keterangan` dalam lokaliti permintaan. / Tab title and meta description from `aplikasi.nama` and `aplikasi.keterangan` in the request locale. */
 export async function metadataAplikasi(params: PropsLayout["params"], ikon: string): Promise<Metadata> {
   const t = await getTranslations({ locale: (await params).locale, namespace: "aplikasi" });
-  return { title: t("nama"), icons: { icon: ikon } };
+  return { title: t("nama"), description: t("keterangan"), icons: { icon: ikon } };
 }
 
 export async function LayoutLokaliti({

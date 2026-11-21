@@ -1,6 +1,7 @@
 {
   "aplikasi": {
     "nama": "__TAJUK_EN__",
+    "keterangan": "__TAJUK_EN__ is an app on Rangka, a bilingual SaaS skeleton for Malaysian schools and small businesses.",
     "tajuk": "Your new app is running",
     "pengenalan": "This is an empty app on the Rangka skeleton. Bilingual messages, design tokens and the shared shell are already in place. Add your first screen in src/app/[locale].",
     "garis": "rangka · __NAMA__",

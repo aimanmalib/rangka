@@ -6,9 +6,9 @@
 // saving only the names never forces a type change.
 
 import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "@rangka/teras";
-import { Butang } from "@rangka/ui/komponen";
+import { Butang, fokusTampak } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useId, useRef, useState } from "react";
 import type { HasilSumberBorang } from "@/servis/tetapanBorang";
 import MedanBorang, { SenaraiRalat } from "./MedanBorang";
 import { useNotis } from "./PenyediaNotis";
@@ -61,6 +61,12 @@ export default function BorangSumber({ slug, awal, jenis, simpan, onSelesai, onB
   const [kapasiti, setKapasiti] = useState(mula.kapasiti);
   const [ralat, setRalat] = useState<PetaMedan>({});
   const [sedang, setSedang] = useState(false);
+  // Controls by the error path they answer to, so a failed save can focus the first invalid one.
+  const kawalan = useRef(new Map<string, HTMLElement>());
+  const daftar = (medan: string) => (el: HTMLElement | null) => {
+    if (el === null) kawalan.current.delete(medan);
+    else kawalan.current.set(medan, el);
+  };
 
   const teks = (medan: string): string[] => [
     ...new Set(ralatMedan(ralat, medan).map((r) => tRalat(r.kunci, paramRalat(locale, r.nilai)))),
@@ -89,7 +95,17 @@ export default function BorangSumber({ slug, awal, jenis, simpan, onSelesai, onB
         }
         onSelesai?.();
       } else {
-        setRalat(petaRalat(hasil.ralat));
+        const peta = petaRalat(hasil.ralat);
+        setRalat(peta);
+        // Visual order: name BM, name EN (both answer to "nama"), type, capacity. A general error alone keeps focus.
+        const pertama = ["nama", "jenis", "kapasiti"].find((m) => ralatMedan(peta, m).length > 0);
+        if (pertama !== undefined) {
+          // After the next paint, so the field already carries its error attributes when it takes focus.
+          requestAnimationFrame(() => {
+            const el = kawalan.current.get(pertama);
+            if (el !== undefined) fokusTampak(el);
+          });
+        }
         const umum = hasil.ralat.find((r) => r.medan === "umum");
         notis({ jenis: "ralat", teks: umum === undefined ? t("gagal") : tRalat(umum.kunci) });
       }
@@ -109,7 +125,14 @@ export default function BorangSumber({ slug, awal, jenis, simpan, onSelesai, onB
       <div className={s.pasangan}>
         <MedanBorang id={`${id}-ms`} label={t("namaMs")} bersama={idNama}>
           {(p) => (
-            <input {...p} type="text" autoComplete="off" value={namaMs} onChange={(e) => setNamaMs(e.target.value)} />
+            <input
+              {...p}
+              ref={daftar("nama")}
+              type="text"
+              autoComplete="off"
+              value={namaMs}
+              onChange={(e) => setNamaMs(e.target.value)}
+            />
           )}
         </MedanBorang>
         <MedanBorang id={`${id}-en`} label={t("namaEn")} bersama={idNama}>
@@ -121,7 +144,7 @@ export default function BorangSumber({ slug, awal, jenis, simpan, onSelesai, onB
       {ralatNama.length > 0 && <SenaraiRalat id={idRalatNama} ralat={ralatNama} />}
       <MedanBorang id={`${id}-jenis`} label={t("jenis")} ralat={teks("jenis")}>
         {(p) => (
-          <select {...p} value={kunciJenis} onChange={(e) => setKunciJenis(e.target.value)}>
+          <select {...p} ref={daftar("jenis")} value={kunciJenis} onChange={(e) => setKunciJenis(e.target.value)}>
             {pilihan.map((j) => (
               <option key={j.kunci} value={j.kunci}>
                 {j.label}
@@ -134,6 +157,7 @@ export default function BorangSumber({ slug, awal, jenis, simpan, onSelesai, onB
         {(p) => (
           <input
             {...p}
+            ref={daftar("kapasiti")}
             type="text"
             inputMode="numeric"
             autoComplete="off"

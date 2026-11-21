@@ -1,6 +1,7 @@
 {
   "aplikasi": {
     "nama": "__TAJUK_MS__",
+    "keterangan": "__TAJUK_MS__ ialah aplikasi di atas Rangka, asas SaaS dua bahasa untuk sekolah dan perniagaan kecil Malaysia.",
     "tajuk": "Aplikasi baharu anda sudah berjalan",
     "pengenalan": "Ini aplikasi kosong di atas rangka. Mesej dua bahasa, token reka bentuk dan kerangka dikongsi sudah tersedia. Tambah skrin pertama anda dalam src/app/[locale].",
     "garis": "rangka · __NAMA__",

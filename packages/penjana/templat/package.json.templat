@@ -11,7 +11,7 @@
     "@rangka/aplikasi": "workspace:*",
     "@rangka/teras": "workspace:*",
     "@rangka/ui": "workspace:*",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "next-intl": "4.14.9",
     "react": "19.2.3",
     "react-dom": "19.2.3"

@@ -8,8 +8,9 @@
   },
   "aplikasi": {
     "nama": "Tempah",
-    "tajuk": "Your new app is running",
-    "pengenalan": "This is an empty app on the Rangka skeleton. Bilingual messages, design tokens and the shared shell are already in place. Add your first screen in src/app/[locale].",
+    "keterangan": "Book your school's rooms, labs, halls and equipment by time slot, with no overlapping bookings.",
+    "tajuk": "Book rooms, halls and equipment",
+    "pengenalan": "See the free slots of every room, lab, hall and piece of equipment, pick a time, and send a booking. Overlapping bookings are never accepted.",
     "garis": "rangka · tempah",
     "bahasa": "Language",
     "lokaliti": {

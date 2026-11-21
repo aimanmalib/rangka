@@ -1,6 +1,7 @@
 {
   "aplikasi": {
     "nama": "Pinjam",
+    "keterangan": "Simpan senarai barang yang boleh dipinjam oleh ahli organisasi anda, seperti set makmal dan alatan bengkel.",
     "tajuk": "Pinjam barang organisasi anda",
     "pengenalan": "Makmal, bengkel atau rumah hantu: simpan senarai barang yang boleh dipinjam oleh ahli. Buat masa ini hanya katalog barang tersedia.",
     "keKatalog": "Buka katalog barang",

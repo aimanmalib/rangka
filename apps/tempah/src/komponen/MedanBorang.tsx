@@ -44,7 +44,7 @@ export default function MedanBorang({ id, label, ralat = [], bantuan, sebaris = 
   );
 
   return (
-    <div className={s.medan}>
+    <div className={s.medan} data-medan="">
       {sebaris ? (
         <div className={s.sebaris}>
           {kawalan}

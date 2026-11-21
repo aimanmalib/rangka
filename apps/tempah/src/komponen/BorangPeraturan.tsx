@@ -6,7 +6,7 @@
 // and the server derives it. The result is announced in the shared notice (`PenyediaNotis`).
 
 import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "@rangka/teras";
-import { Butang } from "@rangka/ui/komponen";
+import { Butang, fokusTampak } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useId, useRef, useState } from "react";
 import type { HasilTetapanBorang } from "@/servis/tetapanBorang";
@@ -53,6 +53,12 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
   const uidBerikut = useRef(awal.jenisSumber.length);
   /** The row added last: its first field takes focus when it mounts. */
   const fokusUid = useRef<number | null>(null);
+  // Controls by the error path they answer to, so a failed save can focus the first invalid one.
+  const kawalan = useRef(new Map<string, HTMLElement>());
+  const daftar = (medan: string) => (el: HTMLElement | null) => {
+    if (el === null) kawalan.current.delete(medan);
+    else kawalan.current.set(medan, el);
+  };
 
   const teks = (medan: string): string[] =>
     ralatMedan(ralat, medan).map((r) => tRalat(r.kunci, paramRalat(locale, r.nilai)));
@@ -97,7 +103,25 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
         setRalat({});
         notis({ jenis: "ok", teks: t("disimpan") });
       } else {
-        setRalat(petaRalat(hasil.ralat));
+        const peta = petaRalat(hasil.ralat);
+        setRalat(peta);
+        // Visual order: the numbers, approval, then the type rows. A general error alone keeps focus where it is.
+        const urutan = [
+          "panjangSlotMinit",
+          "panjangMaksMinit",
+          "hariKeHadapan",
+          "perluKelulusan",
+          ...baris.flatMap((_, i) => [`jenisSumber.${i}.label.ms`, `jenisSumber.${i}.label.en`]),
+          "jenisSumber",
+        ];
+        const pertama = urutan.find((m) => ralatMedan(peta, m).length > 0);
+        if (pertama !== undefined) {
+          // After the next paint, so the field already carries its error attributes when it takes focus.
+          requestAnimationFrame(() => {
+            const el = kawalan.current.get(pertama) ?? kawalan.current.get("jenisSumber.0.label.ms");
+            if (el !== undefined) fokusTampak(el);
+          });
+        }
         const umum = hasil.ralat.find((r) => r.medan === "umum");
         notis({ jenis: "ralat", teks: umum === undefined ? t("gagal") : tRalat(umum.kunci) });
       }
@@ -123,6 +147,7 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
             {(p) => (
               <input
                 {...p}
+                ref={daftar(a.medan)}
                 type="text"
                 inputMode="numeric"
                 autoComplete="off"
@@ -135,7 +160,15 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
       </div>
 
       <MedanBorang id={`${id}-kelulusan`} label={t("perluKelulusan")} ralat={teks("perluKelulusan")} sebaris>
-        {(p) => <input {...p} type="checkbox" checked={kelulusan} onChange={(e) => setKelulusan(e.target.checked)} />}
+        {(p) => (
+          <input
+            {...p}
+            ref={daftar("perluKelulusan")}
+            type="checkbox"
+            checked={kelulusan}
+            onChange={(e) => setKelulusan(e.target.checked)}
+          />
+        )}
       </MedanBorang>
 
       <fieldset className={s.jenis}>
@@ -158,16 +191,13 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
                         type="text"
                         autoComplete="off"
                         maxLength={panjangLabelJenisMaks}
-                        {...(bahasa === "ms"
-                          ? {
-                              ref: (el: HTMLInputElement | null) => {
-                                if (el !== null && fokusUid.current === b.uid) {
-                                  fokusUid.current = null;
-                                  el.focus();
-                                }
-                              },
-                            }
-                          : {})}
+                        ref={(el: HTMLInputElement | null) => {
+                          daftar(`jenisSumber.${i}.label.${bahasa}`)(el);
+                          if (el !== null && bahasa === "ms" && fokusUid.current === b.uid) {
+                            fokusUid.current = null;
+                            el.focus();
+                          }
+                        }}
                         value={b[bahasa]}
                         onChange={(e) => tukar(b.uid, { [bahasa]: e.target.value })}
                       />

@@ -1387,3 +1387,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** delete the third object in `packages/teras/benih.json` (an already-seeded database keeps the organisation until it is
   removed by hand); `git rm -r apps/pinjam .kiro/specs/pinjam`, drop `"apps/pinjam"` from `vitest.config.ts`, `pnpm install`; remove the
   generator line from `.kiro/agents/rangka.json`.
+
+## D93: Quality sweep of the live URLs as a committed script; fixes it found; Next.js 16.4.5 (21 Nov 2026, P13, Kiro P13-1…P13-4)
+- **Decision:** (1) the P13 sweep is `e2e/sapuan.py` (WebKit, one app per run, iPhone 13 / 320 / 1440, BM + EN) against production, signing
+  in only through the demo buttons (each at most once per run; the start limit is 10 per address per hour), with checks J (jury path ≤ 10 s),
+  L (overflow, fixed overlap, status), M (menus after scroll), F (invalid forms: field and its label between the sticky bar and the bottom
+  bar, nothing saved), K (404 screens), C (crash wait). Report: `docs/QUALITY-SWEEP.md`. (2) Tempah's settings forms focus the first invalid
+  field with `fokusTampak` after a rejected save, and `MedanBorang` carries `data-medan` so the label and error come into view with it.
+  (3) Every app and laman page has a meta description from the message files (`aplikasi.keterangan`, `laman.keteranganMeta`); Tempah's
+  leftover generator intro text is replaced. (4) Next.js 16.4.3 → 16.4.5 in every app, `@rangka/aplikasi` and the generator template.
+- **Why:** P13 of the plan; the sweep found the Tempah form bug on every face and language (the invalid input 1 195–1 275 px above the
+  viewport), Lighthouse found no meta description on any page, and `pnpm audit --prod` listed 7 moderate Next.js advisories fixed in 16.4.5.
+- **Measured:** see `docs/QUALITY-SWEEP.md` (production before and after, red/green control of check F on a dev server).
+  No DOM component test was added: the repo has no jsdom / Testing Library; check F is the regression test.
+- **Rollback:** `deploy/deploy.sh --rollback` per app (previous image `rangka-<app>:undur`); in code, revert the P13 commit (the Next pin
+  back to 16.4.3 + `pnpm install`).

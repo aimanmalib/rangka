@@ -17,7 +17,7 @@
     "@rangka/ui": "workspace:*",
     "better-auth": "1.7.14",
     "drizzle-orm": "0.45.4",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "next-intl": "4.14.9",
     "react": "19.2.3",
     "react-dom": "19.2.3",

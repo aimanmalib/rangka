@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale });
   return {
     title: t("laman.tajukMeta"),
+    description: t("laman.keteranganMeta"),
     manifest: "/manifest.webmanifest",
     icons: { icon: "/ikon/rangka.svg", apple: "/ikon/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: konfigLaman.pwa.namaPendek, statusBarStyle: "default" },

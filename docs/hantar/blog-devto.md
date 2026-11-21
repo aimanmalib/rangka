@@ -32,7 +32,7 @@ The size of the task matters more than the prompt. The database schema task took
 cost 8.12 credits and still needed a second session, because the first one wrote test fixtures without a user row and 26 tests
 failed on foreign keys. Small tasks fail small, and the failure is easy to read.
 
-Compare that with how I started. The three concept sketches were vibe coded in three sessions for about 15.5 credits, and I used
+Compare that with how I started. The three concept sketches were vibe coded in three sessions for about 7.5 credits (15.5 with polish), and I used
 one of them.
 
 ## Hooks that run the right test after every write
@@ -64,7 +64,7 @@ The part I like most is in the product itself. Press X in either app and yellow 
 skeleton, with the spec requirement and the Kiro session that built it, read from the session logs. A script counts the code each
 app loads: Tempah is 57 % skeleton, Hadir 48 %.
 
-And a third app is one command away. Kiro ran `pnpm rangka baharu pinjam` and gave the new app its spec and first screen in one
+And a third app is one command away. Kiro ran `pnpm rangka baharu pinjam` and gave the new app its spec requirements and first screen in one
 recorded run: 8 minutes 6 seconds, 5.73 credits.
 
 ## Try it

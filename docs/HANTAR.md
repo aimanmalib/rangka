@@ -141,11 +141,12 @@ boundary, a loan returned at the exact due instant, and a normal Kiro session ad
 added keys to the message files, and `node scripts/semak-i18n.mjs` reports 0 problems across 804 keys in 6 file pairs. The second
 is a hard rule in `tech.md`: no `backdrop-filter` and no `filter: blur`. They have crashed WebKit on iPhone for me before.
 
-**Specs.** Five specs. Claude Code wrote the first one, the skeleton, in Kiro's format. Kiro generated the Tempah, Hadir, demo and
-Pinjam specs itself, requirements first in EARS style, then design and tasks in a second session after reading the requirements
-back. Tempah has 14 requirements, 16 correctness properties and 24 tasks; Hadir has 14, 19 and 36. One task is one Kiro session and
+**Specs.** Five specs. Claude Code wrote the first one, the skeleton, in Kiro's format. Kiro generated the Tempah and Hadir specs itself,
+requirements first in EARS style, then design and tasks in a second session after reading the requirements back. Kiro also wrote
+the demo spec (requirements, design and tasks in one session, then a revision) and the Pinjam requirements; Pinjam has no design or
+tasks yet. Tempah has 14 requirements, 16 correctness properties and 24 tasks; Hadir has 14, 19 and 36. One task is one Kiro session and
 usually one commit. Hadir's 36 tasks took 51 sessions, because review findings went back to Kiro as new sessions. Compared with vibe
-coding: the three concept sketches at the start were vibe coded in three sessions for about 15.5 credits, and only one was used.
+coding: the three concept sketches at the start were vibe coded in three sessions for about 7.5 credits (15.5 with polish), and only one was used.
 
 **Hooks.** The custom agent runs three hooks through one script, `scripts/kait/kait.mjs`. `postToolUse` fires after every file
 Kiro writes and runs only the matching check: the language-key check for message files, vitest for the package or app that changed.
@@ -225,8 +226,8 @@ biome · pnpm · kiro · kiro-cli · kiro-crew · model-context-protocol
 | 170 logs, 1,594.42 credits, 804 keys in 6 pairs, 45 property files, spec counts | `node scripts/angka.mjs --md` |
 | 49.71 of 50 free credits | `docs/02-DECISIONS.md` (Kiroween credits entry, 16 Nov) |
 | 74 s and 1.43 credits; 8.12 credits and 26 failing tests | `docs/kiro/sesi/P3-1-skema-db.md`, `docs/kiro/sesi/P3-2-tetapan-audit.md` |
-| about 15.5 credits for three concept sketches | `docs/kiro/kredit.tsv` row P1 (16.45 = steering 0.92 + sketches and polish) |
+| about 7.5 credits for three concept sketches (15.5 with polish) | `docs/kiro/kredit.tsv` row P1 (16.45 = steering 0.92 + sketch K1 ~2.5 + K2/K3 ~5 + polish ~8) |
 | 21.77 and 10.34 credits for Crew | `docs/kiro/kredit.tsv`, decision D94 |
 | 51 sessions for Hadir's 36 tasks | `docs/HOW-WE-USED-KIRO.md`, `docs/kiro/sesi/P9-*` |
 | `8:00:00 PG` | decision D8 in `docs/02-DECISIONS.md` |
-| Lighthouse accessibility 100; performance 45–69 | decisions D77 and D93 |
+| Lighthouse accessibility 100; performance 45–69 | decision D77 (accessibility); `docs/QUALITY-SWEEP.md:85` (performance range) |

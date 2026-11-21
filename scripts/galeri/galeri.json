@@ -135,7 +135,7 @@
           "jenis": "terminal"
         }
       ],
-      "kapsyen": "Kiro CLI generates Pinjam, a third app, from `pnpm rangka baharu` and writes its spec and first screen in one recorded run: 8 min 6 s, 5.73 credits.",
+      "kapsyen": "Kiro CLI generates Pinjam, a third app, from `pnpm rangka baharu` and writes its spec requirements and first screen in one recorded run: 8 min 6 s, 5.73 credits.",
       "sumber": "docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md, docs/kiro/kredit.tsv"
     },
     {

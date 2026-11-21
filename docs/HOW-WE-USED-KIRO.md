@@ -77,7 +77,8 @@ The rule that paid off most is the message-file rule. Kiro never wrote Malay or 
 Five specs live in `.kiro/specs/`. Claude Code wrote the first one, `rangka-teras` (the skeleton), in the Kiro format. Kiro generated
 the others itself, phase by phase: requirements in EARS style first (`P6-1-spec-keperluan.md`, `P9-1-spec-keperluan.md`), then design
 and tasks in a second session after reading the requirements back (`P6-2-spec-reka-tugas.md`, `P9-2-spec-reka-tugas.md`). The demo
-spec (`P11b-1-spec-demo.md`) and the Pinjam spec (`P12c-2-aplikasi-ketiga-pinjam.md`) were made the same way.
+spec was written whole (requirements, design, tasks) in one session and revised in a second (`P11b-1-spec-demo.md`). The Pinjam spec
+has requirements only, generated with the app in `P12c-2-aplikasi-ketiga-pinjam.md`; its design and tasks were not written.
 
 One spec task is one Kiro session and usually one commit. The Hadir spec has 36 tasks and took 51 sessions, because review findings
 went back to Kiro as new sessions instead of being fixed by hand. Each design ends with a section "Decisions the owner should know",
@@ -151,7 +152,7 @@ called three of its MCP tools and corrected the skills against the real generato
 ## The generator and the third app
 
 `pnpm rangka baharu <name>` creates a new app on the skeleton. Kiro used it to create Tempah and Hadir, and in `P12c-2` it generated the
-third app, Pinjam, by itself in one recorded terminal session, then wrote its spec and its first screen.
+third app, Pinjam, by itself in one recorded terminal session, then wrote its spec requirements and its first screen.
 
 ## X-ray: Kiro's work visible in the product
 

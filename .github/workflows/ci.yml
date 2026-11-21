@@ -1,0 +1,38 @@
+# Public CI for Rangka: lint, typecheck, unit + property tests, BM/EN message check.
+# The job runs only once the repository is public (the private build uses its own gate on Depot CI).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pnpm (version pinned in package.json)
+        run: npm i -g pnpm@12.9.1
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint (Biome)
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit and property tests (vitest)
+        run: pnpm test
+      - name: BM/EN message keys match
+        run: node scripts/semak-i18n.mjs

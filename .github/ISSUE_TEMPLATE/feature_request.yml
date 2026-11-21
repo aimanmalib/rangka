@@ -1,0 +1,21 @@
+name: Idea
+description: Suggest a change to the skeleton or to one of the apps.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who has it (office admin, teacher, member) and when.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: The change keeps Malay and English text in the message files, and values an office may change in settings.

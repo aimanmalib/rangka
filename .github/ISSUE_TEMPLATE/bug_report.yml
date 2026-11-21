@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in Rangka, Tempah or Hadir does not work as described.
+labels: [bug]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where
+      options: [Rangka site, Tempah (booking), Hadir (attendance), Skeleton / packages, Docs]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The URL, the role you used (admin, teacher, user), the language (BM or EN) and what you pressed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 13, Safari 17
+  - type: markdown
+    attributes:
+      value: Please do not report security problems here. See SECURITY.md.

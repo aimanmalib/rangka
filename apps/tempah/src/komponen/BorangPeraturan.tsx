@@ -8,7 +8,7 @@
 import { type PetaMedan, paramRalat, petaRalat, ralatMedan } from "@rangka/teras";
 import { Butang, fokusTampak } from "@rangka/ui/komponen";
 import { useLocale, useTranslations } from "next-intl";
-import { type FormEvent, useId, useRef, useState } from "react";
+import { type FormEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import type { HasilTetapanBorang } from "@/servis/tetapanBorang";
 import type { TetapanTempah } from "@/tetapan/skema";
 import MedanBorang, { SenaraiRalat } from "./MedanBorang";
@@ -59,6 +59,17 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
     if (el === null) kawalan.current.delete(medan);
     else kawalan.current.set(medan, el);
   };
+
+  /** The error path whose control takes focus after the next commit of the error map. */
+  const fokusTertunda = useRef<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ralat` is the trigger: it runs after the error map is committed.
+  useLayoutEffect(() => {
+    const medan = fokusTertunda.current;
+    if (medan === null) return;
+    fokusTertunda.current = null;
+    const el = kawalan.current.get(medan) ?? kawalan.current.get("jenisSumber.0.label.ms");
+    if (el !== undefined) fokusTampak(el);
+  }, [ralat]);
 
   const teks = (medan: string): string[] =>
     ralatMedan(ralat, medan).map((r) => tRalat(r.kunci, paramRalat(locale, r.nilai)));
@@ -116,11 +127,8 @@ export default function BorangPeraturan({ slug, awal, panjangLabelJenisMaks, bil
         ];
         const pertama = urutan.find((m) => ralatMedan(peta, m).length > 0);
         if (pertama !== undefined) {
-          // After the next paint, so the field already carries its error attributes when it takes focus.
-          requestAnimationFrame(() => {
-            const el = kawalan.current.get(pertama) ?? kawalan.current.get("jenisSumber.0.label.ms");
-            if (el !== undefined) fokusTampak(el);
-          });
+          // Focus runs in the layout effect below, once the error list is committed, so the scroll is measured on the final layout.
+          fokusTertunda.current = pertama;
         }
         const umum = hasil.ralat.find((r) => r.medan === "umum");
         notis({ jenis: "ralat", teks: umum === undefined ? t("gagal") : tRalat(umum.kunci) });

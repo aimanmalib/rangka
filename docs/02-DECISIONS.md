@@ -1201,3 +1201,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   (log `P11b-11-daftar-tutup-had-kadar.md`).
 - **Rollback:** set `tetapanDemo.daftarAwam` true in an app `konfig.json` to reopen sign-up without code; nothing calls `semakHad`
   before task 13; revert the slice's commit to remove both.
+
+## D83: Demo sessions through better-auth's internal adapter, capped at the tenant; shared start handler (21 Nov 2026, P11b-13)
+- **Decision:** tasks 12–13 of the demo spec, written by Kiro. Spike result: better-auth 1.7.14 has
+  `internalAdapter.createSession(userId, dontRememberMe, override, overrideAll)`; with `overrideAll = true` the given `expiresAt` is
+  stored. `terbitSesiDemo` (`@rangka/aplikasi/demo/pelayan`) creates the session with expiry = min(the instance's
+  `sessionConfig.expiresIn`, tenant `tamat_pada`) and builds the `Set-Cookie` from the context's cookie name and attributes, signed
+  with better-auth's exported `makeSignature` — the same value a normal sign-in of that host sets. It also sets the signed
+  `dont_remember` cookie with the same `Max-Age`, because `getSession` otherwise extends a session within `updateAge` of its end to
+  7 days, past its tenant. The password fallback of the design is not used. `pengendaliMula` (same entry) runs steps 0–6 of the
+  design with injected dependencies (auth, db, settings reader, app part, base URL, peer); DB steps are in teras
+  `demo/mulaDb.ts`; sweep, cap and clone share one transaction (`bersihLuputTx`, `klonDalamTx`). The demo user is the member of the
+  role first by `ahli.dicipta_pada` among `demo_pengguna` users — the template's own `pentadbir@`/`staf@`, never the juri copy.
+- **Why:** the internals exist in the pinned version, so no password has to exist for demo users (design "Session for a
+  server-created user"); R4 requires that a session never outlives its tenant, which the refresh rule would break.
+- **Measured:** tsc rc 0 teras + aplikasi; vitest aplikasi 253/253, teras demo + benih 171/171, Tempah demo 10/10, Hadir demo
+  18/18; sabotage S1–S5 red (9/44, 4/106, 2/13, 1/44, 1/44); `gerbang-ujian.sh` rc 0 (vitest 2301/2301); pagar LULUS. Kiro 41.06 credits (log `P11b-13-demo-sesi-pengendali-mula.md`).
+- **Rollback:** no route mounts `pengendaliMula` before task 14; revert the slice's commit. If a better-auth upgrade changes
+  `createSession` or the cookie format, `sesi.test.ts` fails (cookie must be accepted by `getSession`); switch to the design's
+  fallback (random hashed password + `signInEmail` with `returnHeaders`) and re-pin 1.7.14 meanwhile.

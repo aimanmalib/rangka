@@ -43,9 +43,9 @@ Where a property exists the test file is written first, then the code. Tests rea
 
 ## P11b-c — buttons, start route, laman links
 
-- [ ] 12. Spike and decision: verify `internalAdapter.createSession` + cookie helper in the pinned better-auth version; if absent use the fallback of the design. Record the choice in `docs/02-DECISIONS.md` with a rollback note. Then session issuance in `mula.ts` with `expiresAt = min(session length, tamat_pada)`. Test: the cookie it sets is accepted by `getSession` of the same host.
+- [x] 12. Spike and decision: verify `internalAdapter.createSession` + cookie helper in the pinned better-auth version; if absent use the fallback of the design. Record the choice in `docs/02-DECISIONS.md` with a rollback note. Then session issuance in `mula.ts` with `expiresAt = min(session length, tamat_pada)`. Test: the cookie it sets is accepted by `getSession` of the same host.
   - _Requirements: R1, R3_
-- [ ] 13. Shared handler `pengendaliMula` in `@rangka/aplikasi/demo` (steps 0–6 of the design: Origin/Referer check, settings, address, limit, reuse, sweep + cap + clone, session, redirect); error redirects with translated keys. Tests first: foreign or missing Origin gives 403 and creates nothing, D5 reuse and role switch, D1 through the handler, expired tenant refused.
+- [x] 13. Shared handler `pengendaliMula` in `@rangka/aplikasi/demo` (steps 0–6 of the design: Origin/Referer check, settings, address, limit, reuse, sweep + cap + clone, session, redirect); error redirects with translated keys. Tests first: foreign or missing Origin gives 403 and creates nothing, D5 reuse and role switch, D1 through the handler, expired tenant refused.
   - _Requirements: R1, R3, R4, R5_
   - _Properties: D1, D5, D10_
 - [ ] 14. Mount in Tempah and Hadir (`app/api/demo/mula/route.ts`: `POST` = handler, `GET` answers 405 and creates nothing, `Cache-Control: no-store`, `noindex`), registrations in `lib/pelayan.ts`, layout treats an expired tenant as not found. Test with the real app DB and the seed.

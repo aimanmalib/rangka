@@ -19,6 +19,7 @@
     "./kulit.module.css": "./src/kulit/kulit.module.css",
     "./masuk": "./src/masuk/index.ts",
     "./demo": "./src/demo/index.ts",
+    "./demo/pelayan": "./src/demo/pelayan.ts",
     "./masuk/borang.module.css": "./src/masuk/borang.module.css"
   },
   "scripts": {

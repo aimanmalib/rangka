@@ -101,8 +101,10 @@ export function ciptaPelayan(pilihan: PilihanPelayan): Pelayan {
   });
 
   async function sesiSemasa(): Promise<PenggunaAuth | null> {
+    // headers() first: during prerender it rejects and makes the page dynamic, before auth (and its secret) is built.
+    const h = await headers();
     const auth = await dapatAuth();
-    const sesi = await auth.api.getSession({ headers: await headers() });
+    const sesi = await auth.api.getSession({ headers: h });
     return sesi?.user ?? null;
   }
 

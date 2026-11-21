@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const ciptaAuthTiruan = vi.hoisted(() => vi.fn());
 
-vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+const headersTiruan = vi.hoisted(() => vi.fn());
+
+vi.mock("next/headers", () => ({ headers: headersTiruan }));
 vi.mock("@rangka/teras/pelayan", () => ({
   ciptaAuth: ciptaAuthTiruan,
   bacaTetapan: vi.fn(),
@@ -24,6 +26,8 @@ function pilihan(bukaDb: () => Promise<Db>) {
 }
 
 beforeEach(() => {
+  headersTiruan.mockReset();
+  headersTiruan.mockImplementation(async () => new Headers());
   ciptaAuthTiruan.mockReset();
   ciptaAuthTiruan.mockReturnValue({ api: { getSession: async () => null } });
   vi.stubEnv("BETTER_AUTH_SECRET", undefined);
@@ -116,5 +120,19 @@ describe("ciptaPelayan: sesi dan konteks", () => {
     const { sesiSemasa, muatKonteksOrg } = ciptaPelayan(pilihan(async () => dbPalsu));
     expect(await sesiSemasa()).toBeNull();
     expect(await muatKonteksOrg("contoh")).toEqual({ jenis: "belum-masuk" });
+  });
+
+  // Regression (P12-5): during prerender headers() rejects to make the page dynamic. It must be read
+  // before auth is built, or a production build without BETTER_AUTH_SECRET throws the secret error instead.
+  it("rejects with the headers() error before opening the DB or needing the secret (prerender bail-out)", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("BETTER_AUTH_SECRET", undefined);
+    const bailOut = new Error("DYNAMIC_SERVER_USAGE");
+    headersTiruan.mockRejectedValue(bailOut);
+    const bukaDb = vi.fn(async () => dbPalsu);
+    const { sesiSemasa } = ciptaPelayan(pilihan(bukaDb));
+    await expect(sesiSemasa()).rejects.toBe(bailOut);
+    expect(bukaDb).not.toHaveBeenCalled();
+    expect(ciptaAuthTiruan).not.toHaveBeenCalled();
   });
 });

@@ -130,3 +130,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-21	P12-2	3.25	2614.82	kiro-cli /usage	deploy: Dockerfile alat + migrasi Tempah/Hadir, apl.tempah/hadir.env, deploy.sh demo, demo-set-semula.sh, uptime.sh, uji-skrip.sh, README; tugas 13 Tempah + 22 Hadir (auto, tanpa ejen); 1381.93 → 1385.18/4000
 2026-11-21	P12-3	0.79	2614.03	kiro-cli /usage	pembaikan: carian folder pakej libsql tanpa ./package.json, SC2319 uji-skrip (auto, tanpa ejen); 1385.18 → 1385.97/4000
 2026-11-21	P12-4	1.48	2612.55	kiro-cli /usage	laman: kad demo Tempah + Hadir sedia=true selepas semakan awam P12 (auto, --agent rangka V2); 1385.97 → 1387.45/4000
+2026-11-21	P12-5	0.95	2611.60	kiro-cli /usage	pembaikan binaan laman: sesiSemasa baca headers() sebelum bina auth (prerender gagal tanpa BETTER_AUTH_SECRET sejak P7-1) + ujian regresi (merah atas kod lama) (auto, --agent rangka V2); 1387.45 → 1388.40/4000

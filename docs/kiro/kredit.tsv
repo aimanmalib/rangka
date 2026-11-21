@@ -152,3 +152,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-21	P13b-1	21.77	2470.66	kiro-cli /usage	Kiro Crew Task Runner: modul tempoh Pinjam (R4, konfig, domain, ujian sifat) — termasuk 2 cubaan tanpa kerja (kotak pasir, folder kerja kosong); 1507.57 → 1529.34/4000
 2026-11-21	P13b-2	10.34	2460.32	kiro-cli /usage	Kiro Crew Task Runner: 23 ujian contoh tempoh Pinjam; 1529.34 → 1539.68/4000
 2026-11-21	P13b-3	1.35	2458.97	kiro-cli /usage	ujian sempadan dipulangkan tepat pada saat dibaca (auto, --agent rangka V2); 1539.68 → 1541.03/4000
+2026-11-21	P14-1	4.21	2454.76	kiro-cli /usage	scripts/angka.mjs + ujian (auto, --agent rangka V2): angka repo untuk pakej juri; 1541.03 → 1545.24/4000

@@ -5,14 +5,14 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 
 ## Phase P6
 
-- [ ] 1. Generate the app and wire the workspace
+- [x] 1. Generate the app and wire the workspace
   - `pnpm rangka baharu tempah`; confirm `pnpm typecheck` passes on the untouched template.
   - Add dependencies: drizzle-orm, @libsql/client, zod (same versions as teras), fast-check 4.10.2, drizzle-kit, tsx (dev). Add scripts `db:jana`, `seed`.
   - Add the `apps/tempah` project to root `vitest.config.ts` (`@` alias, `src/**/*.test.ts`).
   - _Requirements: R1_
-- [ ] 2. Move `tarikhDiZon` and `tambahHari` (and their tests) from `apps/laman/src/lib/tarikh.ts` to `packages/teras/src/waktu/tarikh.ts`, export from `@rangka/teras`, point laman at it. No copy.
+- [x] 2. Move `tarikhDiZon` and `tambahHari` (and their tests) from `apps/laman/src/lib/tarikh.ts` to `packages/teras/src/waktu/tarikh.ts`, export from `@rangka/teras`, point laman at it. No copy.
   - _Requirements: R1, R4_
-- [ ] 3. Tempah tables and migrations
+- [x] 3. Tempah tables and migrations
   - `src/db/skema.ts`: `sumber`, `tempahan`, `tetapanTempah` with the indexes, CHECKs and composite FK from the design.
   - `drizzle.config.ts`; generate `drizzle/0000` (tables) and a custom `0001` (overlap triggers on INSERT and on UPDATE OF status).
   - `src/db/sedia.ts` (`sediaDb`, own journal table `__drizzle_migrations_tempah`), `src/db/ujian.ts` (`dbUjianTempah`), `src/lib/pelayan.ts` (`dapatDb`).

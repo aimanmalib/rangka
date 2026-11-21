@@ -30,7 +30,8 @@ const FIXTURE: Benih = {
   ],
 };
 
-describe("semai", () => {
+// Two full seeds with password hashing per test; 5 s is too tight on a loaded shared host.
+describe("semai", { timeout: 60_000 }, () => {
   let db: Db;
   let auth: Auth;
 

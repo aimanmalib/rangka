@@ -1295,3 +1295,24 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `packages/teras/src/demo/had.ts`) → rc 1, (e) red; restored. `tempah_demo.py` 6/6 and `hadir_demo.py` 10/10 still green after the
   shared-helper change. Kiro 6.42 credits (log `P11b-26-demo-tolak-e2e.md`).
 - **Rollback:** delete `e2e/demo_tolak.py`, revert the `demo_asas.py` additions (both other suites only use the old signatures), untick task 18.
+
+## D89: Demo decision index closed in the spec; seed tests get their own timeout (21 Nov 2026, P11b-27 + P11b-28, demo task 19)
+- **Decision:** (1) the section "Decisions the owner should know" of `.kiro/specs/demo/design.md` is the index of the demo decisions:
+  seven items (tenant per app host with the session capped at the tenant · template `sk-cempaka-biru` and the demo user = first
+  member by `ahli.dicipta_pada` · POST-only start route with an Origin/Referer check, laman only links to `<urlAsas>/<lokal>/masuk?demo=1`
+  · peer = last `x-forwarded-for` entry, `cf-connecting-ip` only from a peer in `demo.proksiDipercayai` · rate limit and tenant cap
+  in the database · public sign-up off by a 403 wrapper · clone design), each ending "Recorded: D… · Built: <files> · Rollback: …".
+  Written by Kiro from D78–D88 and the code. Corrected on the way: the kill switch is `hidup` in the `demo` block of
+  `packages/aplikasi/demo.lalai.json` or an app's `tetapan.tetapanDemo` (the old generic item 5 "`demo.hidup`" is gone).
+  (2) `packages/teras/src/benih/benih.test.ts` `describe("semai", { timeout: 60_000 })`: each test runs one or two full seeds with
+  password hashing and depended on vitest's 5 s default.
+- **Why:** task 19 asks for every demo decision with a rollback note in one place before P12 deploys the demo; the eleven records are
+  the history, the spec section is what a reviewer reads. The seed timeout made task 19's own gate red on a loaded shared host.
+- **Measured:** every path on a "Built:" line exists (braces expanded, 0 missing); `proksiDipercayai`/`hidup`, `urlDemoLaman`,
+  `pilihPenggunaDemo` (ordered by `ahli.dicipta_pada`) and `/api/demo/mula` in both apps' `tanpaSimpan` checked in the code.
+  `gerbang-ujian.sh` run 1 (load 8–21): lint + typecheck ok, 2397/2398 — the seed test timed out at 5196 ms; that file alone 6/6.
+  Control for the fix: `{ timeout: 50 }` → 6/6 red, `60_000` → 6/6. Run 2 (07:15–07:32 UTC): rc 0, lint + typecheck + 240 files 2398/2398 + `semak-i18n` ok.
+  Kiro 5.12 + 0.94 credits (logs `P11b-27-demo-keputusan.md`, `P11b-28-benih-had-masa.md`).
+- **Known gap (spec text, not code):** the design "UI" section says the buttons sit above the password form only for `?demo=1`; the
+  code and D85 also put them above after a `?demo=<error>` redirect. D85 is right.
+- **Rollback:** revert the two commits (spec text and one test option only).

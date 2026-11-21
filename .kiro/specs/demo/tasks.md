@@ -63,5 +63,5 @@ Where a property exists the test file is written first, then the code. Tests rea
 - [x] 18. e2e for refusals: sign-up request answers 403 (D7); `GET /api/demo/mula` answers 405 and creates no tenant; a `POST` with a foreign `Origin` answers 403 and creates no tenant; a double press sends one request; the (N+1)th start from one address shows the translated rate-limit message and creates no tenant (D8, limits taken from the loaded settings); 320 px no horizontal overflow on both sign-in pages with the buttons.
   - _Requirements: R3, R5, R6_
   - _Properties: D7, D8_
-- [ ] 19. Record the demo decisions (tenant per host, POST-only route with Origin check, peer from `x-forwarded-for`, sign-up off, clone design) in `docs/02-DECISIONS.md` with rollback notes; session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.
+- [x] 19. Record the demo decisions (tenant per host, POST-only route with Origin check, peer from `x-forwarded-for`, sign-up off, clone design) in `docs/02-DECISIONS.md` with rollback notes; session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.
   - _Requirements: R1, R8_

@@ -1,4 +1,5 @@
 import s from "@rangka/aplikasi/kulit.module.css";
+import { TogolXRay } from "@rangka/aplikasi/xray";
 import { GarisUkur } from "@rangka/ui/kerangka";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -14,9 +15,12 @@ export default async function LamanUtama({ params }: { params: Promise<{ locale:
 
   return (
     <>
-      <header className={s.bar}>
+      <header className={s.bar} data-rangka="bar">
         <span className={s.nama}>{t("nama")}</span>
-        <TogolBahasaApp />
+        <div className={s.kumpulan}>
+          <TogolBahasaApp />
+          <TogolXRay />
+        </div>
       </header>
       <main className={s.lajur}>
         <GarisUkur label={t("garis")} />

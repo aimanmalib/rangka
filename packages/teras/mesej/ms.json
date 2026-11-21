@@ -32,6 +32,37 @@
     "keluarSedang": "Sedang log keluar…",
     "ralatKeluar": "Tidak dapat log keluar sekarang. Cuba lagi."
   },
+  "xray": {
+    "togol": "X-ray",
+    "label": {
+      "rangka": "rangka",
+      "sesi": "sesi",
+      "kredit": "kredit"
+    },
+    "nama": {
+      "tempah": "Tempah",
+      "hadir": "Hadir"
+    },
+    "kawasan": {
+      "akaun": "akaun",
+      "akses": "akses",
+      "bahasa": "bahasa",
+      "bar": "bar atas",
+      "borang": "borang",
+      "demo": "demo",
+      "jadual": "jadual",
+      "keadaan": "keadaan",
+      "laporan": "laporan",
+      "masuk": "log masuk",
+      "navigasi": "navigasi",
+      "tempoh": "tempoh"
+    },
+    "ringkas": "rangka {peratusRangka, number} % · {nama} {peratusAplikasi, number} %",
+    "peratus": "{nilai, number} %",
+    "baris": "{baris, plural, other {# baris kod}}",
+    "ringkasan": "Rangka {peratusRangka, number} % · {nama} {peratusAplikasi, number} % daripada {baris, plural, other {# baris kod}} yang dimuat skrin aplikasi ini",
+    "nota": "Label menamakan sesi Kiro yang membina setiap bahagian."
+  },
   "peranan": {
     "pentadbir": "Pentadbir",
     "staf": "Staf",

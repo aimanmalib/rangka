@@ -14,7 +14,7 @@ interface Props {
 
 export default function KeadaanKosong({ tajuk, teks, tindakan, ikon }: Props) {
   return (
-    <div className={`${s.panel} ${s.kosong}`}>
+    <div className={`${s.panel} ${s.kosong}`} data-rangka="keadaan">
       {ikon !== undefined && <Ikon nama={ikon} className={s.ikon} />}
       <p className={s.tajuk}>{tajuk}</p>
       {teks !== undefined && <p className={s.teks}>{teks}</p>}

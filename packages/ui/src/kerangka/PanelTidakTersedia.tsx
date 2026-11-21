@@ -16,7 +16,7 @@ interface Props {
 /** Shown instead of a grid or a sheet when the target is not available. Renders no data of the target. */
 export default function PanelTidakTersedia({ garis, tajuk, teks, pautan }: Props) {
   return (
-    <main className={s.lajur}>
+    <main className={s.lajur} data-rangka="akses">
       <GarisUkur label={garis} />
       <h1 id="tajuk-tidak-tersedia" className={s.tajuk}>
         {tajuk}

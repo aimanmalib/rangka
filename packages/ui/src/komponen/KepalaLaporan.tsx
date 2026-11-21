@@ -35,7 +35,9 @@ export default function KepalaLaporan({ teks, kelasTajuk, Pautan, slug, tempoh }
   return (
     <>
       <GarisUkur label={teks("garis")} />
-      <h1 className={kelasTajuk}>{teks("tajuk")}</h1>
+      <h1 className={kelasTajuk} data-rangka="laporan">
+        {teks("tajuk")}
+      </h1>
 
       <PemilihTempoh
         Pautan={Pautan}

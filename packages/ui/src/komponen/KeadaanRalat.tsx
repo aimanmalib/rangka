@@ -11,7 +11,7 @@ interface Props {
 
 export default function KeadaanRalat({ tajuk, teks, tindakan }: Props) {
   return (
-    <div role="alert" className={`${s.panel} ${s.ralat}`}>
+    <div role="alert" className={`${s.panel} ${s.ralat}`} data-rangka="keadaan">
       <p className={s.tajuk}>{tajuk}</p>
       {teks !== undefined && <p className={s.teks}>{teks}</p>}
       {tindakan !== undefined && <div className={s.tindakan}>{tindakan}</div>}

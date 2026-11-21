@@ -94,7 +94,7 @@ export default function BorangMasuk({ locale, demo }: Props) {
   }
 
   const borang = (
-    <form onSubmit={hantar} className={styles.borang} noValidate>
+    <form onSubmit={hantar} className={styles.borang} noValidate data-rangka="masuk">
       <div className={styles.medan}>
         <label htmlFor="emel" className={styles.label}>
           {t("emel")}

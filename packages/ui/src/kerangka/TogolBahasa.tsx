@@ -12,7 +12,7 @@ interface Props {
 
 export default function TogolBahasa({ label, pilihan, Pautan }: Props) {
   return (
-    <nav aria-label={label} className={s.togol}>
+    <nav aria-label={label} className={s.togol} data-rangka="bahasa">
       {pilihan.map((p) => (
         <Pautan
           key={p.locale}

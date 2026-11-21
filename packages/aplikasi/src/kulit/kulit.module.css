@@ -34,6 +34,14 @@
   color: var(--kapur);
 }
 
+/* Butang di hujung kanan bar halaman utama dan tiada-dijumpai (togol bahasa + togol X-ray). / Buttons at the right end of those bars. */
+.kumpulan {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--ruang-1);
+  align-items: center;
+}
+
 .nama {
   min-width: 0;
   overflow: hidden;

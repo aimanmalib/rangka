@@ -67,7 +67,7 @@ export default function ButangDemo({
   return (
     <>
       {diAtas ? null : pemisah}
-      <section className={styles.blok} aria-labelledby={idTajuk}>
+      <section className={styles.blok} aria-labelledby={idTajuk} data-rangka="demo">
         <h2 id={idTajuk} className={styles.tajuk}>
           {t("demo.tajuk")}
         </h2>

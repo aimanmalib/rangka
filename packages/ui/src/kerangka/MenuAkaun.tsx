@@ -62,7 +62,7 @@ export default function MenuAkaun({ nama, emel, labelPeranan, teks, onKeluar }: 
   }
 
   return (
-    <details ref={butirRef} className={s.menu}>
+    <details ref={butirRef} className={s.menu} data-rangka="akaun">
       <summary className={s.butang} aria-label={teks.menu} data-ujian="menu-buka">
         <Ikon nama="orang" />
       </summary>

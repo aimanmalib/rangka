@@ -9,6 +9,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import type { NamaAplikasiXRay } from "../xray/jenis";
+import XRay from "../xray/XRay";
 import s from "./kulit.module.css";
 
 const fonTajuk = Bricolage_Grotesque({
@@ -31,7 +33,16 @@ export async function metadataAplikasi(params: PropsLayout["params"], ikon: stri
   return { title: t("nama"), icons: { icon: ikon } };
 }
 
-export async function LayoutLokaliti({ children, params, locales }: PropsLayout & { locales: readonly string[] }) {
+export async function LayoutLokaliti({
+  children,
+  params,
+  locales,
+  aplikasi,
+}: PropsLayout & {
+  locales: readonly string[];
+  /** Nama aplikasi untuk jalur ringkasan X-ray. Tanpa ini tiada ringkasan; label X-ray tetap berfungsi. / App name for the X-ray summary. */
+  aplikasi?: NamaAplikasiXRay;
+}) {
   const { locale } = await params;
   if (!hasLocale(locales, locale)) notFound();
   setRequestLocale(locale);
@@ -39,7 +50,10 @@ export async function LayoutLokaliti({ children, params, locales }: PropsLayout 
   return (
     <html lang={locale} className={`${fonTajuk.variable} ${fonBadan.variable}`}>
       <body className={s.korpus}>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <XRay aplikasi={aplikasi} />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

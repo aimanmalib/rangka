@@ -4,6 +4,7 @@ import type { Peranan } from "@rangka/teras";
 import { BarRangka } from "@rangka/ui/kerangka";
 import type { ReactNode } from "react";
 import { MenuAkaunApp } from "../akaun";
+import TogolXRay from "../xray/TogolXRay";
 
 export interface PropsBarRangkaApp {
   /** Organisation name. The sign-in page and the refusal panel may show no organisation data, so they pass the app name instead. */
@@ -26,6 +27,7 @@ export function BarRangkaApp({
   return (
     <BarRangka namaOrg={namaOrg} logo={logo}>
       {togol}
+      <TogolXRay />
       {pengguna && <MenuAkaunApp nama={pengguna.nama} emel={pengguna.emel} peranan={peranan} />}
     </BarRangka>
   );

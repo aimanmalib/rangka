@@ -32,6 +32,37 @@
     "keluarSedang": "Signing out…",
     "ralatKeluar": "Couldn't sign out right now. Please try again."
   },
+  "xray": {
+    "togol": "X-ray",
+    "label": {
+      "rangka": "skeleton",
+      "sesi": "session",
+      "kredit": "credits"
+    },
+    "nama": {
+      "tempah": "Tempah",
+      "hadir": "Hadir"
+    },
+    "kawasan": {
+      "akaun": "account",
+      "akses": "access",
+      "bahasa": "language",
+      "bar": "top bar",
+      "borang": "form",
+      "demo": "demo",
+      "jadual": "table",
+      "keadaan": "state",
+      "laporan": "report",
+      "masuk": "sign-in",
+      "navigasi": "navigation",
+      "tempoh": "period"
+    },
+    "ringkas": "skeleton {peratusRangka, number} % · {nama} {peratusAplikasi, number} %",
+    "peratus": "{nilai, number} %",
+    "baris": "{baris, plural, one {# code line} other {# code lines}}",
+    "ringkasan": "Skeleton {peratusRangka, number} % · {nama} {peratusAplikasi, number} % of the {baris, plural, one {# code line} other {# code lines}} this app loads",
+    "nota": "Labels name the Kiro session that built each part."
+  },
   "peranan": {
     "pentadbir": "Administrator",
     "staf": "Staff",

@@ -15,7 +15,7 @@ interface Props {
 
 export default function NavRangka({ label, item, Pautan }: Props) {
   return (
-    <nav aria-label={label} className={s.nav} data-nav-rangka="">
+    <nav aria-label={label} className={s.nav} data-nav-rangka="" data-rangka="navigasi">
       <ul className={s.senarai}>
         {item.map((i) => (
           <li key={i.kunci} className={s.butir}>

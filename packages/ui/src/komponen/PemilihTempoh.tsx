@@ -84,7 +84,7 @@ function Pindah({ Pautan, arah, pindah }: { Pautan: PautanTempoh; arah: "kiri" |
 export default function PemilihTempoh({ Pautan, labelNav, pilihan, semasa, sebelum, selepas, teksTempoh }: Props) {
   return (
     <>
-      <nav aria-label={labelNav}>
+      <nav aria-label={labelNav} data-rangka="tempoh">
         <ul className={s.suis}>
           {pilihan.map((p) => (
             <li key={p.kunci}>

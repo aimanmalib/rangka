@@ -6,5 +6,5 @@ export const generateStaticParams = () => paramLokaliti(routing.locales);
 export const generateMetadata = ({ params }: PropsLayout) => metadataAplikasi(params, "/ikon/aplikasi.svg");
 
 export default function Layout(props: PropsLayout) {
-  return <LayoutLokaliti locales={routing.locales} {...props} />;
+  return <LayoutLokaliti locales={routing.locales} aplikasi="hadir" {...props} />;
 }

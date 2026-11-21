@@ -84,6 +84,12 @@
   /** Tinggi navigasi bawah telefon / Bottom nav height on phone */
   --tinggi-nav: 64px;
 
+  /** Tinggi bar atas kerangka; mod X-ray meletakkan jalur ringkasan tepat di bawahnya / Top bar height; X-ray puts its summary strip right under it */
+  --tinggi-bar: 56px;
+
+  /** Lapisan z mod X-ray: di atas bar melekit (20), di bawah menu terapung / X-ray layer: above the sticky bar (20) */
+  --lapis-xray: 90;
+
   /* === Jejari / Border radius === */
   /** Input dan butang */
   --jejari-kecil: 6px;

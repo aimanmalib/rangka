@@ -59,6 +59,13 @@ const bentuk: Record<NamaIkon, ReactElement> = {
       <path d="M6.5 20v-7M12 20V5M17.5 20v-10.5" />
     </>
   ),
+  ukur: (
+    <>
+      <path d="M4 6v12M20 6v12" />
+      <path d="M4 12h16" />
+      <path d="M8 9l-4 3 4 3M16 9l4 3-4 3" />
+    </>
+  ),
 };
 
 interface Props {

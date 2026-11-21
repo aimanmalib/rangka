@@ -5,6 +5,7 @@
 
 import { useTranslations } from "next-intl";
 import type { ComponentType, ReactNode } from "react";
+import TogolXRay from "../xray/TogolXRay";
 import s from "./kulit.module.css";
 
 /** Komponen pautan yang cukup untuk pautan ke laman utama. / A link component good enough for the home link. */
@@ -15,8 +16,11 @@ export function TiadaLokaliti({ Pautan }: { Pautan: PautanUtama }) {
 
   return (
     <>
-      <header className={s.bar}>
+      <header className={s.bar} data-rangka="bar">
         <span className={s.nama}>{t("aplikasi.nama")}</span>
+        <div className={s.kumpulan}>
+          <TogolXRay />
+        </div>
       </header>
       <main className={s.lajur}>
         <h1 className={s.tajuk}>{t("tiada.tajuk")}</h1>

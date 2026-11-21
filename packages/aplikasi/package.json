@@ -17,6 +17,7 @@
     "./kulit/memuat": "./src/kulit/MemuatOrganisasi.tsx",
     "./proxy": "./src/proxy.ts",
     "./kulit.module.css": "./src/kulit/kulit.module.css",
+    "./xray": "./src/xray/index.ts",
     "./masuk": "./src/masuk/index.ts",
     "./demo": "./src/demo/index.ts",
     "./demo/pelayan": "./src/demo/pelayan.ts",

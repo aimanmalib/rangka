@@ -1,0 +1,301 @@
+/* xray.module.css: mod X-ray. Hanya token daripada packages/ui/tokens.css. Tiada backdrop-filter, tiada filter blur,
+ * tiada bayang baharu. Lapisan tetap + pointer-events: none, jadi tiada elemen beralih.
+ * X-ray mode. Tokens only. No backdrop-filter, no blur, no new shadow. A fixed layer with pointer-events: none, so nothing moves. */
+
+.lapisan {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lapis-xray);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.garis {
+  fill: none;
+  stroke: var(--pensel);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Satu kali ketika dihidupkan: garis "dilukis" (REKA: gerak ialah satu momen). / Once on turn-on: the lines are "drawn". */
+.lukis .garis {
+  animation: lukisBingkai 600ms ease-out 1 both;
+}
+
+@keyframes lukisBingkai {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Label: anotasi ukuran di luar bingkai, huruf kecil, satu baris. Kiri dan atas datang daripada letakLabel; lebar
+ * mengikut teks sebenar (tiada lebar tetap daripada ukuran), paling banyak viewport tolak 8 px. Ellipsis hanya bila
+ * versi terpendek lebih lebar daripada itu. */
+.label {
+  position: absolute;
+  display: block;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  padding: 0 6px;
+  border: 1px solid var(--pensel);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Sonda ukur: tersembunyi, di luar aliran, tanpa had lebar. */
+.sonda {
+  top: 0;
+  left: 0;
+  max-width: none;
+  visibility: hidden;
+}
+
+.terang {
+  background: var(--pensel);
+  color: var(--dakwat);
+}
+
+.gelap {
+  background: var(--papan);
+  color: var(--pensel);
+}
+
+/* Ringkasan, telefon: satu baris padat tepat di bawah bar atas, di kanan (kiri dibiarkan untuk label dan halaman).
+ * Lebar mengikut isi. Tidak menerima ketikan. */
+.ringkasan {
+  position: fixed;
+  top: var(--tinggi-bar);
+  right: 0;
+  z-index: var(--lapis-xray);
+  max-width: 100%;
+  padding: 2px var(--ruang-1) 0;
+  background: var(--papan);
+  border-bottom: 1px solid var(--pensel);
+  border-left: 1px solid var(--pensel);
+  color: var(--kapur);
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 20px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.ringkas,
+.angka,
+.baris,
+.teks,
+.nota {
+  margin: 0;
+}
+
+.ringkas {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.angka,
+.baris {
+  display: none;
+}
+
+/* Ayat penuh dan nota: hanya untuk pembaca skrin di telefon. / Full sentence and note: screen readers only on a phone. */
+.teks,
+.nota {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nota {
+  color: var(--garis);
+}
+
+.jalur {
+  display: block;
+  height: 2px;
+  margin: 0 calc(-1 * var(--ruang-1));
+  background: var(--lembut);
+}
+
+.isi {
+  display: block;
+  height: 100%;
+  background: var(--pensel);
+}
+
+/* Tablet (768 hingga 1023 px): ayat penuh dan nota kelihatan di bawah jalur ukur. */
+@media (min-width: 768px) {
+  .ringkasan {
+    max-width: 480px;
+    padding-bottom: 4px;
+  }
+
+  .teks,
+  .nota {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .teks {
+    margin-top: 4px;
+  }
+}
+
+/* Desktop (≥ 1024 px): panel kecil di bawah lajur kiri (240 px, 1 px untuk garisnya), tidak di atas apa-apa yang
+ * pengguna perlu: navigasi lajur bermula dari atas, bar bawah tidak wujud pada lebar ini, kandungan bermula di 240 px.
+ * Pada skrin tanpa lajur panel yang sama di kiri bawah. */
+@media (min-width: 1024px) {
+  .ringkasan {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 239px;
+    max-width: none;
+    padding: var(--ruang-2);
+    border-top: 1px solid var(--pensel);
+    border-bottom: none;
+    border-left: none;
+    line-height: 1.4;
+  }
+
+  .ringkas {
+    display: none;
+  }
+
+  .angka {
+    display: flex;
+    gap: var(--ruang-2);
+  }
+
+  .sel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .besar {
+    font-family: var(--fon-tajuk);
+    font-size: var(--saiz-lg);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .nama {
+    color: var(--garis);
+  }
+
+  .jalur {
+    height: 4px;
+    margin: var(--ruang-1) 0;
+  }
+
+  .baris {
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ayat penuh kembali untuk pembaca skrin sahaja: angka dan baris sudah mengatakannya. */
+  .teks {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nota {
+    margin-top: 4px;
+  }
+}
+
+/* Butang togol dalam bar (latar --papan). Sasaran ≥ 44 px; fokus: cincin --pensel 2 px + ruang 2 px (REKA). */
+.togol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--jejari-kecil);
+  color: var(--kapur);
+  font-family: var(--fon-badan);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.togol:hover {
+  color: var(--pensel);
+}
+
+.togol[aria-pressed="true"] {
+  border-color: var(--pensel);
+  color: var(--pensel);
+}
+
+.togol:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+/* Telefon sempit: ikon sahaja kelihatan, supaya bar muat pada 320 px bersama nama organisasi, bahasa dan akaun. */
+@media (max-width: 479px) {
+  .togol {
+    padding: 0;
+  }
+
+  .teksTogol {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lukis .garis {
+    animation: none;
+  }
+}
+
+/* Kertas: mod X-ray tidak dicetak. */
+@media print {
+  .lapisan,
+  .ringkasan {
+    display: none;
+  }
+}

@@ -66,7 +66,7 @@ export default function Jadual({ kapsyen, lajur, baris, kosong, labelSkrol, petu
   if (baris.length === 0) return <>{kosong}</>;
 
   return (
-    <div className={kelas === undefined || kelas === "" ? s.bungkus : `${s.bungkus} ${kelas}`}>
+    <div className={kelas === undefined || kelas === "" ? s.bungkus : `${s.bungkus} ${kelas}`} data-rangka="jadual">
       <p id={idKapsyen} className={s.kapsyen}>
         {kapsyen}
       </p>

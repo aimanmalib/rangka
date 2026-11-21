@@ -1442,3 +1442,29 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Limits:** test numbers in the README are pinned to the commit they were measured on and go stale with new tests; rerun the gate and
   `node scripts/angka.mjs --md` before submission (P18). P16b rewrites history, so the local tag must be re-pointed after it.
 - **Rollback:** revert the P14 commits; nothing in `apps/` or `packages/` depends on them.
+
+## D96: Submission text, blog draft, social brief and an eight-image gallery generated from the repo (21 Nov 2026, P14b, no Kiro session)
+- **Decision:** `docs/HANTAR.md` holds every Devpost field in English (tagline, the About story between `<!-- huraian -->` markers,
+  the Kiro write-up under one heading per official question, pre-existing work, private testing instructions, Best Startup, limits,
+  AI use, built with) and ends with a table naming the source of each number. `docs/hantar/` holds the dev.to draft (says "as part
+  of the Kiroween 2026 hackathon"), the Social Blitz **brief only** (rules + checked facts + questions; the owner writes the post),
+  `POLISI-AI.md` (who may write what) and `GALERI.md`. The gallery is made by two committed scripts: `scripts/galeri/tangkap.py`
+  (WebKit, DSF 3: the live demo through "Try as admin" only, one press per app; the three seeded tenants on a local Tempah dev server
+  as the jury account; the last frame of the recorded P12c-2 Kiro run) and `scripts/galeri/susun.py` (frames each screen with
+  `bingkai.html` in the design-brief tokens, 1200×800 at 3× = 3600×2400, fills `{a.b.c}` numbers from `scripts/angka.mjs`, writes
+  `docs/hantar/galeri/` and regenerates `GALERI.md`). Titles, captions and diagram text live in `scripts/galeri/galeri.json`.
+  The entry's `hantar.json` (outside the repo) now has `"piawai": 2`, the three live URLs, demo URL, tagline ≤ 200 characters,
+  About 500–1,500 words, no deck (reason recorded), video `had_saat` 180 on the **draft** path (P15c switches it to the final file),
+  and `repo_awam_perlu` false until P17.
+- **Why:** judging gap 12 (presentation): the form text and the gallery must exist before the video, and every claim must be
+  checkable because judging may use automated analysis. Not Kiro: these are documents and capture tools, not product code under
+  `apps/`/`packages/`; the README AI disclosure already says Claude Code drafted the documents.
+- **Measured:** `semak_hantar.py` 19 LULUS, 1 AMARAN (YouTube, P16), 1 GAGAL (video file, P15); gilap style passes on all five texts;
+  `legasi semak --kandidat` and `--lintas` pass on all seven files in `docs/hantar/` plus `docs/HANTAR.md`; eight images 0.4–2.0 MB
+  (limit 5 MB in `galeri.json`). Checked numbers: 10,238 schools = 7,778 + 2,460 from data.gov.my `schools_district` (2025-06-30),
+  74 s / 1.43 credits (P3-1), 8.12 credits and 26 failing tests (P3-2), 51 Hadir logs. Dropped from the earlier draft text: "Friday
+  closes at 12:15" (no such setting in the repo) and "a clash turns red before you submit" (the overlap shows after the server refuses).
+- **Limits:** the official rules re-read on 21 Nov got HTTP 403 and was not bypassed; the quotes date from 16 Nov. The local tenant
+  screenshots need a seeded dev database; the live ones use two demo presses. "Use of AI tools" lacks the owner-approval and narration
+  lines until they are true (P15b/P16).
+- **Rollback:** delete `docs/HANTAR.md`, `docs/hantar/` and `scripts/galeri/`; nothing else depends on them.

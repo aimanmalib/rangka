@@ -13,8 +13,8 @@
     "tempah": { "urlAsas": "https://tempah-rangka.sasateguh.com" }
   },
   "demo": [
-    { "kunci": "tempah", "urlAsas": "https://tempah-rangka.sasateguh.com", "sedia": false },
-    { "kunci": "hadir", "urlAsas": "https://hadir-rangka.sasateguh.com", "sedia": false }
+    { "kunci": "tempah", "urlAsas": "https://tempah-rangka.sasateguh.com", "sedia": true },
+    { "kunci": "hadir", "urlAsas": "https://hadir-rangka.sasateguh.com", "sedia": true }
   ],
   "lokaliti": { "lalai": "en" },
   "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },

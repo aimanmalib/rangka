@@ -1165,3 +1165,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   S2 Tempah no shift → 3/9 red. Kiro 40.06 credits for three sessions (P11b-6 build; P11b-7 and P11b-8 test-only: shared-DB slug clash, duplicate test helper moved to teras). `pagar semak` LULUS; `legasi semak --lintas` LULUS on the 12 Hadir files.
 - **Rollback:** nothing calls the clone before task 13. Revert the slice's commits; for a DB that already ran `0002_pemicu-demo`,
   add a Hadir migration that re-creates the 0001 trigger body (`WHEN OLD.manual = 0` only).
+
+## D81: Demo expiry sweep and reset script; the teras seed no longer rewrites unchanged settings (21 Nov 2026, P11b-9)
+- **Decision:** tasks 8–9 of the demo spec, written by Kiro. `bersihLuput` / `bersihSemua` (`packages/teras/src/demo/bersih.ts`)
+  select ONLY through `demo_organisasi`, run each app's registered `padam` first (the Hadir 0002 trigger exemption needs the marker
+  row), then delete the demo users (sessions, accounts, memberships cascade) and the organisations; one `demo.tamat` audit
+  `{aplikasi, bil, sebab}` under the app's template when something was removed. `bersihSemua` also clears every `demo_had` row and
+  leaves tenants of an unregistered app (counted as `tertinggal`). `setSemulaDemo` (teras, seeds injected) + `scripts/demo-set-semula.ts`
+  (root `pnpm demo:set-semula`, `tsx` 4.23.15 added to the root dev dependencies) = sweep all → run the existing seeds → write
+  `demo_templat` only when absent → `demo.setSemula` audit; prints counts only, exit 1 with one plain line when the DB file or a
+  migrations folder is missing. The teras seed now updates `tetapan` only when the stored JSON text differs
+  (`setWhere … IS NOT excluded.data`); a changed template setting is still reset to `benih.json`.
+- **Why:** R4/R7 — the nightly job (P12) must return the demo to the same state every time; the old seed moved
+  `tetapan.dikemas_kini_pada` on every run, which broke "running it twice gives the same state" (found by the script test).
+- **Measured:** `src/demo` teras 148/148, Tempah 10/10, Hadir 18/18; teras `src/benih` 8/8; script test 3/3 (2/3 before the seed
+  fix); old `benih.ts` → 2/6 red; sweep without the app filter → 4/13 red; `env -i PATH=/usr/bin:/bin` run with Node 22 by absolute
+  path → rc 0. Kiro 18.12 credits (log `P11b-9-demo-bersih-set-semula.md`).
+- **Rollback:** nothing calls the sweep before task 13 and no cron exists before P12; revert the slice's commits. The seed change
+  is one `setWhere`; removing it restores the old always-write behaviour.

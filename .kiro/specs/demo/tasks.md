@@ -25,10 +25,10 @@ Where a property exists the test file is written first, then the code. Tests rea
 - [x] 7. Clone, Hadir part `apps/hadir/src/demo/klon.ts` and `padam.ts` (sesi, jangkaan, kehadiran, settings; no kod or counter; ms shift). Tests: D2 and D3 on Hadir rows; immutability triggers allow the inserts; an open template sesi stays open.
   - _Requirements: R2_
   - _Properties: D2, D3_
-- [ ] 8. Expiry `bersihLuput` and `bersihSemua` with audit `demo.tamat` under the template organisation. Tests first: D4 (non-demo slug with the prefix, other app's tenant, users and sessions gone), D10 audit contents.
+- [x] 8. Expiry `bersihLuput` and `bersihSemua` with audit `demo.tamat` under the template organisation. Tests first: D4 (non-demo slug with the prefix, other app's tenant, users and sessions gone), D10 audit contents.
   - _Requirements: R4, R8_
   - _Properties: D4, D10_
-- [ ] 9. Reset script `scripts/demo-set-semula.ts` and root script `demo:set-semula`; writes `demo_templat` only when absent; counts only in the output. Tests: run twice, equal state and exit 0 (D6). Note in the task log the P12 cron facts (`PATH=/usr/bin:/bin`, Node 22 path in an env var); do not edit `deploy/`.
+- [x] 9. Reset script `scripts/demo-set-semula.ts` and root script `demo:set-semula`; writes `demo_templat` only when absent; counts only in the output. Tests: run twice, equal state and exit 0 (D6). Note in the task log the P12 cron facts (`PATH=/usr/bin:/bin`, Node 22 path in an env var); do not edit `deploy/`.
   - _Requirements: R7_
   - _Properties: D6_
 

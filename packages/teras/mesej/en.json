@@ -39,6 +39,9 @@
   },
   "ralat": {
     "tiadaAkses": "You do not have permission to perform this action.",
+    "demo": {
+      "daftarTutup": "Public sign-up is closed."
+    },
     "tetapan": {
       "nama": "Name must be between 1 and 80 characters.",
       "logo": "Logo must be empty, start with '/', or be a valid https URL.",

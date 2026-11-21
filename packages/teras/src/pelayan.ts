@@ -38,6 +38,9 @@ export { bacaTetapan, simpanTetapan } from "./tetapan/servis";
 
 export type { HasilBersihLuput, HasilBersihSemua, SebabBersih } from "./demo/bersih";
 export { bersihLuput, bersihSemua } from "./demo/bersih";
+export type { HasilHad, HasilPenuh, PilihanSemakHad } from "./demo/had";
+export { semakHad, semakPenuh } from "./demo/had";
+export { kunciHad, minitTinggal, tetingkapHad } from "./demo/hadMurni";
 export type { BahagianDemoAplikasi, HasilKlon, KonteksKlon, PilihanKlon, TxDemo } from "./demo/klon";
 export { klonTenan } from "./demo/klon";
 export { semaiTerasPenuh } from "./demo/semaiTeras";

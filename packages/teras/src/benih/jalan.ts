@@ -49,6 +49,7 @@ async function main() {
     const auth = ciptaAuth(db, {
       rahsia,
       urlAsas: process.env.RANGKA_ASAL ?? "http://localhost:3000",
+      daftarAwam: true, // private instance of the seed: it creates accounts on the server, never via the HTTP endpoint
     });
 
     // Seed data

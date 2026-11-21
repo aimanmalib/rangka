@@ -34,7 +34,8 @@ export async function semaiTemplatTeras(
   const org = benih.organisasi.find((o) => o.slug === slug);
   if (org === undefined) throw new Error(`Template organisation "${slug}" is not in the teras benih.json`);
 
-  const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: "http://localhost:3000" });
+  // daftarAwam: true because this private instance seeds accounts on the server, never via the HTTP endpoint
+  const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: "http://localhost:3000", daftarAwam: true });
   await semai(db, auth, { kataLaluanDemo: benih.kataLaluanDemo, organisasi: [org] });
 
   const [baris] = await db.select({ id: organisasi.id }).from(organisasi).where(eq(organisasi.slug, slug)).limit(1);

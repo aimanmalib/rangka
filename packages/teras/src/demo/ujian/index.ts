@@ -2,6 +2,16 @@
 
 export { bahagianUji, buatTenanUji, tambahLogin, tebukTeras } from "./bersihUjian";
 export {
+  auditHad,
+  barisHad,
+  idTemplatHad,
+  mulaHad,
+  rahsiaHadUjian,
+  rahsiaPanjangMinUjian,
+  sediaHadUjian,
+  tambahTenanHad,
+} from "./hadUjian";
+export {
   anggotaIkutNama,
   bahagianKosong,
   ciptaRawakUjian,

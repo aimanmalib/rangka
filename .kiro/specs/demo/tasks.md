@@ -34,10 +34,10 @@ Where a property exists the test file is written first, then the code. Tests rea
 
 ## P11b-b — sign-up off, rate limit
 
-- [ ] 10. Sign-up off: `daftarAwam` option in `ciptaAuth`, 403 wrapper in `pengendaliAuth`, message `ralat.demo.daftarTutup`. Tests first: D7 (all bodies and paths), seeded sign-in still works, the seed and clone do not use the public endpoint. Confirm in the test that better-auth's own option alone does not give 403.
+- [x] 10. Sign-up off: `daftarAwam` option in `ciptaAuth`, 403 wrapper in `pengendaliAuth`, message `ralat.demo.daftarTutup`. Tests first: D7 (all bodies and paths), seeded sign-in still works, the seed and clone do not use the public endpoint. Confirm in the test that better-auth's own option alone does not give 403.
   - _Requirements: R6_
   - _Properties: D7_
-- [ ] 11. Rate limit and cap in `demo/had.ts`: key = HMAC(`RANGKA_DEMO_RAHSIA`, `aplikasi` + address), secret ≥ 32 chars required while demo is on (else the demo is off with one log line, never the value), window counter upsert, `had`/`penuh` results, audit `demo.had` once per window. Tests first: D8 (incl. same address in the other app has its own budget), D10 (cap never exceeded, no address or hash in audit). Include a two-connection file-DB test with N concurrent starts of one address (limit holds).
+- [x] 11. Rate limit and cap in `demo/had.ts`: key = HMAC(`RANGKA_DEMO_RAHSIA`, `aplikasi` + address), secret ≥ 32 chars required while demo is on (else the demo is off with one log line, never the value), window counter upsert, `had`/`penuh` results, audit `demo.had` once per window. Tests first: D8 (incl. same address in the other app has its own budget), D10 (cap never exceeded, no address or hash in audit). Include a two-connection file-DB test with N concurrent starts of one address (limit holds).
   - _Requirements: R5, R8_
   - _Properties: D8, D10_
 

@@ -5,6 +5,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { daftarAwamDari } from "@rangka/aplikasi/demo";
 import { ciptaPelayan } from "@rangka/aplikasi/pelayan";
 import { migrasiDb, sambungDb } from "@rangka/teras/pelayan";
 
@@ -36,10 +37,14 @@ async function bukaDb() {
   return db;
 }
 
+/** Laman has no demo and passes no konfig: the defaults apply, so public sign-up is off. */
+export const daftarAwam = daftarAwamDari();
+
 const pelayan = ciptaPelayan({
   namaKuki: "laman",
   bukaDb,
   urlAsasLalai: "http://localhost:3000",
+  daftarAwam,
 });
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg } = pelayan;

@@ -2,10 +2,11 @@
 // Hadir-specific part: repo paths and bukaDb (teras + Hadir migrations). The shared code lives in @rangka/aplikasi/pelayan.
 
 import * as path from "node:path";
+import { daftarAwamDari } from "@rangka/aplikasi/demo";
 import { akarRepoDari, bukaDbFail, ciptaPelayan } from "@rangka/aplikasi/pelayan";
 import type { Db } from "@rangka/teras/pelayan";
 import { type FolderMigrasi, sediaDb } from "@/db/sedia";
-import { tetapanAuth } from "@/konfig";
+import { konfig, tetapanAuth } from "@/konfig";
 
 const akarRepo = () => akarRepoDari("hadir");
 
@@ -22,10 +23,14 @@ function bukaDb(): Promise<Db> {
   return bukaDbFail(url, (db) => sediaDb(db, folderMigrasi()));
 }
 
+/** Public sign-up switch from the demo settings (defaults file + `tetapan.tetapanDemo` of konfig.json). Off by default. */
+export const daftarAwam = daftarAwamDari(konfig);
+
 const pelayan = ciptaPelayan({
   namaKuki: "hadir",
   bukaDb,
   urlAsasLalai: tetapanAuth.urlAsasLalai,
+  daftarAwam,
 });
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg, urlAsasAplikasi } = pelayan;

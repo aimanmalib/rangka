@@ -1183,3 +1183,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   path → rc 0; `gerbang-ujian.sh` rc 0 (vitest 2197/2197). Kiro 18.12 credits (log `P11b-9-demo-bersih-set-semula.md`).
 - **Rollback:** nothing calls the sweep before task 13 and no cron exists before P12; revert the slice's commits. The seed change
   is one `setWhere`; removing it restores the old always-write behaviour.
+
+## D82: Public sign-up closed by a 403 wrapper; demo start rate limit in the database (21 Nov 2026, P11b-11)
+- **Decision:** tasks 10–11 of the demo spec, written by Kiro. `ciptaAuth` has `daftarAwam` (default false → better-auth
+  `disableSignUp`); the seed and the demo fixtures create accounts through their own instance with `daftarAwam: true`, never the
+  HTTP endpoint. `pengendaliAuth` (all three apps, laman included) answers 403 `{ "ralat": "ralat.demo.daftarTutup" }` with
+  `no-store` to any POST whose normalised path is `/api/auth/sign-up` or below it, before better-auth runs and without reading the
+  body; the value comes from the demo settings (`daftarAwam`, defaults file + app `konfig.json`) and is called per request.
+  `packages/teras/src/demo/had.ts`: `semakHad` (one upsert of `demo_had` keyed by HMAC-SHA256(`RANGKA_DEMO_RAHSIA`, app + "\n" +
+  address), 16 hex; `ok` up to N, then `had {minit}`; one `demo.had` audit on the first refusal of a window, under the template,
+  `{ aplikasi }` only) and `semakPenuh` (live demo tenants of the app ≥ cap). The two-connection file-DB test helper moved to
+  `@rangka/teras/ujian/fail`; Hadir wraps it.
+- **Why:** better-auth's own option answers 400, not 403, and still lets the path reach the library; the spec (R6) wants 403 and
+  nothing created. A counter in memory would be per container and reset on deploy (design "Rate limit storage").
+- **Measured:** tsc rc 0 in five projects; vitest aplikasi 196/196, teras demo/auth/benih green, Hadir 31/31, Tempah 10/10;
+  sabotage S1–S5 red (3/26, 8/26, 3/15, 3/15, 1/16); `gerbang-ujian.sh` rc 0 (vitest 2244/2244); pagar LULUS; legasi --lintas LULUS. Kiro 23.87 credits
+  (log `P11b-11-daftar-tutup-had-kadar.md`).
+- **Rollback:** set `tetapanDemo.daftarAwam` true in an app `konfig.json` to reopen sign-up without code; nothing calls `semakHad`
+  before task 13; revert the slice's commit to remove both.

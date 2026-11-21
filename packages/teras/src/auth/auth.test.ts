@@ -26,6 +26,8 @@ const KATA_LALUAN_SALAH = "salah-sama-sekali";
 // ---------------------------------------------------------------------------
 
 describe("ciptaAuth", () => {
+  // daftarAwam: true in every instance below: these tests create accounts through the server API (private instances),
+  // while the default of ciptaAuth is public sign-up off.
   let db: Db;
 
   beforeEach(async () => {
@@ -33,7 +35,7 @@ describe("ciptaAuth", () => {
   });
 
   it("sign-up berjaya dan kembalikan sesi", async () => {
-    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN, daftarAwam: true });
 
     const response = await auth.api.signUpEmail({
       body: { name: NAMA_A, email: EMAIL_A, password: KATA_LALUAN_SAH },
@@ -45,7 +47,7 @@ describe("ciptaAuth", () => {
   });
 
   it("sign-in berjaya selepas sign-up", async () => {
-    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN, daftarAwam: true });
 
     await auth.api.signUpEmail({
       body: { name: NAMA_A, email: EMAIL_A, password: KATA_LALUAN_SAH },
@@ -60,7 +62,7 @@ describe("ciptaAuth", () => {
   });
 
   it("sign-in ditolak dengan kata laluan salah", async () => {
-    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN, daftarAwam: true });
 
     await auth.api.signUpEmail({
       body: { name: NAMA_A, email: EMAIL_A, password: KATA_LALUAN_SAH },
@@ -74,7 +76,7 @@ describe("ciptaAuth", () => {
   });
 
   it("kata laluan tersimpan sebagai cincang — bukan teks biasa", async () => {
-    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN, daftarAwam: true });
 
     await auth.api.signUpEmail({
       body: { name: NAMA_A, email: EMAIL_A, password: KATA_LALUAN_SAH },
@@ -101,12 +103,20 @@ describe("ciptaAuth", () => {
   });
 
   it("kata laluan pendek ditolak (< 8 aksara)", async () => {
-    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN, daftarAwam: true });
 
     await expect(
       auth.api.signUpEmail({
         body: { name: NAMA_A, email: EMAIL_A, password: "abc123" },
       }),
+    ).rejects.toBeDefined();
+  });
+
+  it("sign-up ditolak secara lalai (daftarAwam tidak diberi)", async () => {
+    const auth = ciptaAuth(db, { rahsia: RAHSIA_UJIAN, urlAsas: URL_ASAS_UJIAN });
+
+    await expect(
+      auth.api.signUpEmail({ body: { name: NAMA_A, email: EMAIL_A, password: KATA_LALUAN_SAH } }),
     ).rejects.toBeDefined();
   });
 });

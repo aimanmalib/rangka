@@ -8,6 +8,7 @@
     "./mesej/*": "./mesej/*",
     "./ujian": "./src/db/ujian.ts",
     "./ujian/qr": "./src/ujian/qr.ts",
+    "./ujian/fail": "./src/ujian/failDuaSambungan.ts",
     "./ujian/demo": "./src/demo/ujian/index.ts"
   },
   "scripts": {

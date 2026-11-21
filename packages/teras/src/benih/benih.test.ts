@@ -39,6 +39,7 @@ describe("semai", () => {
     auth = ciptaAuth(db, {
       rahsia: RAHSIA_UJIAN,
       urlAsas: "http://localhost:3000",
+      daftarAwam: true, // the seed signs accounts up on the server through its own private instance
     });
   });
 

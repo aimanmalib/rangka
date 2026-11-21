@@ -21,6 +21,7 @@ export async function semaiTerasPenuh(
   const auth = ciptaAuth(db, {
     rahsia: pilihan.rahsia ?? process.env.BETTER_AUTH_SECRET ?? RAHSIA_SEMAI,
     urlAsas: pilihan.urlAsas ?? process.env.RANGKA_ASAL ?? "http://localhost:3000",
+    daftarAwam: true, // private instance of the seed: it creates accounts on the server, never via the HTTP endpoint
   });
   return semai(db, auth, data);
 }

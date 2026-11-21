@@ -39,6 +39,9 @@
   },
   "ralat": {
     "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
+    "demo": {
+      "daftarTutup": "Pendaftaran awam ditutup."
+    },
     "tetapan": {
       "nama": "Nama mesti antara 1 hingga 80 aksara.",
       "logo": "Logo mesti kosong, bermula dengan '/', atau URL https yang sah.",

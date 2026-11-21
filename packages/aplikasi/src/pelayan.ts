@@ -36,6 +36,8 @@ export interface PilihanPelayan {
   bukaDb: () => Promise<Db>;
   /** URL asas bila BETTER_AUTH_URL tiada. / Base URL when BETTER_AUTH_URL is unset. */
   urlAsasLalai: string;
+  /** Public sign-up switch, the same function the route passes to `pengendaliAuth`. Absent means off. */
+  daftarAwam?: () => boolean;
 }
 
 // Pengguna penuh daripada better-auth (sama seperti sebelum ini). / The full better-auth user, as before.
@@ -93,6 +95,7 @@ export function ciptaPelayan(pilihan: PilihanPelayan): Pelayan {
       rahsia: rahsiaBerkesan(),
       urlAsas: process.env.BETTER_AUTH_URL ?? pilihan.urlAsasLalai,
       namaKuki: pilihan.namaKuki,
+      daftarAwam: pilihan.daftarAwam?.() ?? false,
     });
   });
 

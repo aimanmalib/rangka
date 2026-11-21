@@ -19,6 +19,12 @@ export interface PilihanAuth {
   urlAsas: string;
   /** Cookie prefix — defaults to "rangka" */
   namaKuki?: string;
+  /**
+   * Whether public sign-up works on this instance (default false). Maps to better-auth `disableSignUp`, which
+   * covers the HTTP endpoint AND `auth.api.signUpEmail`. Code that creates accounts on the server (the seed, test
+   * fixtures) builds its own private instance with `true`; it never goes through the public endpoint.
+   */
+  daftarAwam?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -42,6 +48,7 @@ export function ciptaAuth(db: Db, pilihan: PilihanAuth) {
       enabled: true,
       autoSignIn: true,
       minPasswordLength: 8,
+      disableSignUp: !(pilihan.daftarAwam ?? false),
     },
     advanced: {
       cookiePrefix: pilihan.namaKuki ?? "rangka",

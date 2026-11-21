@@ -74,7 +74,14 @@ describe("ciptaPelayan: dapatAuth", () => {
       rahsia: "rahsia-ujian",
       urlAsas: "http://env.test",
       namaKuki: "ujian",
+      daftarAwam: false,
     });
+  });
+
+  it("passes the sign-up switch to ciptaAuth (on only when the app says so)", async () => {
+    const { dapatAuth } = ciptaPelayan({ ...pilihan(async () => dbPalsu), daftarAwam: () => true });
+    await dapatAuth();
+    expect(ciptaAuthTiruan.mock.calls[0]?.[1].daftarAwam).toBe(true);
   });
 
   it("falls back to the app default URL and a dev secret outside production", async () => {

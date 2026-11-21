@@ -67,6 +67,11 @@ describe("statusPinjaman", () => {
     expect(statusPinjaman(pinjaman, tamat + JAM)).toBe("dipulangkan");
   });
 
+  it("a loan returned at exactly the instant it is read is dipulangkan", () => {
+    const pulang = tamat + JAM;
+    expect(statusPinjaman({ tarikhPulang: tamat, dipulangkanPada: pulang }, pulang)).toBe("dipulangkan");
+  });
+
   it("is lewat when returned after due and read between due and return", () => {
     const pinjaman = { tarikhPulang: tamat, dipulangkanPada: tamat + 5 * JAM };
     expect(statusPinjaman(pinjaman, tamat + JAM)).toBe("lewat");

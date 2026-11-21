@@ -1402,3 +1402,24 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   No DOM component test was added: the repo has no jsdom / Testing Library; check F is the regression test.
 - **Rollback:** `deploy/deploy.sh --rollback` per app (previous image `rangka-<app>:undur`); in code, revert the P13 commit (the Next pin
   back to 16.4.3 + `pnpm install`).
+
+## D94: Kiro Crew Task Runner builds one small Pinjam module; no separate Crew app (21 Nov 2026, P13b, Crew P13b-1 + P13b-2, Kiro P13b-3)
+- **Decision:** (1) Install Kiro Crew with `kiro-cli crew -y` (Crew 0.13.0, signs in through kiro-cli, so it spends the owner's
+  `kiroween-26` credits) and give its Task Runner one real but small job: Pinjam's loan-period rules — spec R4, `tetapan.pinjaman` in
+  `apps/pinjam/konfig.json`, the pure module `apps/pinjam/src/domain/tempoh.ts`, property tests P1–P4 and example tests. The task files are
+  committed in `docs/kiro/crew/` with Crew's transcripts; Crew's per-step commits are fast-forwarded unchanged. (2) Run Crew with its
+  documented unsandboxed switch for these runs only, a workspace set to this repo, write and replace grants (no delete) and the Pinjam
+  vitest run as its test command; every one of these settings was reverted afterwards. (3) Skip the plan's second, optional item — a small
+  Crew app `rangka-crew` in a separate repository: Crew apps live in Crew's gateway dashboard, which this headless host does not run, and
+  a second repository adds work outside the judged entry before the feature freeze. Pinjam stays a domain module with no tables or screens.
+- **Why:** gap 16 of the judges' brief asks for Crew in use; a small pure module with property tests is checkable in minutes and cannot
+  break Tempah or Hadir. Crew's sandbox needs a system AppArmor profile installed with sudo (`kirocrew service install`); changing the
+  shared host for an optional item is out of proportion, and Crew unsandboxed has the same trust as the `kiro-cli chat` sessions that
+  wrote the rest of the code.
+- **Measured:** two Crew runs, 9 min 6 s (8/8 steps) and 5 min 46 s (7/7 steps); credits 21.77 (including an attempt stopped by the
+  sandbox check and one stopped by the orchestrator when the empty scratch folder sent a step searching outside the repo) + 10.34, plus
+  1.35 for a Kiro boundary test (P13b-3). Pinjam vitest 3 files / 32 tests; sabotage of `tempoh.ts`: 5, 2 and 1 red for three real
+  mutations, 0 for one equivalent mutant. Found in Crew 0.13.0 on this host: shell commands inside unattended steps are refused, so
+  Crew's agents cannot run tests themselves; with steps 6 and 7 in parallel, step 6's commit was dropped from the final branch.
+- **Rollback:** revert the P13b commits (`apps/pinjam` returns to the catalogue-only app, spec R4 goes away); Crew itself is outside the
+  repo (`~/.kiro/crew`, `~/.local/bin/kirocrew`) and touches nothing else.

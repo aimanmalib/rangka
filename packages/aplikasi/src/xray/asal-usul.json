@@ -1,0 +1,411 @@
+{
+  "kawasan": {
+    "akaun": {
+      "fail": [
+        "packages/ui/src/kerangka/MenuAkaun.tsx",
+        "packages/aplikasi/src/akaun/MenuAkaunApp.tsx"
+      ],
+      "pertama": {
+        "id": "P4-3",
+        "kredit": 10.83,
+        "log": "docs/kiro/sesi/P4-3-kerangka-papan.md"
+      },
+      "sesi": [
+        {
+          "id": "P4-3",
+          "kredit": 10.83,
+          "log": "docs/kiro/sesi/P4-3-kerangka-papan.md"
+        },
+        {
+          "id": "P4b-1",
+          "kredit": 8.03,
+          "log": "docs/kiro/sesi/P4b-1-kerangka-ui.md"
+        },
+        {
+          "id": "P7-2",
+          "kredit": 9.48,
+          "log": "docs/kiro/sesi/P7-2-masuk-tempah.md"
+        },
+        {
+          "id": "P12b-1",
+          "kredit": 14.93,
+          "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        }
+      ],
+      "spec": "rangka-teras R4"
+    },
+    "akses": {
+      "fail": [
+        "packages/ui/src/kerangka/PanelTiadaAkses.tsx",
+        "packages/ui/src/kerangka/PanelTidakTersedia.tsx"
+      ],
+      "pertama": {
+        "id": "P7-17",
+        "kredit": 2.62,
+        "log": "docs/kiro/sesi/P7-17-semakan-tetapan.md"
+      },
+      "sesi": [
+        {
+          "id": "P7-17",
+          "kredit": 2.62,
+          "log": "docs/kiro/sesi/P7-17-semakan-tetapan.md"
+        },
+        {
+          "id": "P7-18",
+          "kredit": 10.96,
+          "log": "docs/kiro/sesi/P7-18-navigasi-tempah.md"
+        },
+        {
+          "id": "P8-8",
+          "kredit": 13.56,
+          "log": "docs/kiro/sesi/P8-8-qr-cetak-sumber.md"
+        },
+        {
+          "id": "P9-4",
+          "kredit": 14.72,
+          "log": "docs/kiro/sesi/P9-4-hadir-jana-kulit.md"
+        },
+        {
+          "id": "P9-7",
+          "kredit": 2.81,
+          "log": "docs/kiro/sesi/P9-7-panel-ke-ui.md"
+        }
+      ],
+      "spec": "rangka-teras R4"
+    },
+    "bahasa": {
+      "fail": [
+        "packages/ui/src/kerangka/TogolBahasa.tsx",
+        "packages/aplikasi/src/kulit/TogolBahasaApp.tsx"
+      ],
+      "pertama": {
+        "id": "P3-8",
+        "kredit": 0.99,
+        "log": "docs/kiro/sesi/P3-8-baiki-rupa-tetapan.md"
+      },
+      "sesi": [
+        {
+          "id": "P3-8",
+          "kredit": 0.99,
+          "log": "docs/kiro/sesi/P3-8-baiki-rupa-tetapan.md"
+        },
+        {
+          "id": "P4b-1",
+          "kredit": 8.03,
+          "log": "docs/kiro/sesi/P4b-1-kerangka-ui.md"
+        },
+        {
+          "id": "P9-4",
+          "kredit": 14.72,
+          "log": "docs/kiro/sesi/P9-4-hadir-jana-kulit.md"
+        },
+        {
+          "id": "P12b-1",
+          "kredit": 14.93,
+          "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        }
+      ],
+      "spec": "rangka-teras R2"
+    },
+    "bar": {
+      "fail": [
+        "packages/ui/src/kerangka/BarRangka.tsx",
+        "packages/aplikasi/src/kulit/BarRangkaApp.tsx"
+      ],
+      "pertama": {
+        "id": "P3-8",
+        "kredit": 0.99,
+        "log": "docs/kiro/sesi/P3-8-baiki-rupa-tetapan.md"
+      },
+      "sesi": [
+        {
+          "id": "P3-8",
+          "kredit": 0.99,
+          "log": "docs/kiro/sesi/P3-8-baiki-rupa-tetapan.md"
+        },
+        {
+          "id": "P3-10",
+          "kredit": 0.6,
+          "log": "docs/kiro/sesi/P3-10-baiki-masuk-garis-legend.md"
+        },
+        {
+          "id": "P4-3",
+          "kredit": 10.83,
+          "log": "docs/kiro/sesi/P4-3-kerangka-papan.md"
+        },
+        {
+          "id": "P4-4",
+          "kredit": 0.51,
+          "log": "docs/kiro/sesi/P4-4-baiki-semakan.md"
+        },
+        {
+          "id": "P4-5",
+          "kredit": 0.06,
+          "log": "docs/kiro/sesi/P4-5-baiki-jenis.md"
+        },
+        {
+          "id": "P4b-1",
+          "kredit": 8.03,
+          "log": "docs/kiro/sesi/P4b-1-kerangka-ui.md"
+        },
+        {
+          "id": "P9-9",
+          "kredit": 2.98,
+          "log": "docs/kiro/sesi/P9-9-layout-ke-aplikasi.md"
+        },
+        {
+          "id": "P12b-1",
+          "kredit": 14.93,
+          "log": "docs/kiro/sesi/P12b-1-data-xray.md"
+        }
+      ],
+      "spec": "rangka-teras R7"
+    },
+    "borang": {
+      "fail": [
+        "packages/ui/src/komponen/Medan.tsx"
+      ],
+      "pertama": {
+        "id": "P4b-2",
+        "kredit": 12.99,
+        "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+      },
+      "sesi": [
+        {
+          "id": "P4b-2",
+          "kredit": 12.99,
+          "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+        },
+        {
+          "id": "P9-47",
+          "kredit": 1.8,
+          "log": "docs/kiro/sesi/P9-47-tetapan-hadir-rupa.md"
+        },
+        {
+          "id": "P9-60",
+          "kredit": 16.93,
+          "log": "docs/kiro/sesi/P9-60-keadaan-kosong-hadir.md"
+        }
+      ],
+      "spec": "rangka-teras R7"
+    },
+    "demo": {
+      "fail": [
+        "packages/aplikasi/src/masuk/ButangDemo.tsx"
+      ],
+      "pertama": {
+        "id": "P11b-20",
+        "kredit": 12.95,
+        "log": "docs/kiro/sesi/P11b-20-demo-butang.md"
+      },
+      "sesi": [
+        {
+          "id": "P11b-20",
+          "kredit": 12.95,
+          "log": "docs/kiro/sesi/P11b-20-demo-butang.md"
+        }
+      ],
+      "spec": "demo R3"
+    },
+    "jadual": {
+      "fail": [
+        "packages/ui/src/komponen/Jadual.tsx"
+      ],
+      "pertama": {
+        "id": "P4b-2",
+        "kredit": 12.99,
+        "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+      },
+      "sesi": [
+        {
+          "id": "P4b-2",
+          "kredit": 12.99,
+          "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+        },
+        {
+          "id": "P4b-3",
+          "kredit": 0.18,
+          "log": "docs/kiro/sesi/P4b-3-baiki-jadual.md"
+        },
+        {
+          "id": "P4b-7",
+          "kredit": 1.52,
+          "log": "docs/kiro/sesi/P4b-7-baiki-rupa.md"
+        },
+        {
+          "id": "P4b-8",
+          "kredit": 0.09,
+          "log": "docs/kiro/sesi/P4b-8-butang-hero.md"
+        },
+        {
+          "id": "P4b-9",
+          "kredit": 0.08,
+          "log": "docs/kiro/sesi/P4b-9-baiki-jenis-jadual.md"
+        },
+        {
+          "id": "P4b-10",
+          "kredit": 3.27,
+          "log": "docs/kiro/sesi/P4b-10-jadual-telefon.md"
+        },
+        {
+          "id": "P6-8",
+          "kredit": 12.46,
+          "log": "docs/kiro/sesi/P6-8-grid-hari.md"
+        },
+        {
+          "id": "P6-9",
+          "kredit": 7.4,
+          "log": "docs/kiro/sesi/P6-9-grid-semakan-reka.md"
+        },
+        {
+          "id": "P6-12",
+          "kredit": 1.43,
+          "log": "docs/kiro/sesi/P6-12-sembunyi-dikongsi.md"
+        }
+      ],
+      "spec": "rangka-teras R7"
+    },
+    "keadaan": {
+      "fail": [
+        "packages/ui/src/komponen/KeadaanKosong.tsx",
+        "packages/ui/src/komponen/KeadaanRalat.tsx"
+      ],
+      "pertama": {
+        "id": "P4b-2",
+        "kredit": 12.99,
+        "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+      },
+      "sesi": [
+        {
+          "id": "P4b-2",
+          "kredit": 12.99,
+          "log": "docs/kiro/sesi/P4b-2-komponen-pwa.md"
+        },
+        {
+          "id": "P4b-6",
+          "kredit": 7.36,
+          "log": "docs/kiro/sesi/P4b-6-pameran-komponen.md"
+        },
+        {
+          "id": "P8-9",
+          "kredit": 4.71,
+          "log": "docs/kiro/sesi/P8-9-kontras-dan-keadaan.md"
+        }
+      ],
+      "spec": "rangka-teras R7"
+    },
+    "laporan": {
+      "fail": [
+        "packages/ui/src/komponen/KepalaLaporan.tsx"
+      ],
+      "pertama": {
+        "id": "P9-55",
+        "kredit": 6.18,
+        "log": "docs/kiro/sesi/P9-55-kepala-laporan.md"
+      },
+      "sesi": [
+        {
+          "id": "P9-55",
+          "kredit": 6.18,
+          "log": "docs/kiro/sesi/P9-55-kepala-laporan.md"
+        }
+      ],
+      "spec": "tempah R13"
+    },
+    "masuk": {
+      "fail": [
+        "packages/aplikasi/src/masuk/BorangMasuk.tsx"
+      ],
+      "pertama": {
+        "id": "P3-3",
+        "kredit": null,
+        "log": "docs/kiro/sesi/P3-3-auth.md"
+      },
+      "sesi": [
+        {
+          "id": "P3-3",
+          "kredit": null,
+          "log": "docs/kiro/sesi/P3-3-auth.md"
+        },
+        {
+          "id": "P3-7",
+          "kredit": 0.77,
+          "log": "docs/kiro/sesi/P3-7-baiki-borang-masuk.md"
+        },
+        {
+          "id": "P7-1",
+          "kredit": 9.67,
+          "log": "docs/kiro/sesi/P7-1-glue-dikongsi.md"
+        },
+        {
+          "id": "P11b-20",
+          "kredit": 12.95,
+          "log": "docs/kiro/sesi/P11b-20-demo-butang.md"
+        }
+      ],
+      "spec": "rangka-teras R4"
+    },
+    "navigasi": {
+      "fail": [
+        "packages/ui/src/kerangka/NavRangka.tsx",
+        "packages/aplikasi/src/kulit/NavRangkaApp.tsx"
+      ],
+      "pertama": {
+        "id": "P4-3",
+        "kredit": 10.83,
+        "log": "docs/kiro/sesi/P4-3-kerangka-papan.md"
+      },
+      "sesi": [
+        {
+          "id": "P4-3",
+          "kredit": 10.83,
+          "log": "docs/kiro/sesi/P4-3-kerangka-papan.md"
+        },
+        {
+          "id": "P4b-1",
+          "kredit": 8.03,
+          "log": "docs/kiro/sesi/P4b-1-kerangka-ui.md"
+        },
+        {
+          "id": "P7-18",
+          "kredit": 10.96,
+          "log": "docs/kiro/sesi/P7-18-navigasi-tempah.md"
+        },
+        {
+          "id": "P8-1",
+          "kredit": 24.54,
+          "log": "docs/kiro/sesi/P8-1-laporan-penggunaan.md"
+        },
+        {
+          "id": "P9-9",
+          "kredit": 2.98,
+          "log": "docs/kiro/sesi/P9-9-layout-ke-aplikasi.md"
+        }
+      ],
+      "spec": "rangka-teras R7"
+    },
+    "tempoh": {
+      "fail": [
+        "packages/ui/src/komponen/PemilihTempoh.tsx"
+      ],
+      "pertama": {
+        "id": "P9-53",
+        "kredit": 24.75,
+        "log": "docs/kiro/sesi/P9-53-laporan-halaman.md"
+      },
+      "sesi": [
+        {
+          "id": "P9-53",
+          "kredit": 24.75,
+          "log": "docs/kiro/sesi/P9-53-laporan-halaman.md"
+        },
+        {
+          "id": "P9-55",
+          "kredit": 6.18,
+          "log": "docs/kiro/sesi/P9-55-kepala-laporan.md"
+        }
+      ],
+      "spec": "tempah R13"
+    }
+  }
+}

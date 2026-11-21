@@ -36,8 +36,13 @@ export { bacaTetapan, simpanTetapan } from "./tetapan/servis";
 // Demo tenants (clone of the template; spec `demo`)
 // ---------------------------------------------------------------------------
 
+export type { HasilBersihLuput, HasilBersihSemua, SebabBersih } from "./demo/bersih";
+export { bersihLuput, bersihSemua } from "./demo/bersih";
 export type { BahagianDemoAplikasi, HasilKlon, KonteksKlon, PilihanKlon, TxDemo } from "./demo/klon";
 export { klonTenan } from "./demo/klon";
+export { semaiTerasPenuh } from "./demo/semaiTeras";
+export type { HasilSetSemula, PilihanSetSemula, TemplatDemo } from "./demo/setSemula";
+export { setSemulaDemo } from "./demo/setSemula";
 
 // ---------------------------------------------------------------------------
 // Auth

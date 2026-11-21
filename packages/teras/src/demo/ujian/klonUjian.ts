@@ -68,23 +68,26 @@ export const bahagianKosong: BahagianDemoAplikasi = {
   padam: async () => {},
 };
 
+/** The teras tables a clone or a sweep may touch or must leave alone. */
+export const jadualTeras = {
+  organisasi,
+  pengguna,
+  ahli,
+  tetapan,
+  akaun,
+  sesi,
+  audit,
+  pengesahan,
+  demoTemplat: skema.demoTemplat,
+  demoOrganisasi: skema.demoOrganisasi,
+  demoPengguna: skema.demoPengguna,
+  demoHad: skema.demoHad,
+} as const;
+
 /** Number of rows of the teras tables a clone may touch or must leave alone. */
 export async function kiraanTeras(db: Db): Promise<Record<string, number>> {
-  const jadual = {
-    organisasi,
-    pengguna,
-    ahli,
-    tetapan,
-    akaun,
-    sesi,
-    audit,
-    pengesahan,
-    demoTemplat: skema.demoTemplat,
-    demoOrganisasi: skema.demoOrganisasi,
-    demoPengguna: skema.demoPengguna,
-  };
   const hasil: Record<string, number> = {};
-  for (const [nama, t] of Object.entries(jadual)) hasil[nama] = (await db.select().from(t)).length;
+  for (const [nama, t] of Object.entries(jadualTeras)) hasil[nama] = (await db.select().from(t)).length;
   return hasil;
 }
 

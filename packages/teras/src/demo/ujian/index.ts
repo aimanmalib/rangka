@@ -1,14 +1,18 @@
 // Test-only entry `@rangka/teras/ujian/demo`: generators and the template fixture of the demo feature.
 
+export { bahagianUji, buatTenanUji, tambahLogin, tebukTeras } from "./bersihUjian";
 export {
   anggotaIkutNama,
   bahagianKosong,
   ciptaRawakUjian,
+  jadualTeras,
   kiraanTeras,
   klonUji,
   ringkasanTeras,
   tetapanKlonUjian,
 } from "./klonUjian";
 export * from "./penjana";
+export type { PilihanSapuanApl } from "./sapuanUjian";
+export { ujiSapuanAplikasi } from "./sapuanUjian";
 export type { TemplatDisemai } from "./templat";
 export { semaiTemplatTeras } from "./templat";

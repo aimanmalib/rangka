@@ -1,0 +1,68 @@
+{
+  "_nota": "Narration (owner's cloned voice, English, declared on the end card). Every claim has a source: docs/HANTAR.md (What it does, How we built it), scripts/angka.mjs (counts), docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md (the recorded run). `sari` = burned-in caption, `peta` = caption word -> spoken words.",
+  "baris": [
+    {
+      "id": "hook",
+      "sari": "Every small system I build starts with the same five parts: sign-in, roles, Malay and English, a settings screen, and an audit log."
+    },
+    {
+      "id": "tempah",
+      "sari": "This is Tempah, for booking rooms. A teacher picks two slots on her phone, adds a title, and books with one button."
+    },
+    {
+      "id": "bertindih",
+      "sari": "If someone took the slot first, the cells turn red and say so. The database refuses the overlap too."
+    },
+    {
+      "id": "lulus",
+      "sari": "An admin approves it from the approvals tab."
+    },
+    {
+      "id": "hadir",
+      "sari": "This is Hadir, for attendance. The code on the projector changes every 30 seconds. People type it on their phones, and the count goes up by itself."
+    },
+    {
+      "id": "xray",
+      "sari": "Press X on any screen. Yellow lines mark what the skeleton provides, with the requirement and the Kiro session that built each part. Counted by imports, Tempah is 57% skeleton, and Hadir 48%."
+    },
+    {
+      "id": "tetapan",
+      "sari": "Each app has a settings screen, so the office changes hours, slots and approvals without code. The same skeleton runs a school, a workshop and a haunted house."
+    },
+    {
+      "id": "kiro",
+      "sari": "A third app, from one command. Kiro read the steering, read the spec through our own MCP server, ran the generator and wrote the first screen. A hook checked every file it wrote."
+    },
+    {
+      "id": "kiro2",
+      "sari": "The real run took 8 minutes and 5.73 credits. Here it is, sped up."
+    },
+    {
+      "id": "kiro3",
+      "sari": "Each line is a real tool call: the spec through MCP, the generator, the install, the language check, the type check and the tests."
+    },
+    {
+      "id": "bukti",
+      "sari": "Kiro wrote the product code from five specs, with a property test for every correctness property. Every session is in the repo, with its prompt, its time and its cost."
+    },
+    {
+      "id": "bukti2",
+      "sari": "Five specs, forty-eight correctness properties, and a hundred and seventy session logs, all counted from the repo by a script."
+    },
+    {
+      "id": "tutup",
+      "sari": "Rangka. One skeleton, two apps, and room for a third.",
+      "baca": "Rangka. One skeleton. Two apps. And room for a third."
+    }
+  ],
+  "peta": {
+    "30": "thirty",
+    "57%": "fifty-seven percent",
+    "48%.": "forty-eight percent.",
+    "MCP": "M C P",
+    "8": "eight",
+    "5.73": "five point seven three",
+    "MCP,": "M C P,"
+  },
+  "sebut": {}
+}

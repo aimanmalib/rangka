@@ -1468,3 +1468,28 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   screenshots need a seeded dev database; the live ones use two demo presses. "Use of AI tools" lacks the owner-approval and narration
   lines until they are true (P15b/P16).
 - **Rollback:** delete `docs/HANTAR.md`, `docs/hantar/` and `scripts/galeri/`; nothing else depends on them.
+
+## D97: Draft demo video built with the house `vp` kit from real screens, the owner's cloned voice and the recorded Kiro run (21 Nov 2026, P15, no Kiro session)
+
+- **Decision:** the draft video (2:26, 1920×1080, 30 fps) is a composed film, not a raw screen recording: `docs/hantar/video/` holds a
+  `vp` project (`~/ops/video-pembelajaran`): `tangkap.py` captures the moving states in WebKit (iPhone 13, DSF 3; desktop 1440, DSF 2)
+  on **local dev servers over a throw-away seeded copy** of the database (`state/video/demo.db`), `bina.py` adds the gallery's raw
+  screens and writes the evidence data (numbers from `scripts/angka.mjs`, real lines from the files listed in `bukti.json`),
+  `work/stage.html` draws every frame as a pure function of time, `siap.sh` overlays the recorded P12c-2 Kiro run into its frame,
+  normalises loudness and writes subtitles. Narration = owner's cloned voice (ElevenLabs, English), declared on the end card
+  ("Narration: AI clone of my own voice (ElevenLabs) · no music"). No music; Kenney CC0 interface sounds only.
+- **Why:** juri §7 storyboard and house video standard V1–V10 (composed film, problem visible at frame 0, product on screen within
+  15 s, burned-in captions, every on-screen number with a source). A clash needs two tabs of one user and the count needs several
+  people checking in; the live demo allows two "Try as" presses per IP and must not collect test data, so the capture runs locally.
+  The voice lines were corrected against the facts: the clash shows after the server refuses (not "before you submit"), and the
+  Friday-hours line was dropped (no such setting).
+- **Measured:** `semak_hantar.py 2026-kiroween-2026` GAGAL 0 · AMARAN 1 (YouTube link, P16) · LULUS 27 on `~/portal/uploads/rangka-video-draf.mp4`:
+  146.0 s (limit 175 s), audio 146.0 s = video, −16.5 LUFS, true peak −3.3 dBTP, subtitles `rangka-video-draf.srt` (55 cues).
+  ElevenLabs Scribe transcript of the final mix matches the script word for word except "sign in" for "sign-in"; Scribe hears
+  "Tempah" as "Tempa" and "Rangka" as "Ranker" (pronunciation for the owner to judge, V6). Gaps without speech ≤ 9.2 s (during the
+  sped-up recording). Capture check: the projector shows code A, then code B; the phone types code B; the count goes 0/9 → 1/9 → 3/9.
+  gilap style and `legasi semak --kandidat`/`--lintas` pass on every narration and on-screen line.
+- **Limits:** the recording is sped up ~2.4× after agg cut idle gaps to 3 s (stated on screen); its terminal text is small at
+  1920 px. The projector page shows the local dev address in its small "check-in address" line. Counts on screen (sessions, credits,
+  tests) are from 21 Nov and must be re-generated (`python3 bina.py`, re-render the evidence scene) before P15c.
+- **Rollback:** delete `docs/hantar/video/` and the two drop files; `docs/hantar/SKRIP-VIDEO.md` and `NARATOR.md` return to templates.

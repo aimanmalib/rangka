@@ -1,0 +1,19 @@
+{
+  "_nota": "Values for tangkap.py (the video's capture run). Titles are fictional; change here, not in code.",
+  "dsf_telefon": 3,
+  "dsf_desktop": 2,
+  "desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "tempah": {
+    "tajuk": "Year 5 science club",
+    "tajuk_kedua": "Choir practice",
+    "baris": 2
+  },
+  "hadir": {
+    "tajuk": "Year 5 assembly",
+    "orang": 3,
+    "tunggu_kiraan_ms": 4000
+  }
+}

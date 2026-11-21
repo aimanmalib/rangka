@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rangka — demo video stage (vp)</title>
+<!-- Stage for `vp` (~/ops/video-pembelajaran): every frame = seek(t), a pure function of time. Tokens = docs/REKA.md.
+     Screens = real WebKit captures (tangkap.py, scripts/galeri/tangkap.py); texts = garis.json `teks`; numbers and file
+     lines = bukti.js (bina.py: scripts/angka.mjs + bukti.json). The Kiro recording is overlaid by siap.sh into `rakaman.kotak`. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="pentas.css">
+<style>
+:root{--kapur:#F3F5F2;--papan:#1F3A33;--dakwat:#14202B;--pensel:#F2B705;--semak:#C8372D;--lembut:#5B6B66;--hijau-ok:#2E7D4F;
+  --latar:#1F3A33;--aksen:#F2B705;--aksen-t:#F2B705;--teks:#F3F5F2;--kabur:rgba(243,245,242,.72);--garis:rgba(243,245,242,.16)}
+#p{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.kicker{font-size:22px;letter-spacing:.02em;color:var(--pensel);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.kicker::before{content:"";width:48px;border-top:1.5px solid var(--pensel)}
+.h{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.015em;color:var(--kapur)}
+.fakta{font-size:24px;line-height:1.4;color:var(--kabur)}
+.fon{position:absolute;border-radius:40px;padding:10px;background:#0E1A17;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(243,245,242,.08)}
+.fon .dlm{position:relative;border-radius:30px;overflow:hidden;background:var(--kapur)}
+.lapis{position:absolute;left:0;top:0;transform-origin:0 0}
+.lapis img{position:absolute;left:0;top:0;display:block}
+.cip{display:inline-block;font-size:28px;font-weight:700;padding:12px 22px;border-radius:12px;border:1.5px solid var(--pensel);color:var(--kapur);margin:0 12px 14px 0}
+.ukur{position:absolute;height:22px;border-left:1.5px solid var(--pensel);border-right:1.5px solid var(--pensel)}
+.ukur::after{content:"";position:absolute;left:0;right:0;top:10px;border-top:1.5px solid var(--pensel)}
+.ukur span{position:absolute;top:-34px;left:0;right:0;text-align:center;font-size:21px;color:var(--pensel)}
+.label{position:absolute;font-size:24px;font-weight:700;color:var(--kapur);text-align:center}
+.kekunci{position:absolute;width:150px;height:150px;border-radius:24px;background:var(--kapur);color:var(--dakwat);
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:92px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 0 #9aa5a0,0 30px 60px -10px rgba(0,0,0,.5)}
+.angka{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--pensel);font-variant-numeric:tabular-nums;line-height:1}
+.kad{position:absolute;left:210px;right:210px;top:150px;border-radius:16px;background:#14202B;border:1px solid rgba(243,245,242,.12);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden}
+.kad .tajuk{font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--pensel);padding:20px 30px;border-bottom:1px solid rgba(243,245,242,.1)}
+.kad pre{font-family:"JetBrains Mono",monospace;font-size:24px;line-height:1.55;color:var(--kapur);padding:22px 30px 28px;white-space:pre-wrap;margin:0}
+.kad pre i{font-style:normal;color:rgba(243,245,242,.38);display:inline-block;width:70px}
+.rak{position:absolute;border-radius:14px;background:#262A35;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);border:1px solid rgba(243,245,242,.12)}
+.pembaris{position:absolute;left:0;right:0;top:0;height:14px;opacity:.35;
+  background:repeating-linear-gradient(90deg,var(--pensel) 0 1.5px,transparent 1.5px 40px);-webkit-mask:linear-gradient(#000 0 0)}
+.url{font-family:"JetBrains Mono",monospace;font-size:30px;color:var(--kapur);line-height:1.6}
+#sari .pil{font-family:"Atkinson Hyperlegible",sans-serif;background:rgba(14,26,23,.9);border-color:rgba(243,245,242,.14)}
+</style></head>
+<body><div id="p"></div>
+<script src="data.js"></script>
+<script src="bukti.js"></script>
+<script src="pentas.js"></script>
+<script>
+const A = n => 'aset/' + n + '.png';
+const U = window.BUKTI.angka;
+el('div', 'pembaris');
+
+/** Phone frame with stacked real screens (390x664 CSS, captured at 3x). Returns {w, imgs, lap}. */
+function fon(ibu, x, y, s, nama) {
+  const w = el('div', 'fon', {left: px(x), top: px(y)}, null, ibu);
+  const d = el('div', 'dlm', {width: px(390 * s), height: px(664 * s)}, null, w);
+  const lap = el('div', 'lapis', {width: '390px', height: '664px', transform: `scale(${s})`}, null, d);
+  const imgs = nama.map(n => { const i = el('img', '', {width: '390px', opacity: 0}, null, lap); i.src = A(n); return i; });
+  imgs[0].style.opacity = 1;
+  return {w, imgs, lap, s};
+}
+/** Browser window with stacked desktop screens (1440x900 CSS). */
+function meja(ibu, L, url, nama) {
+  const b = pelayar(ibu, L, url);
+  const s = L.w / 1440;
+  const lap = el('div', 'lapis', {width: '1440px', height: '900px', transform: `scale(${s})`}, null, b.view);
+  const imgs = nama.map(n => { const i = el('img', '', {width: '1440px', opacity: 0}, null, lap); i.src = A(n); return i; });
+  imgs[0].style.opacity = 1;
+  return {w: b.w, imgs, lap, s};
+}
+/** Later screens fade in over earlier ones at times masa[i] (masa[0] unused). */
+function urutan(imgs, t, masa, d = .3) { imgs.forEach((im, i) => { if (i) im.style.opacity = eo(pr(t, masa[i], masa[i] + d)); }); }
+const muncul = (e, t, a, d = .4, y = 24) => { const k = eo(pr(t, a, a + d)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * y}px)`; };
+const tetingkap = (e, t, a, b, d = .3) => { e.style.opacity = Math.min(eo(pr(t, a, a + d)), 1 - pr(t, b - d, b)); };
+
+// ---------- 1 HOOK: two sign-in screens of two different apps, the same five parts ----------
+const bHook = el('div', 'b');
+const hk = el('div', '', {position: 'absolute', left: '120px', top: '190px', width: '780px'}, null, bHook);
+el('div', 'kicker', {marginBottom: '30px'}, 'rangka · skeleton crew', hk);
+const hH = el('div', 'h', {fontSize: '76px'}, X.hook_h, hk);
+const hC = el('div', '', {marginTop: '54px'}, null, hk);
+const cip = X.hook_c.map(c => el('span', 'cip', {opacity: 0}, c, hC));
+const f1 = fon(bHook, 990, 150, 1.1, ['masuk-tempah']);
+const f2 = fon(bHook, 1450, 150, 1.1, ['masuk-hadir']);
+el('div', 'label', {left: '990px', width: '449px', top: '922px'}, 'Tempah', bHook);
+el('div', 'label', {left: '1450px', width: '449px', top: '922px'}, 'Hadir', bHook);
+const hU = el('div', 'ukur', {left: '1000px', width: '889px', top: '104px', opacity: 0}, `<span>${X.hook_ukur}</span>`, bHook);
+
+// ---------- 2 TEMPAH ----------
+const bTem = el('div', 'b');
+const tf = fon(bTem, 300, 112, 1.25, ['tempah-grid', 'tempah-pilih', 'tempah-hantar', 'tempah-bertindih', 'tempah-kelulusan', 'tempah-lulus']);
+const tKol = el('div', '', {position: 'absolute', left: '930px', top: '250px', width: '860px'}, null, bTem);
+el('div', 'kicker', {marginBottom: '34px'}, X.tempah_k, tKol);
+const tH = X.tempah_h.map((h, i) => { const w = el('div', '', {position: 'absolute', top: '70px', left: 0, right: 0, opacity: 0}, null, tKol);
+  el('div', 'h', {fontSize: '72px'}, h, w); if (X.tempah_f[i]) el('div', 'fakta', {marginTop: '28px', maxWidth: '760px'}, X.tempah_f[i], w); return w; });
+
+// ---------- 3 HADIR ----------
+const bHad = el('div', 'b');
+el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.hadir_k, bHad);
+const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, 'hadir-rangka.sasateguh.com/en/o/…/paparan', ['hadir-proj-0', 'hadir-proj-putar', 'hadir-proj-1', 'hadir-proj-3']);
+const hf = fon(bHad, 1380, 236, 1.0, ['hadir-kod', 'hadir-berjaya']);
+el('div', 'h', {position: 'absolute', left: '1380px', top: '104px', width: '460px', fontSize: '44px'}, X.hadir_h, bHad);
+
+// ---------- 4 X-RAY ----------
+const bX = el('div', 'b');
+el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.xray_k, bX);
+const xm = meja(bX, {x: 80, y: 110, w: 1260, h: 52 + 788}, 'tempah-rangka.sasateguh.com/en/o/…', ['tempah-xray-1440', 'hadir-xray-1440']);
+const xKey = el('div', 'kekunci', {left: '1560px', top: '150px'}, 'X', bX);
+const xH = el('div', 'h', {position: 'absolute', left: '1420px', top: '370px', width: '440px', fontSize: '50px', opacity: 0}, X.xray_h, bX);
+const xS = [['tempah', 'Tempah'], ['hadir', 'Hadir']].map(([k, n], i) => { const w = el('div', '', {position: 'absolute', left: '1420px', top: px(520 + i * 170), opacity: 0}, null, bX);
+  el('div', 'angka', {fontSize: '104px'}, `${U.peratusRangka[k].peratusRangka}%`, w); el('div', 'fakta', {fontSize: '24px', marginTop: '6px'}, n, w); return w; });
+const xSum = el('div', 'fakta', {position: 'absolute', left: '1420px', top: '880px', width: '440px', fontSize: '18px', opacity: 0}, X.xray_sumber, bX);
+
+// ---------- 5 SETTINGS + three tenants ----------
+const bSet = el('div', 'b');
+const sA = el('div', '', {position: 'absolute', inset: 0}, null, bSet);
+fon(sA, 170, 130, 1.1, ['tempah-tetapan-ip13']); fon(sA, 650, 130, 1.1, ['hadir-tetapan-ip13']);
+el('div', 'label', {left: '170px', width: '449px', top: '900px'}, 'Tempah', sA);
+el('div', 'label', {left: '650px', width: '449px', top: '900px'}, 'Hadir', sA);
+const sK = el('div', '', {position: 'absolute', left: '1190px', top: '280px', width: '660px'}, null, sA);
+el('div', 'kicker', {marginBottom: '30px'}, X.tetapan_k, sK); el('div', 'h', {fontSize: '72px'}, X.tetapan_h, sK);
+X.tetapan_l.forEach(l => el('div', 'fakta', {marginTop: '26px'}, l, sK));
+const sB = el('div', '', {position: 'absolute', inset: 0, opacity: 0}, null, bSet);
+el('div', 'kicker', {position: 'absolute', left: '160px', top: '58px'}, X.tetapan_tiga_k, sB);
+const tiga = ['penyewa-sk-cempaka-biru-ip13', 'penyewa-bengkel-seri-jati-ip13', 'penyewa-rumah-hantu-bukit-kabus-ip13'].map((n, i) => {
+  const f = fon(sB, 160 + i * 560, 120, 1.1, [n]); el('div', 'label', {left: px(160 + i * 560), width: '449px', top: '888px'}, X.tetapan_tiga[i], sB); return f; });
+
+// ---------- 6 KIRO: frame for the real recording (siap.sh overlays the video into rakaman.kotak) ----------
+const bKir = el('div', 'b');
+const RK = G.rakaman.kotak;
+el('div', 'kicker', {position: 'absolute', left: px(RK[0]), top: '46px'}, X.kiro_k, bKir);
+el('div', 'fakta', {position: 'absolute', right: px(1920 - RK[0] - RK[2]), top: '40px', color: 'var(--pensel)', fontSize: '24px'}, X.kiro_kanan, bKir);
+el('div', 'rak', {left: px(RK[0] - 2), top: px(RK[1] - 2), width: px(RK[2] + 4), height: px(RK[3] + 4)}, null, bKir);
+const laju = (G.rakaman.tempoh / (G.rakaman.akhir - G.rakaman.mula)).toFixed(1);
+el('div', 'fakta', {position: 'absolute', left: px(RK[0]), top: px(RK[1] + RK[3] + 10), fontSize: '18px'}, X.kiro_laju.replace('{x}', laju), bKir);
+
+// ---------- 7 EVIDENCE: real files, then counts ----------
+const bBuk = el('div', 'b');
+el('div', 'kicker', {position: 'absolute', left: '210px', top: '80px'}, X.bukti_k, bBuk);
+const kad = window.BUKTI.kad.map(k => { const c = el('div', 'kad', {opacity: 0}, null, bBuk);
+  el('div', 'tajuk', null, k.fail, c);
+  const p = el('pre', '', null, null, c);
+  p.innerHTML = k.baris.map((b, i) => `<i>${k.mula + i}</i>${b.replace(/&/g, '&amp;').replace(/</g, '&lt;')}`).join('\n'); return c; });
+const spec = Object.keys(U.spec).length, sifat = Object.values(U.spec).reduce((a, s) => a + s.sifat, 0);
+const angka = [[spec, 'specs'], [sifat, 'correctness properties'], [U.ujian.sifat, 'property-test files'],
+  [U.kiro.sesiLog, 'Kiro session logs'], [Math.round(U.kiro.kredit.jumlah).toLocaleString('en'), 'credits, each one logged'], [U.ujian.fail, 'test files']];
+const bA = el('div', '', {position: 'absolute', left: '210px', top: '230px', width: '1500px', opacity: 0}, null, bBuk);
+const bAi = angka.map(([n, l], i) => { const w = el('div', '', {position: 'absolute', left: px((i % 3) * 520), top: px(Math.floor(i / 3) * 300)}, null, bA);
+  el('div', 'angka', {fontSize: '130px'}, String(n), w); el('div', 'fakta', {marginTop: '10px', fontSize: '28px'}, l, w); return w; });
+el('div', 'fakta', {position: 'absolute', left: '210px', top: '860px', fontSize: '18px'}, 'counted from the repository by scripts/angka.mjs', bA);
+
+// ---------- 8 END CARD ----------
+const bTut = el('div', 'b');
+const tt = el('div', '', {position: 'absolute', left: 0, right: 0, top: '150px', textAlign: 'center'}, null, bTut);
+const lg = el('img', '', {width: '120px', height: '120px', display: 'block', margin: '0 auto 26px'}, null, tt); lg.src = 'aset/logo.svg';
+const tW = el('div', 'h', {fontSize: '150px'}, 'Rangka', tt);
+const tTag = el('div', 'fakta', {fontSize: '36px', color: 'var(--kapur)', marginTop: '18px'}, X.tutup_tag, tt);
+const tUrl = el('div', '', {marginTop: '44px'}, X.tutup_url.map(u => `<div class="url">${u}</div>`).join(''), tt);
+const tKr = el('div', '', {marginTop: '38px'}, X.tutup_kredit.map(k => `<div class="fakta" style="font-size:22px">${k}</div>`).join(''), tt);
+
+const sari = sariKata({semasa: '#F2B705', lepas: '#F3F5F2', belum: 'rgba(243,245,242,.5)', saiz: 36, atas: 978});
+
+function seek(t) {
+  // 1 hook — visible at frame 0 (the problem), no fade-in
+  bHook.style.opacity = 1 - pr(t, B.hook[1] - .3, B.hook[1]);
+  ['c1', 'c2', 'c3', 'c4', 'c5'].forEach((c, i) => muncul(cip[i], t, T[c] - .05, .35, 16));
+  hU.style.opacity = eo(pr(t, T.c1, T.c1 + .5));
+
+  // 2 tempah
+  let k = babakK(t, B.tempah); bTem.style.opacity = k.o; tf.w.style.transform = `translateY(${(1 - k.k) * 60}px)`;
+  urutan(tf.imgs, t, [0, T.t_pilih, T.t_hantar, T.t_tindih, T.t_lulusA, T.t_lulusB]);
+  const z = 1 + .32 * eio(pr(t, T.t_merah - .2, T.t_merah + .5)) * (1 - eio(pr(t, T.t_lulusA - .6, T.t_lulusA)));
+  const ox = 110 * tf.s, oy = 300 * tf.s;  // zoom about the clash cell, in screen px
+  tf.lap.style.transform = `translate(${ox}px,${oy}px) scale(${z}) translate(${-ox}px,${-oy}px) scale(${tf.s})`;
+  const tw = [B.tempah[0] + .2, T.t_hantar, T.t_tindih, T.t_lulusA, B.tempah[1]];
+  tH.forEach((h, i) => tetingkap(h, t, tw[i], tw[i + 1]));
+
+  // 3 hadir
+  k = babakK(t, B.hadir); bHad.style.opacity = k.o;
+  urutan(hm.imgs, t, [0, T.h_putar, T.h_ok + .3, T.h_kira + 1.5]);
+  urutan(hf.imgs, t, [0, T.h_ok]);
+  hf.w.style.transform = `translateX(${(1 - eo(pr(t, T.h_kod - .5, T.h_kod))) * 760}px)`;
+
+  // 4 x-ray
+  k = babakK(t, B.xray); bX.style.opacity = k.o;
+  const tekan = pr(t, T.x_x - .12, T.x_x) * (1 - pr(t, T.x_x, T.x_x + .25));
+  xKey.style.transform = `translateY(${tekan * 12}px) scale(${.6 + .4 * eb(pr(t, T.x_tekan - .4, T.x_tekan))})`;
+  xKey.style.boxShadow = `0 ${12 - tekan * 12}px 0 #9aa5a0,0 30px 60px -10px rgba(0,0,0,.5)`;
+  xm.w.style.opacity = .25 + .75 * eo(pr(t, T.x_x, T.x_x + .35));
+  urutan(xm.imgs, t, [0, T.x_48 - 2.2]);
+  muncul(xH, t, T.x_label - .8); muncul(xS[0], t, T.x_57); muncul(xS[1], t, T.x_48); muncul(xSum, t, T.x_48 + .3);
+
+  // 5 settings, then the three tenants
+  k = babakK(t, B.tetapan); bSet.style.opacity = k.o;
+  sA.style.opacity = 1 - pr(t, T.s_tiga - .3, T.s_tiga);
+  sB.style.opacity = eo(pr(t, T.s_tiga, T.s_tiga + .4));
+  tiga.forEach((f, i) => { const kk = eo(pr(t, T.s_tiga + i * .18, T.s_tiga + i * .18 + .5)); f.w.style.transform = `translateY(${(1 - kk) * 80}px)`; });
+
+  // 6 kiro
+  k = babakK(t, B.kiro); bKir.style.opacity = k.o;
+
+  // 7 evidence
+  k = babakK(t, B.bukti); bBuk.style.opacity = k.o;
+  kad.forEach((c, i) => { const a = T.b_kad[i], b = i + 1 < kad.length ? T.b_kad[i + 1] : T.b_angka;
+    const kk = eo(pr(t, a, a + .35)); c.style.opacity = Math.min(kk, 1 - pr(t, b - .25, b));
+    c.style.transform = `translateY(${(1 - kk) * 40}px) scale(${1 + .03 * pr(t, a, b)})`; });
+  bA.style.opacity = eo(pr(t, T.b_angka, T.b_angka + .4));
+  bAi.forEach((w, i) => muncul(w, t, T.b_angka + i * .15, .4, 30));
+
+  // 8 end card
+  bTut.style.opacity = eo(pr(t, B.tutup[0], B.tutup[0] + .5));
+  tW.style.transform = `scale(${.9 + .1 * eb(pr(t, B.tutup[0] + .1, B.tutup[0] + .8))})`;
+  muncul(tTag, t, B.tutup[0] + .6); muncul(tUrl, t, B.tutup[0] + 1.2); muncul(tKr, t, B.tutup[0] + 2.0);
+  sari(t);
+}
+mula(seek);
+</script></body></html>

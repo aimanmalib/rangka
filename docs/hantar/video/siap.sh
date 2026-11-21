@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Final step of the demo video, after `vp gabung .` (run from this folder):
+#  1. overlays the recorded Kiro run (garis.json `rakaman`) into its frame, sped up to fit the scene;
+#  2. two-pass loudnorm to the house target (-16.5 LUFS, true peak <= -1.5 dBTP; ~/hackathon/profil.json hantar.semak);
+#  3. prints the measurements the gate checks (durations, loudness, peak, long silences) and copies the file to the drop.
+# Usage: bash siap.sh [out.mp4]   (default ~/portal/uploads/rangka-video-draf.mp4)
+set -eu
+cd "$(dirname "$0")"
+IN=keluar/rangka-video-16x9-tanpa-muzik.mp4
+OUT=${1:-$HOME/portal/uploads/rangka-video-draf.mp4}
+MID=work/tindih.mp4
+read -r FAIL MULA AKHIR TEMPOH X Y W H < <(python3 -c "
+import json,os;r=json.load(open('garis.json'))['rakaman'];print(os.path.expanduser(r['fail']),r['mula'],r['akhir'],r['tempoh'],*r['kotak'])")
+K=$(python3 -c "print(($AKHIR-$MULA)/$TEMPOH)")
+ffmpeg -v error -y -i "$IN" -i "$FAIL" -filter_complex \
+  "[1:v]setpts=(PTS-STARTPTS)*$K+$MULA/TB,scale=$W:$H:flags=lanczos,format=yuv420p[r];[0:v][r]overlay=$X:$Y:enable='between(t,$MULA,$AKHIR)':eof_action=pass[v]" \
+  -map "[v]" -map 0:a -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart "$MID"
+
+J=$(ffmpeg -hide_banner -i "$MID" -af loudnorm=I=-16.5:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+g() { python3 -c "import json,sys;print(json.loads(sys.stdin.read())['$1'])" <<<"$J"; }
+ffmpeg -v error -y -i "$MID" -c:v copy -af "loudnorm=I=-16.5:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=48000" \
+  -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT"
+
+# Subtitles next to the video (same words and timings as the burned-in captions: work/data.js from `vp data`).
+python3 - "$OUT" <<'PY'
+import json, re, sys
+d = json.loads(open("work/data.js").read()[len("window.DATA="):-1])
+def ts(t): return f"{int(t // 3600):02}:{int(t % 3600 // 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}"
+cues = []
+for bid in d["garis"]["sari_kata"] + ["tutup"]:
+    cur = []
+    for i, w in enumerate(d["kata"][bid]):
+        cur.append(w)
+        if len(cur) >= 8 or re.search(r"[.,:?!]$", w["w"]) and len(cur) >= 3 or i == len(d["kata"][bid]) - 1:
+            cues.append([cur[0]["a"], cur[-1]["b"] + 0.3, " ".join(x["w"] for x in cur)])
+            cur = []
+cues.sort()
+for a, b in zip(cues, cues[1:]):
+    a[1] = min(a[1], b[0] - 0.02)          # no overlapping cues
+out = [f"{n}\n{ts(a)} --> {ts(b)}\n{t}\n" for n, (a, b, t) in enumerate(cues, 1)]
+n = len(out)
+open(sys.argv[1].rsplit(".", 1)[0] + ".srt", "w").write("\n".join(out))
+print("srt:", n, "cues")
+PY
+
+echo "== duration (format / video / audio)"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration -of csv=p=0 "$OUT"
+ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$OUT"
+echo "== loudness (integrated, true peak)"
+ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I:|Peak:)' | tail -2
+echo "== silences > 3 s"
+ffmpeg -hide_banner -nostats -i "$OUT" -af silencedetect=noise=-45dB:d=3 -f null - 2>&1 | grep -E 'silence_(start|end)' || echo "none"
+echo "ok: $OUT"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tetapanPinjaman } from "../konfig";
-import { hariPinjamSah, tarikhPulang } from "./tempoh";
+import { hariPinjamSah, statusPinjaman, tarikhPulang } from "./tempoh";
 
 const { hariMaks } = tetapanPinjaman;
 const JAM = 3_600_000;
@@ -48,5 +48,27 @@ describe("hariPinjamSah", () => {
 
   it.each([0, hariMaks + 1, 1.5, Number.NaN])("rejects %s days", (hari) => {
     expect(hariPinjamSah(hari, hariMaks)).toBe(false);
+  });
+});
+
+describe("statusPinjaman", () => {
+  const tamat = Date.UTC(2030, 5, 10, 16);
+
+  it("is dipinjam one millisecond before the due instant", () => {
+    expect(statusPinjaman({ tarikhPulang: tamat }, tamat - 1)).toBe("dipinjam");
+  });
+
+  it("is lewat exactly at the due instant", () => {
+    expect(statusPinjaman({ tarikhPulang: tamat }, tamat)).toBe("lewat");
+  });
+
+  it("is dipulangkan when returned before due and read after due", () => {
+    const pinjaman = { tarikhPulang: tamat, dipulangkanPada: tamat - 2 * JAM };
+    expect(statusPinjaman(pinjaman, tamat + JAM)).toBe("dipulangkan");
+  });
+
+  it("is lewat when returned after due and read between due and return", () => {
+    const pinjaman = { tarikhPulang: tamat, dipulangkanPada: tamat + 5 * JAM };
+    expect(statusPinjaman(pinjaman, tamat + JAM)).toBe("lewat");
   });
 });

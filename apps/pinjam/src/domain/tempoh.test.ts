@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import { tetapanPinjaman } from "../konfig";
+import { tarikhPulang } from "./tempoh";
+
+const { hariMaks } = tetapanPinjaman;
+const JAM = 3_600_000;
+const KL = "Asia/Kuala_Lumpur";
+const NY = "America/New_York";
+
+describe("tarikhPulang", () => {
+  it("returns the start of the day after the last loan day in Kuala Lumpur", () => {
+    // 2030-06-03 + 7 days -> due at 2030-06-11 00:00 local (UTC+8).
+    expect(tarikhPulang("2030-06-03", 7, KL)).toBe(Date.UTC(2030, 5, 10, 16));
+  });
+
+  it("handles a period of 1 day", () => {
+    expect(tarikhPulang("2030-06-03", 1, KL)).toBe(Date.UTC(2030, 5, 4, 16));
+  });
+
+  it("handles a period equal to hariMaks", () => {
+    const dijangka = Date.UTC(2030, 5, 3 + hariMaks, 16);
+    expect(tarikhPulang("2030-06-03", hariMaks, KL)).toBe(dijangka);
+  });
+
+  it.each([0, 1.5, -1])("returns null for the invalid period %s", (hari) => {
+    expect(tarikhPulang("2030-06-03", hari, KL)).toBeNull();
+  });
+
+  it("returns null for an invalid date", () => {
+    expect(tarikhPulang("2030-02-30", 7, KL)).toBeNull();
+  });
+
+  it("follows local midnight across the New York spring change", () => {
+    const pulangA = tarikhPulang("2030-03-08", 1, NY);
+    const pulangB = tarikhPulang("2030-03-09", 1, NY);
+    // Local 2030-03-10 00:00 is still EST (UTC-5); local 2030-03-11 00:00 is EDT (UTC-4).
+    expect(pulangA).toBe(Date.UTC(2030, 2, 10, 5));
+    expect(pulangB).toBe(Date.UTC(2030, 2, 11, 4));
+    if (pulangA === null || pulangB === null) throw new Error("tarikhPulang null untuk input sah");
+    expect(pulangB - pulangA).toBe(23 * JAM);
+  });
+});

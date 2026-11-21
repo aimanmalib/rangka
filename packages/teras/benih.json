@@ -111,6 +111,61 @@
           "peranan": "pengguna"
         }
       ]
+    },
+    {
+      "slug": "rumah-hantu-bukit-kabus",
+      "nama": "Rumah Hantu Bukit Kabus",
+      "tetapan": {
+        "nama": "Rumah Hantu Bukit Kabus",
+        "warna": "#4A2C6B",
+        "zonMasa": "Asia/Kuala_Lumpur",
+        "waktuOperasi": {
+          "isn": null,
+          "sel": null,
+          "rab": null,
+          "kha": {
+            "buka": "19:00",
+            "tutup": "23:30"
+          },
+          "jum": {
+            "buka": "19:00",
+            "tutup": "23:30"
+          },
+          "sab": {
+            "buka": "19:00",
+            "tutup": "23:30"
+          },
+          "aha": {
+            "buka": "19:00",
+            "tutup": "23:30"
+          }
+        },
+        "tajuk": {
+          "ms": "Rumah Hantu Bukit Kabus",
+          "en": "Misty Hill Haunted House"
+        },
+        "subtajuk": {
+          "ms": "Tempahan bilik dan kehadiran krew musim rumah hantu",
+          "en": "Room booking and crew attendance for the haunted house season"
+        }
+      },
+      "ahli": [
+        {
+          "nama": "Pentadbir Bukit Kabus",
+          "emel": "pentadbir@rumah-hantu-bukit-kabus.contoh.test",
+          "peranan": "pentadbir"
+        },
+        {
+          "nama": "Staf Bukit Kabus",
+          "emel": "staf@rumah-hantu-bukit-kabus.contoh.test",
+          "peranan": "staf"
+        },
+        {
+          "nama": "Pengguna Bukit Kabus",
+          "emel": "pengguna@rumah-hantu-bukit-kabus.contoh.test",
+          "peranan": "pengguna"
+        }
+      ]
     }
   ],
   "juri": [

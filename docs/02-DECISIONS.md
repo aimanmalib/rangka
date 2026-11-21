@@ -1180,6 +1180,6 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `tetapan.dikemas_kini_pada` on every run, which broke "running it twice gives the same state" (found by the script test).
 - **Measured:** `src/demo` teras 148/148, Tempah 10/10, Hadir 18/18; teras `src/benih` 8/8; script test 3/3 (2/3 before the seed
   fix); old `benih.ts` → 2/6 red; sweep without the app filter → 4/13 red; `env -i PATH=/usr/bin:/bin` run with Node 22 by absolute
-  path → rc 0. Kiro 18.12 credits (log `P11b-9-demo-bersih-set-semula.md`).
+  path → rc 0; `gerbang-ujian.sh` rc 0 (vitest 2197/2197). Kiro 18.12 credits (log `P11b-9-demo-bersih-set-semula.md`).
 - **Rollback:** nothing calls the sweep before task 13 and no cron exists before P12; revert the slice's commits. The seed change
   is one `setWhere`; removing it restores the old always-write behaviour.

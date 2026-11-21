@@ -53,3 +53,5 @@
   the two seeded `tetapan` rows changed.
 - Sabotage / regression controls (files restored and compared with `cmp`): `benih.ts` from HEAD → `benih.test.ts` **2/6 red**
   (assertion failures, not timeouts); S2 the sweep ignores the app filter → `src/demo/bersih*` **4/13 red**.
+- `bash scripts/gerbang-ujian.sh` (Node 22, after the five commits of P11b-6…P11b-10): **rc 0** — lint, typecheck, vitest
+  **2197/2197** (222 files), BM/EN keys.

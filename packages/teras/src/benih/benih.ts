@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Auth } from "../auth/ciptaAuth";
 import type { Db } from "../db/sambung";
@@ -118,6 +118,8 @@ export async function semai(db: Db, auth: Auth, data: Benih): Promise<HasilSemai
       .onConflictDoUpdate({
         target: tetapan.organisasi_id,
         set: { data: tetapanSah as Record<string, unknown>, dikemas_kini_pada: new Date() },
+        // `data` is JSON text in both places, so compare the text: only a real change moves the timestamp.
+        setWhere: sql`${tetapan.data} IS NOT excluded.data`,
       });
 
     for (const ahliData of orgData.ahli) {

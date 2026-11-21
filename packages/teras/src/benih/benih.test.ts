@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { type Auth, ciptaAuth } from "../auth/ciptaAuth";
 import type { Db } from "../db/sambung";
-import { pengguna, organisasi as tabelOrganisasi } from "../db/skema";
+import { pengguna, organisasi as tabelOrganisasi, tetapan as tetapanJadual } from "../db/skema";
 import { dbUjian } from "../db/ujian";
 import { type Benih, semai, skemaBenih } from "./benih";
 
@@ -69,6 +69,60 @@ describe("semai", () => {
 
     expect(hasil2.organisasi).toBe(0);
     expect(hasil2.pengguna).toBe(0);
+  });
+
+  describe("tetapan on re-run", () => {
+    const DUA_ORG: Benih = {
+      ...FIXTURE,
+      organisasi: [
+        ...FIXTURE.organisasi,
+        {
+          slug: "test-org-dua",
+          nama: "Organisasi Ujian Dua",
+          tetapan: { nama: "Organisasi Ujian Dua", warna: "#3D4A42" },
+          ahli: [{ nama: "Ujian Dua", emel: "dua-ujian@contoh.test", peranan: "pentadbir" }],
+        },
+      ],
+    };
+
+    const bacaTetapan = async () =>
+      (await db.select().from(tetapanJadual)).sort((a, b) => a.organisasi_id.localeCompare(b.organisasi_id));
+    const idOrg = async (slug: string) => {
+      const rows = await db
+        .select({ id: tabelOrganisasi.id })
+        .from(tabelOrganisasi)
+        .where(eq(tabelOrganisasi.slug, slug));
+      return rows[0]?.id ?? "";
+    };
+
+    it("leaves tetapan rows (including the timestamp) identical when nothing changed", async () => {
+      await semai(db, auth, DUA_ORG);
+      const pertama = await bacaTetapan();
+      await new Promise((r) => setTimeout(r, 5));
+      await semai(db, auth, DUA_ORG);
+      expect(await bacaTetapan()).toEqual(pertama);
+    });
+
+    it("resets a changed organisation to the seed and moves only its timestamp", async () => {
+      await semai(db, auth, DUA_ORG);
+      const satu = await idOrg("test-org-satu");
+      const dua = await idOrg("test-org-dua");
+      const sebelum = await bacaTetapan();
+      const asalSatu = sebelum.find((r) => r.organisasi_id === satu);
+      const asalDua = sebelum.find((r) => r.organisasi_id === dua);
+
+      await db
+        .update(tetapanJadual)
+        .set({ data: { ...(asalSatu?.data ?? {}), warna: "#112233" }, dikemas_kini_pada: new Date(0) })
+        .where(eq(tetapanJadual.organisasi_id, satu));
+      await semai(db, auth, DUA_ORG);
+
+      const selepas = await bacaTetapan();
+      const baruSatu = selepas.find((r) => r.organisasi_id === satu);
+      expect(baruSatu?.data).toEqual(asalSatu?.data);
+      expect(baruSatu?.dikemas_kini_pada.getTime()).toBeGreaterThan(0);
+      expect(selepas.find((r) => r.organisasi_id === dua)).toEqual(asalDua);
+    });
   });
 
   it("throws on invalid tetapan (bad colour)", async () => {

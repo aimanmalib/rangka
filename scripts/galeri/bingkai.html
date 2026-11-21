@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Gallery frame (P14b). susun.py sets window.DATA = {item, gambar: {name: file URL}, rajah} before load; tokens = docs/REKA.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=block" rel="stylesheet">
+<style>
+  :root {
+    --kapur: #F3F5F2; --papan: #1F3A33; --dakwat: #14202B; --pensel: #F2B705; --garis: #C9D3CE; --lembut: #5B6B66;
+    --kertas: #FFFFFF; --bayang: 0 12px 32px -12px rgb(20 32 43 / .35);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 800px; overflow: hidden; }
+  body { background: var(--papan); color: var(--kapur); font-family: "Atkinson Hyperlegible", system-ui, sans-serif; position: relative; }
+  /* faint exercise-book grid, drawn not textured */
+  body::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgb(243 245 242 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(243 245 242 / .045) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .kepala { position: absolute; left: 64px; top: 56px; right: 64px; z-index: 2; }
+  .kecil { font-size: 16px; letter-spacing: .02em; color: var(--pensel); display: flex; align-items: center; gap: 12px; }
+  .kecil::before { content: ""; width: 40px; height: 0; border-top: 1px solid var(--pensel); box-shadow: -1px 0 0 0 var(--pensel); }
+  h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 49px; line-height: 1.05; letter-spacing: -.01em;
+       margin-top: 14px; max-width: 900px; text-wrap: balance; }
+  .ukur { position: absolute; border-color: var(--pensel); border-style: solid; border-width: 0; }
+  .ukur.h { height: 9px; border-left-width: 1px; border-right-width: 1px; }
+  .ukur.h::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid var(--pensel); }
+  .ukur span { position: absolute; top: 14px; left: 0; font-size: 13px; color: var(--pensel); white-space: nowrap; }
+  .skrin { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: var(--bayang); background: var(--kertas);
+           outline: 1px solid rgb(243 245 242 / .18); }
+  .skrin img { display: block; width: 100%; height: auto; }
+  .fon { position: absolute; border-radius: 34px; padding: 9px; background: #0E1A17; box-shadow: var(--bayang);
+         outline: 1px solid rgb(243 245 242 / .22); }
+  .fon img { display: block; width: 100%; height: auto; border-radius: 26px; }
+  .baris { position: absolute; left: 64px; right: 64px; top: 210px; display: flex; justify-content: center; align-items: flex-start; }
+  .lajur { display: flex; flex-direction: column; gap: 20px; flex: none; }
+  .lajur .fon, .lajur .skrin { position: relative; }
+  .label { font-size: 15px; color: var(--kapur); text-align: center; }
+  .label::before { content: ""; display: block; margin: 0 auto 8px; width: 100%; height: 9px;
+    border-left: 1px solid var(--pensel); border-right: 1px solid var(--pensel);
+    background: linear-gradient(var(--pensel), var(--pensel)) center / 100% 1px no-repeat; }
+  .terminal { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: var(--bayang); background: #262A35;
+              outline: 1px solid rgb(243 245 242 / .18); }
+  .terminal .bar { height: 30px; background: #1B1E26; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+                   font-size: 13px; color: #9AA3B2; }
+  .terminal .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3A3F4B; display: block; }
+  .terminal { height: 552px; display: flex; flex-direction: column; }
+  .terminal .isi { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .terminal img { display: block; width: 100%; height: auto; flex: none; } /* the end of the run: report, finish time, credits */
+  /* diagram */
+  .rajah { position: absolute; left: 64px; right: 64px; top: 200px; bottom: 48px; display: grid; gap: 18px;
+           grid-template-rows: auto auto auto auto; }
+  .lapis { display: grid; gap: 14px; }
+  .lapis h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .04em;
+              color: var(--pensel); grid-column: 1 / -1; }
+  .kotak { border-radius: 6px; padding: 12px 14px; min-height: 66px; }
+  .kotak b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 19px; }
+  .kotak small { display: block; font-size: 13.5px; line-height: 1.35; margin-top: 4px; }
+  .kiro .kotak { border: 1px dashed rgb(243 245 242 / .5); color: var(--kapur); }
+  .kiro .kotak small { color: rgb(243 245 242 / .78); }
+  .apl .kotak { background: var(--kertas); color: var(--dakwat); }
+  .apl .kotak small, .rk .kotak small { color: var(--lembut); }
+  .rk { position: relative; border: 1px solid var(--pensel); border-radius: 12px; padding: 18px 14px 14px; }
+  .rk .kotak { background: var(--kapur); color: var(--dakwat); }
+  .rk > span { position: absolute; top: -10px; left: 16px; background: var(--papan); padding: 0 8px; font-size: 13px; color: var(--pensel); }
+  .anak { text-align: center; font-size: 14px; color: rgb(243 245 242 / .7); }
+</style>
+</head>
+<body>
+<div class="kepala"><div class="kecil" id="kecil"></div><h1 id="tajuk"></h1></div>
+<div id="isi"></div>
+<script>
+const D = window.DATA, it = D.item, isi = document.getElementById("isi");
+document.getElementById("kecil").textContent = it.kecil;
+document.getElementById("tajuk").textContent = it.tajuk;
+const g = (i) => D.gambar[it.gambar[i].fail];
+function el(cls, gaya, html) { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, gaya); e.innerHTML = html || ""; isi.append(e); return e; }
+function skrin(i, x, y, w) { el("skrin", { left: x + "px", top: y + "px", width: w + "px" }, `<img src="${g(i)}" alt="">`); }
+function lajur(baris, w, isiHtml, teks) {
+  const c = document.createElement("div"); c.className = "lajur"; c.style.width = w + "px"; c.innerHTML = isiHtml;
+  if (teks) { const l = document.createElement("div"); l.className = "label"; l.textContent = teks; c.append(l); }
+  baris.append(c); return c;
+}
+const fonHtml = (i) => `<div class="fon"><img src="${g(i)}" alt=""></div>`;
+const skrinHtml = (i) => `<div class="skrin"><img src="${g(i)}" alt=""></div>`;
+const L = {
+  wira() { skrin(0, 64, 250, 1072); },
+  telefon() {
+    const n = it.gambar.length, baris = el("baris", { gap: (n === 3 ? 64 : 96) + "px" });
+    it.gambar.forEach((x, i) => lajur(baris, n === 3 ? 250 : 270, fonHtml(i), x.label));
+  },
+  "desktop-telefon"() {
+    const baris = el("baris", { gap: "40px", justifyContent: "space-between" });
+    lajur(baris, 780, skrinHtml(0), it.gambar[0].label);
+    lajur(baris, 250, fonHtml(1), it.gambar[1].label);
+  },
+  terminal() { el("terminal", { left: "64px", top: "200px", width: "1072px" }, `<div class="bar"><i></i><i></i><i></i>kiro-cli chat --no-interactive --agent rangka</div><div class="isi"><img src="${g(0)}" alt=""></div>`); },
+  rajah() {
+    const r = D.rajah, kotak = (k) => `<div class="kotak"><b>${k.nama}</b><small>${k.apa}</small></div>`;
+    el("rajah", {}, `
+      <div class="lapis kiro" style="grid-template-columns:repeat(${r.kiro.length},1fr)"><h2>${r.tajuk.kiro}</h2>${r.kiro.map(kotak).join("")}</div>
+      <div class="anak">${r.tajuk.anak}</div>
+      <div class="lapis apl" style="grid-template-columns:repeat(${r.apl.length},1fr)"><h2>${r.tajuk.apl}</h2>${r.apl.map(kotak).join("")}</div>
+      <div class="rk"><span>${r.tajuk.rangka}</span><div class="lapis" style="grid-template-columns:repeat(${r.rangka.length},1fr)">${r.rangka.map(kotak).join("")}</div></div>`);
+  },
+};
+L[it.susun]();
+</script>
+</body>
+</html>

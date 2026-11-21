@@ -1,0 +1,217 @@
+{
+  "_nota": "{a.b.c} in a title or caption is filled from `node scripts/angka.mjs` (spec.bilangan = number of specs). Gallery for the Devpost page (P14b). Text lives here, not in code: tangkap.py captures the raw screens (live demo + local tenants + the recorded Kiro session), susun.py frames each item with bingkai.html into docs/hantar/galeri/. Every number in a caption has a source in the repo (scripts/angka.mjs, a session log or a config file) — named in `sumber`.",
+  "saiz": {
+    "lebar": 1200,
+    "tinggi": 800,
+    "dsf": 3
+  },
+  "bait_maks": 5000000,
+  "imej": [
+    {
+      "fail": "01-rangka-xray.png",
+      "susun": "wira",
+      "tajuk": "One skeleton, two apps. Press X to see the bones.",
+      "kecil": "Rangka · Kiroween 2026 · Skeleton Crew",
+      "gambar": [
+        {
+          "fail": "tempah-xray-1440.png",
+          "jenis": "desktop"
+        }
+      ],
+      "kapsyen": "Rangka: one bilingual skeleton and two apps on it. Press X on any screen and yellow lines mark the skeleton parts.",
+      "sumber": "live demo, Tempah day view with ?xray=1"
+    },
+    {
+      "fail": "02-tempah-telefon.png",
+      "susun": "telefon",
+      "tajuk": "Tempah books rooms from a phone",
+      "kecil": "apps/tempah",
+      "gambar": [
+        {
+          "fail": "tempah-pilih-ip13.png",
+          "jenis": "telefon",
+          "label": "tap free slots, one button books them"
+        },
+        {
+          "fail": "tempah-kelulusan-ip13.png",
+          "jenis": "telefon",
+          "label": "the admin approves or refuses"
+        }
+      ],
+      "kapsyen": "Tempah on an iPhone: tap the free slots, one button books them, and an admin approves or refuses. Overlaps are refused by the service and by the database.",
+      "sumber": "live demo (admin); overlap: apps/tempah/src/servis + trigger, decision D34"
+    },
+    {
+      "fail": "03-hadir-projektor.png",
+      "susun": "desktop-telefon",
+      "tajuk": "Hadir takes attendance with a code on the projector",
+      "kecil": "apps/hadir",
+      "gambar": [
+        {
+          "fail": "hadir-projektor-1440.png",
+          "jenis": "desktop",
+          "label": "projector"
+        },
+        {
+          "fail": "hadir-daftar-ip13.png",
+          "jenis": "telefon",
+          "label": "phone check-in"
+        }
+      ],
+      "kapsyen": "Hadir: the code on the projector changes every 30 seconds by default, each person types it on their phone and the count updates by itself.",
+      "sumber": "live demo (admin); 30 s = apps/hadir/konfig.json tetapan saatPutaran"
+    },
+    {
+      "fail": "04-xray-hadir.png",
+      "susun": "desktop-telefon",
+      "tajuk": "X-ray: what the skeleton gives each app",
+      "kecil": "Tempah {peratusRangka.tempah.peratusRangka} % skeleton · Hadir {peratusRangka.hadir.peratusRangka} % skeleton",
+      "gambar": [
+        {
+          "fail": "hadir-xray-1440.png",
+          "jenis": "desktop"
+        },
+        {
+          "fail": "hadir-xray-ip13.png",
+          "jenis": "telefon"
+        }
+      ],
+      "kapsyen": "X-ray mode in Hadir: each label names the skeleton part, the spec requirement and the Kiro session that built it. A script counts the code each app loads: Tempah {peratusRangka.tempah.peratusRangka} %, Hadir {peratusRangka.hadir.peratusRangka} % skeleton.",
+      "sumber": "packages/aplikasi/src/xray/peratus.json (scripts/peratus-rangka.mjs)"
+    },
+    {
+      "fail": "05-tetapan.png",
+      "susun": "telefon",
+      "tajuk": "The office changes the rules, not the code",
+      "kecil": "settings stored per organisation, with defaults and limits",
+      "gambar": [
+        {
+          "fail": "tempah-tetapan-ip13.png",
+          "jenis": "telefon",
+          "label": "Tempah settings"
+        },
+        {
+          "fail": "hadir-tetapan-ip13.png",
+          "jenis": "telefon",
+          "label": "Hadir settings"
+        }
+      ],
+      "kapsyen": "Settings screens in both apps: opening hours, slot length, approvals, resource types and code timing change without touching code.",
+      "sumber": "live demo (admin), /o/<slug>/tetapan in each app"
+    },
+    {
+      "fail": "06-tiga-penyewa.png",
+      "susun": "telefon",
+      "tajuk": "Same code, three fictional organisations",
+      "kecil": "name, colour and hours come from settings",
+      "gambar": [
+        {
+          "fail": "penyewa-sk-cempaka-biru-ip13.png",
+          "jenis": "telefon",
+          "label": "a school"
+        },
+        {
+          "fail": "penyewa-bengkel-seri-jati-ip13.png",
+          "jenis": "telefon",
+          "label": "a woodwork shop"
+        },
+        {
+          "fail": "penyewa-rumah-hantu-bukit-kabus-ip13.png",
+          "jenis": "telefon",
+          "label": "a haunted house"
+        }
+      ],
+      "kapsyen": "One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house. Name, colour and hours are settings, and the haunted house added no code. The workshop and the haunted house start with no rooms until their admin adds some.",
+      "sumber": "packages/teras/benih.json (three organisations), decision D92"
+    },
+    {
+      "fail": "07-kiro-aplikasi-ketiga.png",
+      "susun": "terminal",
+      "tajuk": "Kiro builds a third app from one command",
+      "kecil": "recorded run · 8 min 6 s · 5.73 credits · exit 0",
+      "gambar": [
+        {
+          "fail": "kiro-pinjam-akhir.png",
+          "jenis": "terminal"
+        }
+      ],
+      "kapsyen": "Kiro CLI generates Pinjam, a third app, from `pnpm rangka baharu` and writes its spec and first screen in one recorded run: 8 min 6 s, 5.73 credits.",
+      "sumber": "docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md, docs/kiro/kredit.tsv"
+    },
+    {
+      "fail": "08-cara-dibina.png",
+      "susun": "rajah",
+      "tajuk": "How the pieces fit",
+      "kecil": "{kiro.sesiLog} Kiro session logs · {spec.bilangan} specs · {ujian.sifat} property test files",
+      "gambar": [],
+      "kapsyen": "How the pieces fit: the skeleton packages, the two apps on top, and the Kiro steering, specs, custom agent, hooks and MCP server that built them.",
+      "sumber": "node scripts/angka.mjs --md"
+    }
+  ],
+  "rajah": {
+    "tajuk": {
+      "kiro": "KIRO · how it was built",
+      "anak": "↓ Kiro CLI wrote the code below, one spec task per session · {kiro.sesiLog} session logs · {kiro.kredit.jumlah} credits ↓",
+      "apl": "APPS · each in its own folder",
+      "rangka": "skeleton · packages/"
+    },
+    "kiro": [
+      {
+        "nama": "Steering",
+        "apa": "{kiro.steering} always-on files; bahasa.md holds the house rules"
+      },
+      {
+        "nama": "Specs",
+        "apa": "{spec.bilangan} specs: requirements, design with correctness properties, tasks"
+      },
+      {
+        "nama": "Agent + hooks",
+        "apa": "agent rangka; after every write a hook runs the i18n check or vitest"
+      },
+      {
+        "nama": "MCP + power",
+        "apa": "our MCP server with {kiro.mcpAlat} tools, wrapped in the power rangka"
+      },
+      {
+        "nama": "Crew",
+        "apa": "Task Runner built Pinjam's loan-period module"
+      }
+    ],
+    "apl": [
+      {
+        "nama": "Tempah",
+        "apa": "booking: day grid, approvals, report, CSV, QR signs"
+      },
+      {
+        "nama": "Hadir",
+        "apa": "attendance: rotating code, phone check-in, report, CSV"
+      },
+      {
+        "nama": "Pinjam",
+        "apa": "third app from pnpm rangka baharu (not deployed)"
+      }
+    ],
+    "rangka": [
+      {
+        "nama": "teras",
+        "apa": "organisations, roles, settings, audit log, demo tenants"
+      },
+      {
+        "nama": "aplikasi",
+        "apa": "sign-in, organisation guard, Try-as demo, X-ray"
+      },
+      {
+        "nama": "ui",
+        "apa": "tokens, forms, tables, phone-first app shell"
+      },
+      {
+        "nama": "penjana",
+        "apa": "pnpm rangka baharu <name>"
+      },
+      {
+        "nama": "mcp-rangka",
+        "apa": "{kiro.mcpAlat} tools Kiro can call"
+      }
+    ]
+  }
+}

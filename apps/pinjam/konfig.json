@@ -12,5 +12,7 @@
     "warnaTema": "#1F3A33",
     "warnaLatar": "#F3F5F2"
   },
-  "tetapan": {}
+  "tetapan": {
+    "pinjaman": { "hariLalai": 7, "hariMaks": 30 }
+  }
 }

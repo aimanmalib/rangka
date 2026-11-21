@@ -48,7 +48,9 @@ describe("KepalaLaporan", () => {
   it("renders the line label and the h1 with the given class", () => {
     const html = lukis();
     expect(html).toContain("Teks-Garis");
-    expect(html).toMatch(/<h1 class="kelas-tajuk">Teks-Tajuk<\/h1>/);
+    const h1 = html.match(/<h1 [^>]*>Teks-Tajuk<\/h1>/)?.[0] ?? "";
+    expect(h1).toMatch(/class="kelas-tajuk"/);
+    expect(h1).toContain('data-rangka="laporan"');
   });
 
   it("marks only the current kind with aria-current and links each kind to the same date", () => {

@@ -105,7 +105,10 @@ describe("Jadual", () => {
         kelas="kelas-luar"
       />,
     );
-    expect(dengan).toMatch(/^<div class="[^"]*\bkelas-luar\b[^"]*">/);
+    // The outer wrapper carries the class and the X-ray marker, in any attribute order.
+    const pembuka = dengan.match(/^<div [^>]*>/)?.[0] ?? "";
+    expect(pembuka).toMatch(/class="[^"]*\bkelas-luar\b[^"]*"/);
+    expect(pembuka).toContain('data-rangka="jadual"');
     expect(render(baris)).not.toContain("kelas-luar");
   });
 

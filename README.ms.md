@@ -1,0 +1,85 @@
+<p align="center"><img src="docs/images/logo.svg" width="112" height="112" alt="Logo Rangka"></p>
+
+<h1 align="center">Rangka</h1>
+
+<p align="center"><a href="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-2C5749" alt="Lesen: MIT"></a> <img src="https://img.shields.io/badge/Kiroween%202026-Skeleton%20Crew-F2B705" alt="Kiroween 2026, Skeleton Crew"></p>
+
+<p align="center"><b>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</b> · <i>One bilingual skeleton, two different apps a school office can run on a phone.</i><br>
+<a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#tiga-langkah-untuk-juri">tiga langkah untuk juri</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+![Tempah pada skrin 1440 px dengan mod X-ray: label kuning menamakan bahagian rangka (bar atas, tukar bahasa, menu akaun, jadual, navigasi), keperluan spec dan sesi Kiro yang membinanya; panel kiri bawah menyatakan 57 % kod yang dimuat aplikasi ini datang dari rangka](docs/images/tempah-xray-1440.png)
+
+Pejabat kecil di Malaysia, seperti pejabat sekolah, jawatankuasa surau atau syarikat sepuluh orang, bergantung pada beberapa sistem
+kecil: siapa menempah dewan, siapa hadir mesyuarat. Setiap satu biasanya dibina dari kosong, dalam satu bahasa, dengan waktu operasi
+dan senarai bilik ditulis terus dalam kod. Bila pejabat menukar peraturan, seseorang perlu menukar program.
+
+Rangka ialah bahagian yang dikongsi sistem-sistem itu, dibina sekali: organisasi (penyewa), log masuk, peranan, tetapan dengan nilai
+lalai dan had, log audit, teks Bahasa Melayu dan Inggeris, dan kerangka aplikasi yang diutamakan untuk telefon. Dua aplikasi yang
+membuat kerja sangat berbeza berdiri di atasnya. **Tempah** menempah bilik dan peralatan pada grid harian dengan kelulusan. **Hadir**
+mengambil kehadiran dengan kod berputar di projektor dan daftar masuk dari telefon setiap orang. Aplikasi ketiga, **Pinjam**, dijana
+dari rangka oleh Kiro dalam satu sesi yang dirakam. Tekan **X** pada mana-mana skrin dan rangka akan melukis dirinya.
+
+Ini penyertaan saya untuk hackathon **Kiroween 2026**, kategori **Skeleton Crew**. Kiro menulis kod produk; bahagian
+[pengisytiharan AI](#pengisytiharan-ai) menyatakan siapa membuat apa.
+
+## Tiga langkah untuk juri
+
+1. Buka **<https://rangka.sasateguh.com/ms>**. Tukar bahasa di kanan atas.
+2. Buka Tempah atau Hadir dan tekan **"Cuba sebagai pentadbir"** atau **"Cuba sebagai guru"**. Tiada kata laluan. Anda mendapat salinan
+   peribadi sebuah sekolah rekaan, jadi apa yang anda buat tidak sampai kepada juri lain. Ia tamat sendiri dan demo diset semula setiap malam.
+3. Tekan **X** (atau butang X-ray di bar atas). Garis ukur kuning menanda setiap bahagian yang datang dari rangka, bersama keperluan spec
+   dan sesi Kiro yang membinanya. Panel menunjukkan berapa banyak kod aplikasi itu ialah rangka.
+
+| Aplikasi | URL hidup |
+| --- | --- |
+| Laman Rangka | <https://rangka.sasateguh.com/ms> |
+| Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> |
+| Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> |
+
+Semua nama dan data dalam demo ialah rekaan. Pendaftaran awam ditutup.
+
+| Skrin projektor Hadir | Tempah dan Hadir pada iPhone 13 |
+| --- | --- |
+| ![Halaman projektor Hadir: kod enam digit bersaiz besar, bar kemajuan, kiraan hadir dan kod QR dengan alamat daftar masuk](docs/images/hadir-projektor-1440.png) | <img src="docs/images/tempah-iphone13.png" width="200" alt="Paparan hari Tempah pada iPhone 13 dengan navigasi bawah"> <img src="docs/images/hadir-iphone13.png" width="200" alt="Senarai sesi Hadir pada iPhone 13"> |
+
+## Jalankan sendiri
+
+Node 22 dan pnpm 12.9.1. Arahan ini dijalankan dari `git archive` bersih repo ini.
+
+```bash
+pnpm install
+pnpm seed
+export RANGKA_DEMO_RAHSIA=$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))")
+pnpm demo:set-semula
+BETTER_AUTH_URL=http://localhost:3101 pnpm --filter @rangka/tempah dev
+```
+
+Kemudian buka <http://localhost:3101/ms/masuk> dan tekan "Cuba sebagai pentadbir". Hadir berjalan pada port 3102. Aplikasi baharu:
+`pnpm rangka baharu <nama>`. Butiran lanjut dalam [CONTRIBUTING.md](CONTRIBUTING.md) (Inggeris).
+
+## Ujian
+
+Diukur pada 21 November 2026 atas komit `c3a2d4c` (gerbang di Depot CI): lint, semakan jenis dan **2,582 ujian vitest dalam 258 fail
+lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 31 skrip ujian pelayar WebKit (iPhone 13, 320 px,
+1440 px, BM dan EN). Ujian sifat menemui pepijat sebenar, contohnya tempahan merentas pertukaran waktu musim panas yang diterima walaupun
+slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/angka.mjs --md` atau dari larian yang dinamakan.
+
+## Had dan nota jujur
+
+- Kod kehadiran ialah kod berputar biasa. Orang dalam bilik boleh membacakannya kepada kawan di luar. Hadir tidak menyemak lokasi atau
+  peranti, dengan sengaja.
+- Pinjam tidak dideploy. Ia wujud untuk menunjukkan aplikasi ketiga yang dijana dari rangka.
+- Tiada sekolah yang memakai Rangka hari ini. Sekolah dalam demo ialah rekaan.
+- Git menunjukkan akaun saya pada setiap komit kerana saluran binaan mengkomit kerja Kiro. Siapa menulis apa ada dalam log sesi.
+
+## Pengisytiharan AI
+
+Kiro menulis kod produk melalui Kiro CLI dengan model `auto` dan `claude-haiku-4.5`, dan untuk satu modul, Task Runner Kiro Crew.
+Claude Code berjalan dalam saluran automatik di pelayan saya. Ia menulis prompt tugasan dan spec pertama, menyemak setiap perubahan,
+menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. Ia juga menderaf README ini dan dokumen lain dalam repo
+ini daripada log dan keputusan ujian repo. Semua nama dan data dalam demo ialah rekaan. Log: `docs/kiro/sesi/` (170 log),
+kredit: `docs/kiro/kredit.tsv`.
+
+## Lesen
+
+[MIT](LICENSE). Hak cipta (c) 2026 Sasa Teguh.

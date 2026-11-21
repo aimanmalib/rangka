@@ -44,6 +44,31 @@ def tetapan_demo() -> dict:
     return baca_json(AKAR / "packages/aplikasi/demo.lalai.json")["demo"]
 
 
+def tetapan_demo_app(aplikasi: str) -> dict:
+    """The settings the app loads: the defaults file, overridden by `tetapan.tetapanDemo` of apps/<aplikasi>/konfig.json
+    (`had` merges key by key, every other key replaces: the rule of `gabungDemo` in packages/aplikasi/src/demo/tetapan.ts)."""
+    nilai = tetapan_demo()
+    ganti = baca_json(AKAR / f"apps/{aplikasi}/konfig.json").get("tetapan", {}).get("tetapanDemo") or {}
+    had = {**nilai["had"], **ganti.get("had", {})}
+    return {**nilai, **{k: v for k, v in ganti.items() if k != "had"}, "had": had}
+
+
+def asal_url(url: str) -> str:
+    """`scheme://host[:port]` of a URL: the value of the `Origin` header a browser sends from that site."""
+    u = urlparse(url)
+    return f"{u.scheme}://{u.netloc}"
+
+
+def mesej_teras(lang: str, kunci: str, **param: object) -> str:
+    """A message of packages/teras/mesej/<lang>.json by dotted key, with `{name}` placeholders filled."""
+    nilai = baca_json(AKAR / f"packages/teras/mesej/{lang}.json")
+    for bahagian in kunci.split("."):
+        nilai = nilai[bahagian]
+    for k, v in param.items():
+        nilai = nilai.replace("{" + k + "}", str(v))
+    return nilai
+
+
 def teks_butang(lang: str, kunci: str) -> str:
     """The visible text of the button `kunci`: its label key looked up in packages/teras/mesej/<lang>.json."""
     butang = next(b for b in tetapan_demo()["butang"] if b["kunci"] == kunci)
@@ -60,9 +85,12 @@ def _db_lalai() -> str:
     return url[5:] if url.startswith("file:") else str(AKAR / "state" / "rangka.db")
 
 
-def baca_hujah(huraian: str, url_lalai: str, env_url: str) -> argparse.Namespace:
+def baca_hujah(huraian: str, url_lalai: str, env_url: str,
+               tambah: Callable[[argparse.ArgumentParser], None] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=huraian, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--url", default=os.environ.get(env_url, url_lalai))
+    if tambah is not None:
+        tambah(ap)
     ap.add_argument("--db", default=_db_lalai())
     ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
     ap.add_argument("--bajet-s", type=float, default=30.0,
@@ -111,9 +139,10 @@ def alamat_rawak() -> str:
             return ip
 
 
-def konteks_demo(b, opts: dict, label: str) -> tuple[BrowserContext, str]:
-    """A context whose requests all carry its own client address in `x-forwarded-for` (printed)."""
-    ip = alamat_rawak()
+def konteks_demo(b, opts: dict, label: str, ip: str | None = None) -> tuple[BrowserContext, str]:
+    """A context whose requests all carry its own client address in `x-forwarded-for` (printed).
+    `ip` fixes the address (for a check that needs the same address in several contexts); default: a new random one."""
+    ip = ip or alamat_rawak()
     print(f"alamat klien {label}: {ip}", flush=True)
     kepala = {**opts.get("extra_http_headers", {}), "x-forwarded-for": ip}
     return b.new_context(**{**opts, "extra_http_headers": kepala}), ip
@@ -130,14 +159,19 @@ def foto(pg: Page, d: Path | None, nama: str) -> None:
         pg.screenshot(path=str(d / f"{nama}.png"))
 
 
+def cari_butang(pg: Page, lang: str, kunci: str):
+    """The submit button `kunci` of the demo start form on the current page, and its visible text."""
+    teks = teks_butang(lang, kunci)
+    return pg.locator(f"{BORANG_MULA}:has(input[name=butang][value='{kunci}'])").get_by_role("button", name=teks, exact=True), teks
+
+
 def tekan_demo(pg: Page, lang: str, kunci: str, bajet_s: float = 30.0) -> tuple[str, float]:
     """Press the button `kunci` in the start form (a real POST, no fetch) and wait for `/<lang>/o/<awalanSlug>…`.
 
     Returns (slug, seconds from the press to the arrival). Raises when the button is missing or the home is not reached in time.
     """
     awalan = tetapan_demo()["awalanSlug"]
-    teks = teks_butang(lang, kunci)
-    butang = pg.locator(f"{BORANG_MULA}:has(input[name=butang][value='{kunci}'])").get_by_role("button", name=teks, exact=True)
+    butang, teks = cari_butang(pg, lang, kunci)
     try:
         butang.wait_for(timeout=15_000)
     except TamatMasa as e:
@@ -184,10 +218,12 @@ def bersih_demo(db: Path) -> int:
 
 
 def jalan_demo(huraian: str, url_lalai: str, env_url: str,
-               semak: Callable[[Semakan, object, object, argparse.Namespace, Path | None, int], None]) -> int:
-    """Parse the arguments, refuse without demo tables (rc 2), run `semak(s, browser, playwright, args, gambar_dir, run)`,
-    clean up (also on SIGTERM), print the summary and `rc=`. Returns the exit code."""
-    a = baca_hujah(huraian, url_lalai, env_url)
+               semak: Callable[[Semakan, object, object, argparse.Namespace, Path | None, int], None],
+               tambah: Callable[[argparse.ArgumentParser], None] | None = None) -> int:
+    """Parse the arguments (`tambah` may add more), refuse without demo tables (rc 2), run
+    `semak(s, browser, playwright, args, gambar_dir, run)`, clean up (also on SIGTERM), print the summary and `rc=`.
+    Returns the exit code."""
+    a = baca_hujah(huraian, url_lalai, env_url, tambah)
     if not ada_jadual_demo(a.db):
         print(f"rc=2 pangkalan data {a.db} tiada jadual demo_organisasi: jalankan "
               f"`RANGKA_DB_URL=file:{a.db} pnpm demo:set-semula` dahulu", flush=True)

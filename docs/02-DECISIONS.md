@@ -1280,3 +1280,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   kod = stored kod, no overflow at 390 and 320); sabotage of the reuse step → Tempah 1/6 red. Kiro 6.26 credits (log `P11b-25-demo-e2e.md`).
 - **Rollback:** delete the three files and untick task 17; no product code changed. Do not point `--db` at a database whose demo tenants
   must survive.
+
+## D88: Demo refusal e2e — the (N+1)th start is driven through the real form from one fixed address; limits read from the loaded settings (21 Nov 2026, P11b-26)
+- **Decision:** task 18 of the demo spec, written by Kiro: `e2e/demo_tolak.py` on top of `e2e/demo_asas.py` (new shared helpers
+  `tetapan_demo_app` = defaults merged with the app's `tetapan.tetapanDemo` by the rule of `gabungDemo`, `mesej_teras`, `asal_url`,
+  `cari_butang`, optional fixed `ip` in `konteks_demo`, an extra-arguments hook in `baca_hujah`). The rate-limit check presses N times
+  in one context (one tenant, N−1 reuses — every attempt counts, R5) then once more from a NEW context with the SAME address, so the
+  refusal is shown to a visitor without cookies, as a script would be. N and M are never typed in the script.
+- **Why:** pressing N+1 fresh contexts would create N tenants per run and depend on the cap; reading N from the settings keeps the check
+  valid when the owner changes the limit in `demo.lalai.json` or an app `konfig.json`.
+- **Measured:** 15/15 in 141 s (Tempah :3106 + Hadir :3102 dev servers on a throwaway DB copy): sign-up 403 + no row, seeded sign-in 200,
+  GET 405, foreign/missing Origin 403, double click = 1 POST + 1 tenant, 11th start → `/en/masuk?demo=had&minit=48` with the translated
+  text and no tenant, another address unaffected, 320 px no overflow on both sign-in pages (ms + en). Sabotage (limit + 1000 in
+  `packages/teras/src/demo/had.ts`) → rc 1, (e) red; restored. `tempah_demo.py` 6/6 and `hadir_demo.py` 10/10 still green after the
+  shared-helper change. Kiro 6.42 credits (log `P11b-26-demo-tolak-e2e.md`).
+- **Rollback:** delete `e2e/demo_tolak.py`, revert the `demo_asas.py` additions (both other suites only use the old signatures), untick task 18.

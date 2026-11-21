@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tetapanPinjaman } from "../konfig";
-import { tarikhPulang } from "./tempoh";
+import { hariPinjamSah, tarikhPulang } from "./tempoh";
 
 const { hariMaks } = tetapanPinjaman;
 const JAM = 3_600_000;
@@ -38,5 +38,15 @@ describe("tarikhPulang", () => {
     expect(pulangB).toBe(Date.UTC(2030, 2, 11, 4));
     if (pulangA === null || pulangB === null) throw new Error("tarikhPulang null untuk input sah");
     expect(pulangB - pulangA).toBe(23 * JAM);
+  });
+});
+
+describe("hariPinjamSah", () => {
+  it.each([1, hariMaks])("accepts %s days", (hari) => {
+    expect(hariPinjamSah(hari, hariMaks)).toBe(true);
+  });
+
+  it.each([0, hariMaks + 1, 1.5, Number.NaN])("rejects %s days", (hari) => {
+    expect(hariPinjamSah(hari, hariMaks)).toBe(false);
   });
 });

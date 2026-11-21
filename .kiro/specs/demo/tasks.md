@@ -48,7 +48,7 @@ Where a property exists the test file is written first, then the code. Tests rea
 - [x] 13. Shared handler `pengendaliMula` in `@rangka/aplikasi/demo` (steps 0–6 of the design: Origin/Referer check, settings, address, limit, reuse, sweep + cap + clone, session, redirect); error redirects with translated keys. Tests first: foreign or missing Origin gives 403 and creates nothing, D5 reuse and role switch, D1 through the handler, expired tenant refused.
   - _Requirements: R1, R3, R4, R5_
   - _Properties: D1, D5, D10_
-- [ ] 14. Mount in Tempah and Hadir (`app/api/demo/mula/route.ts`: `POST` = handler, `GET` answers 405 and creates nothing, `Cache-Control: no-store`, `noindex`), registrations in `lib/pelayan.ts`, layout treats an expired tenant as not found. Test with the real app DB and the seed.
+- [x] 14. Mount in Tempah and Hadir (`app/api/demo/mula/route.ts`: `POST` = handler, `GET` answers 405 and creates nothing, `Cache-Control: no-store`, `noindex`), registrations in `lib/pelayan.ts`, layout treats an expired tenant as not found. Test with the real app DB and the seed.
   - _Requirements: R3, R4_
 - [ ] 15. Messages `demo.*` and `ralat.demo.*` in `packages/teras/mesej/{ms,en}.json`; `ButangDemo` in `@rangka/aplikasi/masuk` shown by `BorangMasuk` when demo is on: one `<form method="post">` per button, busy state against double press, above the password form with `?demo=1` and below it otherwise, with the `?demo=` alert; tokens only, ≥ 44 px, `pnpm semak-i18n` passes. Render tests for on, off, both positions and each error.
   - _Requirements: R3, R8_

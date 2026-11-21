@@ -51,6 +51,7 @@ export {
   mulaTenanBaharu,
   pilihPenggunaDemo,
   RalatTemplatDemo,
+  tenanDemoLuput,
 } from "./demo/mulaDb";
 export { semaiTerasPenuh } from "./demo/semaiTeras";
 export type { HasilSetSemula, PilihanSetSemula, TemplatDemo } from "./demo/setSemula";

@@ -1220,3 +1220,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** no route mounts `pengendaliMula` before task 14; revert the slice's commit. If a better-auth upgrade changes
   `createSession` or the cookie format, `sesi.test.ts` fails (cookie must be accepted by `getSession`); switch to the design's
   fallback (random hashed password + `signInEmail` with `returnHeaders`) and re-pin 1.7.14 meanwhile.
+
+## D84: Demo start route mounted in both apps through one shared route module; an expired demo tenant is not found (21 Nov 2026, P11b-17)
+- **Decision:** task 14 of the demo spec, written by Kiro. `laluanMula(...)` (`@rangka/aplikasi/demo/pelayan`) returns every method
+  handler of `/api/demo/mula`: `POST` = `pengendaliMula`, any other method = the handler's own 405 (`Allow: POST`, `no-store`,
+  `noindex`), so Tempah and Hadir route files are wiring only. The peer is the last `x-forwarded-for` entry (`peerDariXff`); the
+  settings are read per request (`tetapanDemoAplikasi()` in each `lib/pelayan.ts`); the base URL is the app's `urlAsasAplikasi()`.
+  The handler's `Response` is returned as is (both `Set-Cookie` values kept). The DB part of `muatKonteksOrg` moved to
+  `cariKonteksOrg` (`packages/aplikasi/src/konteksOrg.ts`): an unknown slug and a demo tenant whose `demo_organisasi.tamat_pada` has
+  passed (`tenanDemoLuput`, teras) both give `tiada-org` → `notFound()`, decided from the marker table, never the slug.
+- **Why:** design "Start handler" and R4 (an expired tenant is refused at once, before the sweep removes it); one route module keeps
+  the duplicate gate green and both apps identical in behaviour.
+- **Measured:** tsc rc 0 aplikasi + teras + Tempah + Hadir; vitest aplikasi (pelayan, keputusanLayout, demo) 138/138, Tempah
+  `demo/laluan.test.ts` 9/9 and Hadir 9/9 on the real app DB + seed (303 + two cookies + one `demo_organisasi` row; 405 and foreign
+  Origin 403 create nothing; expired → not found for its own user; template unaffected); sabotage `tenanDemoLuput = false` red
+  (1/9); live `next dev` both apps: GET 405 + foreign Origin 403, both `Cache-Control: no-store` after P11b-19 put the route in
+  `pengepala.tanpaSimpan` (config headers had overwritten the handler's `no-store` with `cacheHtml`; regression test red without the
+  entry); `gerbang-ujian.sh` rc 0 (vitest 2319/2319, before P11b-19); pagar LULUS; legasi --lintas LULUS. Kiro 12.73 credits (log `P11b-17-demo-laluan-mula.md`).
+- **Rollback:** delete the two `app/api/demo/mula/route.ts` files (the demo is also off unless `tetapanDemo.hidup` and
+  `RANGKA_DEMO_RAHSIA` are set); `cariKonteksOrg` without the `tenanDemoLuput` line restores the old layout rule.

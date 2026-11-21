@@ -5,8 +5,9 @@
 // - cariTenanHidup     the live demo tenant of this app that a user belongs to (reuse, step 4)
 // - mulaTenanBaharu    step 5: sweep, cap, clone, choice of the demo user and the audit entry in ONE transaction
 // - pilihPenggunaDemo  step 6: the demo user of a role in a tenant
+// - tenanDemoLuput     the layout check: is this organisation a demo tenant past its expiry
 
-import { and, asc, eq, gt } from "drizzle-orm";
+import { and, asc, eq, gt, lte } from "drizzle-orm";
 import { catatAudit, type DbInsert, type DbSelect } from "../audit";
 import type { Db } from "../db/sambung";
 import { ahli, demoOrganisasi, demoPengguna, demoTemplat, organisasi } from "../db/skema";
@@ -71,6 +72,20 @@ export async function cariTenanHidup(
     )
     .limit(1);
   return baris ?? null;
+}
+
+/**
+ * True when the organisation carries the demo marker AND its expiry has passed (`tamat_pada <= sekarang`). A non-demo
+ * organisation and a live demo tenant give false. The marker table decides, never the slug (demo R4: an expired tenant
+ * is refused at once, before the sweep has removed it).
+ */
+export async function tenanDemoLuput(db: DbSelect, organisasiId: string, sekarang: number): Promise<boolean> {
+  const [baris] = await db
+    .select({ id: demoOrganisasi.organisasi_id })
+    .from(demoOrganisasi)
+    .where(and(eq(demoOrganisasi.organisasi_id, organisasiId), lte(demoOrganisasi.tamat_pada, sekarang)))
+    .limit(1);
+  return baris !== undefined;
 }
 
 /**

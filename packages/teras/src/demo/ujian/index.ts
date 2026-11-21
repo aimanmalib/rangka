@@ -1,6 +1,7 @@
 // Test-only entry `@rangka/teras/ujian/demo`: generators and the template fixture of the demo feature.
 
 export { bahagianUji, buatTenanUji, tambahLogin, tebukTeras } from "./bersihUjian";
+export { orgIkutSlugUji, tandaDemoIkutSlugUji, templatDanAhliUji, tetapkanTamatDemoUji } from "./carianLaluan";
 export {
   auditHad,
   barisHad,

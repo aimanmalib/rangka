@@ -4,7 +4,7 @@
   "pengepala": {
     "noindex": true,
     "cacheHtml": "private, no-cache, no-transform",
-    "tanpaSimpan": ["/:locale/o/:slug/laporan/csv", "/o/:slug/laporan/csv"]
+    "tanpaSimpan": ["/:locale/o/:slug/laporan/csv", "/o/:slug/laporan/csv", "/api/demo/mula"]
   },
   "pwa": {
     "nama": "Tempah",

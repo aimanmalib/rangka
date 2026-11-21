@@ -2,7 +2,7 @@
 // Tempah-specific part: repo paths and bukaDb (teras + Tempah migrations). The shared code lives in @rangka/aplikasi/pelayan.
 
 import * as path from "node:path";
-import { daftarAwamDari } from "@rangka/aplikasi/demo";
+import { daftarAwamDari, type HasilTetapanDemo, tetapanDemo } from "@rangka/aplikasi/demo";
 import { akarRepoDari, bukaDbFail, ciptaPelayan } from "@rangka/aplikasi/pelayan";
 import type { Db } from "@rangka/teras/pelayan";
 import { type FolderMigrasi, sediaDb } from "@/db/sedia";
@@ -35,5 +35,9 @@ const pelayan = ciptaPelayan({
 
 export const { dapatDb, dapatAuth, sesiSemasa, muatKonteksOrg, urlAsasAplikasi } = pelayan;
 
-/** The Tempah part of the demo clone and sweep (demo task 14 hands it to the shared start handler; nothing calls it yet). */
+/** The Tempah part of the demo clone and sweep, handed to the shared start handler by `api/demo/mula/route.ts`. */
 export { demoTempah as demoAplikasi } from "@/demo";
+
+/** Demo settings of this app, read on every request: defaults, `tetapan.tetapanDemo` of konfig.json and the environment. */
+export const tetapanDemoAplikasi = (): HasilTetapanDemo =>
+  tetapanDemo({ konfig, env: process.env, log: (baris) => console.warn(baris) });

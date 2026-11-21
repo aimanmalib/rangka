@@ -5,9 +5,10 @@
 
 import type { Peranan, Tetapan } from "@rangka/teras";
 import type { Auth, Db } from "@rangka/teras/pelayan";
-import { bacaTetapan, ciptaAuth, organisasiIkutSlug, perananAhli } from "@rangka/teras/pelayan";
+import { ciptaAuth } from "@rangka/teras/pelayan";
 import { headers } from "next/headers";
 import { cache } from "react";
+import { cariKonteksOrg } from "./konteksOrg";
 
 export { akarRepoDari, bukaDbFail } from "./akar";
 
@@ -111,15 +112,8 @@ export function ciptaPelayan(pilihan: PilihanPelayan): Pelayan {
     if (sesi === null) return { jenis: "belum-masuk" };
     const pengguna: PenggunaSesi = { id: sesi.id, name: sesi.name, email: sesi.email };
 
-    const db = await dapatDb();
-    const org = await organisasiIkutSlug(db, slug);
-    if (org === null) return { jenis: "tiada-org" };
-
-    const peranan = await perananAhli(db, org.id, pengguna.id);
-    if (peranan === null) return { jenis: "tiada-akses", pengguna };
-
-    const tetapan = await bacaTetapan(db, org.id);
-    return { jenis: "ok", pengguna, organisasi: org, peranan, tetapan };
+    // The rules (unknown slug, expired demo tenant, non-member) are in `cariKonteksOrg`.
+    return cariKonteksOrg(await dapatDb(), pengguna, slug, Date.now());
   });
 
   const urlAsasAplikasi = (): string => process.env.BETTER_AUTH_URL ?? pilihan.urlAsasLalai;

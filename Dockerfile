@@ -16,6 +16,8 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 # mkdir keeps the later COPY of public/ valid when the app has none
 RUN mkdir -p "apps/${APP}/public" && pnpm --filter "@rangka/${APP}" build
+# demo reset tool: bundled script + native libsql / alat set semula demo
+RUN node scripts/bina-alat.mjs /src/alat
 
 # ---- runtime: standalone server only, non-root ----
 FROM node:22-bookworm-slim AS runtime
@@ -26,6 +28,8 @@ ENV APP=${APP} \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
     RANGKA_MIGRASI_DIR=/app/migrasi \
+    RANGKA_MIGRASI_TEMPAH_DIR=/app/migrasi-tempah \
+    RANGKA_MIGRASI_HADIR_DIR=/app/migrasi-hadir \
     RANGKA_DB_URL=file:/data/rangka.db
 
 WORKDIR /app
@@ -33,6 +37,9 @@ COPY --from=build --chown=node:node /src/apps/${APP}/.next/standalone/ /app/
 COPY --from=build --chown=node:node /src/apps/${APP}/.next/static /app/apps/${APP}/.next/static
 COPY --from=build --chown=node:node /src/apps/${APP}/public /app/apps/${APP}/public
 COPY --from=build --chown=node:node /src/packages/teras/drizzle /app/migrasi
+COPY --from=build --chown=node:node /src/apps/tempah/drizzle /app/migrasi-tempah
+COPY --from=build --chown=node:node /src/apps/hadir/drizzle /app/migrasi-hadir
+COPY --from=build --chown=node:node /src/alat /app/alat
 
 RUN mkdir /data && chown node:node /data
 VOLUME /data

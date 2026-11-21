@@ -10,6 +10,7 @@ PORT_APL="${PORT_APL:-3000}"
 SAHKAN_BERTURUT="${SAHKAN_BERTURUT:-3}"
 CURL_MASA="${CURL_MASA:-10}"
 CABANG="${CABANG:-main}"
+ALAT_SET_SEMULA="${ALAT_SET_SEMULA:-/app/alat/demo-set-semula.mjs}"
 SAHKAN_JS='fetch("http://127.0.0.1:'"$PORT_APL"'"+process.argv[1]).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))'
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -41,6 +42,7 @@ CONF="$DIR/apl.$NAMA.env"
 [[ -f "$CONF" ]] || die "no settings file for app $NAMA"
 # shellcheck source=/dev/null
 source "$CONF"
+DEMO="${DEMO:-0}"
 [[ "$CMD" == help ]] && { usage; exit 0; }
 
 url_awam="https://$HOS$LALUAN_SEMAK"
@@ -62,6 +64,13 @@ jalan_kontena() { # $1 = image
   docker run -d --name "$KONTENA" --restart unless-stopped --network "$RANGKAIAN" \
     --cpus "$CPU" --memory "$MEMORI" -v "$VOLUM:/data" --env-file "$RAHSIA_FAIL" \
     -e BETTER_AUTH_URL="https://$HOS" "$1" >/dev/null
+}
+
+# Demo reset inside the container; create the empty DB file first (the script
+# refuses a missing file). / Set semula demo; cipta fail DB kosong dahulu.
+set_semula() {
+  docker exec "$KONTENA" sh -c 'f="${RANGKA_DB_URL#file:}"; [ -f "$f" ] || : > "$f"' || return 1
+  docker exec "$KONTENA" node "$ALAT_SET_SEMULA"
 }
 
 undur() {
@@ -115,6 +124,7 @@ do_status() {
   docker image inspect "$IMEJ:undur" >/dev/null 2>&1 && undur=ada
   docker exec "$PROKSI" test -f "$DINAMIK/$KONTENA.yaml" 2>/dev/null && route=ada
   say "image: $img | healthy: $sihat | undur: $undur | route: $route | public: $(kod_awam)"
+  if [[ "$DEMO" == 1 ]]; then say "demo: on"; else say "demo: off"; fi
 }
 
 do_deploy() {
@@ -129,6 +139,11 @@ do_deploy() {
     dir_rahsia="$(dirname "$RAHSIA_FAIL")"
     mkdir -p "$dir_rahsia"; chmod 0700 "$dir_rahsia"
     (umask 077; printf 'BETTER_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)" > "$RAHSIA_FAIL")
+    chmod 0600 "$RAHSIA_FAIL"
+  fi
+  # demo secret, created once, never printed / rahsia demo, sekali sahaja
+  if [[ "$DEMO" == 1 ]] && ! grep -q '^RANGKA_DEMO_RAHSIA=' "$RAHSIA_FAIL"; then
+    (umask 077; printf 'RANGKA_DEMO_RAHSIA=%s\n' "$(openssl rand -hex 32)" >> "$RAHSIA_FAIL")
     chmod 0600 "$RAHSIA_FAIL"
   fi
 
@@ -154,6 +169,10 @@ do_deploy() {
   jalan_kontena "$IMEJ:$sha"
   if ! tunggu_sihat; then
     warn "container never healthy — rolling back"
+    undur; exit 1
+  fi
+  if [[ "$DEMO" == 1 ]] && ! set_semula; then
+    warn "demo reset failed — rolling back"
     undur; exit 1
   fi
   mkdir -p "$STATE_DIR"

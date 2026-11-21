@@ -59,7 +59,7 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - Shows no booker names. Not deployable publicly until P7 sign-in exists (decision 3).
   - Checked at 320 px and on WebKit iPhone 13 (manual screenshot now, e2e in P7).
   - _Requirements: R4, R5, R8_
-- [ ] 13. Deploy plumbing: the image copies `apps/tempah/drizzle`; `RANGKA_MIGRASI_TEMPAH_DIR` documented in `deploy/README.md`. Ask the owner before changing `deploy/` or the `Dockerfile`.
+- [x] 13. Deploy plumbing: the image copies `apps/tempah/drizzle`; `RANGKA_MIGRASI_TEMPAH_DIR` documented in `deploy/README.md`. Ask the owner before changing `deploy/` or the `Dockerfile`.
   - _Requirements: R1_
 
 ## Phase P7

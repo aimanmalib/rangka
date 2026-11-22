@@ -98,8 +98,8 @@
       "anjak": -0.3
     },
     "t_lulusB": {
-      "kata": ["lulus", "approves"],
-      "anjak": 0.5
+      "kata": ["lulus", "tab"],
+      "anjak": 0.2
     },
     "h_putar": {
       "kata": ["hadir", "changes"],
@@ -162,7 +162,13 @@
     "tempoh": 91.04,
     "mula": 72.0,
     "akhir": 109.5,
-    "kotak": [330, 104, 1260, 844]
+    "kotak": [330, 104, 1260, 844],
+    "zum": {
+      "_nota": "Punch-in while the narration names the tool calls: the newest lines sit bottom-left. Stage seconds; crop = fractions of the recording [x, y, w, h].",
+      "mula": 93.4,
+      "akhir": 103.4,
+      "potong": [0, 0.34, 0.66, 0.66]
+    }
   },
   "bunyi": [
     {

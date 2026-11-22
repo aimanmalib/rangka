@@ -47,10 +47,10 @@ const A = n => 'aset/' + n + '.png';
 const U = window.BUKTI.angka;
 el('div', 'pembaris');
 
-/** Phone frame with stacked real screens (390x664 CSS, captured at 3x). Returns {w, imgs, lap}. */
-function fon(ibu, x, y, s, nama) {
+/** Phone frame with stacked real screens (390x664 CSS, captured at 3x); `tinggi` = visible CSS height from the top. */
+function fon(ibu, x, y, s, nama, tinggi = 664) {
   const w = el('div', 'fon', {left: px(x), top: px(y)}, null, ibu);
-  const d = el('div', 'dlm', {width: px(390 * s), height: px(664 * s)}, null, w);
+  const d = el('div', 'dlm', {width: px(390 * s), height: px(tinggi * s)}, null, w);
   const lap = el('div', 'lapis', {width: '390px', height: '664px', transform: `scale(${s})`}, null, d);
   const imgs = nama.map(n => { const i = el('img', '', {width: '390px', opacity: 0}, null, lap); i.src = A(n); return i; });
   imgs[0].style.opacity = 1;
@@ -94,7 +94,7 @@ const tH = X.tempah_h.map((h, i) => { const w = el('div', '', {position: 'absolu
 // ---------- 3 HADIR ----------
 const bHad = el('div', 'b');
 el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.hadir_k, bHad);
-const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, 'hadir-rangka.sasateguh.com/en/o/…/paparan', ['hadir-proj-0', 'hadir-proj-putar', 'hadir-proj-1', 'hadir-proj-3']);
+const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, 'localhost:3152/en/o/…/paparan', ['hadir-proj-0', 'hadir-proj-putar', 'hadir-proj-1', 'hadir-proj-3']);
 const hf = fon(bHad, 1380, 236, 1.0, ['hadir-kod', 'hadir-berjaya']);
 el('div', 'h', {position: 'absolute', left: '1380px', top: '104px', width: '460px', fontSize: '44px'}, X.hadir_h, bHad);
 
@@ -118,9 +118,10 @@ const sK = el('div', '', {position: 'absolute', left: '1190px', top: '280px', wi
 el('div', 'kicker', {marginBottom: '30px'}, X.tetapan_k, sK); el('div', 'h', {fontSize: '72px'}, X.tetapan_h, sK);
 X.tetapan_l.forEach(l => el('div', 'fakta', {marginTop: '26px'}, l, sK));
 const sB = el('div', '', {position: 'absolute', inset: 0, opacity: 0}, null, bSet);
-el('div', 'kicker', {position: 'absolute', left: '160px', top: '58px'}, X.tetapan_tiga_k, sB);
+el('div', 'kicker', {position: 'absolute', left: '120px', top: '150px'}, X.tetapan_tiga_k, sB);
 const tiga = ['penyewa-sk-cempaka-biru-ip13', 'penyewa-bengkel-seri-jati-ip13', 'penyewa-rumah-hantu-bukit-kabus-ip13'].map((n, i) => {
-  const f = fon(sB, 160 + i * 560, 120, 1.1, [n]); el('div', 'label', {left: px(160 + i * 560), width: '449px', top: '888px'}, X.tetapan_tiga[i], sB); return f; });
+  // Top of each tenant's day view (name, colour, dates): only the school has seeded rooms, so the lists below are cut (D98).
+  const f = fon(sB, 120 + i * 580, 250, 1.3, [n], 440); el('div', 'label', {left: px(120 + i * 580), width: '527px', top: '852px'}, X.tetapan_tiga[i], sB); return f; });
 
 // ---------- 6 KIRO: frame for the real recording (siap.sh overlays the video into rakaman.kotak) ----------
 const bKir = el('div', 'b');
@@ -141,10 +142,10 @@ const kad = window.BUKTI.kad.map(k => { const c = el('div', 'kad', {opacity: 0},
 const spec = Object.keys(U.spec).length, sifat = Object.values(U.spec).reduce((a, s) => a + s.sifat, 0);
 const angka = [[spec, 'specs'], [sifat, 'correctness properties'], [U.ujian.sifat, 'property-test files'],
   [U.kiro.sesiLog, 'Kiro session logs'], [Math.round(U.kiro.kredit.jumlah).toLocaleString('en'), 'credits, each one logged'], [U.ujian.fail, 'test files']];
-const bA = el('div', '', {position: 'absolute', left: '210px', top: '230px', width: '1500px', opacity: 0}, null, bBuk);
+const bA = el('div', '', {position: 'absolute', left: '250px', top: '250px', width: '1460px', opacity: 0}, null, bBuk);
 const bAi = angka.map(([n, l], i) => { const w = el('div', '', {position: 'absolute', left: px((i % 3) * 520), top: px(Math.floor(i / 3) * 300)}, null, bA);
   el('div', 'angka', {fontSize: '130px'}, String(n), w); el('div', 'fakta', {marginTop: '10px', fontSize: '28px'}, l, w); return w; });
-el('div', 'fakta', {position: 'absolute', left: '210px', top: '860px', fontSize: '18px'}, 'counted from the repository by scripts/angka.mjs', bA);
+el('div', 'fakta', {position: 'absolute', left: 0, top: '560px', fontSize: '20px'}, 'counted from the repository by scripts/angka.mjs', bA);
 
 // ---------- 8 END CARD ----------
 const bTut = el('div', 'b');

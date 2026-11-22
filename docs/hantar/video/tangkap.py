@@ -6,8 +6,8 @@ the live demo allows two "Try as" presses per IP. Nothing here touches the deplo
 
 Setup (once per capture; the database is a fresh seed, deleted afterwards — never the demo database):
   RANGKA_DB_URL=file:$PWD/state/video/demo.db pnpm seed
-  (cd apps/tempah && RANGKA_DB_URL=… BETTER_AUTH_URL=http://localhost:3156 npx next dev -p 3156) &
-  (cd apps/hadir  && RANGKA_DB_URL=… BETTER_AUTH_URL=http://localhost:3152 npx next dev -p 3152) &
+  (cd apps/tempah && RANGKA_DB_URL=… BETTER_AUTH_URL=http://localhost:3156 npx next dev -H 127.0.0.1 -p 3156) &
+  (cd apps/hadir  && RANGKA_DB_URL=… BETTER_AUTH_URL=http://localhost:3152 npx next dev -H 127.0.0.1 -p 3152) &
 Run (browser queue on the host):
   ~/ops/autopilot/bin/ujian-pelayar.sh python3 docs/hantar/video/tangkap.py --db state/video/demo.db
 
@@ -126,13 +126,17 @@ def tempah(b, peranti: dict, url: str) -> None:
     pa.wait_for_function("() => [...document.querySelectorAll('main button')].every(b => "
                          "Object.keys(b).some(k => k.startsWith('__react')))", timeout=60_000)
     baris = pa.locator("li", has=pa.locator(f"text={tajuk}")).last
-    baris.scroll_into_view_if_needed()
-    pa.evaluate("window.scrollBy(0, -120)")
+    # The request in the middle of the screen with its buttons, so the viewer can read which one is approved.
+    baris.evaluate("e => e.scrollIntoView({block: 'center'})")
     gambar(pa, "tempah-kelulusan")
     baris.get_by_role("button", name=m["tempah"]["tindakan"]["lulus"], exact=True).click()
     pa.wait_for_function("(t) => document.body.innerText.includes(t)",
                          arg=m["tempah"]["tindakan"]["berjaya"]["diluluskan"], timeout=60_000)
     pa.wait_for_timeout(800)
+    # The same booking now sits under "Approved, not started": that heading at the top, under the app bar.
+    pa.get_by_role("heading", name=m["tempah"]["kelulusan"]["akanDatang"], exact=True).evaluate(
+        "e => { e.scrollIntoView({block: 'start'}); window.scrollBy(0, -80); }")
+    pa.wait_for_timeout(400)
     gambar(pa, "tempah-lulus")
     ctx_a.close()
 

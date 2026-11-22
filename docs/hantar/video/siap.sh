@@ -3,17 +3,23 @@
 #  1. overlays the recorded Kiro run (garis.json `rakaman`) into its frame, sped up to fit the scene;
 #  2. two-pass loudnorm to the house target (-16.5 LUFS, true peak <= -1.5 dBTP; ~/hackathon/profil.json hantar.semak);
 #  3. prints the measurements the gate checks (durations, loudness, peak, long silences) and copies the file to the drop.
-# Usage: bash siap.sh [out.mp4]   (default ~/portal/uploads/rangka-video-draf.mp4)
+# Usage: bash siap.sh [out.mp4]   (default ~/portal/uploads/rangka-video-akhir.mp4)
 set -eu
 cd "$(dirname "$0")"
 IN=keluar/rangka-video-16x9-tanpa-muzik.mp4
-OUT=${1:-$HOME/portal/uploads/rangka-video-draf.mp4}
+OUT=${1:-$HOME/portal/uploads/rangka-video-akhir.mp4}
 MID=work/tindih.mp4
 read -r FAIL MULA AKHIR TEMPOH X Y W H < <(python3 -c "
 import json,os;r=json.load(open('garis.json'))['rakaman'];print(os.path.expanduser(r['fail']),r['mula'],r['akhir'],r['tempoh'],*r['kotak'])")
+read -r ZA ZB ZX ZY ZW ZH < <(python3 -c "
+import json;z=json.load(open('garis.json'))['rakaman']['zum'];print(z['mula'],z['akhir'],*z['potong'])")
 K=$(python3 -c "print(($AKHIR-$MULA)/$TEMPOH)")
+# Full frame, except a punch-in (rakaman.zum: crop of the recording scaled to the same box) while the tool calls are named.
 ffmpeg -v error -y -i "$IN" -i "$FAIL" -filter_complex \
-  "[1:v]setpts=(PTS-STARTPTS)*$K+$MULA/TB,scale=$W:$H:flags=lanczos,format=yuv420p[r];[0:v][r]overlay=$X:$Y:enable='between(t,$MULA,$AKHIR)':eof_action=pass[v]" \
+  "[1:v]setpts=(PTS-STARTPTS)*$K+$MULA/TB,split[a][b];[a]scale=$W:$H:flags=lanczos,format=yuv420p[r];\
+[b]crop=iw*$ZW:ih*$ZH:iw*$ZX:ih*$ZY,scale=$W:$H:flags=lanczos,format=yuv420p[z];\
+[0:v][r]overlay=$X:$Y:enable='between(t,$MULA,$AKHIR)*not(between(t,$ZA,$ZB))':eof_action=pass[v1];\
+[v1][z]overlay=$X:$Y:enable='between(t,$ZA,$ZB)':eof_action=pass[v]" \
   -map "[v]" -map 0:a -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart "$MID"
 
 J=$(ffmpeg -hide_banner -i "$MID" -af loudnorm=I=-16.5:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')

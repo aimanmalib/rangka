@@ -102,7 +102,7 @@ The short version. The long one, with numbers and files, is [docs/HOW-WE-USED-KI
 
 ## Tests
 
-Measured on 21 November 2026 on commit `3b854f0` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
+Measured on 21 November 2026 on commit `406beaa` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
 **2,595 vitest tests in 259 files passed**, BM/EN message check 0 problems.
 
 - **Property-based tests:** 45 `*.property.test.ts` files with fast-check, one or more per correctness property in the specs. They

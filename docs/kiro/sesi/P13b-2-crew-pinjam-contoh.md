@@ -9,8 +9,8 @@
 - **Credits:** **10.34** (`/usage` kiroween-26: 1529.34 → 1539.68 of 4000).
 - **Kiro features used:** Kiro Crew Task Runner (7 steps planned by Crew: read module, read style + config, then one step per function
   under test, then a test-and-fix step; per-step review; one commit per step).
-- **Commits made by Crew:** `4b4f472` step 3 (`tarikhPulang` cases), `3771514` step 4 (`hariPinjamSah`), `c805a0a` step 5
-  (`statusPinjaman`), `def7675` step 6 (`hariLewat`). Fast-forwarded unchanged.
+- **Commits made by Crew:** `23ec448` step 3 (`tarikhPulang` cases), `eb88d8c` step 4 (`hariPinjamSah`), `1b0651f` step 5
+  (`statusPinjaman`), `fef4b14` step 6 (`hariLewat`). Fast-forwarded unchanged.
 - **Files written by Kiro (through Crew):** `apps/pinjam/src/domain/tempoh.test.ts` (23 example tests: Kuala Lumpur loan, period 1 and
   `hariMaks`, invalid periods and date, the New York spring change with due instants 23 h apart, status edges, days overdue). Crew also
   wrote a note `docs/kiro/sesi/2030-pinjam-tempoh-ujian-contoh.md` that the task did not ask for; its content is kept here and the

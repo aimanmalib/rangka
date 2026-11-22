@@ -39,7 +39,7 @@
     with "Sebab ditolak: …". iPhone 13 (ms) 390/390, 320 (en) 320/320, 1440 1440/1440; no button under 44 px. 6 bookings `e2e-*` deleted.
   - `--aliran geometri` (bar invariants a–d with the new tab row above the grid) → **rc 0, 22 checks, 0 failed** (147 s); e.g. iPhone 13
     clash row 1: cell 306.6–436.5, panel top 444.4; 320 clash row 10: cell 285.5–398.6, panel top 406.4. 8 bookings `e2e-*` deleted.
-  - No separate red run: on `98f0128` the two pages do not exist (new feature, not a regression fix).
+  - No separate red run: on `62d5f64` the two pages do not exist (new feature, not a regression fix).
 
 ## Prompt
 

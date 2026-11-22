@@ -27,7 +27,7 @@
 
 ## Checks run by Claude Code (orchestrator), Node 22
 Sabotage script `state/kiro/sabotaj-P13.sh` (applies each sabotage with `sed`, runs the test file, restores; git-ignored).
-- **Before (HEAD `ac16b46`, control):** baseline 7/7; sabotage 1 7/7 passed; sabotage 2 7/7 passed; sabotage 3 7/7 passed — the test
+- **Before (HEAD `2173747`, control):** baseline 7/7; sabotage 1 7/7 passed; sabotage 2 7/7 passed; sabotage 3 7/7 passed — the test
   caught nothing.
 - **After:** baseline 25/25; sabotage 1 → 9 failed | 16 passed; sabotage 2 → 9 failed | 16 passed; sabotage 3 → 2 failed | 23 passed;
   `skema.ts` restored clean each time.

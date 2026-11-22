@@ -338,7 +338,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Why:** the D24 effect measured once, when the clash state committed, while the cell was still the 44 px "selected" cell; the
   router refresh then made it a 96–113 px booking cell and the panel grew, so the clash cell ended under the panel (review of
   P7-7…P7-9). The one-off capture scripts only exercised the tap path.
-- **Measured:** `e2e/tempah-bar-geometri.py`, 22 checks: red on `ce45901` (rc 1, 6 failed — iPhone 13 clash cell 08:30 at 393–523 px
+- **Measured:** `e2e/tempah-bar-geometri.py`, 22 checks: red on `56d9a24` (rc 1, 6 failed — iPhone 13 clash cell 08:30 at 393–523 px
   under a panel at 444; 320 px clash cell bottom 410 vs panel 406; 320 px next cell bottom 468 vs panel 436), green after P7-12 (rc 0;
   iPhone 13 clash cell 307–437 with the panel at 444). P7-11's own hypothesis (smooth scroll dropped inside a ResizeObserver callback)
   was wrong; a probe found the stale sticky rect. Quotes in `docs/kiro/sesi/P7-10-*.md`.
@@ -406,7 +406,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** WebKit `--aliran staf` 12/12 (bar bottom = nav top 600/600 iPhone 13, 576/576 at 320; links 64 px; rail 240 px, content
   960 px at 1440), `--aliran geometri` 22/22 with invariant (b) measured against the nav top, `kelulusan` 16/16, `tetapan` 22/22.
 - **Known gap:** another user's booking updates your badge only on your next navigation that re-renders the layout or a reload.
-- **Rollback:** revert the P7-18 commit; the pages fall back to no section navigation (restore `TabOrg` from `331eeb1` for the tab row).
+- **Rollback:** revert the P7-18 commit; the pages fall back to no section navigation (restore `TabOrg` from `511e9c1` for the tab row).
 
 ## D30: Tempah utilisation report counts approved bookings against real opening minutes (18 Nov 2026, P8-1…P8-5)
 - **Decision:** task 21 adds `/[locale]/o/[slug]/laporan` (pentadbir, `lihatLaporan`). Per sumber: approved bookings that touch the
@@ -1098,7 +1098,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   not run in CI. Tempah's dev server needs `BETTER_AUTH_URL` equal to its URL (else sign-in is refused "Invalid origin").
 - **Why:** the juri score for polish and accessibility must be reproducible by a reviewer; D35's Tempah numbers came from a script
   that was never committed. P11's other items (report, CSV, empty/error states) were already built and proved (D71–D75).
-- **Measured:** P10 on `3573c8d`: `hadir_layout` 16/16, `hadir_saya` 39/39, `hadir_tetapan` 36/36, `hadir_susun` 85/85,
+- **Measured:** P10 on `9a38e72`: `hadir_layout` 16/16, `hadir_saya` 39/39, `hadir_tetapan` 36/36, `hadir_susun` 85/85,
   `hadir_aliran` 30/30, `hadir_kehadiran` 39/39 (245/245, WebKit iPhone 13 + 320). Lighthouse mobile accessibility: Hadir 24 pages
   all 100, Tempah 16 pages all 100. Control: the check-in kod field without its label → those two pages 96 (`label×1`), rc 1 with `--min 100` (one
   missing label costs 4 points, so use `--min 100` to catch regressions from today's 100).
@@ -1333,7 +1333,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   the host. The host monitor follows the house pattern (`~/sasateguh/deploy/uptime.sh`): alert on change only.
 - **Measured:** bundle green twice in a plain `node:22-bookworm-slim` (`--network none`, fresh DB): 2 organisations, templates
   `hadir,tempah`, 16 users, run 2 idempotent. `deploy/uji-skrip.sh` (fake docker/curl/notify) `ok 12/12`; shellcheck clean.
-  Deploys: tempah `4aed90f`, hadir `7b7c1c4`, then all three at `8ce7d9e` (each 3 × 200 on `/en`, `X-Robots-Tag: noindex`,
+  Deploys: tempah `df97fbc`, hadir `1ff2362`, then all three at `c9939a6` (each 3 × 200 on `/en`, `X-Robots-Tag: noindex`,
   `Cache-Control: private, no-cache, no-transform`, gzip through Cloudflare; `--status` all `undur: ada`). GET `/api/demo/mula` 405.
   WebKit in production (`state/tangkap/P12/prod_demo.py`, `prod_laman.py`, not committed): iPhone 13 ms + 320 en, both apps, press →
   fresh tenant `/<locale>/o/<slug>` in 1.8–2.6 s, no horizontal overflow; landing cards link to `<app>/<locale>/masuk?demo=1` and the
@@ -1437,8 +1437,8 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   for reasons unrelated to the code.
 - **Measured:** `gilap readme` LULUS with 0 warnings; `gilap sumbang --gaya` passes on every new text; `legasi semak --kandidat` and
   `--lintas` pass on README.md, README.ms.md, HOW-WE-USED-KIRO.md, GLOSSARY.md; the local run in README/CONTRIBUTING was executed from a
-  clean `git archive` (install, seed, demo reset, Tempah dev, "Try as admin" POST → 303 to a new `demo-…` tenant); Depot gate on `3b854f0`:
-  2,595 tests in 259 files (2,582 in 258 on `c3a2d4c` before the slice).
+  clean `git archive` (install, seed, demo reset, Tempah dev, "Try as admin" POST → 303 to a new `demo-…` tenant); Depot gate on `406beaa`:
+  2,595 tests in 259 files (2,582 in 258 on `2278335` before the slice).
 - **Limits:** test numbers in the README are pinned to the commit they were measured on and go stale with new tests; rerun the gate and
   `node scripts/angka.mjs --md` before submission (P18). P16b rewrites history, so the local tag must be re-pointed after it.
 - **Rollback:** revert the P14 commits; nothing in `apps/` or `packages/` depends on them.
@@ -1521,3 +1521,25 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   by Scribe; the pronunciation is the owner's call (`vp sebutan`). The two non-school tenants still have no seeded rooms in the
   live demo.
 - **Rollback:** `git revert` this commit, re-render (`SKRIP-VIDEO.md`), point `hantar.json` `video[].fail` back to the draft.
+
+## D99: Git history cleaned before the repository goes public (22 Nov 2026, P16b, no Kiro session)
+
+- **Decision:** the history on `origin` (GitHub, still private) and the local mirror was rewritten once with `git filter-repo`
+  in a mirror clone outside the working repo: (1) every version of the internal plan and requirements files under `docs/`
+  that P3b moved out of the public tree (11 commits touched them) is removed from all commits; (2) two lines of the first
+  `docs/KIRO-SETUP.md` (P0 to P3b) that described old internal host tooling are replaced by the line P3b already used
+  ("Only the owner's own Kiro account is used."). `--prune-empty never`: every commit stays, with its author, author date and
+  committer date unchanged; nothing was squashed. Pushed with `--force-with-lease` (expected `main` = the old tip) to both
+  remotes; the working repo was reset to the new `origin/main`. The local tag `v0.1.0` points at its rewritten commit (it is
+  still not pushed; the GitHub release is P18).
+- **Hash references:** rewriting changes every commit hash. Commit references in the README, `docs/QUALITY-SWEEP.md`, this
+  file and the session logs were mapped to the new hashes (37 references in 16 files, same length). Raw tool transcripts in
+  `docs/kiro/crew/` are left as recorded; `docs/kiro/commit-map.tsv` maps every old commit to its new one.
+- **Why:** the repository becomes public at P17 and the plan files were internal working notes; removing a file from the tree
+  (P3b) does not remove it from history.
+- **Measured:** 211 commits before and after; `git log --reverse --format='%an|%ae|%ad|%cd'` identical line by line (kept
+  outside the repo, compared with `cmp`); `git log origin/main` touching the removed paths: 0 commits; the internal-phrase grep
+  over `git log -p origin/main`: 0 lines (was 4); the tree of the new tip is identical to the old tip (`c233df4`), so no file
+  in the current product changed.
+- **Rollback:** the old objects are still in the working repo (no `gc`, no reflog expiry); `git push --force-with-lease`
+  the old tip `ac6562e` to both remotes restores the previous history.

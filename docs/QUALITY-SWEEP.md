@@ -34,7 +34,7 @@ attendance, report, settings, new session, session detail, projector view, and t
 
 ## Results
 
-### Before (production `cef5127`)
+### Before (production `f9977cf`)
 
 | App | J | L | M | F | K | C | Total |
 |---|---|---|---|---|---|---|---|
@@ -53,20 +53,20 @@ input stayed 1 195–1 275 px **above** the viewport and focus stayed on Save �
 2. Tempah's field wrapper carries `data-medan`, so the label and error come into view with the control, not just the input (P13-3; check F
    now measures the label too — red 3/3 with the old wrapper, label top 36.2 px under a 56 px bar).
 3. The focus runs after the error list is laid out. Before, in BM at 1440 px a neighbour label wrapping to two lines moved the field up 24 px
-   after the scroll (production `d80466c`: label top 40.8 px) (P13-5).
+   after the scroll (production `fdf8f89`: label top 40.8 px) (P13-5).
 4. Every page has a meta description from the message files (Lighthouse `meta-description` failed on all six measured URLs) (P13-2).
 5. Tempah's message files no longer ship the generator's placeholder intro (it was not shown, but was in every page payload) (P13-2).
 6. Next.js 16.4.3 → 16.4.5: `pnpm audit --prod` listed 7 moderate advisories fixed in 16.4.5; after the bump: "No known vulnerabilities
    found" (P13-4, decision D93).
 
-### After (production `d80466c`; Tempah `6987da9`)
+### After (production `fdf8f89`; Tempah `92ee586`)
 
 | App | J | L | M | F | K | C | Total |
 |---|---|---|---|---|---|---|---|
 | laman (BM + EN) | 2/2 | 18/18 | 12/12 | 6/6 | 2/2 | 6/6 | 47/47 |
-| Tempah BM, `d80466c` | 1/1 | 18/18 | 12/12 | 5/6 | 2/2 | 6/6 | 45/46 (1440 BM label, fixed in P13-5) |
-| Tempah EN, `d80466c` | 1/1 | 18/18 | 12/12 | 6/6 | 2/2 | 6/6 | 46/46 |
-| Tempah BM + EN, `6987da9` | 2/2 | 36/36 | 24/24 | 12/12 | 4/4 | 12/12 | **92/92** (+ T 2/2) |
+| Tempah BM, `fdf8f89` | 1/1 | 18/18 | 12/12 | 5/6 | 2/2 | 6/6 | 45/46 (1440 BM label, fixed in P13-5) |
+| Tempah EN, `fdf8f89` | 1/1 | 18/18 | 12/12 | 6/6 | 2/2 | 6/6 | 46/46 |
+| Tempah BM + EN, `92ee586` | 2/2 | 36/36 | 24/24 | 12/12 | 4/4 | 12/12 | **92/92** (+ T 2/2) |
 | Hadir BM | 3/3 | 27/27 | 18/18 | 9/9 | 2/2 | 9/9 | 68/69 (T only, 705 s under host load) |
 
 Jury path on production: 0.6–3.8 s from the demo button to the organisation home (Tempah 0.6–3.8 s, Hadir 1.0–2.4 s). No WebKit crash on

@@ -37,7 +37,7 @@
   `e2e-` sesi deleted afterwards): **85/85, rc 0** (418 s). Measured: 320 after a wrong kod — button 520–568, band bottom 576 = bottom
   bar top 576, result 400–504 above the band; 1920 projector — kod font 256 px vs largest other text 31 px, kod box 1280 px vs QR 288 px,
   content 1680 px; 1440 — rail 240 px, content 960 px on every other page; `/en/...` unknown paths 404 with `lang="en"`, "Page not found".
-- **Red control** (old `borangKod.module.css`, `papan.module.css`, `kerangka.module.css` from HEAD `0d8321a` and no catch-all; files
+- **Red control** (old `borangKod.module.css`, `papan.module.css`, `kerangka.module.css` from HEAD `249411b` and no catch-all; files
   restored afterwards): **rc 1, 6/85 failed** — (d) ×3 (320 after a wrong kod: old button bottom 606.9 > bottom bar top 576), (g) ×2
   (`lang="ms"`, "Halaman tidak dijumpai" on `/en`), (f) (kod font 147 px, kod box 688 px).
 - Regressions, one suite at a time: `e2e/hadir_paparan.py` 42/42 (the projector moved route group), `e2e/hadir_daftar.py` 42/42 (sticky band on the check-in page), `e2e/hadir_kehadiran.py` 39/39 (the sesi page imports the close action from `(penuh)`). Running two suites at once is invalid: each suite's

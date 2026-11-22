@@ -10,8 +10,8 @@
 - **Kiro features used:** Kiro Crew Task Runner — Crew decomposed the markdown task into 8 steps with dependencies, ran each step in a
   fresh Kiro session, ran an independent review after each step, ran parallel steps where the plan allowed, and made one git commit per
   step. Transcript (Crew output, warnings removed): `docs/kiro/crew/run-P13b-1.txt`.
-- **Commits made by Crew (author = the git identity of this repo):** `a684b1e` step 3 config, `7e95011` step 2 spec R4, `f6e8f97` step 4
-  `tempoh.ts`, `8cfe6e0` step 5 `fast-check` + `vitest` + test script, `1108827` step 7 property tests P1–P4. Fast-forwarded unchanged.
+- **Commits made by Crew (author = the git identity of this repo):** `6aa1820` step 3 config, `ed42ea5` step 2 spec R4, `b11237a` step 4
+  `tempoh.ts`, `4bcf8b3` step 5 `fast-check` + `vitest` + test script, `5eada9d` step 7 property tests P1–P4. Fast-forwarded unchanged.
 - **Files written by Kiro (through Crew):** `.kiro/specs/pinjam/requirements.md` (R4 + out-of-scope line), `apps/pinjam/konfig.json`
   (`tetapan.pinjaman`), `apps/pinjam/src/konfig.ts` (`tetapanPinjaman`), `apps/pinjam/src/domain/tempoh.ts`,
   `apps/pinjam/src/domain/tempoh.property.test.ts`, `apps/pinjam/package.json`, `pnpm-lock.yaml` (importer entry written by hand by Kiro;

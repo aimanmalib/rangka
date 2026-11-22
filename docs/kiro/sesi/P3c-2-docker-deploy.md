@@ -42,7 +42,7 @@ Task P3c-2 for the Rangka pnpm monorepo (pnpm 12.9.1, Node 22, Next.js 16 app ap
 ```
 
 ## First deploy (host, 16 Nov 2026 19:29 UTC)
-- `df -h /`: 64 GB free. Image `rangka-laman:553531e` built through Depot from a `git archive HEAD` export; `semak-alias`: 0 new findings.
+- `df -h /`: 64 GB free. Image `rangka-laman:e4ffe55` built through Depot from a `git archive HEAD` export; `semak-alias`: 0 new findings.
 - Container `rangka-laman` healthy on the first try; inside it: `/` + `Accept-Language: en-GB` → 307 `/en`; `/en` 200 with
   `X-Robots-Tag: noindex, nofollow` and `Cache-Control: private, no-cache, no-transform`; migrations created `/data/rangka.db` in volume
   `rangka-laman-data`.

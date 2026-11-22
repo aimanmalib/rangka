@@ -35,6 +35,6 @@ dev servers Hadir :3102 and Tempah :3106 (`BETTER_AUTH_URL=http://localhost:3106
   is the stricter guard to use when checking for regressions.
 - Tempah rerun alone (the first Tempah log was written by two overlapping runs): 16 pages, all 100, rc 0.
 - `bash scripts/gerbang-ujian.sh`: rc 0 (lint + typecheck + vitest + BM/EN keys); `pagar semak`: LULUS.
-- P10 verification on the same HEAD (`3573c8d`, before this task), WebKit iPhone 13 + 320 (+ 1440 where the suite has it), one
+- P10 verification on the same HEAD (`9a38e72`, before this task), WebKit iPhone 13 + 320 (+ 1440 where the suite has it), one
   suite at a time: `hadir_layout` 16/16, `hadir_saya` 39/39, `hadir_tetapan` 36/36, `hadir_susun` 85/85, `hadir_aliran` 30/30,
   `hadir_kehadiran` 39/39 — **245/245**, every suite rc 0.

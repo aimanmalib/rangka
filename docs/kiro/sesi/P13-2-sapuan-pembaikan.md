@@ -18,6 +18,6 @@
   Tempah, Hadir and Pinjam, `packages/penjana/templat/mesej/{ms,en}.json.templat`.
 - **Not done, and why:** the prompt asked for a component test per form. Kiro found that the repo has no DOM test environment (no jsdom /
   Testing Library; the lockfile lists them only as optional vitest peers) and did not add dependencies outside the named files. The regression
-  check for the focus bug is therefore the committed WebKit check (F) of `e2e/sapuan.py`: red on production `cef5127` (6 of 6 face/language
+  check for the focus bug is therefore the committed WebKit check (F) of `e2e/sapuan.py`: red on production `f9977cf` (6 of 6 face/language
   runs), green on a dev server with this change (see P13-3 and `docs/QUALITY-SWEEP.md`).
 - **Edited by Claude Code (orchestrator):** none.

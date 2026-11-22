@@ -16,5 +16,5 @@
   (git-ignored).
 - **Files written by Kiro:** `e2e/sapuan.py` (414 lines), `e2e/sapuan_js.py` (94 lines). Kiro predicted in its report that the Tempah
   settings form would fail (F) because `BorangPeraturan` does not move focus after a server error — the sweep confirmed it.
-- **Edited by Claude Code (orchestrator):** none. The orchestrator deployed the three apps at `cef5127` before the sweep and ran it on
+- **Edited by Claude Code (orchestrator):** none. The orchestrator deployed the three apps at `f9977cf` before the sweep and ran it on
   production (results in `docs/QUALITY-SWEEP.md`).

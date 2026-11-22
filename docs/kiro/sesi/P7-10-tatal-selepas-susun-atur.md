@@ -25,7 +25,7 @@
 [kait] typecheck: OK
 ```
 
-## Geometry check — red on `ce45901`, green after P7-10…P7-12
+## Geometry check — red on `56d9a24`, green after P7-10…P7-12
 `~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/tempah-bar-geometri.py --db state/p6-demo.db` against `next dev` (:3106, WebKit),
 iPhone 13 and 320×640, ms and en, clash rows 1 (08:30) and 10 (13:00), 22 checks. Red = the three P7-10 files stashed (HEAD code).
 

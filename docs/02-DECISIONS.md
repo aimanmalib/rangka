@@ -1533,13 +1533,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   remotes; the working repo was reset to the new `origin/main`. The local tag `v0.1.0` points at its rewritten commit (it is
   still not pushed; the GitHub release is P18).
 - **Hash references:** rewriting changes every commit hash. Commit references in the README, `docs/QUALITY-SWEEP.md`, this
-  file and the session logs were mapped to the new hashes (37 references in 16 files, same length). Raw tool transcripts in
-  `docs/kiro/crew/` are left as recorded; `docs/kiro/commit-map.tsv` maps every old commit to its new one.
+  file and the session logs were mapped to the new hashes (37 references in 16 files, same length). The two old hashes quoted
+  in the raw transcript `docs/kiro/crew/run-P13b-1.txt` (plan steps 2 and 3) were mapped the same way; the rest of the
+  transcript is as recorded. The old-to-new commit map is kept outside git (it is not published: an old hash would open the
+  removed files on any host that still holds the old objects).
 - **Why:** the repository becomes public at P17 and the plan files were internal working notes; removing a file from the tree
   (P3b) does not remove it from history.
 - **Measured:** 211 commits before and after; `git log --reverse --format='%an|%ae|%ad|%cd'` identical line by line (kept
   outside the repo, compared with `cmp`); `git log origin/main` touching the removed paths: 0 commits; the internal-phrase grep
-  over `git log -p origin/main`: 0 lines (was 4); the tree of the new tip is identical to the old tip (`c233df4`), so no file
+  over `git log -p origin/main`: 0 lines (was 4); the tree of the new tip is identical to the tree of the old tip, so no file
   in the current product changed.
-- **Rollback:** the old objects are still in the working repo (no `gc`, no reflog expiry); `git push --force-with-lease`
-  the old tip `ac6562e` to both remotes restores the previous history.
+- **Remote copy (review of 22 Nov):** a force-push does not delete objects on GitHub. The old tip and the removed files stayed
+  readable by hash through the API, so rewriting is not enough before P17. The old objects leave GitHub only when the
+  repository is deleted and created again (still private, no stars or forks, no pull requests) and the clean history is
+  pushed; GitHub Support garbage collection is the slower alternative. Deleting the repository is the owner's step; the
+  autopilot then recreates it, pushes `main` and checks that the old tip hash returns 404 before P17.
+- **Rollback:** the old objects are still in the working repo (no `gc`, no reflog expiry); force-pushing the old tip (recorded
+  outside git with the commit map) to both remotes restores the previous history.

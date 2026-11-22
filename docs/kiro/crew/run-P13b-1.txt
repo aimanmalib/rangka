@@ -50,8 +50,8 @@ Task 1 needs no new changes, and I made none.
 I already read the steering files, the Pinjam spec, `hari.ts`, `zon.ts` and the three Pinjam app files. I also confirmed the branch is `crew/p13b-pinjam-tempoh`. The helper names and signatures are in my previous reply.
 
 I did not revert the diff the review flagged. Those commits are plan steps 2 and 3, which are marked done and are not part of task 1:
-- `7e95011` is step 2, the R4 requirement.
-- `a684b1e` is step 3, the `pinjaman` config.
+- `ed42ea5` is step 2, the R4 requirement.
+- `6aa1820` is step 3, the `pinjaman` config.
 
 The revi
 

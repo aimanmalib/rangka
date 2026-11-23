@@ -1,0 +1,8 @@
+{"status": "SIAP",
+ "potongan": "P1 AI_USAGE.md",
+ "komit": ["f4549bd"],
+ "deploy": [],
+ "ringkasan": "Added a one-page AI usage statement for the judges. It lists each AI tool used (Kiro, Kiro Crew, Claude Code, ElevenLabs voice), what each one made and the repository file that proves it. The README now links to it.",
+ "sebab": "",
+ "gambar": [],
+ "pilihan": []}

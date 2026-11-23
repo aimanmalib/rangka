@@ -1,3 +1,0 @@
-- P1 done: AI_USAGE.md written from session logs, kredit.tsv and decisions D94–D98; README Documentation row; D100.
-- Not run here (host tools are not in the cloud session): gilap fasa/readme, legasi semak, pagar, gerbang.sh, gitleaks.
-- PELAN is outside the repo and not in this session; the runner updates its Status. Next: P2 (video/JANA.json, host).

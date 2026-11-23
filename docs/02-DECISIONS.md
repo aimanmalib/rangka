@@ -1595,4 +1595,8 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   rendered once and committed, so the result does not depend on the build machine.
 - **Measured:** 6 cards, 1200×630, 20.7–23.3 KB (budget 300 KB); `next build` of laman then `GET /en` → `og:image`
   `https://rangka.sasateguh.com/og/en.png`, `og:title`, `twitter:card summary_large_image`; `/og/en.png` 200 `image/png`.
+- **Deployed (23 Nov 2026, image `140957a`):** laman, tempah and hadir. On each public `/en` page the raw HTML carries `og:image`,
+  `og:title` and `twitter:card summary_large_image`. Fetched with a WhatsApp and a Telegram bot user agent, each card answers
+  200 `image/png` (laman 23 444 B, tempah 22 564 B, hadir 21 171 B). WebKit iPhone 13 and a 320 px viewport, after scrolling: no
+  horizontal overflow (`scrollWidth` = `clientWidth`), and the page body is unchanged.
 - **Rollback:** `git revert` this change; deployed apps roll back with `deploy/deploy.sh --apl <app> --rollback`.

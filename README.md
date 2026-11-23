@@ -161,6 +161,7 @@ systems before, in separate private codebases; no code, schema or assets from th
 | File | What it holds |
 | --- | --- |
 | [docs/HOW-WE-USED-KIRO.md](docs/HOW-WE-USED-KIRO.md) | every Kiro feature, how it was used, the numbers and the evidence |
+| [AI_USAGE.md](AI_USAGE.md) | every AI tool used to make Rangka, what each one made, and the file that proves it |
 | [Glossary](docs/GLOSSARY.md) | the Malay words in code, folders and screens |
 | [docs/02-DECISIONS.md](docs/02-DECISIONS.md) | 95 decisions, each with why, what was measured and how to roll it back |
 | [docs/QUALITY-SWEEP.md](docs/QUALITY-SWEEP.md) | the WebKit sweep of the live URLs and what it fixed |

@@ -1550,3 +1550,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   autopilot then recreates it, pushes `main` and checks that the old tip hash returns 404 before P17.
 - **Rollback:** the old objects are still in the working repo (no `gc`, no reflog expiry); force-pushing the old tip (recorded
   outside git with the commit map) to both remotes restores the previous history.
+
+## D100: AI_USAGE.md — one page listing every AI tool, what it made and the evidence file (23 Nov 2026, jury package v2 P1, no Kiro session)
+
+- **Decision:** a root `AI_USAGE.md` lists the four AI tools used (Kiro CLI, Kiro Crew, Claude Code, ElevenLabs), what each one
+  made and the repository file that proves it, plus a "What we do not claim" list and the commands that re-count the numbers. The
+  README links it from the Documentation table; the README's `### AI disclosure` paragraph is unchanged.
+- **Why:** judging may use automated analysis of the repository (`docs/hantar/POLISI-AI.md` A2), so the AI story should sit in one
+  predictable file whose every line can be checked against the repo. Claims are limited to what the session logs, `kredit.tsv` and
+  decisions D94–D98 show; scripts with no Kiro session log (`scripts/galeri/`, the video project) are attributed to Claude Code.
+- **Measured:** `node scripts/angka.mjs --md`: 170 session logs, 154 credit rows, 1,594.42 credits; `claude-haiku-4.5` named in 20
+  logs; "Edited by Claude Code" in 135 logs; no AI SDK in `package.json` or `pnpm-lock.yaml` (grep for openai, `@anthropic`,
+  elevenlabs: 0).
+- **Rollback:** delete `AI_USAGE.md` and its README row.

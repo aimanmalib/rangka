@@ -12,6 +12,10 @@
       "/api/demo/mula"
     ]
   },
+  "meta": {
+    "urlAsas": "https://hadir-rangka.sasateguh.com",
+    "kadOg": { "lebar": 1200, "tinggi": 630, "bajetKb": 300 }
+  },
   "pwa": {
     "nama": "Hadir",
     "namaPendek": "Hadir",

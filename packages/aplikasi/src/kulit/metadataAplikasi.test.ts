@@ -27,5 +27,19 @@ describe("metadataAplikasi", () => {
     expect(hasil.title).toBe("T:nama");
     expect(hasil.description).toBe("T:keterangan");
     expect(hasil.icons).toEqual({ icon: "/ikon/a.svg" });
+    expect(hasil.openGraph).toBeUndefined();
+    expect(hasil.twitter).toBeUndefined();
+    expect(hasil.metadataBase).toBeUndefined();
+  });
+
+  it("adds link-preview metadata when validated meta is given", async () => {
+    const meta = { urlAsas: "https://contoh.example", kadOg: { lebar: 800, tinggi: 400, bajetKb: 100 } };
+    const hasil = await metadataAplikasi(Promise.resolve({ locale: "en" }), "/ikon/a.svg", meta);
+    expect(hasil.title).toBe("T:nama");
+    expect(hasil.icons).toEqual({ icon: "/ikon/a.svg" });
+    expect(new URL(String(hasil.metadataBase)).protocol).toBe("https:");
+    expect(hasil.openGraph?.title).toBe("T:nama");
+    expect(hasil.openGraph).toMatchObject({ images: [{ url: "/og/en.png" }] });
+    expect(hasil.twitter).toMatchObject({ card: "summary_large_image" });
   });
 });

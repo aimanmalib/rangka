@@ -1,3 +1,4 @@
+import { metadataKongsi, muatMeta } from "@rangka/aplikasi/meta";
 import { isLokaliti, lokaliti } from "@rangka/teras";
 import "@rangka/ui/tokens.css";
 import type { Metadata, Viewport } from "next";
@@ -7,7 +8,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { konfigLaman } from "@/lib/konfigLaman";
+import konfigMentah from "../../../konfig.json" with { type: "json" };
 import "./global.css";
+
+const meta = muatMeta(konfigMentah.meta);
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -41,6 +45,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     icons: { icon: "/ikon/rangka.svg", apple: "/ikon/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: konfigLaman.pwa.namaPendek, statusBarStyle: "default" },
+    ...(isLokaliti(locale)
+      ? metadataKongsi({
+          meta,
+          lokaliti: locale,
+          tajuk: t("laman.tajukMeta"),
+          keterangan: t("laman.keteranganMeta"),
+          namaLaman: konfigLaman.pwa.nama,
+          altKad: t("laman.kadOgAlt"),
+        })
+      : {}),
   };
 }
 

@@ -1,13 +1,13 @@
 {
- "_nota": "Engine view of the demo video voice track. The film itself was composed by the kit in docs/hantar/video (D97, D98) and is not rebuilt here; skrip.json links to that kit's script. Voice = the owner's cloned voice; do not change the voice id.",
- "video": {
-  "nama": "rangka",
-  "awalan_filedrop": "rangka-",
-  "suara": {
-   "id": "Ote1SdIQw1HEueVQdGnX",
-   "model": "eleven_v3",
-   "bahasa": "en"
-  }
- },
- "suara": {}
+  "_nota": "Engine view of the demo video voice track. The film itself was composed by the kit in docs/hantar/video (D97, D98) and is not rebuilt here; skrip.json links to that kit's script. Voice = the owner's cloned voice; do not change the voice id.",
+  "video": {
+    "nama": "rangka",
+    "awalan_filedrop": "rangka-",
+    "suara": {
+      "id": "Ote1SdIQw1HEueVQdGnX",
+      "model": "eleven_v3",
+      "bahasa": "en"
+    }
+  },
+  "suara": {}
 }

@@ -1580,3 +1580,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   −16.5 LUFS, −3.2 dBTP, 1920×1080 (V3–V5 pass); raw RGB of frames at 0, 60 and 140 s identical to the P15c file; `JANA.json`
   `sha256_mp4` = sha256 of the submitted file (`20e3ad7b…`).
 - **Rollback:** copy the kept P15c file back over the submitted file and `git revert` this change.
+
+## D102: Link-preview metadata from one shared helper; OG cards rendered from the design tokens (23 Nov 2026, jury package v2, Kiro P20-1)
+
+- **Decision:** laman, tempah and hadir publish Open Graph and Twitter-card tags through one helper,
+  `packages/aplikasi/src/meta/metadataKongsi.ts` (Next Metadata API: `metadataBase`, `openGraph`, `twitter` `summary_large_image`). The
+  public origin and the card size and weight budget live in a `meta` block of each app's `konfig.json`, validated by zod at module load.
+  Card text comes from the message files (BM + EN, new `kadOgAlt` alt text). Cards are static PNGs in `apps/<app>/public/og/<locale>.png`,
+  rendered by `scripts/kad-og.mjs` with sharp (already present through next) from `packages/ui/tokens.css` colours, the app's own icon
+  and its name and description. Pinjam is not deployed and keeps no preview tags.
+- **Why:** shared demo links showed no picture or title. The origin must come from config, not code, because tempah/hadir only knew a
+  localhost auth origin. Sharp over Playwright for the cards: Playwright is not a Node dependency of this repo (the e2e suite is
+  Python), and sharp already renders the PWA icons, so no new package. Text falls back to installed fonts (DejaVu Sans); the cards are
+  rendered once and committed, so the result does not depend on the build machine.
+- **Measured:** 6 cards, 1200×630, 20.7–23.3 KB (budget 300 KB); `next build` of laman then `GET /en` → `og:image`
+  `https://rangka.sasateguh.com/og/en.png`, `og:title`, `twitter:card summary_large_image`; `/og/en.png` 200 `image/png`.
+- **Rollback:** `git revert` this change; deployed apps roll back with `deploy/deploy.sh --apl <app> --rollback`.

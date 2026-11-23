@@ -8,6 +8,7 @@
   },
   "aplikasi": {
     "nama": "Hadir",
+    "kadOgAlt": "Hadir logo and name on the Rangka green board",
     "keterangan": "Mark attendance for a class, meeting or shift with a rotating code shown on the screen.",
     "tajuk": "Attendance with a rotating code",
     "pengenalan": "Open a session, show the code on the screen, and let everyone mark themselves present from their phone.",

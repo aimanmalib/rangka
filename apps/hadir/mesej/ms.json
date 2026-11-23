@@ -8,6 +8,7 @@
   },
   "aplikasi": {
     "nama": "Hadir",
+    "kadOgAlt": "Logo dan nama Hadir atas papan hijau Rangka",
     "keterangan": "Tanda hadir kelas, mesyuarat atau syif dengan kod yang bertukar dan dipaparkan di skrin.",
     "tajuk": "Tanda hadir dengan kod yang bertukar",
     "pengenalan": "Buka satu sesi, paparkan kod di skrin, dan biar semua orang menanda hadir sendiri dari telefon mereka.",

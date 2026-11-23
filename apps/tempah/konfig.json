@@ -6,6 +6,10 @@
     "cacheHtml": "private, no-cache, no-transform",
     "tanpaSimpan": ["/:locale/o/:slug/laporan/csv", "/o/:slug/laporan/csv", "/api/demo/mula"]
   },
+  "meta": {
+    "urlAsas": "https://tempah-rangka.sasateguh.com",
+    "kadOg": { "lebar": 1200, "tinggi": 630, "bajetKb": 300 }
+  },
   "pwa": {
     "nama": "Tempah",
     "namaPendek": "Tempah",

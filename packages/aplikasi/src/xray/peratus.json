@@ -1,24 +1,24 @@
 {
   "hadir": {
     "aplikasi": {
-      "baris": 8699,
+      "baris": 8702,
       "fail": 125
     },
     "peratusRangka": 48,
     "rangka": {
-      "baris": 8027,
-      "fail": 148
+      "baris": 8117,
+      "fail": 150
     }
   },
   "tempah": {
     "aplikasi": {
-      "baris": 6175,
+      "baris": 6178,
       "fail": 100
     },
     "peratusRangka": 57,
     "rangka": {
-      "baris": 8027,
-      "fail": 148
+      "baris": 8117,
+      "fail": 150
     }
   }
 }

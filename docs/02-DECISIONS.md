@@ -1563,3 +1563,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   logs; "Edited by Claude Code" in 135 logs; no AI SDK in `package.json` or `pnpm-lock.yaml` (grep for openai, `@anthropic`,
   elevenlabs: 0).
 - **Rollback:** delete `AI_USAGE.md` and its README row.
+
+## D101: Engine proof `video/JANA.json` for the final video without rebuilding the film (23 Nov 2026, jury package v2 P2, no Kiro session)
+
+- **Decision:** the jury-package video engine is used only for its final step: two-pass loudness normalisation of the reviewed P15c
+  film (`akhir --masuk`, picture stream copied unchanged) and the record `video/JANA.json` (engine name, voice origin per spoken line,
+  V3–V5 measurements, sha256 of the file given to judges). The submitted video file is replaced by this output; the previous file is
+  kept beside it as the rollback copy. The engine's film scaffolding (`filem.json`, `index.tmpl`, `hyperframes.json`) is not
+  tracked, and `JANA.json` says `filem: null`, because the film was composed by the kit in `docs/hantar/video` (D97, D98), not by the
+  engine. `video/skrip.json` is a relative symlink to `docs/hantar/video/skrip.json` (one script, no copy); `video/garis.json` holds
+  only the voice block (same cloned voice id as the kit). The voice cache, `video/out/` and `video/demo.mp4` are git-ignored.
+- **Why:** the jury package now checks for an engine record next to the video or in `video/JANA.json`. Rebuilding the film would
+  throw away a frame-by-frame review (D98) and spend voice credits for no change; the final step proves the voice lines came from
+  the owner's cloned voice and that the file judges see is the one measured.
+- **Measured:** `akhir` exit 0 in 24 s with no voice generation (13 lines served from cache); new file 146.0 s video / 145.98 s audio,
+  −16.5 LUFS, −3.2 dBTP, 1920×1080 (V3–V5 pass); raw RGB of frames at 0, 60 and 140 s identical to the P15c file; `JANA.json`
+  `sha256_mp4` = sha256 of the submitted file (`20e3ad7b…`).
+- **Rollback:** copy the kept P15c file back over the submitted file and `git revert` this change.

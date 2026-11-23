@@ -37,3 +37,5 @@ Semua dari `docs/hantar/video/` (Node 22 di hadapan PATH; pelayar melalui `~/ops
 3. **Garis masa:** `garis.json` (masa babak, mula suara, peristiwa diikat pada perkataan, teks skrin). `vp data .` → `vp pegun . l <t>…` untuk semak.
 4. **Render:** `vp render . l --selari 3` → `vp bunyi .` → `VP_FILEDROP=work vp gabung .` → `bash siap.sh` (tindih rakaman Kiro, LUFS, ukur,
    salin ke FILE DROP).
+5. **Bukti enjin (JANA):** dari akar repo, `pakej video akhir . --masuk <video siap>` → `video/demo.mp4` (loudnorm dua laluan, imej disalin
+   tanpa diubah) + `video/JANA.json` (asal suara setiap baris, ukuran V3–V5, sha256 fail juri). Filem TIDAK dibina semula (D101).

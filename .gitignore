@@ -15,3 +15,8 @@ test-results/
 
 # Python bytecode (e2e geometry check)
 __pycache__/
+
+# Video engine cache and renders (voice cache, mp4) are not tracked; video/JANA.json is.
+video/work/
+video/out/
+video/demo.mp4

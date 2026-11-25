@@ -1548,6 +1548,9 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   repository is deleted and created again (still private, no stars or forks, no pull requests) and the clean history is
   pushed; GitHub Support garbage collection is the slower alternative. Deleting the repository is the owner's step; the
   autopilot then recreates it, pushes `main` and checks that the old tip hash returns 404 before P17.
+- **Measured (25 Nov):** the owner had the repository deleted; it was created again (private), Dependabot alerts on, Depot app
+  re-added, and only `main` pushed (no tags). Through the API the old tip hash now returns "No commit found" (HTTP 422) and the
+  removed PRD file at its old blob ref returns HTTP 404, while the current tip and the first rewritten commit return 200.
 - **Rollback:** the old objects are still in the working repo (no `gc`, no reflog expiry); force-pushing the old tip (recorded
   outside git with the commit map) to both remotes restores the previous history.
 

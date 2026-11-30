@@ -19,7 +19,7 @@
 - **Checks reported by Kiro:** vitest `packages/aplikasi/src/kulit` + `masuk` 98 tests passed; typecheck passed; lint only the 13
   git-ignored `video/work/suara/*.json` errors. No unit test for the async helper (its only pure part is key → `t()`; the prompt said
   not to mock Next); the e2e covers the pages.
-- **Orchestrator check:** `python3 ~/ops/pagar/pagar.py semak` → `pagar LULUS`.
+- **Orchestrator check:** the repository duplicate guard (`pagar semak`) → `pagar LULUS`.
 
 ## Edited by Claude Code (orchestrator)
 

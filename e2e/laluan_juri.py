@@ -17,11 +17,11 @@ WebKit, two profiles (iPhone 13 and 1440x900), BM and EN. Each check prints LULU
 Without --db (for example against the live demo) nothing is cleaned: live demo copies expire on their own.
 
 Usage (local dev servers; the Tempah/Hadir servers need RANGKA_DEMO_RAHSIA of >= 32 characters):
-  ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/laluan_juri.py --laman http://localhost:3100 \
+  python3 e2e/laluan_juri.py --laman http://localhost:3100 \
       --tempah http://localhost:3101 --hadir http://localhost:3102 --db state/rangka.db
   Saturday (restart the Tempah dev server first with
   NODE_OPTIONS="--import $PWD/e2e/jam_palsu.mjs" RANGKA_JAM_PALSU=2026-12-05T09:00:00+08:00):
-  ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/laluan_juri.py --tempah http://localhost:3101 --sabtu --db state/rangka.db
+  python3 e2e/laluan_juri.py --tempah http://localhost:3101 --sabtu --db state/rangka.db
 Live: --laman https://rangka.sasateguh.com --tempah https://tempah-rangka.sasateguh.com --hadir https://hadir-rangka.sasateguh.com
 Screenshots (--gambar or $AUTOPILOT_BUKTI_DIR): juri-<profil>-<lang>-<langkah>.png.
 """

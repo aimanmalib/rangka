@@ -20,3 +20,6 @@
 ## Edited by Claude Code (orchestrator)
 
 - The prompt, this log, the `kredit.tsv` row, one line in D103.
+- After J1-6 the orchestrator ran `pnpm xray:jana` (generated output only, as in `140957a`): `packages/aplikasi/src/xray/peratus.json`
+  (skeleton and app line counts after J1) and `asal-usul.json` (the J1 Kiro sessions now listed). The remote gate's X-ray freshness
+  test (`scripts/peratus-rangka.test.mjs`) had failed on the stale counts.

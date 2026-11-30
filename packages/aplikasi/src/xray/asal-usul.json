@@ -233,6 +233,16 @@
           "id": "P12b-3",
           "kredit": 26.35,
           "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "J1-1",
+          "kredit": 6.33,
+          "log": "docs/kiro/sesi/J1-1-cta-juri.md"
+        },
+        {
+          "id": "J1-2",
+          "kredit": 20,
+          "log": "docs/kiro/sesi/J1-2-hari-penuh.md"
         }
       ],
       "spec": "demo R3"
@@ -406,6 +416,11 @@
           "id": "P12b-3",
           "kredit": 26.35,
           "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "J1-1",
+          "kredit": 6.33,
+          "log": "docs/kiro/sesi/J1-1-cta-juri.md"
         }
       ],
       "spec": "rangka-teras R4"

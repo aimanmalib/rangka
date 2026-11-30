@@ -1604,11 +1604,11 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   horizontal overflow (`scrollWidth` = `clientWidth`), and the page body is unchanged.
 - **Rollback:** `git revert` this change; deployed apps roll back with `deploy/deploy.sh --apl <app> --rollback`.
 
-## D103: Judges' first minute — "Try" buttons where a judge lands, and a demo copy that opens on a full day (30 Nov 2026, jury round 2 J1, Kiro J1-1..J1-5)
+## D103: Judges' first minute — "Try" buttons where a judge lands, and a demo copy that opens on a full day (30 Nov 2026, jury round 2 J1, Kiro J1-1..J1-6)
 
 - **Decision:** (1) the laman hero shows one "Try <app>" link per ready demo of `apps/laman/konfig.json`, straight to
   `<app>/<lang>/masuk?demo=1`; "Sign in" stays in the header only. (2) The Tempah and Hadir home pages carry the existing demo
-  buttons ("Try as admin" / "Try as teacher") and a plain sign-in link; Tempah's home link to the template organisation is gone.
+  buttons ("Try as admin" / "Try as teacher") and a sign-in link to the same entry URL `/masuk?demo=1` (J1-6); Tempah's home link to the template organisation is gone.
   (3) On `/masuk` the demo block is always above the password form. (4) `apps/tempah/benih.json` gets three day-0 bookings
   (08:00–11:00: one approved, one pending, one by each demo role); day 0 = the seed day if it is open and its first slot is still
   ahead, else the next open day. (5) The Tempah clone shifts by whole local days so that the template's EARLIEST booking date lands on
@@ -1623,7 +1623,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** local dev servers, fresh DB: `e2e/laluan_juri.py` 41 checks 0 failed (iPhone 13 + 1440, BM + EN; grid 3 bookings,
   1 pending; `scrollWidth` = `clientWidth`); Saturday test clock (`e2e/jam_palsu.mjs`): 9 checks 0 failed, Saturday 5 Dec → Monday
   7 Dec with the line; `pnpm demo:set-semula` twice = the same 20 tables. Unit tests 78 files / 878 passed. `pagar semak` LULUS after J1-4/J1-5 moved the two home pages onto one shared
-  helper (`packages/aplikasi/src/kulit/halamanRumah.tsx`). Kiro credits 42.67 over five sessions (J1-1..J1-5).
+  helper (`packages/aplikasi/src/kulit/halamanRumah.tsx`). Kiro credits 44.76 over six sessions (J1-1..J1-6).
 - **Deployed (30 Nov 2026 UTC, image `f1ae0fe`):** tempah, hadir, laman (`deploy/deploy.sh --apl …`, each healthy, demo reset ran,
   public check OK). Live `e2e/laluan_juri.py` against the three hosts: 40 checks, 0 failed (today's Tempah grid of a fresh demo copy:
   8 bookings, 4 pending); 320 px WebKit on six pages: `scrollWidth` = `clientWidth` = 320, no `backdrop-filter`/blur;

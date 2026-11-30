@@ -6,6 +6,7 @@ import ms from "@rangka/teras/mesej/ms.json" with { type: "json" };
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { laluanMasukDemo } from "../masuk/keadaanDemo";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(""),
@@ -41,7 +42,7 @@ function render(l: Lokal, dengan: boolean): string {
         demo={dengan ? { butang, umurJam: 6, tetingkapMinit: 17 } : undefined}
         togolBahasa={<span data-uji="togol" />}
         pautanMasuk={
-          <a href="/masuk" data-uji="masuk">
+          <a href={laluanMasukDemo} data-uji="masuk">
             masuk
           </a>
         }
@@ -61,7 +62,7 @@ describe("RumahAplikasi", () => {
       expect(html).toContain(pengenalan);
       expect(html).toContain('data-uji="togol"');
       expect(html).toContain('data-uji="xray"');
-      expect(html).toContain('href="/masuk"');
+      expect(html).toContain(`href="${laluanMasukDemo}"`);
       expect(html.indexOf('data-uji="togol"')).toBeLessThan(html.indexOf('data-uji="xray"'));
     }
   });

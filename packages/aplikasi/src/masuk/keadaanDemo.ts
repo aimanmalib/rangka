@@ -4,6 +4,9 @@
 
 import type { KodRalatDemo } from "../demo/mulaHttp";
 
+/** The one public entry URL of an app's sign-in page (demo block on top), relative to the locale. */
+export const laluanMasukDemo = "/masuk?demo=1";
+
 export interface KeadaanDemo {
   /** True when the block sits above the password form. The block is now always above whenever it exists. */
   diAtas: boolean;

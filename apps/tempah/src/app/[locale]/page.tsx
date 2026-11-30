@@ -1,5 +1,6 @@
 import { halamanRumah } from "@rangka/aplikasi/kulit/rumah";
 import s from "@rangka/aplikasi/kulit.module.css";
+import { laluanMasukDemo } from "@rangka/aplikasi/masuk";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import TogolBahasaApp from "@/kerangka/TogolBahasaApp";
@@ -18,7 +19,7 @@ export default function LamanUtama({ params }: { params: Promise<{ locale: strin
       masuk: "masuk.tajuk",
     },
     pautanMasuk: (teks) => (
-      <Link href="/masuk" className={s.pautan}>
+      <Link href={laluanMasukDemo} className={s.pautan}>
         {teks}
       </Link>
     ),

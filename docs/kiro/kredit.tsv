@@ -159,3 +159,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-30	J1-3	7.59	2409.29	meter sesi Kiro + kiro-cli /usage	sauh klon = tempahan templat terawal; set semula Hadir tidak berubah (auto, --agent rangka V2); /usage selepas = 1590.71/4000
 2026-11-30	J1-4	4.47	2405.06	meter sesi Kiro + kiro-cli /usage	komponen RumahAplikasi dikongsi Tempah/Hadir (pendua pagar dari J1-1) (auto, --agent rangka V2); 1590.71 → 1595.18/4000
 2026-11-30	J1-5	4.28	2400.53	meter sesi Kiro + kiro-cli /usage	pembantu pelayan halamanRumah; dua halaman rumah jadi pemanggil kecil (auto, --agent rangka V2); /usage selepas = 1599.47/4000
+2026-11-30	J1-6	2.09	2398.44	meter sesi Kiro + kiro-cli /usage	URL masuk demo kanonik /masuk?demo=1 pada halaman rumah Tempah/Hadir (auto, --agent rangka V2); /usage selepas = 1601.56/4000

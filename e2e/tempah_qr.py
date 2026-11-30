@@ -156,11 +156,11 @@ def jalan(s, b, h: dict) -> None:
         pg.goto(d.get("teks") or jangka, wait_until="networkidle", timeout=120_000)
         di_masuk = "/masuk" in pg.url and f"sumber%3D{sid}" in pg.url
         pg.wait_for_function("() => !!document.querySelector('input[type=email]') && "
-                             "Object.keys(document.querySelector('form')).some(k => k.startsWith('__react'))",
+                             "Object.keys(document.querySelector('form:has(input[type=password])')).some(k => k.startsWith('__react'))",
                              timeout=60_000)
         pg.fill("input[type=email]", h["emel"]["staf"])
         pg.fill("input[type=password]", h["kata"])
-        pg.click("button[type=submit]")
+        pg.click("form:has(input[type=password]) button[type=submit]")  # the demo block sits above the form (J1)
         pg.wait_for_url(lambda u: "/masuk" not in u, timeout=60_000)
         pg.wait_for_selector("tbody tr", timeout=60_000)
         lajur = pg.locator("thead th[scope=col]").count()

@@ -1603,3 +1603,26 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   200 `image/png` (laman 23 444 B, tempah 22 564 B, hadir 21 171 B). WebKit iPhone 13 and a 320 px viewport, after scrolling: no
   horizontal overflow (`scrollWidth` = `clientWidth`), and the page body is unchanged.
 - **Rollback:** `git revert` this change; deployed apps roll back with `deploy/deploy.sh --apl <app> --rollback`.
+
+## D103: Judges' first minute — "Try" buttons where a judge lands, and a demo copy that opens on a full day (30 Nov 2026, jury round 2 J1, Kiro J1-1..J1-5)
+
+- **Decision:** (1) the laman hero shows one "Try <app>" link per ready demo of `apps/laman/konfig.json`, straight to
+  `<app>/<lang>/masuk?demo=1`; "Sign in" stays in the header only. (2) The Tempah and Hadir home pages carry the existing demo
+  buttons ("Try as admin" / "Try as teacher") and a plain sign-in link; Tempah's home link to the template organisation is gone.
+  (3) On `/masuk` the demo block is always above the password form. (4) `apps/tempah/benih.json` gets three day-0 bookings
+  (08:00–11:00: one approved, one pending, one by each demo role); day 0 = the seed day if it is open and its first slot is still
+  ahead, else the next open day. (5) The Tempah clone shifts by whole local days so that the template's EARLIEST booking date lands on
+  the copy's first open day (empty template: the first open day on/after the seed date); the reset seeds Tempah at the template's own
+  `disemai_pada`, Hadir at the reset instant as before. (6) With no `?tarikh` and today closed, the day grid shows the first open day
+  in the booking window with one BM/EN line; an explicit closed date keeps the "Closed on this date" panel.
+- **Why:** the jury round 2 review and our own control run (`e2e/laluan_juri.py` against the live demo: 28 of 32 checks failed)
+  showed a dead end in the first minute: the hero buttons led to an e-mail + password form, the app home pages had no demo button,
+  and a fresh demo copy showed an empty (weekday) or closed (weekend) grid. These are fixes to the path a judge already takes, not new
+  features: the buttons, demo route, seed and clone already existed. The anchor is the template's data (earliest booking), not a
+  re-derived seed rule, because a rule can drift from the rows already in a long-lived database (Kiro found exactly that drift in J1-2).
+- **Measured:** local dev servers, fresh DB: `e2e/laluan_juri.py` 41 checks 0 failed (iPhone 13 + 1440, BM + EN; grid 3 bookings,
+  1 pending; `scrollWidth` = `clientWidth`); Saturday test clock (`e2e/jam_palsu.mjs`): 9 checks 0 failed, Saturday 5 Dec → Monday
+  7 Dec with the line; `pnpm demo:set-semula` twice = the same 20 tables. Unit tests 78 files / 878 passed. `pagar semak` LULUS after J1-4/J1-5 moved the two home pages onto one shared
+  helper (`packages/aplikasi/src/kulit/halamanRumah.tsx`). Kiro credits 42.67 over five sessions (J1-1..J1-5).
+- **Rollback:** `git revert` the J1 commit; deployed apps `deploy/deploy.sh --apl <laman|tempah|hadir> --rollback`. The day-0 rows a
+  reset added to the template stay harmless after a revert (they are ordinary template bookings; the next nightly reset keeps them).

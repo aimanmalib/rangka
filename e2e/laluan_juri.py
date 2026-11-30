@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""The judges' first minute (J1): from the laman to a FULL Tempah day grid in at most two clicks, without typing.
+
+WebKit, two profiles (iPhone 13 and 1440x900), BM and EN. Each check prints LULUS/GAGAL with measurements:
+  (a) laman /<lang>: the hero has one "Try <app>" link per ready demo of apps/laman/konfig.json (`a[data-cta=<kunci>]`),
+      each pointing at `<urlAsas>/<lang>/masuk?demo=1`; the hero has no sign-in link; the header has one;
+  (b) CLICK 1 = the Tempah hero link (local run: its path is opened on --tempah, the origin of the konfig URL is the live
+      host), then the demo block sits ABOVE the password form;
+  (c) CLICK 2 = "Try as admin" -> the org home of a new demo copy shows a day grid with >= 3 booking cells, at least one
+      pending; no horizontal overflow; no key was typed (the script never types);
+  (d) Tempah /<lang> and Hadir /<lang> home pages carry the admin and teacher demo buttons themselves;
+  (e) /masuk without ?demo=1 on Tempah and Hadir: the demo block is above the password form.
+--sabtu: the Tempah server runs with the test clock on a Saturday (e2e/jam_palsu.mjs, RANGKA_JAM_PALSU); only (c) is
+  run there, and the grid must show the next open day (the date in ?tarikh-less view is not the server's Saturday),
+  carry the "next open day" line, and hold >= 3 booking cells.
+--db: also check `pnpm demo:set-semula` twice = the same state (every table but `audit`), and clean up at the end.
+Without --db (for example against the live demo) nothing is cleaned: live demo copies expire on their own.
+
+Usage (local dev servers; the Tempah/Hadir servers need RANGKA_DEMO_RAHSIA of >= 32 characters):
+  ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/laluan_juri.py --laman http://localhost:3100 \
+      --tempah http://localhost:3101 --hadir http://localhost:3102 --db state/rangka.db
+  Saturday (restart the Tempah dev server first with
+  NODE_OPTIONS="--import $PWD/e2e/jam_palsu.mjs" RANGKA_JAM_PALSU=2026-12-05T09:00:00+08:00):
+  ~/ops/autopilot/bin/ujian-pelayar.sh python3 e2e/laluan_juri.py --tempah http://localhost:3101 --sabtu --db state/rangka.db
+Live: --laman https://rangka.sasateguh.com --tempah https://tempah-rangka.sasateguh.com --hadir https://hadir-rangka.sasateguh.com
+Screenshots (--gambar or $AUTOPILOT_BUKTI_DIR): juri-<profil>-<lang>-<langkah>.png.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import sqlite3
+import sys
+import time
+from contextlib import closing
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.sync_api import Page, sync_playwright
+
+from demo_asas import (AKAR, Semakan, asal_url, baca_json, bersih_demo, cari_butang, foto, konteks_demo, langkah,
+                       limpah, tekan_demo)
+
+LANG = ("en", "ms")
+BLOK_DEMO = "[data-rangka=demo]"
+
+
+def mesej(app: str, lang: str, kunci: str) -> str | None:
+    """A message of apps/<app>/mesej/<lang>.json (then packages/teras) by dotted key; None when absent."""
+    for f in (AKAR / f"apps/{app}/mesej/{lang}.json", AKAR / f"packages/teras/mesej/{lang}.json"):
+        nilai = baca_json(f)
+        for b in kunci.split("."):
+            nilai = nilai.get(b) if isinstance(nilai, dict) else None
+            if nilai is None:
+                break
+        if isinstance(nilai, str):
+            return nilai
+    return None
+
+
+def demo_laman() -> list[dict]:
+    return [d for d in baca_json(AKAR / "apps/laman/konfig.json")["demo"] if d.get("sedia")]
+
+
+def ke_tempatan(href: str, url: str) -> str:
+    """The same path and query on the server under test (a local run cannot follow the live host)."""
+    u = urlparse(href)
+    return f"{url}{u.path}{'?' + u.query if u.query else ''}"
+
+
+def blok_di_atas(pg: Page) -> dict:
+    """Top of the demo block and of the e-mail field of the password form."""
+    return pg.evaluate("""() => {
+      const b = document.querySelector('[data-rangka=demo]'), e = document.querySelector('input[type=email]');
+      return {blok: b ? Math.round(b.getBoundingClientRect().top + scrollY) : null,
+              emel: e ? Math.round(e.getBoundingClientRect().top + scrollY) : null};
+    }""")
+
+
+def isi_grid(pg: Page, lang: str) -> dict:
+    """Booking cells of the day grid: every [data-sel] that is not a free button, not a free/unavailable span."""
+    kosong = mesej("tempah", lang, "tempah.slot.kosong")
+    tidak = mesej("tempah", lang, "tempah.slot.tidakBoleh")
+    tunggu = mesej("tempah", lang, "status.menunggu")
+    pg.wait_for_selector("[data-sel]", timeout=60_000)
+    return pg.evaluate("""([kosong, tidak, tunggu]) => {
+      const sel = [...document.querySelectorAll('[data-sel]')].filter(e => e.tagName !== 'BUTTON');
+      const isi = sel.filter(e => { const t = e.innerText.trim(); return t && t !== kosong && t !== tidak; });
+      const kepala = isi.filter(e => e.children.length && [...e.children].some(c => c.innerText.trim() && getComputedStyle(c).position !== 'absolute'));
+      return {sel: document.querySelectorAll('[data-sel]').length, tempahan: kepala.length,
+              menunggu: kepala.filter(e => e.innerText.includes(tunggu)).length};
+    }""", [kosong, tidak, tunggu])
+
+
+def semak_laman(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None) -> str | None:
+    """(a); returns the Tempah CTA href."""
+    pg.goto(f"{a.laman}/{lang}", wait_until="networkidle", timeout=120_000)
+    hero = pg.locator("section[aria-labelledby=tajuk-laman]")
+    hasil = {}
+    for dm in demo_laman():
+        jangka = f"{dm['urlAsas']}/{lang}/masuk?demo=1"
+        link = hero.locator(f"a[data-cta='{dm['kunci']}']")
+        href = link.first.get_attribute("href") if link.count() else None
+        teks = link.first.inner_text().strip() if link.count() else None
+        label_jangka = mesej("laman", lang, f"laman.cuba.{dm['kunci']}")
+        s.rekod(f"{label} {lang} (a) CTA wira {dm['kunci']}", href == jangka and teks is not None and teks == label_jangka,
+                {"href": href, "jangka": jangka, "teks": teks})
+        hasil[dm["kunci"]] = href
+    masuk_wira = hero.locator(f"a[href$='/{lang}/masuk']").count()
+    masuk_kepala = pg.locator(f"header a[href$='/{lang}/masuk']").count()
+    s.rekod(f"{label} {lang} (a) Sign in di kepala sahaja", masuk_wira == 0 and masuk_kepala == 1,
+            {"wira": masuk_wira, "kepala": masuk_kepala})
+    sw, cw = limpah(pg)
+    s.rekod(f"{label} {lang} (a) tiada limpahan laman", sw <= cw, {"scrollWidth": sw, "clientWidth": cw})
+    foto(pg, d, f"juri-{label}-{lang}-laman")
+    return hasil.get("tempah")
+
+
+def semak_grid(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None, sabtu: bool) -> None:
+    """(c): press admin on the current sign-in page, then measure the grid."""
+    slug, saat = tekan_demo(pg, lang, "admin", a.bajet_s)
+    g = isi_grid(pg, lang)
+    sw, cw = limpah(pg)
+    s.rekod(f"{label} {lang} (c) grid berisi selepas klik 2", g["tempahan"] >= 3 and g["menunggu"] >= 1 and sw <= cw,
+            {**g, "saat": saat, "scrollWidth": sw, "clientWidth": cw, "slug_awalan": slug[:5]})
+    if sabtu:
+        templat = mesej("tempah", lang, "tempah.grid.lompatHariBuka") or ""
+        awalan = templat.split("{")[0].strip()
+        ada = bool(awalan) and awalan in pg.inner_text("main")
+        s.rekod(f"{label} {lang} (c) Sabtu: baris hari buka berikutnya", ada, {"awalan": awalan})
+    foto(pg, d, f"juri-{label}-{lang}-grid")
+
+
+def semak_rumah(s: Semakan, pg: Page, url: str, app: str, lang: str, label: str, d: Path | None) -> None:
+    """(d) + (e)."""
+    pg.goto(f"{url}/{lang}", wait_until="networkidle", timeout=120_000)
+    ada = {k: cari_butang(pg, lang, k)[0].count() for k in ("admin", "guru")}
+    s.rekod(f"{label} {lang} (d) {app} rumah: butang demo", all(v == 1 for v in ada.values()), ada)
+    foto(pg, d, f"juri-{label}-{lang}-{app}-rumah")
+    pg.goto(f"{url}/{lang}/masuk", wait_until="networkidle", timeout=120_000)
+    k = blok_di_atas(pg)
+    s.rekod(f"{label} {lang} (e) {app} /masuk: demo di atas borang",
+            k["blok"] is not None and k["emel"] is not None and k["blok"] < k["emel"], k)
+
+
+def profil(p) -> dict:
+    return {"iphone13": dict(p.devices["iPhone 13"]), "1440": {"viewport": {"width": 1440, "height": 900}}}
+
+
+def jalan(s: Semakan, b, p, a, d: Path | None) -> None:
+    for label, opts in profil(p).items():
+        for lang in LANG:
+            ctx, _ = konteks_demo(b, opts, f"{label}-{lang}")
+            pg = ctx.new_page()
+            try:
+                if a.sabtu:
+                    pg.goto(f"{a.tempah}/{lang}/masuk?demo=1", wait_until="networkidle", timeout=120_000)
+                    langkah(s, f"{label} {lang} (c) Sabtu", lambda: semak_grid(s, pg, a, lang, label, d, True))
+                    continue
+                href = langkah(s, f"{label} {lang} (a)", lambda: semak_laman(s, pg, a, lang, label, d))
+                if href:
+                    # click 1: the live run clicks the link itself; a local run opens the same path on --tempah
+                    if asal_url(href) == asal_url(a.tempah):
+                        pg.locator("a[data-cta='tempah']").first.click()
+                        pg.wait_for_load_state("networkidle")
+                    else:
+                        pg.goto(ke_tempatan(href, a.tempah), wait_until="networkidle", timeout=120_000)
+                    k = blok_di_atas(pg)
+                    s.rekod(f"{label} {lang} (b) klik 1 -> demo di atas borang",
+                            k["blok"] is not None and (k["emel"] is None or k["blok"] < k["emel"]), {**k, "url": pg.url})
+                    langkah(s, f"{label} {lang} (c)", lambda: semak_grid(s, pg, a, lang, label, d, False))
+                for app, url in (("tempah", a.tempah), ("hadir", a.hadir)):
+                    langkah(s, f"{label} {lang} (d/e) {app}", lambda: semak_rumah(s, pg, url, app, lang, label, d))
+            finally:
+                ctx.close()
+
+
+def cap_db(db: Path) -> dict[str, str]:
+    """Count + hash of the sorted rows of every table but `audit` (and the migration journals)."""
+    with closing(sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True, timeout=30)) as c:
+        jadual = [r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' "
+                                          "AND name NOT LIKE '%migrations%' AND name <> 'audit' ORDER BY name")]
+        hasil = {}
+        for j in jadual:
+            baris = sorted(repr(r) for r in c.execute(f'SELECT * FROM "{j}"'))
+            hasil[j] = f"{len(baris)}:{hashlib.sha256(chr(10).join(baris).encode()).hexdigest()[:12]}"
+        return hasil
+
+
+def semak_set_semula(s: Semakan, db: Path) -> None:
+    rc1 = bersih_demo(db)
+    satu = cap_db(db)
+    rc2 = bersih_demo(db)
+    dua = cap_db(db)
+    beza = sorted(k for k in set(satu) | set(dua) if satu.get(k) != dua.get(k))
+    s.rekod("pnpm demo:set-semula dua kali = keadaan sama", rc1 == 0 and rc2 == 0 and not beza,
+            {"rc": [rc1, rc2], "jadual": len(satu), "beza": beza})
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--laman", default=os.environ.get("LAMAN_URL", "http://localhost:3100"))
+    ap.add_argument("--tempah", default=os.environ.get("TEMPAH_URL", "http://localhost:3101"))
+    ap.add_argument("--hadir", default=os.environ.get("HADIR_URL", "http://localhost:3102"))
+    ap.add_argument("--db", default=None, help="local SQLite database of the servers (enables cleanup + reset check)")
+    ap.add_argument("--sabtu", action="store_true", help="the Tempah server runs on the Saturday test clock")
+    ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
+    ap.add_argument("--bajet-s", type=float, default=60.0)
+    a = ap.parse_args()
+    db = Path(a.db).resolve() if a.db else None
+    d = Path(a.gambar) if a.gambar else None
+    if d is not None:
+        d.mkdir(parents=True, exist_ok=True)
+    s = Semakan()
+    mula = time.time()
+    print(f"laman {a.laman} · tempah {a.tempah} · hadir {a.hadir} · db {db} · sabtu {a.sabtu}", flush=True)
+    try:
+        with sync_playwright() as p:
+            b = p.webkit.launch()
+            try:
+                jalan(s, b, p, a, d)
+            except Exception as e:
+                s.rekod(f"suite berhenti: {type(e).__name__}", False, {"ralat": str(e)[:400]})
+            finally:
+                b.close()
+    finally:
+        if db is not None:
+            langkah(s, "set semula", lambda: semak_set_semula(s, db))
+    print(f"masa {round(time.time() - mula)} s · {s.n} semakan · {len(s.gagal)} gagal", flush=True)
+    for g in s.gagal:
+        print(f"GAGAL: {g}", flush=True)
+    rc = 1 if s.gagal else 0
+    print(f"rc={rc}", flush=True)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

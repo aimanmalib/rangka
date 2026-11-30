@@ -130,11 +130,11 @@ def masuk(b, opts: dict, url: str, lang: str, slug: str, tarikh: str, emel: str,
         pg.goto(f"{url}/{lang}/masuk?ke={ke}", wait_until="networkidle", timeout=120_000)
         # The form posts through client code: wait for hydration before typing (React attaches on hydrate).
         pg.wait_for_function("() => !!document.querySelector('input[type=email]') && "
-                             "Object.keys(document.querySelector('form')).some(k => k.startsWith('__react'))",
+                             "Object.keys(document.querySelector('form:has(input[type=password])')).some(k => k.startsWith('__react'))",
                              timeout=60_000)
         pg.fill("input[type=email]", emel)
         pg.fill("input[type=password]", kata)
-        pg.click("button[type=submit]")
+        pg.click("form:has(input[type=password]) button[type=submit]")  # the demo block sits above the form (J1)
         try:
             pg.wait_for_url(lambda u: "/masuk" not in u, timeout=30_000)
             break

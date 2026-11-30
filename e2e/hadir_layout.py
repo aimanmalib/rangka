@@ -95,11 +95,11 @@ def log_masuk(pg: Page, emel: str, kata: str) -> None:
     """Fill the sign-in form on the current /masuk page (retry: hydration may not have finished)."""
     for cuba in range(4):
         pg.wait_for_function("() => !!document.querySelector('input[type=email]') && "
-                             "Object.keys(document.querySelector('form')).some(k => k.startsWith('__react'))",
+                             "Object.keys(document.querySelector('form:has(input[type=password])')).some(k => k.startsWith('__react'))",
                              timeout=60_000)
         pg.fill("input[type=email]", emel)
         pg.fill("input[type=password]", kata)
-        pg.click("button[type=submit]")
+        pg.click("form:has(input[type=password]) button[type=submit]")  # the demo block sits above the form (J1)
         try:
             pg.wait_for_url(lambda u: "/masuk" not in u, timeout=30_000)
             return

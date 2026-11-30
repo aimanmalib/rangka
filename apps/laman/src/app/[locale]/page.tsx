@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import TogolBahasaLaman from "@/kerangka/TogolBahasaLaman";
+import { demoUntukLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import { dapatDb, sesiSemasa } from "@/lib/pelayan";
 import ApaDapat from "./_laman/ApaDapat";
 import CaraMula from "./_laman/CaraMula";
@@ -32,6 +33,7 @@ export default async function LamanUtama({ params }: Props) {
 
   const t = await getTranslations();
 
+  const demoSedia = demoUntukLaman().filter((d) => d.sedia);
   const pengguna = await sesiSemasa();
   const organisasi = pengguna === null ? [] : await organisasiPengguna(await dapatDb(), pengguna.id);
 
@@ -73,12 +75,17 @@ export default async function LamanUtama({ params }: Props) {
           </h1>
           <p className={s.pengenalan}>{t("laman.pengenalan")}</p>
           <div className={s.pautanHero}>
-            {pengguna === null && (
-              <Link href="/masuk" className={s.butangUtama}>
-                {t("laman.masuk")}
-              </Link>
-            )}
-            <Link href="/komponen" className={s.butangKedua}>
+            {demoSedia.map((d, i) => (
+              <a
+                key={d.kunci}
+                href={urlDemoLaman(d, locale)}
+                className={i === 0 ? s.butangUtama : s.butangKedua}
+                data-cta={d.kunci}
+              >
+                {t(`laman.cuba.${d.kunci}`)}
+              </a>
+            ))}
+            <Link href="/komponen" className={s.pautanSenyap}>
               {t("komponen.pautan")}
             </Link>
           </div>

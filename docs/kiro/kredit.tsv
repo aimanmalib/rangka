@@ -154,3 +154,8 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-11-21	P13b-3	1.35	2458.97	kiro-cli /usage	ujian sempadan dipulangkan tepat pada saat dibaca (auto, --agent rangka V2); 1539.68 → 1541.03/4000
 2026-11-21	P14-1	4.21	2454.76	kiro-cli /usage	scripts/angka.mjs + ujian (auto, --agent rangka V2): angka repo untuk pakej juri; 1541.03 → 1545.24/4000
 2026-11-23	P20-1	11.56	2443.20	kiro-cli /usage	metadata pratonton pautan (OG + Twitter) laman/tempah/hadir + skrip kad OG (auto, --agent rangka V2); 1545.24 → 1556.80/4000
+2026-11-30	J1-1	6.33	2436.87	meter sesi Kiro + kiro-cli /usage	laluan juri: butang Try di wira laman, rumah Tempah/Hadir, blok demo di atas borang (auto, --agent rangka V2); 1556.80 → 1563.13/4000
+2026-11-30	J1-2	20.00	2416.87	meter sesi Kiro + kiro-cli /usage	demo Tempah buka pada hari penuh: tempahan hari 0, anjakan klon ke hari buka pertama, hari tutup lompat (auto, --agent rangka V2); 1563.13 → 1583.13/4000
+2026-11-30	J1-3	7.59	2409.29	meter sesi Kiro + kiro-cli /usage	sauh klon = tempahan templat terawal; set semula Hadir tidak berubah (auto, --agent rangka V2); /usage selepas = 1590.71/4000
+2026-11-30	J1-4	4.47	2405.06	meter sesi Kiro + kiro-cli /usage	komponen RumahAplikasi dikongsi Tempah/Hadir (pendua pagar dari J1-1) (auto, --agent rangka V2); 1590.71 → 1595.18/4000
+2026-11-30	J1-5	4.28	2400.53	meter sesi Kiro + kiro-cli /usage	pembantu pelayan halamanRumah; dua halaman rumah jadi pemanggil kecil (auto, --agent rangka V2); /usage selepas = 1599.47/4000

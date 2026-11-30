@@ -26,6 +26,10 @@ export interface KonteksKlon {
   zon: string;
   /** `sekarang - templat.disemaiPada` in epoch ms. Each app decides how to apply it (Hadir: exact; Tempah: whole local days). */
   delta: number;
+  /** The clone instant (epoch ms), the same `sekarang` the clone was started with. */
+  sekarang: number;
+  /** The instant the template's relative times were seeded (`demo_templat.disemai_pada`, epoch ms). */
+  disemaiPada: number;
   /** Template user id to new user id, for every member of the template. A user outside this map is not a member. */
   peta: { pengguna: Map<string, string> };
   /** A new unique id (the same source that named the organisation and the users). */
@@ -159,6 +163,8 @@ export async function klonDalamTx(tx: TxDemo, pilihan: PilihanKlon): Promise<Has
     baharuOrgId,
     zon: zonMasa,
     delta: sekarang - templat.disemaiPada,
+    sekarang,
+    disemaiPada: templat.disemaiPada,
     peta: { pengguna: petaPengguna },
     baruId,
   });

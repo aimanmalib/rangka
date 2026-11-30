@@ -19,8 +19,14 @@ export interface PilihanSetSemula {
   bahagian: BahagianDemoAplikasi[];
   /** The injected current instant (epoch ms): the seed instant written to a `demo_templat` row that is absent. */
   sekarang: number;
-  /** Runs the existing idempotent seeds (teras first, then the apps). Must leave every template organisation in place. */
-  semai: (db: Db) => Promise<void>;
+  /**
+   * Runs the existing idempotent seeds (teras first, then the apps). Must leave every template organisation in place.
+   * `saatSemai(aplikasi)` is the instant the seed of that app must run at: the `disemai_pada` of its template row when
+   * the row already exists, otherwise `sekarang` (which then becomes `disemai_pada`). So rows the seed adds to an
+   * existing template sit where the clone expects them, relative to the template's anchor. `sekarang` is the reset's own
+   * instant, for a seed that must run at the reset time whatever the template row says.
+   */
+  semai: (db: Db, saatSemai: (aplikasi: string) => number, sekarang: number) => Promise<void>;
   templat: TemplatDemo[];
 }
 
@@ -37,7 +43,12 @@ export interface HasilSetSemula {
  */
 export async function setSemulaDemo(db: Db, pilihan: PilihanSetSemula): Promise<HasilSetSemula> {
   const hasil = await bersihSemua(db, { bahagian: pilihan.bahagian, sekarang: pilihan.sekarang });
-  await pilihan.semai(db);
+  const sedia = new Map(
+    (await db.select({ aplikasi: demoTemplat.aplikasi, disemai: demoTemplat.disemai_pada }).from(demoTemplat)).map(
+      (r) => [r.aplikasi, r.disemai] as const,
+    ),
+  );
+  await pilihan.semai(db, (aplikasi) => sedia.get(aplikasi) ?? pilihan.sekarang, pilihan.sekarang);
 
   for (const t of pilihan.templat) {
     const [org] = await db.select({ id: organisasi.id }).from(organisasi).where(eq(organisasi.slug, t.slug)).limit(1);

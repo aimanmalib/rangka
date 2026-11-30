@@ -2,6 +2,7 @@
 
 import { satuNilai, tambahHari, tarikhSah } from "@rangka/teras";
 import { bertindih } from "./bertindih";
+import { hariBuka, hariBukaPertama, type WaktuOperasiHari } from "./hariBuka";
 import { type KeadaanSlot, keadaanSlot, type Slot } from "./slot";
 
 /** `?tarikh` if it is a real date within today … today + `hariKeHadapan`, otherwise today. */
@@ -10,6 +11,26 @@ export function tarikhDipilih(param: string | string[] | undefined, hariIni: str
   if (nilai === undefined || !tarikhSah(nilai)) return hariIni;
   if (nilai < hariIni || nilai > tambahHari(hariIni, hariKeHadapan)) return hariIni;
   return nilai;
+}
+
+/**
+ * The date the day grid opens on. A valid `?tarikh` inside today … today + `hariKeHadapan` is the visitor's choice and is
+ * kept, even when that day is closed (the grid then says so). With no valid `?tarikh`: today when it is open; when today
+ * is closed, the first open date within the days-ahead window (`dilompat` true, the page says so); when no day in the
+ * window is open, today.
+ */
+export function tarikhAwal(
+  param: string | string[] | undefined,
+  hariIni: string,
+  hariKeHadapan: number,
+  waktuOperasi: WaktuOperasiHari,
+): { tarikh: string; dilompat: boolean } {
+  const nilai = satuNilai(param);
+  const dipilih = nilai !== undefined && tarikhSah(nilai) && tarikhDipilih(nilai, hariIni, hariKeHadapan) === nilai;
+  if (dipilih) return { tarikh: nilai, dilompat: false };
+  if (hariBuka(hariIni, waktuOperasi)) return { tarikh: hariIni, dilompat: false };
+  const buka = hariBukaPertama(hariIni, waktuOperasi, hariKeHadapan);
+  return buka === null ? { tarikh: hariIni, dilompat: false } : { tarikh: buka, dilompat: true };
 }
 
 /** Every bookable date for the strip: today, then one per day up to the days-ahead setting. */

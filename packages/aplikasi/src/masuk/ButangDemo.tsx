@@ -22,6 +22,8 @@ export interface PropsButangDemo {
   minit: number | null;
   /** True when the block sits above the password form: the "or" line then goes below the block, else above it. */
   diAtas?: boolean;
+  /** False hides the "or" line (a page with no password form to separate from). Default true. */
+  pemisah?: boolean;
 }
 
 export default function ButangDemo({
@@ -32,6 +34,7 @@ export default function ButangDemo({
   ralat,
   minit,
   diAtas = true,
+  pemisah: denganPemisah = true,
 }: PropsButangDemo) {
   const t = useTranslations();
   const idTajuk = useId();
@@ -58,11 +61,11 @@ export default function ButangDemo({
     setSibuk(kunci);
   }
 
-  const pemisah = (
+  const pemisah = denganPemisah ? (
     <p className={styles.pemisah} aria-hidden="true">
       {t("demo.atau")}
     </p>
-  );
+  ) : null;
 
   return (
     <>

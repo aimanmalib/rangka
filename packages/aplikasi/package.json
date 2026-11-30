@@ -11,6 +11,7 @@
     "./auth": "./src/auth.ts",
     "./kulit": "./src/kulit/index.ts",
     "./kulit/togol": "./src/kulit/TogolBahasaApp.tsx",
+    "./kulit/rumah": "./src/kulit/RumahAplikasi.tsx",
     "./kulit/nav": "./src/kulit/NavRangkaApp.tsx",
     "./kulit/layout": "./src/kulit/LayoutOrganisasiApp.tsx",
     "./kulit/ralat": "./src/kulit/RalatOrganisasi.tsx",

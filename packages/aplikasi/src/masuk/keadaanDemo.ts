@@ -5,7 +5,7 @@
 import type { KodRalatDemo } from "../demo/mulaHttp";
 
 export interface KeadaanDemo {
-  /** True when the demo block goes above the password form. */
+  /** True when the block sits above the password form. The block is now always above whenever it exists. */
   diAtas: boolean;
   ralat: KodRalatDemo | null;
   /** Wait in minutes, only for `had`. */
@@ -27,6 +27,6 @@ export function keadaanDemo(parameter: { get(nama: string): string | null }): Ke
   const demo = parameter.get("demo");
   if (demo === "1") return { diAtas: true, ralat: null, minit: null };
   const ralat = kodRalat.find((k) => k === demo) ?? null;
-  if (ralat === null) return { diAtas: false, ralat: null, minit: null };
+  if (ralat === null) return { diAtas: true, ralat: null, minit: null };
   return { diAtas: true, ralat, minit: ralat === "had" ? bacaMinit(parameter.get("minit")) : null };
 }

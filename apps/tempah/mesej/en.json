@@ -103,6 +103,7 @@
       "petunjuk": "Swipe sideways to see other resources.",
       "hariTutup": "Closed on this date",
       "hariTutupKeterangan": "There are no slots to pick on this date. Choose another day.",
+      "lompatHariBuka": "Closed today. Showing {tarikh}, the next open day.",
       "tiadaSumber": "No resources to show",
       "tiadaSumberKeterangan": "There are no active resources of this type. Choose another type."
     },
@@ -138,8 +139,7 @@
       "semua": "All types"
     },
     "utama": {
-      "pengenalan": "See which rooms, labs and equipment are free today, without asking anyone.",
-      "pautan": "Open the booking grid"
+      "pengenalan": "See which rooms, labs and equipment are free today, without asking anyone."
     },
     "tab": {
       "label": "Booking sections",

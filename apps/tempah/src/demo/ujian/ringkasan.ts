@@ -1,10 +1,12 @@
 // Helpers of the Tempah clone tests: snapshots and id-free projections of the Tempah rows of one organisation. Tests only.
 // A projection replaces ids by names, so a copy can be compared with its template after the id map.
 
+import { tarikhDiZon } from "@rangka/teras";
 import { bacaTetapan, type Db, skema } from "@rangka/teras/pelayan";
 import { tulisTetapanOrg } from "@rangka/teras/ujian";
 import { asc, eq } from "drizzle-orm";
 import { sumber, tempahan, tetapanTempah } from "../../db/skema";
+import { anjakanDariAsal, anjakanHariBuka } from "../../domain/hariBuka";
 
 export interface ProyeksiTempahan {
   sumber: string;
@@ -112,6 +114,28 @@ export async function kiraanTempah(
     tempahan: (await db.select().from(tempahan).where(eq(tempahan.organisasi_id, organisasiId))).length,
     tetapan: (await db.select().from(tetapanTempah).where(eq(tetapanTempah.organisasi_id, organisasiId))).length,
   };
+}
+
+/**
+ * The whole local days a Tempah clone shifts by, worked out from the template's opening hours the way the clone's
+ * rule says (first open date of the copy minus the local date of the template's earliest tempahan; with no tempahan,
+ * minus the first open date of the seed day). Tests only.
+ */
+export async function hariAnjakTempah(db: Db, organisasiId: string, semai: number, sekarang: number): Promise<number> {
+  const { zonMasa, waktuOperasi } = await bacaTetapan(db, organisasiId);
+  const [awal] = await db
+    .select({ mula: tempahan.mula })
+    .from(tempahan)
+    .where(eq(tempahan.organisasi_id, organisasiId))
+    .orderBy(asc(tempahan.mula))
+    .limit(1);
+  const tarikhKlon = tarikhDiZon(new Date(sekarang), zonMasa);
+  const hasil =
+    awal === undefined
+      ? anjakanHariBuka(tarikhDiZon(new Date(semai), zonMasa), tarikhKlon, waktuOperasi)
+      : anjakanDariAsal(tarikhDiZon(new Date(awal.mula), zonMasa), tarikhKlon, waktuOperasi);
+  if (hasil === null) throw new Error("the test template has no open weekday");
+  return hasil;
 }
 
 /** Set the time zone of an organisation, keeping its other skeleton settings. */

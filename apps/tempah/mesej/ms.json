@@ -103,6 +103,7 @@
       "petunjuk": "Leret ke tepi untuk melihat sumber lain.",
       "hariTutup": "Tutup pada tarikh ini",
       "hariTutupKeterangan": "Tiada slot untuk dipilih pada tarikh ini. Pilih hari lain.",
+      "lompatHariBuka": "Tutup hari ini. Memaparkan {tarikh}, hari buka berikutnya.",
       "tiadaSumber": "Tiada sumber untuk dipaparkan",
       "tiadaSumberKeterangan": "Tiada sumber aktif untuk jenis ini. Pilih jenis lain."
     },
@@ -138,8 +139,7 @@
       "semua": "Semua jenis"
     },
     "utama": {
-      "pengenalan": "Lihat bilik, makmal dan peralatan yang masih kosong hari ini, tanpa perlu tanya sesiapa.",
-      "pautan": "Buka jadual tempahan"
+      "pengenalan": "Lihat bilik, makmal dan peralatan yang masih kosong hari ini, tanpa perlu tanya sesiapa."
     },
     "tab": {
       "label": "Bahagian tempahan",

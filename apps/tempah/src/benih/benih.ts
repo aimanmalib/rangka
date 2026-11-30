@@ -3,11 +3,12 @@
 // and the audit log apply to the seed like to any user. Dates are relative to `sekarang`, never fixed calendar dates.
 // Idempotent: a sumber is found by its Malay name, a tempahan by (sumber, title).
 
-import { hariMingguTarikh, minitDariJam, tambahHari, tarikhDiZon } from "@rangka/teras";
+import { hariMingguTarikh, minitDariJam, tambahHari, tarikhDiZon, tempatanKeUtc } from "@rangka/teras";
 import { bacaTetapan, type Db, skema } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { semuaStatus, tempahan } from "../db/skema";
+import { hariBuka } from "../domain/hariBuka";
 import { ciptaSumber, senaraiSumber } from "../servis/sumber";
 import { buatTempahan, ubahStatus } from "../servis/tempahan";
 
@@ -26,8 +27,11 @@ const skemaSumberBenih = z.object({
 
 const skemaTempahanBenih = z.object({
   sumber: z.string().regex(kunciSah),
-  /** The n-th open day after today (1 = the next open day), by the organisation's opening hours. */
-  hari: z.number().int().min(1),
+  /**
+   * 0 = day 0, the date of the seed instant if it is open (and the booking has not started yet), else the next open
+   * date; n >= 1 = the n-th open day after today (1 = the next open day), by the organisation's opening hours.
+   */
+  hari: z.number().int().min(0),
   mula: z.string().regex(jamSah),
   tamat: z.string().regex(jamSah),
   tajuk: z.string().min(1),
@@ -72,13 +76,30 @@ export interface HasilSemaiTempah {
   tempahan: number;
 }
 
-/** Local date of the `n`-th open day after the local day of `sekarang`. */
-function hariBukaKe(
+/**
+ * Local date of the `n`-th open day after the local day of `sekarang` (n >= 1: 1 = the next open day).
+ *
+ * `n = 0` is "day 0": the local date of `sekarang` when that date is open, otherwise the next open date. If
+ * `mulaAwalMinit` (the earliest start, in minutes since local midnight, of the rows placed on day 0) is given and that
+ * start has already passed at `sekarang`, today is skipped too and day 0 is the next open date: a booking cannot start in
+ * the past. Day 0 may therefore equal day 1 (a closed or already-started seed day); the seed rows on the two days use
+ * other resources and times, so they never overlap.
+ */
+export function hariBukaKe(
   n: number,
   sekarang: Date,
   zon: string,
   waktuOperasi: Awaited<ReturnType<typeof bacaTetapan>>["waktuOperasi"],
+  mulaAwalMinit?: number,
 ): string {
+  if (n === 0) {
+    const hariIni = tarikhDiZon(sekarang, zon);
+    if (hariBuka(hariIni, waktuOperasi)) {
+      const mula = mulaAwalMinit === undefined ? null : tempatanKeUtc(hariIni, mulaAwalMinit, zon);
+      if (mula === null || mula > sekarang.getTime()) return hariIni;
+    }
+    return hariBukaKe(1, sekarang, zon, waktuOperasi);
+  }
   let tarikh = tarikhDiZon(sekarang, zon);
   let bil = 0;
   for (let langkah = 0; langkah < 366; langkah++) {
@@ -168,6 +189,9 @@ export async function semaiTempah(db: Db, data: BenihTempah, sekarang: Date): Pr
   // Tempahan: created in file order, each one taken to its final status before the next, so a rejected or
   // cancelled booking has already freed its slot when a later one uses it.
   let tempahanBaharu = 0;
+  // Day 0 is one date for all its rows: the earliest start decides whether today is already too late.
+  const hariNol = benih.tempahan.filter((t) => t.hari === 0).map((t) => minitDariJam(t.mula));
+  const mulaAwalNol = hariNol.length === 0 ? undefined : Math.min(...hariNol);
   for (const t of benih.tempahan) {
     const sumberId = idSumber.get(t.sumber);
     if (sumberId === undefined) throw new Error(`Benih Tempah: sumber "${t.sumber}" tidak dikenali.`);
@@ -184,7 +208,7 @@ export async function semaiTempah(db: Db, data: BenihTempah, sekarang: Date): Pr
       organisasiId,
       aktorId: aktor[t.oleh],
       sumberId,
-      tarikh: hariBukaKe(t.hari, sekarang, zonMasa, waktuOperasi),
+      tarikh: hariBukaKe(t.hari, sekarang, zonMasa, waktuOperasi, mulaAwalNol),
       mulaSlot: minitDariJam(t.mula),
       tamatSlot: minitDariJam(t.tamat),
       tajuk: t.tajuk,

@@ -106,6 +106,30 @@ describe("setSemulaDemo (D6)", { timeout: MASA_HAD }, () => {
     expect(baris.filter((a) => a.sasaran === "demo:a2").every((a) => a.organisasi_id === orgA2?.id)).toBe(true);
   });
 
+  it("gives the seed the instant of each template row: disemai_pada when the row exists, otherwise the reset's sekarang", async () => {
+    const lihat: Record<string, number>[] = [];
+    const semai = async (d: Db, saat: (aplikasi: string) => number, sekarang: number) => {
+      lihat.push({ a1: saat("a1"), a2: saat("a2"), sekarang });
+      await semaiPalsu(d);
+    };
+    // First run: no template rows yet, so both apps seed at the reset instant, and that instant is stored.
+    await setSemulaDemo(db, { bahagian, sekarang: T0 + 5, semai, templat: templatTeras });
+    expect(lihat[0]).toEqual({ a1: T0 + 5, a2: T0 + 5, sekarang: T0 + 5 });
+    // One app's row is moved to an older instant: only that app seeds at it; the row itself is never rewritten.
+    await db
+      .update(demoTemplat)
+      .set({ disemai_pada: T0 - MS_JAM })
+      .where(eq(demoTemplat.aplikasi, "a1"));
+    await setSemulaDemo(db, { bahagian, sekarang: T0 + 999 * MS_JAM, semai, templat: templatTeras });
+    // The seed always receives the reset's own instant too (Hadir seeds at it, whatever its template row says).
+    expect(lihat[1]).toEqual({ a1: T0 - MS_JAM, a2: T0 + 5, sekarang: T0 + 999 * MS_JAM });
+    const baris = await db.select().from(demoTemplat);
+    expect(baris.map((t) => [t.aplikasi, t.disemai_pada]).sort()).toEqual([
+      ["a1", T0 - MS_JAM],
+      ["a2", T0 + 5],
+    ]);
+  });
+
   it("throws a plain error when a template organisation is missing after the seed", async () => {
     await expect(
       setSemulaDemo(db, {

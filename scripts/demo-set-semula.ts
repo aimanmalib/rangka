@@ -48,10 +48,10 @@ async function utama(): Promise<void> {
   const hasil = await setSemulaDemo(db, {
     bahagian: [demoTempah, demoHadir],
     sekarang: Date.now(),
-    semai: async (d) => {
+    semai: async (d, saatSemai, sekarang) => {
       await semaiTerasPenuh(d);
-      await semaiTempahDemo(d, Date.now());
-      await semaiHadirDemo(d, Date.now());
+      await semaiTempahDemo(d, saatSemai(templatTempah().aplikasi));
+      await semaiHadirDemo(d, sekarang); // Hadir seeds at the reset instant, as before the per-app instant of Tempah
     },
     templat: [templatTempah(), templatHadir()],
   });

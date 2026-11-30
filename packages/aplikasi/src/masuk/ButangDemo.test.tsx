@@ -15,6 +15,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import BorangMasuk from "./BorangMasuk";
+import ButangDemo from "./ButangDemo";
 
 const mesej = { ms, en } as const;
 type Lokal = keyof typeof mesej;
@@ -113,11 +114,33 @@ describe("BorangMasuk with the demo prop", () => {
     expect(html.indexOf(laluan)).toBeLessThan(html.indexOf('type="password"'));
   });
 
-  it.each(lokal)("puts the block below the password form without it (%s)", (l) => {
+  it.each(lokal)("puts the block above the password form without ?demo=1 too (%s)", (l) => {
     const html = render(l, "");
-    expect(html.indexOf(laluan)).toBeGreaterThan(html.indexOf('type="password"'));
+    expect(html.indexOf(laluan)).toBeLessThan(html.indexOf('type="password"'));
     const lain = render(l, "ke=%2Fms%2Fo%2Fx");
-    expect(lain.indexOf(laluan)).toBeGreaterThan(lain.indexOf('type="password"'));
+    expect(lain.indexOf(laluan)).toBeLessThan(lain.indexOf('type="password"'));
+  });
+
+  it.each(lokal)("pemisah={false} hides the separator line but keeps the buttons (%s)", (l) => {
+    const html = renderToStaticMarkup(
+      <NextIntlClientProvider locale={l} messages={mesej[l]}>
+        <ButangDemo
+          lokal={l}
+          butang={butang}
+          umurJam={umurJam}
+          tetingkapMinit={tetingkapMinit}
+          ralat={null}
+          minit={null}
+          pemisah={false}
+        />
+      </NextIntlClientProvider>,
+    );
+    // The word "or" also occurs in other English text of the block, so look for the separator paragraph, not the word.
+    const pemisah = html.match(/<p class="[^"]*pemisah[^"]*"[^>]*>[^<]*<\/p>/g) ?? [];
+    expect(pemisah).toHaveLength(0);
+    expect(html).not.toContain("pemisah");
+    expect(html.match(new RegExp(`action="${laluan}"`, "g"))).toHaveLength(butang.length);
+    for (const b of butang) expect(html).toContain(esc(terjemah(l)(b.label as "demo.cubaAdmin")));
   });
 
   it.each(lokal)("renders the separator word once (%s)", (l) => {
@@ -164,11 +187,11 @@ describe("demo errors", () => {
     }
   });
 
-  it.each(lokal)("an unknown ?demo= value renders no alert and the block below (%s)", (l) => {
+  it.each(lokal)("an unknown ?demo= value renders no alert and the block on top (%s)", (l) => {
     for (const q of ["demo=hack", "demo=", "demo=MATI", "demo=0"]) {
       const html = render(l, q);
       expect(html).not.toContain('role="alert"');
-      expect(html.indexOf(laluan)).toBeGreaterThan(html.indexOf('type="password"'));
+      expect(html.indexOf(laluan)).toBeLessThan(html.indexOf('type="password"'));
     }
   });
 

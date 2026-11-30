@@ -12,7 +12,7 @@ import {
   jenisDipilih,
   pautanHari,
   senaraiTarikh,
-  tarikhDipilih,
+  tarikhAwal,
   tarikhPanjang,
   tarikhRingkas,
 } from "@/domain/paparan";
@@ -54,7 +54,7 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   const db = await dapatDb();
   const [tempah, t] = await Promise.all([bacaTetapanTempah(db, org.id), getTranslations()]);
   const hariIni = tarikhDiZon(sekarang, tetapan.zonMasa);
-  const tarikh = tarikhDipilih(q.tarikh, hariIni, tempah.hariKeHadapan);
+  const { tarikh, dilompat } = tarikhAwal(q.tarikh, hariIni, tempah.hariKeHadapan, tetapan.waktuOperasi);
   const jenis = jenisDipilih(q.jenis, tempah.jenisSumber);
 
   const sumberJenis = await senaraiSumber(db, { organisasiId: org.id, aktorId: konteks.pengguna.id, jenis });
@@ -160,6 +160,11 @@ export default async function PaparanHari({ params, searchParams }: Props) {
     <main className={a.lajur}>
       <GarisUkur label={t("tempah.garis")} />
       <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
+      {dilompat ? (
+        <p className={a.teks} role="status">
+          {t("tempah.grid.lompatHariBuka", { tarikh: tarikhPanjang(locale, tarikh) })}
+        </p>
+      ) : null}
       <div className={a.bahagian}>
         <JaluTarikh label={t("tempah.tarikh.label")} teksHariIni={t("tempah.tarikh.hariIni")} item={item} />
       </div>

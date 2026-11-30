@@ -3,20 +3,22 @@
 // The template is made by the real seeds (`semaiTemplatTempah`). The zone is set to a zone without clock changes so the
 // whole-day shift can be undone exactly; the property test covers zones with clock changes.
 
-import { anjakHariTempatan, bacaanTempatan, hariPenuh } from "@rangka/teras";
+import { anjakHariTempatan, bacaanTempatan } from "@rangka/teras";
 import type { BahagianDemoAplikasi, Db } from "@rangka/teras/pelayan";
-import { skema } from "@rangka/teras/pelayan";
+import { bacaTetapan, skema } from "@rangka/teras/pelayan";
 import { buatPengguna, zonUjian } from "@rangka/teras/ujian";
 import { klonUji, type TemplatDisemai } from "@rangka/teras/ujian/demo";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sumber, tempahan, tetapanTempah } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
+import { anjakanHariBuka, hariBukaPertama } from "../domain/hariBuka";
 import { demoTempah } from "./index";
 import { type HasilKlonTempah, klonTempah } from "./klon";
 import { semaiTemplatTempah } from "./ujian/fixture";
 import {
   adaBertindih,
+  hariAnjakTempah,
   kiraanTempah,
   proyeksiSumber,
   proyeksiTempahan,
@@ -50,7 +52,7 @@ function klon(opsyen: { sekarang?: number; seed?: number; bahagian?: BahagianDem
 describe("klon Tempah: D2 and D3", { timeout: MASA_HAD }, () => {
   it("D2: the copy equals the template after the id map and the undone shift; counts are equal; the template is unchanged", async () => {
     const sebelum = await ringkasanTempah(db, templat.organisasiId);
-    const hari = hariPenuh(SEKARANG - SEMAI);
+    const hari = await hariAnjakTempah(db, templat.organisasiId, SEMAI, SEKARANG);
     const hasil = await klon();
 
     const lepas = (t: number) => anjakHariTempatan(t, -hari, ZON);
@@ -109,7 +111,7 @@ describe("klon Tempah: D2 and D3", { timeout: MASA_HAD }, () => {
   });
 
   it("D3: the shift is the same whole number of local days for every instant; order, durations and local clock times are kept; no blocking overlap", async () => {
-    const hari = hariPenuh(SEKARANG - SEMAI);
+    const hari = await hariAnjakTempah(db, templat.organisasiId, SEMAI, SEKARANG);
     const hasil = await klon({ seed: 3 });
     const asal = await proyeksiTempahan(db, templat.organisasiId);
     const salinan = await proyeksiTempahan(db, hasil.organisasiId);
@@ -200,5 +202,76 @@ describe("padam Tempah", { timeout: MASA_HAD }, () => {
     expect(await kiraanTempah(db, a.organisasiId)).toEqual({ sumber: 0, tempahan: 0, tetapan: 0 });
     expect(await kiraanTempah(db, b.organisasiId)).toEqual({ sumber: 0, tempahan: 0, tetapan: 0 });
     expect(await ringkasanTempah(db, templat.organisasiId)).toBe(sebelum);
+  });
+});
+
+describe("klon Tempah: day 0 is read from the earliest template tempahan", { timeout: MASA_HAD }, () => {
+  async function klonDariSemai(semai: number, sekarang: number, kosongkan = false) {
+    const d = await dbUjianTempah();
+    const t = await semaiTemplatTempah(d, semai);
+    await tetapZon(d, t.organisasiId, ZON);
+    if (kosongkan) await d.delete(tempahan).where(eq(tempahan.organisasi_id, t.organisasiId));
+    const awalAsal = (await proyeksiTempahan(d, t.organisasiId)).map((x) => bacaanTempatan(ZON, x.mula).tarikh).sort();
+    const hasil = await klonUji(d, t, demoTempah, { sekarang, benih: 90 });
+    const salinan = (await proyeksiTempahan(d, hasil.organisasiId))
+      .map((x) => bacaanTempatan(ZON, x.mula).tarikh)
+      .sort();
+    return { d, t, hasil, awalAsal, salinan };
+  }
+
+  it("seeded at 14:00 local on an open Tuesday (day 0 is Wednesday), cloned on a Thursday: the copy starts on Thursday", async () => {
+    const semai = Date.UTC(2030, 0, 8, 6, 0, 0);
+    const sekarang = Date.UTC(2030, 0, 10, 3, 0, 0);
+    const { awalAsal, salinan } = await klonDariSemai(semai, sekarang);
+    expect(awalAsal[0]).toBe("2030-01-09");
+    expect(salinan[0]).toBe("2030-01-10");
+  });
+
+  it("seeded at 06:00 local on an open Monday, cloned on a Saturday: the copy starts on the next Monday", async () => {
+    const semai = Date.UTC(2030, 0, 6, 22, 0, 0);
+    const sekarang = Date.UTC(2030, 0, 12, 3, 0, 0);
+    const { awalAsal, salinan } = await klonDariSemai(semai, sekarang);
+    expect(awalAsal[0]).toBe("2030-01-07");
+    expect(salinan[0]).toBe("2030-01-14");
+  });
+
+  it("a template with no tempahan falls back to the first open date on or after the seed date", async () => {
+    const semai = Date.UTC(2030, 0, 8, 6, 0, 0);
+    const sekarang = Date.UTC(2030, 0, 10, 3, 0, 0);
+    const { d, t, hasil, salinan } = await klonDariSemai(semai, sekarang, true);
+    expect(salinan).toEqual([]);
+    const { waktuOperasi } = await bacaTetapan(d, t.organisasiId);
+    const hari = anjakanHariBuka("2030-01-08", "2030-01-10", waktuOperasi) ?? Number.NaN;
+    const asal = await proyeksiSumber(d, t.organisasiId);
+    const baharu = await proyeksiSumber(d, hasil.organisasiId);
+    expect(asal.length).toBeGreaterThan(0);
+    for (const [i, s] of asal.entries()) expect((baharu[i]?.dicipta ?? 0) - s.dicipta).toBe(hari * MS_SEHARI);
+  });
+});
+
+describe("klon Tempah: day 0 lands on the first open day of the copy", { timeout: MASA_HAD }, () => {
+  it("the earliest tempahan of the copy is on the first open local date on or after the clone date, for every weekday", async () => {
+    const dbPagi = await dbUjianTempah();
+    // Template seeded on a Monday at 05:00 local: the day-0 slots are still ahead, so day 0 is the seed date itself.
+    const semaiPagi = Date.UTC(2030, 0, 6, 21, 0, 0);
+    const templatPagi = await semaiTemplatTempah(dbPagi, semaiPagi);
+    await tetapZon(dbPagi, templatPagi.organisasiId, ZON);
+    const { waktuOperasi } = await bacaTetapan(dbPagi, templatPagi.organisasiId);
+    const awalAsal = Math.min(...(await proyeksiTempahan(dbPagi, templatPagi.organisasiId)).map((t) => t.mula));
+    expect(bacaanTempatan(ZON, awalAsal).tarikh).toBe(bacaanTempatan(ZON, semaiPagi).tarikh);
+
+    for (let i = 0; i < 9; i++) {
+      const sekarang = semaiPagi + i * MS_SEHARI + 11 * MS_JAM + i * 12_345; // spread over weekdays and hours
+      const hasil = await klonUji(dbPagi, templatPagi, demoTempah, { sekarang, benih: 20 + i });
+      const salinan = await proyeksiTempahan(dbPagi, hasil.organisasiId);
+      const hariKlon = bacaanTempatan(ZON, sekarang).tarikh;
+      const sasaran = hariBukaPertama(hariKlon, waktuOperasi);
+      expect(sasaran).not.toBeNull();
+      const tarikh = salinan.map((t) => bacaanTempatan(ZON, t.mula).tarikh).sort();
+      expect(tarikh[0]).toBe(sasaran);
+      // the day-0 rows of benih.json are all on that first day
+      expect(tarikh.filter((d) => d === sasaran).length).toBeGreaterThanOrEqual(3);
+      expect(adaBertindih(salinan)).toBe(false);
+    }
   });
 });

@@ -38,6 +38,33 @@
   ],
   "tempahan": [
     {
+      "sumber": "dewan-utama",
+      "hari": 0,
+      "mula": "08:00",
+      "tamat": "09:30",
+      "tajuk": "Senamrobik Pagi Tahun 5 Bestari",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "bilik-seni",
+      "hari": 0,
+      "mula": "09:00",
+      "tamat": "10:00",
+      "tajuk": "Kelas Lukisan Tahun 4 Melur",
+      "oleh": "staf",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "dewan-utama",
+      "hari": 0,
+      "mula": "10:00",
+      "tamat": "11:00",
+      "tajuk": "Taklimat Peperiksaan Tahun 6 Dedaun",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
       "sumber": "makmal-sains",
       "hari": 1,
       "mula": "09:00",

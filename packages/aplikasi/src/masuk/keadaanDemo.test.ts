@@ -10,9 +10,9 @@ describe("keadaanDemo", () => {
     expect(dari("demo=1")).toEqual({ diAtas: true, ralat: null, minit: null });
   });
 
-  it("no demo parameter keeps the block below", () => {
-    expect(dari("")).toEqual({ diAtas: false, ralat: null, minit: null });
-    expect(dari("ke=%2Fms%2Fo%2Fx")).toEqual({ diAtas: false, ralat: null, minit: null });
+  it("no demo parameter still puts the block on top", () => {
+    expect(dari("")).toEqual({ diAtas: true, ralat: null, minit: null });
+    expect(dari("ke=%2Fms%2Fo%2Fx")).toEqual({ diAtas: true, ralat: null, minit: null });
   });
 
   it.each(["mati", "penuh", "gagal"] as const)("demo=%s shows that error on top and ignores minit", (kod) => {
@@ -37,9 +37,9 @@ describe("keadaanDemo", () => {
   });
 
   it.each(["", "0", "2", "MATI", "had ", "constructor", "__proto__", "mati,had"])(
-    "unknown demo value %j means no block on top and no error",
+    "unknown demo value %j means no error and the block stays on top",
     (nilai) => {
-      expect(dari(`demo=${encodeURIComponent(nilai)}&minit=5`)).toEqual({ diAtas: false, ralat: null, minit: null });
+      expect(dari(`demo=${encodeURIComponent(nilai)}&minit=5`)).toEqual({ diAtas: true, ralat: null, minit: null });
     },
   );
 });

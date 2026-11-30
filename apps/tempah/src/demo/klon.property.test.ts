@@ -5,7 +5,7 @@
 // far from its change hour, so the property tests the shift and not the documented gap rule).
 // Few runs: every run is a real transaction on the shared test database.
 
-import { anjakHariTempatan, bacaanTempatan, hariPenuh, tambahHari } from "@rangka/teras";
+import { anjakHariTempatan, bacaanTempatan, tambahHari } from "@rangka/teras";
 import type { Db } from "@rangka/teras/pelayan";
 import { hariUbahJamUjian, zonUjian } from "@rangka/teras/ujian";
 import { arbSekarang, klonUji, type TemplatDisemai } from "@rangka/teras/ujian/demo";
@@ -16,6 +16,7 @@ import { demoTempah } from "./index";
 import { semaiTemplatTempah } from "./ujian/fixture";
 import {
   adaBertindih,
+  hariAnjakTempah,
   kiraanTempah,
   proyeksiSumber,
   proyeksiTempahan,
@@ -60,7 +61,7 @@ describe("klon Tempah (property)", { timeout: MASA_HAD }, () => {
         const ringkasanAsal = await ringkasanTempah(db, templat.organisasiId);
         const asal = await proyeksiTempahan(db, templat.organisasiId);
         const sumberAsal = await proyeksiSumber(db, templat.organisasiId);
-        const hari = hariPenuh(sekarang - templat.disemaiPada);
+        const hari = await hariAnjakTempah(db, templat.organisasiId, templat.disemaiPada, sekarang);
 
         const hasil = await klonUji(db, templat, demoTempah, { sekarang, benih });
 

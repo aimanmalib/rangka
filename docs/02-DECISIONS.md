@@ -1624,8 +1624,8 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   1 pending; `scrollWidth` = `clientWidth`); Saturday test clock (`e2e/jam_palsu.mjs`): 9 checks 0 failed, Saturday 5 Dec → Monday
   7 Dec with the line; `pnpm demo:set-semula` twice = the same 20 tables. Unit tests 78 files / 878 passed. `pagar semak` LULUS after J1-4/J1-5 moved the two home pages onto one shared
   helper (`packages/aplikasi/src/kulit/halamanRumah.tsx`). Kiro credits 44.76 over six sessions (J1-1..J1-6).
-- **Deployed (30 Nov 2026 UTC, image `f1ae0fe`):** tempah, hadir, laman (`deploy/deploy.sh --apl …`, each healthy, demo reset ran,
-  public check OK). Live `e2e/laluan_juri.py` against the three hosts: 40 checks, 0 failed (today's Tempah grid of a fresh demo copy:
+- **Deployed (30 Nov 2026 UTC):** laman @`f1ae0fe`, tempah + hadir @`5f2ed01` (after J1-6) (`deploy/deploy.sh --apl …`, each
+  healthy, demo reset ran, public check OK). Live `e2e/laluan_juri.py` against the three hosts: 40 checks, 0 failed (again after J1-6) (today's Tempah grid of a fresh demo copy:
   8 bookings, 4 pending); 320 px WebKit on six pages: `scrollWidth` = `clientWidth` = 320, no `backdrop-filter`/blur;
   `meta-awam` rc 0 on all three; `x-robots-tag: noindex, nofollow` kept (removed in J8).
 - **Rollback:** `git revert` the J1 commit; deployed apps `deploy/deploy.sh --apl <laman|tempah|hadir> --rollback`. The day-0 rows a

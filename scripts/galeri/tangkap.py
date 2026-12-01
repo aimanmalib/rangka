@@ -9,7 +9,7 @@ Three sources, all fictional data:
   video  — the last frame of the recorded Kiro session (P12c-2) from the owner's file drop, through ffmpeg.
 
 Usage (browser queue on the host):
-  ~/ops/autopilot/bin/ujian-pelayar.sh python3 scripts/galeri/tangkap.py <outdir> [--sahaja live|tempah|hadir|hadir-xray,local,video]
+  python3 scripts/galeri/tangkap.py <outdir> [--sahaja live|tempah|hadir|hadir-xray,local,video]
       [--url-tempah-lokal http://localhost:3106] [--video ~/portal/uploads/rangka-sesi-app3-dipadatkan.mp4]
 """
 

@@ -74,7 +74,13 @@
     "cubaAdmin": "Cuba sebagai pentadbir",
     "cubaGuru": "Cuba sebagai guru",
     "sedang": "Menyediakan salinan anda…",
-    "atau": "atau"
+    "atau": "atau",
+    "sertai": {
+      "tajuk": "Daftar masuk ke sesi demo ini",
+      "terangan": "Anda menyertai sekolah demo yang membukanya, sebagai salah seorang ahlinya. Tanpa daftar akaun.",
+      "butang": "Sertai sesi ini",
+      "sedang": "Menyertai…"
+    }
   },
   "ralat": {
     "tiadaAkses": "Anda tidak mempunyai kebenaran untuk melakukan tindakan ini.",
@@ -83,7 +89,8 @@
       "mati": "Demo dimatikan buat masa ini.",
       "had": "Terlalu banyak percubaan dari sambungan anda. Cuba lagi dalam {minit} minit.",
       "penuh": "Semua salinan demo sedang digunakan. Cuba lagi nanti.",
-      "gagal": "Salinan demo tidak dapat disediakan. Cuba lagi."
+      "gagal": "Salinan demo tidak dapat disediakan. Cuba lagi.",
+      "sertaiTiada": "Sesi demo itu sudah tamat. Mulakan salinan anda sendiri di bawah."
     },
     "tetapan": {
       "nama": "Nama mesti antara 1 hingga 80 aksara.",

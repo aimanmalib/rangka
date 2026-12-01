@@ -9,6 +9,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useRef, useState } from "react";
+import BlokSertai from "./BlokSertai";
 import ButangDemo from "./ButangDemo";
 import { keadaanDemo } from "./keadaanDemo";
 import styles from "./masuk.module.css";
@@ -19,6 +20,8 @@ interface Props {
   locale: string;
   /** Demo buttons (label = full message key) and the lifetime in hours and the rate-limit window in minutes. Absent: no demo block. */
   demo?: { butang: readonly { kunci: string; label: string }[]; umurJam: number; tetingkapMinit: number };
+  /** The rebuilt check-in path of a live demo sesi (`cariSertai().laluan`). Present: the join block shows first. Needs `demo`. */
+  sertai?: { ke: string };
 }
 
 interface RalatMedan {
@@ -26,7 +29,7 @@ interface RalatMedan {
   kataLaluan?: string;
 }
 
-export default function BorangMasuk({ locale, demo }: Props) {
+export default function BorangMasuk({ locale, demo, sertai }: Props) {
   const t = useTranslations("masuk");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -183,6 +186,7 @@ export default function BorangMasuk({ locale, demo }: Props) {
   );
   return (
     <div className={styles.pembungkus}>
+      {sertai ? <BlokSertai lokal={locale} ke={sertai.ke} /> : null}
       {keadaan.diAtas ? blok : null}
       {borang}
       {keadaan.diAtas ? null : blok}

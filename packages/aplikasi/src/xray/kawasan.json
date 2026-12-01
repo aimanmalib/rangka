@@ -31,8 +31,8 @@
   },
   {
     "kunci": "demo",
-    "fail": ["packages/aplikasi/src/masuk/ButangDemo.tsx"],
-    "cari": ["ButangDemo"],
+    "fail": ["packages/aplikasi/src/masuk/ButangDemo.tsx", "packages/aplikasi/src/masuk/BlokSertai.tsx"],
+    "cari": ["ButangDemo", "BlokSertai"],
     "spec": "demo R3"
   },
   {

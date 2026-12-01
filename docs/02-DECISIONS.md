@@ -1844,3 +1844,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   badges each). Tests and sabotage controls in the J9-1 session log; the live check after deploy is in the same log.
 - **Rollback:** `bash deploy/deploy.sh --apl hadir --rollback` restores the previous image; a reopened template session stays open
   (the seeded state), which the previous image also expects.
+
+## D115: A phone that scans a Hadir demo projector joins THAT demo copy (2 Dec 2026, jury round 3 J10, Kiro sessions J10-1 and J10-2)
+
+- **Decision:** when the sign-in page of Hadir is opened with `ke` = exactly `/<ms|en>/o/<slug>/hadir/<id>` and `<slug>` is a live
+  Hadir demo copy (marker row, not expired, not the template) that owns that session, the page shows one "Join this session" block
+  above the demo buttons. Its form posts to `POST /api/demo/sertai`, which signs the visitor in as a `pengguna` demo user of THAT
+  copy (an expected member not yet present first, never `pentadbir`/`staf`) and redirects to the check-in path rebuilt from the
+  parsed parts. The route uses the existing demo checks in the same order as the start route (method, same site, demo on, the
+  SAME per-address rate-limit counter) and writes nothing on a refusal; a non-demo organisation, the template and an expired copy
+  never get the block and are never signed in to. The block is part of the `demo` X-ray region (`data-rangka="demo"`, plus
+  `data-demo-sertai` to tell it apart). Not done: a visitor who already holds a session of ANOTHER demo copy still sees the
+  "no access" panel on the check-in address (a fresh phone has no session; out of the J10 scope).
+- **Why:** an independent review found that the projector QR sent a phone with no cookies to sign-in, where "Try as teacher"
+  created a new copy and dropped `ke`: the phone could never check in to the scanned session, so the "Present" count never moved.
+- **Measured:** before the fix, `e2e/hadir_dua_peranti.py` against production gave rc 1 (no join button, EN and BM). Tests,
+  sabotage controls and the live check after deploy are in the J10-1 session log.
+- **Rollback:** `bash deploy/deploy.sh --apl hadir --rollback` restores the previous image; the route and block disappear, nothing
+  in the database changes shape (a join only adds a session row and a `demo.mula` audit row, like a demo start).

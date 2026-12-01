@@ -216,7 +216,8 @@
     },
     "demo": {
       "fail": [
-        "packages/aplikasi/src/masuk/ButangDemo.tsx"
+        "packages/aplikasi/src/masuk/ButangDemo.tsx",
+        "packages/aplikasi/src/masuk/BlokSertai.tsx"
       ],
       "pertama": {
         "id": "P11b-20",
@@ -243,6 +244,16 @@
           "id": "J1-2",
           "kredit": 20,
           "log": "docs/kiro/sesi/J1-2-hari-penuh.md"
+        },
+        {
+          "id": "J10-1",
+          "kredit": 22.24,
+          "log": "docs/kiro/sesi/J10-1-sertai-sesi-demo.md"
+        },
+        {
+          "id": "J10-2",
+          "kredit": 1.2,
+          "log": "docs/kiro/sesi/J10-2-penanda-xray-sertai.md"
         }
       ],
       "spec": "demo R3"
@@ -421,6 +432,11 @@
           "id": "J1-1",
           "kredit": 6.33,
           "log": "docs/kiro/sesi/J1-1-cta-juri.md"
+        },
+        {
+          "id": "J10-1",
+          "kredit": 22.24,
+          "log": "docs/kiro/sesi/J10-1-sertai-sesi-demo.md"
         }
       ],
       "spec": "rangka-teras R4"

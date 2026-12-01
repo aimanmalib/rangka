@@ -15,7 +15,7 @@ export interface KeadaanDemo {
   minit: number | null;
 }
 
-const kodRalat: readonly KodRalatDemo[] = ["mati", "had", "penuh", "gagal"];
+const kodRalat: readonly KodRalatDemo[] = ["mati", "had", "penuh", "gagal", "sertaiTiada"];
 
 /** Upper bound of the wait shown: one day. A display bound for an untrusted URL value, not a business limit. */
 const minitMaks = 1440;

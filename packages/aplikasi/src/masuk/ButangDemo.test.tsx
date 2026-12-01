@@ -154,7 +154,7 @@ describe("BorangMasuk with the demo prop", () => {
 });
 
 describe("demo errors", () => {
-  const kod = ["mati", "had", "penuh", "gagal"] as const;
+  const kod = ["mati", "had", "penuh", "gagal", "sertaiTiada"] as const;
   const kombinasi = lokal.flatMap((l) => kod.map((k) => [l, k] as const));
 
   it.each(kombinasi)("%s: ?demo=%s renders one role=alert with the translated text", (l, k) => {

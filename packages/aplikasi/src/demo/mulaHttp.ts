@@ -53,7 +53,7 @@ export async function bacaBorang(request: Request): Promise<{ butang: string | n
   }
 }
 
-export type KodRalatDemo = "mati" | "had" | "penuh" | "gagal";
+export type KodRalatDemo = "mati" | "had" | "penuh" | "gagal" | "sertaiTiada";
 
 /** The sign-in page with the demo message (`?demo=<kod>`, and `&minit=<n>` for the rate limit). */
 export function lokasiRalat(lokal: Lokaliti, kod: KodRalatDemo, minit?: number): string {

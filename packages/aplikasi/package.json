@@ -25,6 +25,7 @@
     "./demo": "./src/demo/index.ts",
     "./demo/pelayan": "./src/demo/pelayan.ts",
     "./demo/ujian": "./src/demo/laluanUjian.ts",
+    "./demo/mulaUjian": "./src/demo/mulaUjian.ts",
     "./masuk/borang.module.css": "./src/masuk/borang.module.css"
   },
   "scripts": {

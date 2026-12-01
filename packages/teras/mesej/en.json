@@ -74,7 +74,13 @@
     "cubaAdmin": "Try as admin",
     "cubaGuru": "Try as teacher",
     "sedang": "Preparing your copy…",
-    "atau": "or"
+    "atau": "or",
+    "sertai": {
+      "tajuk": "Check in to this demo session",
+      "terangan": "You join the demo school that opened it, as one of its members. No sign-up.",
+      "butang": "Join this session",
+      "sedang": "Joining…"
+    }
   },
   "ralat": {
     "tiadaAkses": "You do not have permission to perform this action.",
@@ -83,7 +89,8 @@
       "mati": "The demo is switched off right now.",
       "had": "Too many starts from your connection. Try again in {minit} minutes.",
       "penuh": "All demo copies are in use. Try again later.",
-      "gagal": "Could not prepare the demo. Try again."
+      "gagal": "Could not prepare the demo. Try again.",
+      "sertaiTiada": "That demo session has ended. Start your own copy below."
     },
     "tetapan": {
       "nama": "Name must be between 1 and 80 characters.",

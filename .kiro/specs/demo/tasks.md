@@ -87,3 +87,20 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Requirements: R10_
 - [x] 27. `pulihTemplatHadir`, new `semaiHadirDemo(db, saatTemplat, sekarang)`, the one call in `scripts/demo-set-semula.ts`; tests in `semai.test.ts`.
   - _Requirements: R10_
+
+## J10 — join the scanned demo sesi
+
+- [ ] 28. Spec: R11 in `requirements.md`, design section, these tasks.
+  - _Requirements: R11_
+- [ ] 29. `apps/hadir/src/demo/sertai.ts` (`uraiKeSertai`, `cariSertai`, `pilihAhliSertai`); tests in `sertai.test.ts`.
+  - _Requirements: R11_
+- [ ] 30. Shared exports from `@rangka/aplikasi/demo/pelayan`, error code `sertaiTiada` and its messages, `pengendaliSertai` in `apps/hadir/src/demo/sertaiHttp.ts`, the route; tests in `sertaiHttp.test.ts`.
+  - _Requirements: R11_
+- [ ] 31. `BlokSertai`, the `sertai` prop of `BorangMasuk`, messages `demo.sertai.*`; render test.
+  - _Requirements: R11_
+- [ ] 32. Hadir sign-in page passes `sertai` when `cariSertai` finds a live copy.
+  - _Requirements: R11_
+- [ ] 33. Run the demo, masuk and hadir tests and `semak-i18n`; report counts.
+  - _Requirements: R11_
+- [x] 34. Join block marked as part of the demo X-ray region (`data-rangka="demo"`, `data-demo-sertai`), `kawasan.json` lists `BlokSertai`.
+  - _Requirements: R11_

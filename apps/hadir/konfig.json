@@ -9,7 +9,8 @@
       "/o/:slug/sesi/:id/paparan/denyut",
       "/:locale/o/:slug/laporan/csv",
       "/o/:slug/laporan/csv",
-      "/api/demo/mula"
+      "/api/demo/mula",
+      "/api/demo/sertai"
     ]
   },
   "meta": {

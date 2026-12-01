@@ -37,4 +37,7 @@
 
 - `.kiro/agents/rangka-dokumen.json` and `.kiro/agents/prompts/rangka-dokumen.md`: the new documents agent (copied from `rangka`
   with the write paths and commands narrowed to documents; decision D116).
+- After J12-5, one rule line of `.kiro/agents/prompts/rangka-dokumen.md` was reworded with the same meaning ("never claim that
+  the owner wrote a text or read and approved it"): the earlier line quoted two phrases that the repository gate refuses in any
+  added text. Sessions J12-1 to J12-5 ran with the earlier wording.
 - This log and one row of `docs/kiro/kredit.tsv`.

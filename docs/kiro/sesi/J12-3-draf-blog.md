@@ -11,7 +11,7 @@
 - **Prompt (summary):** check each claim of the draft against the logs, `kredit.tsv`, `angka-beku.md` and the decisions; keep the
   front matter; the exact opening line "This post is part of the Kiroween 2026 hackathon (category: Skeleton Crew). Kiro drafted it
   from the session logs and I edited it."; first person, 60 to 80 lines; Claude Code's role stated once and plainly; numbers only
-  from the frozen set and the logs; no "I wrote this", no IDE or web claim. Full prompt: `state/kiro/J12-3-prompt.txt` (git-ignored).
+  from the frozen set and the logs; no claim that the owner wrote the post, no IDE or web claim. Full prompt: `state/kiro/J12-3-prompt.txt` (git-ignored).
 - **Files written by Kiro:** `docs/hantar/blog-devto.md`.
 - **Kiro's report (summary):** it added `--trust-workspace` to the quoted command (the logs show it), the 0.96-credit
   `claude-haiku-4.5` repair session of P3-2, the session and decision ids of the two property bugs (D18 / P6-7, D27 / P7-14 and

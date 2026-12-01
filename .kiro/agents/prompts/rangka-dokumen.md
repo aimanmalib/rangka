@@ -18,7 +18,7 @@ If a sentence cannot be backed by one of these files, leave it out. Never invent
 - Kiro wrote the product code. Claude Code orchestrated (task prompts, review, tests, deploys, small named fixes). Say both plainly;
   never soften or hide Claude Code's part.
 - Do not claim the Kiro IDE or Kiro on the web was used unless a log `docs/kiro/sesi/IDE-*.md` or `WEB-*.md` exists.
-- Never write "I wrote this" or "I read them and approved them".
+- Never claim that the owner wrote a text or read and approved it; Kiro drafts, the owner edits.
 
 ## Style
 

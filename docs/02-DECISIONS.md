@@ -1783,3 +1783,25 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** `rangka-video-v2.mp4` 115.4 s (`ffprobe`: format 115.41 s, video 115.40 s, audio 115.39 s), 1920×1080, 30 fps; `pakej video akhir --masuk` V3 audio = video, V4 −16.5 LUFS, V5 −3.1 dBTP: LULUS; no silence over 3 s (the first render at 126.2 s had five, 3.3–4.4 s, so the timeline was tightened); 50 subtitle cues. Voice: 14 lines through `vp suara`, two reused from the v1 cache (same text), Scribe transcript matches the script apart from punctuation. Frames read at 0, 10, 47, 88, 91.9, 104 and 113 s: the phone with X-ray at frame 0, the production address in the attendance scene, slug covered, the recording ends on `[tool] Running: pnpm -s vitest run --config vitest.config.ts` (no summary), counts equal to `angka-beku.md`. Live demo use: two demo starts (one Tempah, one Hadir) of the per-hour limit. v1 sha256 unchanged (20e3ad7b…). Narration: `legasi semak` LULUS, `gilap` style LULUS.
 - **Rollback:** submit `rangka-video-akhir.mp4` (v1) and point `hantar.json video[0].fail` back to it; the kit files return with
   `git revert` of this commit.
+
+## D112: Submission text v3 reads one frozen set of numbers, names the five official criteria and drops the unverified lines (1 Dec 2026, jury round 2 J7, docs edited by Claude Code)
+
+- **Decision:** `docs/HANTAR.md` is rebuilt from the jury's ready-to-paste text with every number taken from
+  `docs/kiro/angka-beku.md` (frozen at `2cb87c7`: 189 session logs, 1,744.23 credits over 173 rows, 859 message keys, 48 properties,
+  Tempah 57 % / Hadir 49 %), the same set the video v2 reads. The skeleton-spec sentences now say Kiro regenerated it on 1 Dec 2026 in
+  `J3-1`. The README table "Where each judging criterion is answered" uses the five official names (Potential Impact, Technological
+  Implementation, Design, Innovation/Idea, Presentation). `AI_USAGE.md`, `docs/HOW-WE-USED-KIRO.md` (numbers table, credits by
+  slice with P20 and J1–J4 rows, who-wrote-what table) and the blog draft read the same set; `docs/kiro/bahagian-kiro.md` is
+  regenerated with `node scripts/bahagian-kiro.mjs --md` (155 of 189 logs record the hook, 45 record a failing check). The blog opens
+  with the disclosure line "Claude Code drafted it from the repository's logs and I edited it" instead of "I wrote this". The owner's
+  age is dropped (not checkable from the repo); the other personal lines stay and are listed in the checklist for the owner to confirm.
+  The owner's approval sentence is not in the text; only the owner adds it. A social preview card
+  (`docs/images/social-preview.png`, 1280×640) is composed from two real captures and the logo by `docs/hantar/kad-sosial/jana.py`
+  (WebKit; text in `teks.json`, colours from `packages/ui/tokens.css`). The entry's canonical numbers (`entri.json angka[]`) are the
+  two percentages.
+- **Why:** the jury found three different number sets (README 170 logs and 48 %, form 171, video 189) and README criterion names that
+  are not the official ones; the organiser asks that the role of other AI tools be declared plainly.
+- **Measured:** `node scripts/angka.mjs --md` equals `docs/kiro/angka-beku.md`; `legasi semak --kandidat` LULUS on the six text
+  files and `--lintas` LULUS on `docs/HANTAR.md` (72 paragraphs); `gilap sumbang --gaya` passes all six; `gilap readme` LULUS;
+  card 1280×640, 158,715 bytes; the credits-by-slice rows add up to 1,744.23.
+- **Rollback:** `git revert` of this commit restores text v2; the card can be dropped without touching anything else.

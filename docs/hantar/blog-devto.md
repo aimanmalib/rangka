@@ -4,10 +4,10 @@ published: false
 tags: kiro, kiroween, nextjs, typescript
 ---
 
-<!-- Draft for the owner to publish on dev.to (P16). Written by Claude Code from the repository's logs; every number has a source listed at the end of
-     the submission draft in this folder's parent. Replace the two links at the end once the video and the public repo exist. -->
+<!-- Draft for the owner to publish on dev.to. Drafted by Claude Code from the repository's logs; the owner edits it before publishing.
+     Every number comes from docs/kiro/angka-beku.md (frozen set) and is sourced at the end of the submission text in docs/. Replace the two links at the end once the video and the public repo exist. -->
 
-*I wrote this as part of the Kiroween 2026 hackathon (category: Skeleton Crew).*
+*This post is part of the Kiroween 2026 hackathon (category: Skeleton Crew). Claude Code drafted it from the repository's logs and I edited it.*
 
 Every small system I build for a school or a small office starts with the same five parts: sign-in, roles, Malay and English,
 a settings screen so the office can change things without calling me, and an audit log so there is a record of who changed what.
@@ -24,8 +24,9 @@ Kiro CLI runs headless on my server, one spec task per run:
 kiro-cli chat --no-interactive --agent rangka --trust-tools=fs_read,fs_write,glob,grep,@rangka "<task prompt>"
 ```
 
-A second agent, Claude Code, writes the task prompts, reviews each change and runs the tests. My build gate refuses any change to
-`apps/` or `packages/` that comes without a new session log. There are 170 of them now, each with the prompt, the model, the time,
+A second agent, Claude Code, writes the task prompts, reviews each change and runs the tests. It also drafted the first spec, which
+Kiro regenerated from the code on 1 December 2026 (session `J3-1`). My build gate refuses any change to
+`apps/` or `packages/` that comes without a new session log. There are 189 of them now, each with the prompt, the model, the time,
 the credits and the files Kiro touched.
 
 The size of the task matters more than the prompt. The database schema task took 74 seconds and 1.43 credits. The settings task
@@ -42,7 +43,7 @@ the Malay/English key check for message files, vitest for the package that chang
 typecheck when the session ends.
 
 The house rule in my steering file is simple: no display text in code, and every Malay key has an English twin. Kiro followed it
-for 804 keys. The hook is what made it stick: a missing English key shows up as a hook line in the same session, not in a review a
+for 859 keys. The hook is what made it stick: a missing English key shows up as a hook line in the same session, not in a review a
 day later.
 
 ## What Kiro got wrong, and how we caught it
@@ -62,7 +63,7 @@ For each fix, the log shows a sabotage check: put the bug back and the property 
 
 The part I like most is in the product itself. Press X in either app and yellow measuring lines mark every part that comes from the
 skeleton, with the spec requirement and the Kiro session that built it, read from the session logs. A script counts the code each
-app loads: Tempah is 57 % skeleton, Hadir 48 %.
+app loads: Tempah is 57 % skeleton, Hadir 49 %.
 
 And a third app is one command away. Kiro ran `pnpm rangka baharu pinjam` and gave the new app its spec requirements and first screen in one
 recorded run: 8 minutes 6 seconds, 5.73 credits.

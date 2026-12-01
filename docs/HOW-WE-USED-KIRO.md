@@ -8,7 +8,7 @@ account on every commit because the pipeline commits Kiro's work.
 ## The setup in one paragraph
 
 Kiro CLI 2.37.0 runs headless on my server: `kiro-cli chat --no-interactive --agent rangka --trust-tools=<narrow list>`, one spec task
-per run, on my own Kiro account. A second agent, Claude Code, wrote the task prompts and drafted the first spec (Kiro regenerated it on 1 Dec 2026), ran Kiro, reviewed the result,
+per run, on my own Kiro account. A second tool, Claude Code, wrote the task prompts and drafted the first spec (Kiro regenerated it on 1 Dec 2026), ran Kiro, reviewed the result,
 ran the tests and deployed. My build gate refuses any change under `apps/`, `packages/`, `konsep/` or `powers/` that does not come with
 a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **189 session logs**. Each one has the
 prompt, the model, the start and end time, the credits, the files Kiro wrote, the hook output and anything Claude Code changed by hand.
@@ -44,6 +44,9 @@ Where the credits went, by slice (summed from `docs/kiro/kredit.tsv`):
 | P20 | link-preview metadata and the social card script | 11.56 |
 | J1–J4 | jury round 2: judge path and demo buttons, judge page, skeleton spec regenerated, who-wrote-what script, Kiroween touches | 138.25 |
 
+Sessions after the freeze (J9a-1, J9-1, J10-1, J10-2 and the J12 document sessions) are logged in `docs/kiro/sesi/`
+with credit rows in `docs/kiro/kredit.tsv`. They are not in these tables until the second freeze.
+
 ## CLI, Crew and IDE
 
 **CLI.** Almost all work ran through Kiro CLI in headless mode. Large tasks used the `auto` model; small exact edits used
@@ -55,9 +58,10 @@ block, `apps/pinjam/src/domain/tempoh.ts`, four property tests and 23 example te
 split the task file into steps, ran each in a fresh session and committed each step; those commits are in the history as Crew made
 them (`step 3: Create the test file…` to `step 6: Add hariLewat tests`). A sabotage check afterwards showed one boundary (a loan
 returned at the exact due instant) was untested; a normal Kiro session added that test for 1.35 credits. The task files and run
-transcripts are in `docs/kiro/crew/`; decision D94 records how the run was set up and what we skipped.
+transcripts are in `docs/kiro/crew/`; decision D94 records how the run was set up and what we skipped. The `/home/...` paths in the
+task files and run transcripts there are paths on the build machine; the transcripts are kept as recorded and are not edited.
 
-**IDE.** We did not build anything in the Kiro IDE. `docs/kiro/IDE-SESSION-KIT.md` is a 90-minute plan for an IDE session; it is
+**IDE.** We did not build anything in the Kiro IDE, and we did not use Kiro on the web. `docs/kiro/IDE-SESSION-KIT.md` is a 90-minute plan for an IDE session; it is
 optional and not part of the submission.
 
 ## Steering
@@ -89,7 +93,7 @@ and Kiro closed each app by auditing that list against the code (`P9-64-keputusa
 
 ## Correctness properties and property-based tests
 
-Each app design has a **Correctness properties** section: Tempah P1–P16, Hadir P1–P19, demo D1–D10, X-ray X1–X3. Kiro CLI does not
+Each app design has a **Correctness properties** section: Tempah P1–P16, Hadir P1–P19, demo D1–D10, skeleton X1–X3 (the X-ray counts). Kiro CLI does not
 run the IDE's built-in property test runner, so we asked Kiro to turn every property into a fast-check test. There are 45 property test
 files. Examples: "no two approved bookings of one resource overlap" (Tempah P10, two database connections racing), "an expired code is
 never accepted" (Hadir P1/P2), "one person is never marked present twice, even with eight check-ins at once" (Hadir P7), "two demo
@@ -109,7 +113,7 @@ For every fix the logs show a sabotage check: put the bug back and the property 
 
 ## Hooks
 
-The custom agent runs three hooks (`.kiro/agents/rangka.json`); all call one script, `scripts/kait/kait.mjs`, whose settings are in
+Both custom agents (`.kiro/agents/rangka.json` and `rangka-dokumen.json`) run the same three hooks; all call one script, `scripts/kait/kait.mjs`, whose settings are in
 `scripts/kait/konfig.json`.
 
 - `postToolUse` (matcher `fs_write`): after each file Kiro writes, run only the check that matches the file: the BM/EN key check for
@@ -130,16 +134,26 @@ selepas-tulis apps/tempah/src/app/[locale]/o/[slug]/tindakan.ts [kait] vitest ap
 [kait] Error: Property failed after 14 tests
 ```
 
-That line is how the daylight-saving bug above was found. Two more hook files in `.kiro/hooks/` (`semak-i18n.json`,
+That line is how the daylight-saving bug above was found. A later example is J10: after Kiro wrote `BlokSertai.tsx`, the
+`postToolUse` hook caught a real failing test, `xray/penanda.test.ts`, because the new block carried a marker that is not an X-ray
+region. Session J10-2 fixed it (logs `J10-1-sertai-sesi-demo.md` and `J10-2-penanda-xray-sertai.md`). Two more hook files in `.kiro/hooks/` (`semak-i18n.json`,
 `vitest-pakej.json`) are the IDE format of the same checks.
 
-## Custom agent
+## Custom agents
 
-`.kiro/agents/rangka.json`: prompt in `.kiro/agents/prompts/rangka.md`; resources = the steering files, every spec and the design brief
+There are two. Both keep the same hooks, load the steering files and the `rangka` MCP server, and have a command allow-list.
+
+**`rangka` writes product code.** `.kiro/agents/rangka.json`: prompt in `.kiro/agents/prompts/rangka.md`; resources = the steering files, every spec and the design brief
 `docs/REKA.md`; `fs_write` limited to `apps/`, `packages/`, `konsep/`, `powers/`, `.kiro/specs/`, `scripts/` and `e2e/`; shell limited
 to an allow-list (vitest, typecheck, lint, the i18n check, `git status`/`git diff`, `pnpm install`, the generator, Drizzle migration
 generation). When Kiro tried a command outside the list, the run refused it and Kiro said so in its report instead of working around
-it (`P14-1-angka-repo.md` is a recent example). Every session from P4 on uses `--agent rangka`.
+it (`P14-1-angka-repo.md` is a recent example). Every product session from P4 on uses `--agent rangka`.
+
+**`rangka-dokumen` writes only documents** (decision D116). `.kiro/agents/rangka-dokumen.json` adds `docs/kiro/angka-beku.md` as a
+resource. `fs_write` is limited to `README.md`, `README.ms.md`, `AI_USAGE.md`, `docs/HOW-WE-USED-KIRO.md`, `docs/hantar/blog-devto.md` and
+`docs/kiro/WEB-SESSION-KIT.md`. Its shell allow-list is read-only: `node scripts/angka.mjs --md`, `node scripts/bahagian-kiro.mjs --md`
+and `git status`, `git diff` and `git log`. It was added after the organisers answered on forum thread 45975 that documents should also be
+written with Kiro. Session `J12-1` used it for the README sections, and this page is revised by the same agent.
 
 ## MCP
 
@@ -203,7 +217,9 @@ files in `P4b-1`). One more is not in the table: in `P4b-1` Claude Code also cha
 
 Claude Code (Anthropic) ran the pipeline. It wrote the task prompts, read each diff, ran the tests and deployed. It also drafted the
 first spec, which Kiro regenerated on 1 Dec 2026 in session `J3-1`. The tests it ran are the unit, property and browser tests; it
-diagnosed failures (the diagnosis goes into the next prompt or the log) and wrote the documents in `docs/` and the README. Small edits it made itself (formatting, ticking a task box, a config value) are listed under
+diagnosed failures (the diagnosis goes into the next prompt or the log). Claude Code drafted the documents in `docs/` and the README
+until 1 Dec 2026. From session `J12-1` on, Kiro writes them through the `rangka-dokumen` agent, and `AI_USAGE.md` lists who wrote each
+document. Small edits Claude Code made itself (formatting, ticking a task box, a config value) are listed under
 "Edited by Claude Code" in the log of that session. It did not write product code in place of Kiro; when Kiro could not run, the work
 stopped.
 
@@ -211,5 +227,5 @@ stopped.
 
 - No property test here came from the IDE's PBT runner.
 - A hook counts as used only when a session log quotes its output.
-- The IDE was not used.
+- The IDE was not used, and Kiro on the web was not used. No `IDE-*` or `WEB-*` session log exists.
 - Git authorship is not evidence of who wrote a line; the session logs are.

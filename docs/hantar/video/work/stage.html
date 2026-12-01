@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Rangka — demo video stage (vp)</title>
+<html lang="en"><head><meta charset="utf-8"><title>Rangka — demo video v2 stage (vp)</title>
 <!-- Stage for `vp` (~/ops/video-pembelajaran): every frame = seek(t), a pure function of time. Tokens = docs/REKA.md.
-     Screens = real WebKit captures (tangkap.py, scripts/galeri/tangkap.py); texts = garis.json `teks`; numbers and file
+     Screens = real WebKit captures (tangkap.py, tangkap_v2.py from the live demo, scripts/galeri/tangkap.py); texts = garis.json `teks`; numbers and file
      lines = bukti.js (bina.py: scripts/angka.mjs + bukti.json). The Kiro recording is overlaid by siap.sh into `rakaman.kotak`. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
@@ -36,6 +36,9 @@
 .pembaris{position:absolute;left:0;right:0;top:0;height:14px;opacity:.35;
   background:repeating-linear-gradient(90deg,var(--pensel) 0 1.5px,transparent 1.5px 40px);-webkit-mask:linear-gradient(#000 0 0)}
 .url{font-family:"JetBrains Mono",monospace;font-size:30px;color:var(--kapur);line-height:1.6}
+.chip{display:inline-block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:26px;background:var(--pensel);color:var(--dakwat);padding:6px 14px;border-radius:4px;white-space:nowrap}
+.baris{font-family:"JetBrains Mono",monospace;font-size:19px;line-height:1.45;color:var(--kapur);background:#14202B;border:1px solid rgba(243,245,242,.14);border-left:4px solid var(--pensel);border-radius:8px;padding:12px 16px;margin-top:10px;word-break:break-all}
+.imbas{position:absolute;left:0;width:390px;height:2px;background:var(--pensel);box-shadow:0 0 12px 2px rgba(242,183,5,.6)}
 #sari .pil{font-family:"Atkinson Hyperlegible",sans-serif;background:rgba(14,26,23,.9);border-color:rgba(243,245,242,.14)}
 </style></head>
 <body><div id="p"></div>
@@ -69,21 +72,43 @@ function meja(ibu, L, url, nama) {
 function urutan(imgs, t, masa, d = .3) { imgs.forEach((im, i) => { if (i) im.style.opacity = eo(pr(t, masa[i], masa[i] + d)); }); }
 const muncul = (e, t, a, d = .4, y = 24) => { const k = eo(pr(t, a, a + d)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * y}px)`; };
 const tetingkap = (e, t, a, b, d = .3) => { e.style.opacity = Math.min(eo(pr(t, a, a + d)), 1 - pr(t, b - d, b)); };
+const kekunci = (ibu, x, y) => el('div', 'kekunci', {left: px(x), top: px(y)}, 'X', ibu);
+function tekanKekunci(k, t, tk, muncul = tk - .6) {
+  const tekan = pr(t, tk - .12, tk) * (1 - pr(t, tk, tk + .25));
+  k.style.transform = `translateY(${tekan * 12}px) scale(${.6 + .4 * eb(pr(t, muncul, muncul + .4))})`;
+  k.style.opacity = eo(pr(t, muncul, muncul + .3));
+  k.style.boxShadow = `0 ${12 - tekan * 12}px 0 #9aa5a0,0 30px 60px -10px rgba(0,0,0,.5)`;
+}
 
-// ---------- 1 HOOK: two sign-in screens of two different apps, the same five parts ----------
-const bHook = el('div', 'b');
-const hk = el('div', '', {position: 'absolute', left: '120px', top: '190px', width: '780px'}, null, bHook);
-el('div', 'kicker', {marginBottom: '30px'}, 'rangka · skeleton crew', hk);
-const hH = el('div', 'h', {fontSize: '76px'}, X.hook_h, hk);
-const hC = el('div', '', {marginTop: '54px'}, null, hk);
-const cip = X.hook_c.map(c => el('span', 'cip', {opacity: 0}, c, hC));
-const f1 = fon(bHook, 990, 150, 1.1, ['masuk-tempah']);
-const f2 = fon(bHook, 1450, 150, 1.1, ['masuk-hadir']);
-el('div', 'label', {left: '990px', width: '449px', top: '922px'}, 'Tempah', bHook);
-el('div', 'label', {left: '1450px', width: '449px', top: '922px'}, 'Hadir', bHook);
-const hU = el('div', 'ukur', {left: '1000px', width: '889px', top: '104px', opacity: 0}, `<span>${X.hook_ukur}</span>`, bHook);
+// ---------- 1 OPENER: the product on a phone, already signed in; X draws the skeleton over it ----------
+const bBuka = el('div', 'b');
+const of = fon(bBuka, 300, 70, 1.25, ['v2-tempah-fon', 'v2-tempah-fon-xray']);
+const imbas = el('div', 'imbas', {opacity: 0}, null, of.lap);
+const oKol = el('div', '', {position: 'absolute', left: '930px', top: '250px', width: '880px'}, null, bBuka);
+el('div', 'kicker', {marginBottom: '34px'}, X.buka_k, oKol);
+el('div', 'h', {fontSize: '72px'}, X.buka_h[0], oKol);
+const oH2 = el('div', 'h', {fontSize: '72px', color: 'var(--pensel)', marginTop: '26px', opacity: 0}, X.buka_h[1], oKol);
+const oKey = kekunci(bBuka, 1560, 640);
 
-// ---------- 2 TEMPAH ----------
+// ---------- 2 WHO + WHY: two apps on one skeleton, the number of schools ----------
+const bSia = el('div', 'b');
+const sKol = el('div', '', {position: 'absolute', left: '120px', top: '190px', width: '800px'}, null, bSia);
+const sH = el('div', 'h', {fontSize: '64px'}, X.siapa_h, sKol);
+const sN = el('div', '', {marginTop: '60px', opacity: 0}, null, sKol);
+el('div', 'angka', {fontSize: '150px'}, X.siapa_angka, sN);
+el('div', 'fakta', {fontSize: '32px', color: 'var(--kapur)', marginTop: '12px'}, X.siapa_angka_l, sN);
+el('div', 'fakta', {fontSize: '19px', marginTop: '14px'}, X.siapa_sumber, sN);
+const sR = el('div', '', {position: 'absolute', left: '120px', top: '300px', width: '800px', opacity: 0}, null, bSia);
+const sLg = el('img', '', {width: '110px', height: '110px', display: 'block', marginBottom: '22px'}, null, sR); sLg.src = 'aset/logo.svg';
+el('div', 'h', {fontSize: '140px'}, 'Rangka', sR);
+el('div', 'fakta', {fontSize: '40px', color: 'var(--kapur)', marginTop: '16px'}, X.siapa_rangka, sR);
+const sf1 = fon(bSia, 990, 150, 1.1, ['v2-tempah-fon-xray']);
+const sf2 = fon(bSia, 1450, 150, 1.1, ['v2-hadir-fon-xray']);
+el('div', 'label', {left: '990px', width: '449px', top: '922px'}, 'Tempah', bSia);
+el('div', 'label', {left: '1450px', width: '449px', top: '922px'}, 'Hadir', bSia);
+const sU = el('div', 'ukur', {left: '1000px', width: '889px', top: '104px', opacity: 0}, `<span>${X.siapa_ukur}</span>`, bSia);
+
+// ---------- 3 TEMPAH ----------
 const bTem = el('div', 'b');
 const tf = fon(bTem, 300, 112, 1.25, ['tempah-grid', 'tempah-pilih', 'tempah-hantar', 'tempah-bertindih', 'tempah-kelulusan', 'tempah-lulus']);
 const tKol = el('div', '', {position: 'absolute', left: '930px', top: '250px', width: '860px'}, null, bTem);
@@ -91,48 +116,65 @@ el('div', 'kicker', {marginBottom: '34px'}, X.tempah_k, tKol);
 const tH = X.tempah_h.map((h, i) => { const w = el('div', '', {position: 'absolute', top: '70px', left: 0, right: 0, opacity: 0}, null, tKol);
   el('div', 'h', {fontSize: '72px'}, h, w); if (X.tempah_f[i]) el('div', 'fakta', {marginTop: '28px', maxWidth: '760px'}, X.tempah_f[i], w); return w; });
 
-// ---------- 3 HADIR ----------
+// ---------- 4 HADIR: recorded on the live demo (production address) ----------
 const bHad = el('div', 'b');
 el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.hadir_k, bHad);
-const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, 'localhost:3152/en/o/…/paparan', ['hadir-proj-0', 'hadir-proj-putar', 'hadir-proj-1', 'hadir-proj-3']);
-const hf = fon(bHad, 1380, 236, 1.0, ['hadir-kod', 'hadir-berjaya']);
+const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, X.hadir_url, ['v2-hadir-proj-0', 'v2-hadir-proj-putar', 'v2-hadir-proj-1']);
+el('div', 'fakta', {position: 'absolute', left: '80px', top: '932px', fontSize: '17px'}, X.hadir_nota, bHad);
+const hf = fon(bHad, 1380, 236, 1.0, ['v2-hadir-kod', 'v2-hadir-berjaya']);
 el('div', 'h', {position: 'absolute', left: '1380px', top: '104px', width: '460px', fontSize: '44px'}, X.hadir_h, bHad);
 
-// ---------- 4 X-RAY ----------
+// ---------- 5 X-RAY: one label, read part by part; then the share of skeleton ----------
 const bX = el('div', 'b');
-el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.xray_k, bX);
-const xm = meja(bX, {x: 80, y: 110, w: 1260, h: 52 + 788}, 'tempah-rangka.sasateguh.com/en/o/…', ['tempah-xray-1440', 'hadir-xray-1440']);
-const xKey = el('div', 'kekunci', {left: '1560px', top: '150px'}, 'X', bX);
-const xH = el('div', 'h', {position: 'absolute', left: '1420px', top: '370px', width: '440px', fontSize: '50px', opacity: 0}, X.xray_h, bX);
-const xS = [['tempah', 'Tempah'], ['hadir', 'Hadir']].map(([k, n], i) => { const w = el('div', '', {position: 'absolute', left: '1420px', top: px(520 + i * 170), opacity: 0}, null, bX);
-  el('div', 'angka', {fontSize: '104px'}, `${U.peratusRangka[k].peratusRangka}%`, w); el('div', 'fakta', {fontSize: '24px', marginTop: '6px'}, n, w); return w; });
-const xSum = el('div', 'fakta', {position: 'absolute', left: '1420px', top: '880px', width: '440px', fontSize: '18px', opacity: 0}, X.xray_sumber, bX);
+const xf = fon(bX, 260, 100, 1.25, ['v2-tempah-fon-xray', 'v2-hadir-fon-xray']);
+const xKol = el('div', '', {position: 'absolute', left: '900px', top: '110px', width: '960px'}, null, bX);
+el('div', 'kicker', {marginBottom: '30px'}, X.xray_k, xKol);
+const xH = el('div', 'h', {fontSize: '60px', opacity: 0}, X.xray_h, xKol);
+const xL = el('div', '', {marginTop: '44px'}, null, xKol);
+const xLi = X.xray_label.map(([c, f]) => { const w = el('div', '', {display: 'flex', alignItems: 'center', gap: '24px', marginBottom: '26px', opacity: 0}, null, xL);
+  el('span', 'chip', null, c, w); el('div', 'fakta', {fontSize: '30px', color: 'var(--kapur)'}, f, w); return w; });
+const xKey = kekunci(bX, 1700, 720);
+const xS = el('div', '', {position: 'absolute', left: '900px', top: '420px', width: '960px', opacity: 0}, null, bX);
+const xSi = [['tempah', 'Tempah'], ['hadir', 'Hadir']].map(([k, n], i) => { const w = el('div', '', {position: 'absolute', left: px(i * 460), top: 0}, null, xS);
+  el('div', 'angka', {fontSize: '150px'}, `${U.peratusRangka[k].peratusRangka}%`, w); el('div', 'fakta', {fontSize: '30px', marginTop: '10px', color: 'var(--kapur)'}, `of ${n} is skeleton`, w); return w; });
+el('div', 'fakta', {position: 'absolute', left: 0, top: '250px', fontSize: '20px'}, X.xray_sumber, xS);
+const XP = {x: 167, y: 449}, XQ = {x: 195, y: 360};  // label centre in the capture (CSS px) -> where it settles on screen
 
-// ---------- 5 SETTINGS + three tenants ----------
+// ---------- 6 SETTINGS + three tenants ----------
 const bSet = el('div', 'b');
 const sA = el('div', '', {position: 'absolute', inset: 0}, null, bSet);
 fon(sA, 170, 130, 1.1, ['tempah-tetapan-ip13']); fon(sA, 650, 130, 1.1, ['hadir-tetapan-ip13']);
 el('div', 'label', {left: '170px', width: '449px', top: '900px'}, 'Tempah', sA);
 el('div', 'label', {left: '650px', width: '449px', top: '900px'}, 'Hadir', sA);
-const sK = el('div', '', {position: 'absolute', left: '1190px', top: '280px', width: '660px'}, null, sA);
+const sK = el('div', '', {position: 'absolute', left: '1190px', top: '330px', width: '660px'}, null, sA);
 el('div', 'kicker', {marginBottom: '30px'}, X.tetapan_k, sK); el('div', 'h', {fontSize: '72px'}, X.tetapan_h, sK);
-X.tetapan_l.forEach(l => el('div', 'fakta', {marginTop: '26px'}, l, sK));
 const sB = el('div', '', {position: 'absolute', inset: 0, opacity: 0}, null, bSet);
 el('div', 'kicker', {position: 'absolute', left: '120px', top: '150px'}, X.tetapan_tiga_k, sB);
-const tiga = ['penyewa-sk-cempaka-biru-ip13', 'penyewa-bengkel-seri-jati-ip13', 'penyewa-rumah-hantu-bukit-kabus-ip13'].map((n, i) => {
-  // Top of each tenant's day view (name, colour, dates): only the school has seeded rooms, so the lists below are cut (D98).
+const tiga = ['penyewa-sk-cempaka-biru-ip13', 'penyewa-bengkel-seri-jati-ip13', 'v2-penyewa-rumah-hantu'].map((n, i) => {
   const f = fon(sB, 120 + i * 580, 250, 1.3, [n], 440); el('div', 'label', {left: px(120 + i * 580), width: '527px', top: '852px'}, X.tetapan_tiga[i], sB); return f; });
 
-// ---------- 6 KIRO: frame for the real recording (siap.sh overlays the video into rakaman.kotak) ----------
+// ---------- 7 KIRO: the five specs, then the real recording (siap.sh overlays it into rakaman.kotak) ----------
 const bKir = el('div', 'b');
-const RK = G.rakaman.kotak;
-el('div', 'kicker', {position: 'absolute', left: px(RK[0]), top: '46px'}, X.kiro_k, bKir);
-el('div', 'fakta', {position: 'absolute', right: px(1920 - RK[0] - RK[2]), top: '40px', color: 'var(--pensel)', fontSize: '24px'}, X.kiro_kanan, bKir);
-el('div', 'rak', {left: px(RK[0] - 2), top: px(RK[1] - 2), width: px(RK[2] + 4), height: px(RK[3] + 4)}, null, bKir);
-const laju = (G.rakaman.tempoh / (G.rakaman.akhir - G.rakaman.mula)).toFixed(1);
-el('div', 'fakta', {position: 'absolute', left: px(RK[0]), top: px(RK[1] + RK[3] + 10), fontSize: '18px'}, X.kiro_laju.replace('{x}', laju), bKir);
+const kA = el('div', '', {position: 'absolute', inset: 0}, null, bKir);
+el('div', 'kicker', {position: 'absolute', left: '210px', top: '110px'}, X.kiro_spec_k, kA);
+const kSpec = el('div', 'kad', {top: '180px'}, null, kA);
+el('div', 'tajuk', null, '.kiro/specs/', kSpec);
+const kRow = Object.entries(U.spec).map(([n, s]) => el('pre', '', {padding: '14px 30px', opacity: 0, fontSize: '28px'},
+  `${n.padEnd(14)}${String(s.keperluan).padStart(3)} requirements  ${String(s.sifat).padStart(3)} properties  ` +
+  (s.tugas ? `${s.tugasSiap}/${s.tugas} tasks done` : 'requirements only'), kSpec));
+const kKait = el('div', 'baris', {position: 'absolute', left: '210px', right: '210px', top: '720px', fontSize: '22px', opacity: 0}, X.kiro_kait, kA);
+const kB = el('div', '', {position: 'absolute', inset: 0, opacity: 0}, null, bKir);
+const RK = G.rakaman.kotak, RP = G.rakaman.potongan;
+el('div', 'kicker', {position: 'absolute', left: px(RK[0]), top: '84px'}, X.kiro_k, kB);
+el('div', 'rak', {left: px(RK[0] - 2), top: px(RK[1] - 2), width: px(RK[2] + 4), height: px(RK[3] + 4)}, null, kB);
+const laju = (RP.reduce((a, p) => a + p.hingga - p.dari, 0) / RP.reduce((a, p) => a + p.akhir - p.mula, 0)).toFixed(1);
+el('div', 'fakta', {position: 'absolute', left: px(RK[0]), top: px(RK[1] + RK[3] + 8), fontSize: '17px'}, X.kiro_laju.replace('{x}', laju), kB);
+const kKol = el('div', '', {position: 'absolute', left: px(RK[0] + RK[2] + 50), top: px(RK[1]), width: px(1920 - RK[0] - RK[2] - 50 - 70)}, null, kB);
+const kKr = el('div', 'angka', {fontSize: '44px', lineHeight: 1.2, opacity: 0}, X.kiro_kanan.replace(' · ', '<br>'), kKol);
+const kBa = X.kiro_baris.map(([l, b]) => { const w = el('div', '', {marginTop: '34px', opacity: 0}, null, kKol);
+  el('div', 'fakta', {fontSize: '24px', color: 'var(--pensel)'}, l, w); el('div', 'baris', null, b, w); return w; });
 
-// ---------- 7 EVIDENCE: real files, then counts ----------
+// ---------- 8 EVIDENCE: real files, then counts ----------
 const bBuk = el('div', 'b');
 el('div', 'kicker', {position: 'absolute', left: '210px', top: '80px'}, X.bukti_k, bBuk);
 const kad = window.BUKTI.kad.map(k => { const c = el('div', 'kad', {opacity: 0}, null, bBuk);
@@ -140,32 +182,45 @@ const kad = window.BUKTI.kad.map(k => { const c = el('div', 'kad', {opacity: 0},
   const p = el('pre', '', null, null, c);
   p.innerHTML = k.baris.map((b, i) => `<i>${k.mula + i}</i>${b.replace(/&/g, '&amp;').replace(/</g, '&lt;')}`).join('\n'); return c; });
 const spec = Object.keys(U.spec).length, sifat = Object.values(U.spec).reduce((a, s) => a + s.sifat, 0);
-const angka = [[spec, 'specs'], [sifat, 'correctness properties'], [U.ujian.sifat, 'property-test files'],
-  [U.kiro.sesiLog, 'Kiro session logs'], [Math.round(U.kiro.kredit.jumlah).toLocaleString('en'), 'credits, each one logged'], [U.ujian.fail, 'test files']];
-const bA = el('div', '', {position: 'absolute', left: '250px', top: '250px', width: '1460px', opacity: 0}, null, bBuk);
+const angka = [[spec, 'specs'], [sifat, 'correctness properties'], [U.kiro.sesiLog, 'Kiro session logs'],
+  [U.ujian.sifat, 'property-test files'], [U.ujian.fail, 'test files'], [Math.round(U.kiro.kredit.jumlah).toLocaleString('en'), 'Kiro credits in the ledger']];
+const bA = el('div', '', {position: 'absolute', left: '250px', top: '230px', width: '1460px', opacity: 0}, null, bBuk);
 const bAi = angka.map(([n, l], i) => { const w = el('div', '', {position: 'absolute', left: px((i % 3) * 520), top: px(Math.floor(i / 3) * 300)}, null, bA);
   el('div', 'angka', {fontSize: '130px'}, String(n), w); el('div', 'fakta', {marginTop: '10px', fontSize: '28px'}, l, w); return w; });
-el('div', 'fakta', {position: 'absolute', left: 0, top: '560px', fontSize: '20px'}, 'counted from the repository by scripts/angka.mjs', bA);
+el('div', 'fakta', {position: 'absolute', left: 0, top: '580px', fontSize: '20px'}, 'counted from the repository by scripts/angka.mjs · frozen in docs/kiro/angka-beku.md', bA);
 
-// ---------- 8 END CARD ----------
+// ---------- 9 END CARD ----------
 const bTut = el('div', 'b');
-const tt = el('div', '', {position: 'absolute', left: 0, right: 0, top: '150px', textAlign: 'center'}, null, bTut);
-const lg = el('img', '', {width: '120px', height: '120px', display: 'block', margin: '0 auto 26px'}, null, tt); lg.src = 'aset/logo.svg';
-const tW = el('div', 'h', {fontSize: '150px'}, 'Rangka', tt);
-const tTag = el('div', 'fakta', {fontSize: '36px', color: 'var(--kapur)', marginTop: '18px'}, X.tutup_tag, tt);
-const tUrl = el('div', '', {marginTop: '44px'}, X.tutup_url.map(u => `<div class="url">${u}</div>`).join(''), tt);
-const tKr = el('div', '', {marginTop: '38px'}, X.tutup_kredit.map(k => `<div class="fakta" style="font-size:22px">${k}</div>`).join(''), tt);
+const tt = el('div', '', {position: 'absolute', left: 0, right: 0, top: '110px', textAlign: 'center'}, null, bTut);
+const lg = el('img', '', {width: '110px', height: '110px', display: 'block', margin: '0 auto 22px'}, null, tt); lg.src = 'aset/logo.svg';
+const tW = el('div', 'h', {fontSize: '140px'}, 'Rangka', tt);
+const tTag = el('div', 'fakta', {fontSize: '36px', color: 'var(--kapur)', marginTop: '16px'}, X.tutup_tag, tt);
+const tUrl = el('div', '', {marginTop: '38px'}, X.tutup_url.map(u => `<div class="url">${u}</div>`).join(''), tt);
+const tKr = el('div', '', {marginTop: '32px'}, X.tutup_kredit.map(k => `<div class="fakta" style="font-size:22px">${k}</div>`).join(''), tt);
 
 const sari = sariKata({semasa: '#F2B705', lepas: '#F3F5F2', belum: 'rgba(243,245,242,.5)', saiz: 36, atas: 978});
 
 function seek(t) {
-  // 1 hook — visible at frame 0 (the problem), no fade-in
-  bHook.style.opacity = 1 - pr(t, B.hook[1] - .3, B.hook[1]);
-  ['c1', 'c2', 'c3', 'c4', 'c5'].forEach((c, i) => muncul(cip[i], t, T[c] - .05, .35, 16));
-  hU.style.opacity = eo(pr(t, T.c1, T.c1 + .5));
+  // 1 opener — the product at frame 0, no fade-in
+  bBuka.style.opacity = 1 - pr(t, B.buka[1] - .3, B.buka[1]);
+  tekanKekunci(oKey, t, T.o_x, 0);
+  const w = eio(pr(t, T.o_x, T.o_x + 1.1));                    // the X-ray screen wipes in from the top
+  of.imgs[1].style.opacity = w > 0 ? 1 : 0;
+  of.imgs[1].style.clipPath = `inset(0 0 ${(1 - w) * 100}% 0)`;
+  imbas.style.top = px(w * 664); imbas.style.opacity = w > 0 && w < 1 ? 1 : 0;
+  muncul(oH2, t, T.o_x - .2);
 
-  // 2 tempah
-  let k = babakK(t, B.tempah); bTem.style.opacity = k.o; tf.w.style.transform = `translateY(${(1 - k.k) * 60}px)`;
+  // 2 who + why
+  let k = babakK(t, B.siapa); bSia.style.opacity = k.o;
+  sf1.w.style.transform = `translateY(${(1 - k.k) * 60}px)`; sf2.w.style.transform = `translateY(${(1 - eo(pr(t, B.siapa[0] + .2, B.siapa[0] + .8))) * 60}px)`;
+  sH.style.opacity = 1 - pr(t, T.s_rangka - .5, T.s_rangka - .2);
+  sN.style.opacity = Math.min(eo(pr(t, T.s_angka, T.s_angka + .4)), 1 - pr(t, T.s_rangka - .5, T.s_rangka - .2));
+  sN.style.transform = `translateY(${(1 - eo(pr(t, T.s_angka, T.s_angka + .4))) * 30}px)`;
+  muncul(sR, t, T.s_rangka - .1);
+  sU.style.opacity = eo(pr(t, T.s_dua, T.s_dua + .5));
+
+  // 3 tempah
+  k = babakK(t, B.tempah); bTem.style.opacity = k.o; tf.w.style.transform = `translateY(${(1 - k.k) * 60}px)`;
   urutan(tf.imgs, t, [0, T.t_pilih, T.t_hantar, T.t_tindih, T.t_lulusA, T.t_lulusB]);
   const z = 1 + .32 * eio(pr(t, T.t_merah - .2, T.t_merah + .5)) * (1 - eio(pr(t, T.t_lulusA - .6, T.t_lulusA)));
   const ox = 110 * tf.s, oy = 300 * tf.s;  // zoom about the clash cell, in screen px
@@ -173,39 +228,51 @@ function seek(t) {
   const tw = [B.tempah[0] + .2, T.t_hantar, T.t_tindih, T.t_lulusA, B.tempah[1]];
   tH.forEach((h, i) => tetingkap(h, t, tw[i], tw[i + 1]));
 
-  // 3 hadir
+  // 4 hadir
   k = babakK(t, B.hadir); bHad.style.opacity = k.o;
-  urutan(hm.imgs, t, [0, T.h_putar, T.h_ok + .3, T.h_kira + 1.5]);
+  urutan(hm.imgs, t, [0, T.h_putar, T.h_kira + .4]);
   urutan(hf.imgs, t, [0, T.h_ok]);
   hf.w.style.transform = `translateX(${(1 - eo(pr(t, T.h_kod - .5, T.h_kod))) * 760}px)`;
 
-  // 4 x-ray
+  // 5 x-ray: zoom onto one label while its parts are named, back out for the shares
   k = babakK(t, B.xray); bX.style.opacity = k.o;
-  const tekan = pr(t, T.x_x - .12, T.x_x) * (1 - pr(t, T.x_x, T.x_x + .25));
-  xKey.style.transform = `translateY(${tekan * 12}px) scale(${.6 + .4 * eb(pr(t, T.x_tekan - .4, T.x_tekan))})`;
-  xKey.style.boxShadow = `0 ${12 - tekan * 12}px 0 #9aa5a0,0 30px 60px -10px rgba(0,0,0,.5)`;
-  xm.w.style.opacity = .25 + .75 * eo(pr(t, T.x_x, T.x_x + .35));
-  urutan(xm.imgs, t, [0, T.x_48 - 2.2]);
-  muncul(xH, t, T.x_label - .8); muncul(xS[0], t, T.x_57); muncul(xS[1], t, T.x_48); muncul(xSum, t, T.x_48 + .3);
+  tekanKekunci(xKey, t, T.x_x, B.xray[0] + .2);
+  muncul(xH, t, T.x_x + .1);
+  const zk = eio(pr(t, T.x_label - .4, T.x_label + .4)) * (1 - eio(pr(t, T.x_57 - .7, T.x_57 - .1)));
+  const zz = 1 + .25 * zk, tx = lerp(XP.x, XQ.x, zk) - zz * XP.x, ty = lerp(XP.y, XQ.y, zk) - zz * XP.y;
+  xf.lap.style.transform = `scale(${xf.s}) translate(${tx}px,${ty}px) scale(${zz})`;
+  [T.x_label, T.x_spec, T.x_sesi, T.x_kos].forEach((a, i) => muncul(xLi[i], t, a - .1, .35, 16));
+  xL.style.opacity = 1 - pr(t, T.x_57 - .5, T.x_57 - .2);
+  xS.style.opacity = eo(pr(t, T.x_57 - .1, T.x_57 + .3));
+  xSi[1].style.opacity = eo(pr(t, T.x_49 - .1, T.x_49 + .3));
+  urutan(xf.imgs, t, [0, T.x_49 - .3]);
 
-  // 5 settings, then the three tenants
+  // 6 settings, then the three tenants
   k = babakK(t, B.tetapan); bSet.style.opacity = k.o;
   sA.style.opacity = 1 - pr(t, T.s_tiga - .3, T.s_tiga);
   sB.style.opacity = eo(pr(t, T.s_tiga, T.s_tiga + .4));
   tiga.forEach((f, i) => { const kk = eo(pr(t, T.s_tiga + i * .18, T.s_tiga + i * .18 + .5)); f.w.style.transform = `translateY(${(1 - kk) * 80}px)`; });
 
-  // 6 kiro
+  // 7 kiro
   k = babakK(t, B.kiro); bKir.style.opacity = k.o;
+  const r0 = RP[0].mula;
+  kA.style.opacity = 1 - pr(t, r0 - .4, r0 - .1);
+  kRow.forEach((r, i) => muncul(r, t, T.k_spec - .3 + i * .18, .35, 12));
+  muncul(kKait, t, T.k_kait - .1);
+  kB.style.opacity = eo(pr(t, r0 - .2, r0));
+  muncul(kKr, t, T.k_kredit);
+  kBa.forEach((w, i) => muncul(w, t, T.k_baru + i * 1.6));
 
-  // 7 evidence
+  // 8 evidence
   k = babakK(t, B.bukti); bBuk.style.opacity = k.o;
-  kad.forEach((c, i) => { const a = T.b_kad[i], b = i + 1 < kad.length ? T.b_kad[i + 1] : T.b_angka;
+  const kt = [T.b_kad1, T.b_kad2, T.b_kad3, T.b_angka];
+  kad.forEach((c, i) => { const a = i ? kt[i] : Math.min(kt[0], B.bukti[0] + .5), b = kt[i + 1];
     const kk = eo(pr(t, a, a + .35)); c.style.opacity = Math.min(kk, 1 - pr(t, b - .25, b));
     c.style.transform = `translateY(${(1 - kk) * 40}px) scale(${1 + .03 * pr(t, a, b)})`; });
   bA.style.opacity = eo(pr(t, T.b_angka, T.b_angka + .4));
   bAi.forEach((w, i) => muncul(w, t, T.b_angka + i * .15, .4, 30));
 
-  // 8 end card
+  // 9 end card
   bTut.style.opacity = eo(pr(t, B.tutup[0], B.tutup[0] + .5));
   tW.style.transform = `scale(${.9 + .1 * eb(pr(t, B.tutup[0] + .1, B.tutup[0] + .8))})`;
   muncul(tTag, t, B.tutup[0] + .6); muncul(tUrl, t, B.tutup[0] + 1.2); muncul(tKr, t, B.tutup[0] + 2.0);

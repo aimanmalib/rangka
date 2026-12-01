@@ -15,5 +15,36 @@
     "tajuk": "Year 5 assembly",
     "orang": 3,
     "tunggu_kiraan_ms": 4000
+  },
+  "v2": {
+    "tempah": "https://tempah-rangka.sasateguh.com",
+    "hadir": "https://hadir-rangka.sasateguh.com",
+    "tutup": {
+      "_nota": "The projector shows the check-in address and its QR code, which carry the demo tenant's slug (demo spec R1: never listed). tutup_alamat.py covers them in the 1440x900 @2x captures: `qr` is pixelated into blocks, the address lines after the first are replaced by `ganti`. Boxes in image px [x0, y0, x1, y1].",
+      "fail": [
+        "v2-hadir-proj-0",
+        "v2-hadir-proj-putar",
+        "v2-hadir-proj-1"
+      ],
+      "qr": [
+        2290,
+        640,
+        2760,
+        1110
+      ],
+      "blok": 66,
+      "alamat": [
+        2232,
+        1268,
+        2860,
+        1395
+      ],
+      "ganti": "rangka.sasateguh.com/o/…",
+      "ganti_xy": [
+        2240,
+        1272
+      ],
+      "saiz_fon": 30
+    }
   }
 }

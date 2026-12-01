@@ -1765,3 +1765,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `RANGKA_DEMO_RAHSIA`: `POST /api/auth/sign-in/email` 200 for the office admin; `/en/o/sk-cempaka-biru` showed "Pejabat Contoh"
   and "Meeting Room A" and none of the school's rooms (WebKit iPhone 13 screenshot, no horizontal overflow).
 - **Rollback:** remove the two sections; no code changed.
+
+## D111: Video v2 opens on the running product, records attendance on the live demo and reads the frozen numbers (1 Dec 2026, jury round 2 J6, docs and video kit edited by Claude Code)
+
+- **Decision:** the demo video is rebuilt in the same `vp` kit (`docs/hantar/video`) as `rangka-video-v2.mp4`; v1
+  (`rangka-video-akhir.mp4`) stays untouched as the fallback. Frame 0 is Tempah on a phone, already signed in on the live demo, and the
+  X key wipes the X-ray over it; who and why (10,238 schools, with its data.gov.my source) come in the first 20 seconds. The attendance
+  scene is captured on `hadir-rangka.sasateguh.com` through the public "Try as admin" button (`tangkap_v2.py`); the projector's
+  check-in address and QR code carry the demo tenant's private slug (demo spec R1), so `tutup_alamat.py` covers them and the frame says so.
+  The X-ray scene zooms on one real label and names its four parts. The Kiro recording is shown for 9.8 s, cropped to about twice its
+  text size, and only up to 72 s of the 91 s file: its closing summary (the "I saw no [kait] lines" paragraph) is not shown. Every number
+  on screen comes from `scripts/angka.mjs`, frozen at `2cb87c7` in `docs/kiro/angka-beku.md` (5 specs, 48 properties, 189 session
+  logs, 57 % / 49 %). The end card adds what Claude Code made (end-to-end scripts, docs, this video).
+- **Why:** the jury and the organiser asked for the project working in the first seconds, already signed in, a production address
+  instead of `localhost:3152`, a shorter terminal, and on-screen claims that match the form. v1 said Hadir 48 % and 170 logs; the
+  repo now says 49 % and 189.
+- **Measured:** `rangka-video-v2.mp4` 115.4 s (`ffprobe`: format 115.41 s, video 115.40 s, audio 115.39 s), 1920×1080, 30 fps; `pakej video akhir --masuk` V3 audio = video, V4 −16.5 LUFS, V5 −3.1 dBTP: LULUS; no silence over 3 s (the first render at 126.2 s had five, 3.3–4.4 s, so the timeline was tightened); 50 subtitle cues. Voice: 14 lines through `vp suara`, two reused from the v1 cache (same text), Scribe transcript matches the script apart from punctuation. Frames read at 0, 10, 47, 88, 91.9, 104 and 113 s: the phone with X-ray at frame 0, the production address in the attendance scene, slug covered, the recording ends on `[tool] Running: pnpm -s vitest run --config vitest.config.ts` (no summary), counts equal to `angka-beku.md`. Live demo use: two demo starts (one Tempah, one Hadir) of the per-hour limit. v1 sha256 unchanged (20e3ad7b…). Narration: `legasi semak` LULUS, `gilap` style LULUS.
+- **Rollback:** submit `rangka-video-akhir.mp4` (v1) and point `hantar.json video[0].fail` back to it; the kit files return with
+  `git revert` of this commit.

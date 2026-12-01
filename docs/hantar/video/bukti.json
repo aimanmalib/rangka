@@ -2,24 +2,9 @@
   "_nota": "Real repo files shown in the evidence scene (bina.py reads them at build time; nothing is retyped). `cari` = first line to show (substring), `n` = lines.",
   "kad": [
     {
-      "fail": ".kiro/specs/tempah/requirements.md",
-      "cari": "## R7 — Overlap",
-      "n": 8
-    },
-    {
       "fail": ".kiro/specs/tempah/design.md",
       "cari": "**P10**",
       "n": 1
-    },
-    {
-      "fail": "apps/tempah/src/servis/serentak.property.test.ts",
-      "cari": "// Property P10",
-      "n": 6
-    },
-    {
-      "fail": ".kiro/agents/rangka.json",
-      "cari": "\"allowedCommands\"",
-      "n": 11
     },
     {
       "fail": ".kiro/agents/rangka.json",
@@ -27,14 +12,9 @@
       "n": 6
     },
     {
-      "fail": ".kiro/settings/mcp.json",
-      "cari": "\"rangka\"",
-      "n": 5
-    },
-    {
-      "fail": "docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md",
-      "cari": "- **Run (UTC):**",
-      "n": 3
+      "fail": ".kiro/steering/bahasa.md",
+      "cari": "## 1. Malay + English from day one",
+      "n": 4
     }
   ]
 }

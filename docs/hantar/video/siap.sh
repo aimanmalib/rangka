@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
 # Final step of the demo video, after `vp gabung .` (run from this folder):
-#  1. overlays the recorded Kiro run (garis.json `rakaman`) into its frame, sped up to fit the scene;
+#  1. overlays the recorded Kiro run (garis.json `rakaman.potongan`) into its frame, cropped and sped up to fit the scene;
 #  2. two-pass loudnorm to the house target (-16.5 LUFS, true peak <= -1.5 dBTP; ~/hackathon/profil.json hantar.semak);
 #  3. prints the measurements the gate checks (durations, loudness, peak, long silences) and copies the file to the drop.
-# Usage: bash siap.sh [out.mp4]   (default ~/portal/uploads/rangka-video-akhir.mp4)
+# Usage: bash siap.sh [out.mp4]   (default $VP_FILEDROP/rangka-video-v2.mp4: the vp kit's drop folder)
 set -eu
 cd "$(dirname "$0")"
 IN=keluar/rangka-video-16x9-tanpa-muzik.mp4
-OUT=${1:-$HOME/portal/uploads/rangka-video-akhir.mp4}
+OUT=${1:-${VP_FILEDROP:?set VP_FILEDROP to the drop folder}/rangka-video-v2.mp4}   # v1 (rangka-video-akhir.mp4) stays as the fallback: never overwrite it
 MID=work/tindih.mp4
-read -r FAIL MULA AKHIR TEMPOH X Y W H < <(python3 -c "
-import json,os;r=json.load(open('garis.json'))['rakaman'];print(os.path.expanduser(r['fail']),r['mula'],r['akhir'],r['tempoh'],*r['kotak'])")
-read -r ZA ZB ZX ZY ZW ZH < <(python3 -c "
-import json;z=json.load(open('garis.json'))['rakaman']['zum'];print(z['mula'],z['akhir'],*z['potong'])")
-K=$(python3 -c "print(($AKHIR-$MULA)/$TEMPOH)")
-# Full frame, except a punch-in (rakaman.zum: crop of the recording scaled to the same box) while the tool calls are named.
-ffmpeg -v error -y -i "$IN" -i "$FAIL" -filter_complex \
-  "[1:v]setpts=(PTS-STARTPTS)*$K+$MULA/TB,split[a][b];[a]scale=$W:$H:flags=lanczos,format=yuv420p[r];\
-[b]crop=iw*$ZW:ih*$ZH:iw*$ZX:ih*$ZY,scale=$W:$H:flags=lanczos,format=yuv420p[z];\
-[0:v][r]overlay=$X:$Y:enable='between(t,$MULA,$AKHIR)*not(between(t,$ZA,$ZB))':eof_action=pass[v1];\
-[v1][z]overlay=$X:$Y:enable='between(t,$ZA,$ZB)':eof_action=pass[v]" \
+# The recording, one `potongan` after another: stage [mula, akhir] shows recording [dari, hingga], cropped and scaled to `kotak`.
+FAIL=$(python3 -c "import json,os;print(os.path.expanduser(json.load(open('garis.json'))['rakaman']['fail']))")
+FC=$(python3 - <<'PY'
+import json
+r = json.load(open("garis.json"))["rakaman"]
+x, y, w, h = r["kotak"]
+p = r["potongan"]
+f = [f"[1:v]split={len(p)}" + "".join(f"[s{i}]" for i in range(len(p)))]
+lalu = "0:v"
+for i, q in enumerate(p):
+    k = (q["akhir"] - q["mula"]) / (q["hingga"] - q["dari"])
+    cx, cy, cw, ch = q["potong"]
+    f.append(f"[s{i}]trim=start={q['dari']}:end={q['hingga']},setpts=(PTS-STARTPTS)*{k}+{q['mula']}/TB,"
+             f"crop=iw*{cw}:ih*{ch}:iw*{cx}:ih*{cy},scale={w}:{h}:flags=lanczos,format=yuv420p[r{i}]")
+    f.append(f"[{lalu}][r{i}]overlay={x}:{y}:enable='between(t,{q['mula']},{q['akhir']})':eof_action=pass[v{i}]")
+    lalu = f"v{i}"
+f[-1] = f[-1].rsplit("[", 1)[0] + "[v]"
+print(";".join(f))
+PY
+)
+ffmpeg -v error -y -i "$IN" -i "$FAIL" -filter_complex "$FC" \
   -map "[v]" -map 0:a -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart "$MID"
 
 J=$(ffmpeg -hide_banner -i "$MID" -af loudnorm=I=-16.5:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')

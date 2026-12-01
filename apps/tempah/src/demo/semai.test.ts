@@ -3,18 +3,20 @@
 // hours are read from the teras seed file, so no hours are written here.
 
 import { hariMingguTarikh, minitDariJam, tarikhDiZon } from "@rangka/teras";
-import type { Db } from "@rangka/teras/pelayan";
+import { type Db, skema } from "@rangka/teras/pelayan";
 import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
+import { semaiTerasPenuh } from "@rangka/teras/ujian/demo";
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import terasMentah from "../../../../packages/teras/benih.json" with { type: "json" };
+import benihMentah from "../../benih.json" with { type: "json" };
 import hantuMentah from "../../benih-rumah-hantu.json" with { type: "json" };
 import { type BenihTempah, hariBukaKe, semaiTempah, skemaBenihTempah } from "../benih/benih";
 import { sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
 import { buatTempahan } from "../servis/tempahan";
 import { tetapanOrgContoh, tetapanTempahContoh, tulisTetapanTempahMentah } from "../ujian/fixture";
-import { semaiSemulaTempah } from "./semai";
+import { semaiSemulaTempah, semaiTempahDemo } from "./semai";
 
 const ORG_ID = "org-hantu";
 const HARI = 86_400_000;
@@ -134,5 +136,88 @@ describe("semaiSemulaTempah", { timeout: 60_000 }, () => {
     const baris = await semuaTempahan(db);
     expect(baris).toHaveLength(2);
     for (const r of baris) expect(r.mula).toBeLessThan(T2);
+  });
+});
+
+// The template file is restored on every reset. Both databases are built by the real seeds (the full teras seed, then
+// `semaiTempahDemo`); nothing here asserts a value of benih.json, only that an edited copy equals a fresh one.
+describe("semaiTempahDemo restores the template", { timeout: 180_000 }, () => {
+  const slug = skemaBenihTempah.parse(benihMentah).organisasi;
+  const SAAT_TEMPLAT = Date.UTC(2030, 0, 7, 6, 0, 0);
+  const SEKARANG = SAAT_TEMPLAT + 3 * HARI;
+
+  async function benihBaharu() {
+    const db = await dbUjianTempah();
+    await semaiTerasPenuh(db);
+    await semaiTempahDemo(db, SAAT_TEMPLAT, SEKARANG);
+    return db;
+  }
+
+  async function orgId(db: Db) {
+    const [o] = await db
+      .select({ id: skema.organisasi.id })
+      .from(skema.organisasi)
+      .where(eq(skema.organisasi.slug, slug));
+    if (o === undefined) throw new Error("template organisation missing");
+    return o.id;
+  }
+
+  const urut = (a: unknown, b: unknown) => JSON.stringify(a).localeCompare(JSON.stringify(b));
+
+  async function ringkas(db: Db) {
+    const id = await orgId(db);
+    const rs = await db.select().from(sumber).where(eq(sumber.organisasi_id, id));
+    const nama = new Map(rs.map((s) => [s.id, s.nama_ms]));
+    const rt = await db.select().from(tempahan).where(eq(tempahan.organisasi_id, id));
+    return {
+      sumber: rs
+        .map((s) => ({ ms: s.nama_ms, en: s.nama_en, jenis: s.jenis, kapasiti: s.kapasiti, aktif: s.aktif }))
+        .sort(urut),
+      tempahan: rt
+        .map((t) => ({
+          tajuk: t.tajuk,
+          sumber: nama.get(t.sumber_id),
+          mula: t.mula,
+          tamat: t.tamat,
+          status: t.status,
+        }))
+        .sort(urut),
+    };
+  }
+
+  it("brings an edited template back to what a fresh seed gives", async () => {
+    const segar = await ringkas(await benihBaharu());
+
+    const db = await benihBaharu();
+    const id = await orgId(db);
+    const rs = (await db.select().from(sumber).where(eq(sumber.organisasi_id, id))).sort((a, b) =>
+      a.nama_ms.localeCompare(b.nama_ms),
+    );
+    const rt = await db.select().from(tempahan).where(eq(tempahan.organisasi_id, id));
+    const pertama = rs[0];
+    const kedua = rs[1] ?? pertama;
+    const tempahanAda = rt[0];
+    if (pertama === undefined || kedua === undefined || tempahanAda === undefined) {
+      throw new Error("the template has no sumber or no tempahan");
+    }
+
+    await db.update(sumber).set({ nama_en: "Edited name", kapasiti: 9999 }).where(eq(sumber.id, pertama.id));
+    await db.update(sumber).set({ aktif: false }).where(eq(sumber.id, kedua.id));
+    await db.insert(sumber).values({ ...pertama, id: "sumber-tambahan", nama_ms: "Sumber tambahan", nama_en: "Extra" });
+    await db.delete(tempahan).where(eq(tempahan.id, tempahanAda.id));
+    const jauh = Date.UTC(2090, 0, 1, 2, 0, 0); // far from every seeded slot
+    await db.insert(tempahan).values({
+      ...tempahanAda,
+      id: "tempahan-asing",
+      sumber_id: pertama.id,
+      mula: jauh,
+      tamat: jauh + 3_600_000,
+      tajuk: "Tajuk asing",
+      status: "diluluskan",
+    });
+    expect(await ringkas(db)).not.toEqual(segar);
+
+    await semaiTempahDemo(db, SAAT_TEMPLAT, SEKARANG);
+    expect(await ringkas(db)).toEqual(segar);
   });
 });

@@ -146,6 +146,12 @@ do_deploy() {
     (umask 077; printf 'RANGKA_DEMO_RAHSIA=%s\n' "$(openssl rand -hex 32)" >> "$RAHSIA_FAIL")
     chmod 0600 "$RAHSIA_FAIL"
   fi
+  # seed-account password (J9a): the benih.json value is public; the reset below re-hashes the seeded accounts
+  # with this one. Created once, never printed / kata laluan akaun benih, sekali sahaja, jangan cetak
+  if [[ "$DEMO" == 1 ]] && ! grep -q '^RANGKA_KATA_BENIH=' "$RAHSIA_FAIL"; then
+    (umask 077; printf 'RANGKA_KATA_BENIH=%s\n' "$(openssl rand -hex 24)" >> "$RAHSIA_FAIL")
+    chmod 0600 "$RAHSIA_FAIL"
+  fi
 
   sha="$(git rev-parse --short HEAD)"
   # global (not local): the EXIT trap runs after this function returns / trap EXIT berjalan selepas fungsi tamat

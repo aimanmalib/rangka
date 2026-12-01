@@ -41,6 +41,7 @@ import tempah_laporan  # noqa: E402
 import tempah_qr  # noqa: E402
 import tempah_staf  # noqa: E402
 import tempah_tetapan  # noqa: E402
+from hos_lokal import pastikan_lokal  # noqa: E402
 
 AKAR = Path(__file__).resolve().parent.parent
 TOL = 1.0  # px tolerance for sub-pixel layout
@@ -125,6 +126,7 @@ def bulat(g: dict) -> dict:
 def masuk(b, opts: dict, url: str, lang: str, slug: str, tarikh: str, emel: str, kata: str) -> tuple:
     ctx = b.new_context(**opts)
     pg = ctx.new_page()
+    pastikan_lokal(url)  # the seed password is for local dev servers only (J9a)
     ke = quote(f"/{lang}/o/{slug}?tarikh={tarikh}", safe="")
     for cuba in range(4):
         pg.goto(f"{url}/{lang}/masuk?ke={ke}", wait_until="networkidle", timeout=120_000)

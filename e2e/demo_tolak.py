@@ -42,6 +42,7 @@ from urllib.parse import parse_qs, urlparse
 from demo_asas import (Semakan, alamat_rawak, asal_url, cari_butang, foto, id_tenan, jalan_demo, konteks_demo, langkah,
                        limpah, mesej_teras, tanya_ro, tekan_demo, tenan_baharu, tetapan_demo_app)
 from hadir_layout import data_demo
+from hos_lokal import pastikan_lokal
 
 TELEFON_320 = dict(viewport={"width": 320, "height": 640}, device_scale_factor=2, is_mobile=True, has_touch=True)
 ASING = "https://contoh.invalid"
@@ -77,6 +78,7 @@ def semak_a(s: Semakan, b, a, nama: str, url: str) -> None:
                 {"status": res.status, "ralat": ralat, "baris_pengguna": baris, "saat": saat(mula)})
         if nama != "tempah":
             return
+        pastikan_lokal(url)  # the seed password is for local dev servers only (J9a)
         akaun = data_demo()
         mula = time.monotonic()
         masuk = ctx.request.post(f"{url}/api/auth/sign-in/email", headers={"Origin": asal_url(url)}, max_redirects=0,

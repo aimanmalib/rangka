@@ -24,6 +24,7 @@ from pathlib import Path
 
 from playwright.sync_api import Page
 
+from hos_lokal import pastikan_lokal
 from tempah_kelulusan import HALAMAN_JS, buka
 
 AKAR = Path(__file__).resolve().parent.parent
@@ -158,6 +159,7 @@ def jalan(s, b, h: dict) -> None:
         pg.wait_for_function("() => !!document.querySelector('input[type=email]') && "
                              "Object.keys(document.querySelector('form:has(input[type=password])')).some(k => k.startsWith('__react'))",
                              timeout=60_000)
+        pastikan_lokal(pg.url)  # the seed password is for local dev servers only (J9a)
         pg.fill("input[type=email]", h["emel"]["staf"])
         pg.fill("input[type=password]", h["kata"])
         pg.click("form:has(input[type=password]) button[type=submit]")  # the demo block sits above the form (J1)

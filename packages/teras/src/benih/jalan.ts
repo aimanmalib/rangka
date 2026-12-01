@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ciptaAuth } from "../auth/ciptaAuth";
 import { migrasiDb, sambungDb } from "../db/sambung";
-import { semai, skemaBenih } from "./benih";
+import { kataLaluanBenih, semai, skemaBenih } from "./benih";
 
 // Dev-only constant — must be >= 32 chars
 const RAHSIA_UJIAN = "dev-secret-rangka-2026-demo-00000000000000000000";
@@ -53,10 +53,16 @@ async function main() {
     });
 
     // Seed data
-    const hasil = await semai(db, auth, hasilPengesahan.data);
+    // Production sets RANGKA_KATA_BENIH in the server secrets file; the benih.json password is public and for a
+    // developer machine only.
+    const hasil = await semai(db, auth, hasilPengesahan.data, {
+      kataLaluan: kataLaluanBenih(hasilPengesahan.data),
+    });
 
-    // Print summary
-    console.log(`Benih ditanam: ${hasil.organisasi} organisasi, ${hasil.pengguna} pengguna, ${hasil.ahli} ahli.`);
+    // Print summary (counts only, never a password)
+    console.log(
+      `Benih ditanam: ${hasil.organisasi} organisasi, ${hasil.pengguna} pengguna, ${hasil.ahli} ahli, ${hasil.kataDitukar} kata laluan ditukar.`,
+    );
     process.exit(0);
   } catch (err) {
     console.error(`Ralat: ${(err as Error).message}`);

@@ -34,6 +34,8 @@ from urllib.parse import quote, unquote, urlparse, parse_qs
 
 from playwright.sync_api import Page, sync_playwright
 
+from hos_lokal import pastikan_lokal
+
 AKAR = Path(__file__).resolve().parent.parent
 TOL = 1.0
 TINGGI_SENTUH = 44
@@ -92,7 +94,8 @@ def tunggu_hidrat(pg: Page) -> None:
 
 
 def log_masuk(pg: Page, emel: str, kata: str) -> None:
-    """Fill the sign-in form on the current /masuk page (retry: hydration may not have finished)."""
+    """Fill the sign-in form on the current /masuk page (retry: hydration may not have finished). Local dev servers only."""
+    pastikan_lokal(pg.url)
     for cuba in range(4):
         pg.wait_for_function("() => !!document.querySelector('input[type=email]') && "
                              "Object.keys(document.querySelector('form:has(input[type=password])')).some(k => k.startsWith('__react'))",

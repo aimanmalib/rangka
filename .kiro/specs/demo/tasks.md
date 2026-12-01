@@ -65,3 +65,14 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Properties: D7, D8_
 - [x] 19. Record the demo decisions (tenant per host, POST-only route with Origin check, peer from `x-forwarded-for`, sign-up off, clone design) in `docs/02-DECISIONS.md` with rollback notes; session logs in `docs/kiro/sesi/`; run `bash scripts/gerbang-ujian.sh`.
   - _Requirements: R1, R8_
+
+## J9a — seed password and template restore
+
+- [x] 20. Spec: R9 in `requirements.md`, design section, these tasks.
+  - _Requirements: R9_
+- [x] 21. `kataLaluanBenih`, `semai` with `pilihan.kataLaluan`, password and organisation-name sync, `kataDitukar`; callers `jalan.ts` and `semaiTeras.ts` pass the value. Tests in `benih.test.ts`.
+  - _Requirements: R9_
+- [x] 22. `pulihTemplatTempah` and its use in `semaiTempahDemo`. Test in `apps/tempah/src/demo/semai.test.ts`.
+  - _Requirements: R9_
+- [x] 23. `deploy/deploy.sh` creates `RANGKA_KATA_BENIH` once when demo is on.
+  - _Requirements: R9_

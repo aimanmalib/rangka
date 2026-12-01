@@ -17,7 +17,8 @@ BETTER_AUTH_URL=http://localhost:3102 pnpm --filter @rangka/hadir dev     # Hadi
 ```
 
 Open `http://localhost:3101/en/masuk` and press "Try as admin". Without `RANGKA_DEMO_RAHSIA` the demo buttons are off and you sign in
-with a seeded member (the dev password is `kataLaluanDemo` in `packages/teras/benih.json`).
+with a seeded member (the password is `kataLaluanDemo` in `packages/teras/benih.json`: development only; production
+uses a server-side secret, `RANGKA_KATA_BENIH`).
 
 ## Checks before a pull request
 

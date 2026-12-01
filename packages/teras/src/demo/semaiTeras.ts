@@ -5,7 +5,7 @@
 
 import dataBenih from "../../benih.json";
 import { ciptaAuth } from "../auth/ciptaAuth";
-import { type HasilSemai, semai, skemaBenih } from "../benih/benih";
+import { type HasilSemai, kataLaluanBenih, semai, skemaBenih } from "../benih/benih";
 import type { Db } from "../db/sambung";
 
 const RAHSIA_SEMAI = "dev-secret-rangka-2026-demo-00000000000000000000";
@@ -21,5 +21,7 @@ export async function semaiTerasPenuh(
     urlAsas: pilihan.urlAsas ?? process.env.RANGKA_ASAL ?? "http://localhost:3000",
     daftarAwam: true, // private instance of the seed: it creates accounts on the server, never via the HTTP endpoint
   });
-  return semai(db, auth, data);
+  // Production sets RANGKA_KATA_BENIH in the server secrets file; the benih.json password is public and for a
+  // developer machine only.
+  return semai(db, auth, data, { kataLaluan: kataLaluanBenih(data) });
 }

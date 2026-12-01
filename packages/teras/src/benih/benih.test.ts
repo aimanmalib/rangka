@@ -4,9 +4,15 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { type Auth, ciptaAuth } from "../auth/ciptaAuth";
 import type { Db } from "../db/sambung";
-import { pengguna, organisasi as tabelOrganisasi, tetapan as tetapanJadual } from "../db/skema";
+import {
+  akaun as akaunJadual,
+  pengguna,
+  sesi as sesiJadual,
+  organisasi as tabelOrganisasi,
+  tetapan as tetapanJadual,
+} from "../db/skema";
 import { dbUjian } from "../db/ujian";
-import { type Benih, semai, skemaBenih } from "./benih";
+import { type Benih, kataLaluanBenih, semai, skemaBenih } from "./benih";
 
 const RAHSIA_UJIAN = "test-secret-rangka-2026-00000000000000000000000";
 
@@ -29,6 +35,30 @@ const FIXTURE: Benih = {
     },
   ],
 };
+
+// Pure: no database, no hashing.
+describe("kataLaluanBenih", () => {
+  const data: Benih = { ...FIXTURE, kataLaluanDemo: "kata-fail-fixture" };
+  const panjang = "x".repeat(24);
+
+  it("returns the environment value when it is set", () => {
+    expect(kataLaluanBenih(data, { RANGKA_KATA_BENIH: panjang })).toBe(panjang);
+  });
+  it("returns the file value when the variable is unset or empty", () => {
+    expect(kataLaluanBenih(data, {})).toBe(data.kataLaluanDemo);
+    expect(kataLaluanBenih(data, { RANGKA_KATA_BENIH: "" })).toBe(data.kataLaluanDemo);
+    expect(kataLaluanBenih(data, { RANGKA_KATA_BENIH: undefined })).toBe(data.kataLaluanDemo);
+  });
+  it("throws without the value when it is shorter than 24 characters", () => {
+    const pendek = "rahsia-pendek-123";
+    expect(() => kataLaluanBenih(data, { RANGKA_KATA_BENIH: pendek })).toThrow(/at least 24/);
+    try {
+      kataLaluanBenih(data, { RANGKA_KATA_BENIH: pendek });
+    } catch (e) {
+      expect((e as Error).message).not.toContain(pendek);
+    }
+  });
+});
 
 // Two full seeds with password hashing per test; 5 s is too tight on a loaded shared host.
 describe("semai", { timeout: 60_000 }, () => {
@@ -124,6 +154,51 @@ describe("semai", { timeout: 60_000 }, () => {
       expect(baruSatu?.data).toEqual(asalSatu?.data);
       expect(baruSatu?.dikemas_kini_pada.getTime()).toBeGreaterThan(0);
       expect(selepas.find((r) => r.organisasi_id === dua)).toEqual(asalDua);
+    });
+  });
+
+  describe("seed password", () => {
+    const KATA_B = "kata-benih-b-rawak-2026-xyz";
+    const ADMIN = FIXTURE.organisasi[0]?.ahli[0]?.emel ?? "";
+    const masuk = (kataLaluan: string) => auth.api.signInEmail({ body: { email: ADMIN, password: kataLaluan } });
+
+    it("replaces the password of existing users, ends their logins and counts them", async () => {
+      await semai(db, auth, FIXTURE);
+      await masuk(FIXTURE.kataLaluanDemo); // a login from before the change
+      expect((await db.select().from(sesiJadual)).length).toBeGreaterThan(0);
+
+      const hasil = await semai(db, auth, FIXTURE, { kataLaluan: KATA_B });
+      expect(hasil.kataDitukar).toBe(FIXTURE.organisasi.flatMap((o) => o.ahli).length);
+      expect(hasil.pengguna).toBe(0);
+      expect(await db.select().from(sesiJadual)).toHaveLength(0);
+
+      await expect(masuk(KATA_B)).resolves.toBeDefined();
+      await expect(masuk(FIXTURE.kataLaluanDemo)).rejects.toThrow();
+    });
+
+    it("writes nothing when the password already matches", async () => {
+      await semai(db, auth, FIXTURE, { kataLaluan: KATA_B });
+      const akaunSebelum = await db.select().from(akaunJadual);
+      const hasil = await semai(db, auth, FIXTURE, { kataLaluan: KATA_B });
+      expect(hasil.kataDitukar).toBe(0);
+      expect(await db.select().from(akaunJadual)).toEqual(akaunSebelum);
+    });
+
+    it("gives new users the given password and counts none as replaced", async () => {
+      const hasil = await semai(db, auth, FIXTURE, { kataLaluan: KATA_B });
+      expect(hasil.kataDitukar).toBe(0);
+      await expect(masuk(KATA_B)).resolves.toBeDefined();
+      await expect(masuk(FIXTURE.kataLaluanDemo)).rejects.toThrow();
+    });
+
+    it("sets a renamed organisation back to the file name, and only then writes", async () => {
+      await semai(db, auth, FIXTURE);
+      const slug = FIXTURE.organisasi[0]?.slug ?? "";
+      const nama = FIXTURE.organisasi[0]?.nama ?? "";
+      await db.update(tabelOrganisasi).set({ nama: "Nama diubah" }).where(eq(tabelOrganisasi.slug, slug));
+      await semai(db, auth, FIXTURE);
+      const [baris] = await db.select().from(tabelOrganisasi).where(eq(tabelOrganisasi.slug, slug));
+      expect(baris?.nama).toBe(nama);
     });
   });
 

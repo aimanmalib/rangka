@@ -119,3 +119,15 @@ by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles
 | R7 Reset script | P11b-a | Root script; cron in P12 |
 | R8 Settings and audit | P11b-a (schema, audit), P11b-b (limits) | One defaults file |
 | e2e of R1, R3, R5, R6 | P11b-d | Playwright WebKit iPhone 13 |
+
+## R9 — Seed password and template restore (J9a)
+**User story:** As the owner, I want the live hosts to refuse the seed password that is written in the public repository, and the demo template to return to its file every night, so that nobody can sign in as the template admin or leave an edit in the template that every clone inherits.
+- WHEN the seed runs (`pnpm seed`, `pnpm demo:set-semula`) THEN the system SHALL give every seeded user (members and the jury account) the password `RANGKA_KATA_BENIH` when that variable is set and not empty, otherwise the `kataLaluanDemo` of `benih.json`. The `benih.json` value is for a developer machine only; production SHALL set `RANGKA_KATA_BENIH` in the server secrets file.
+- IF `RANGKA_KATA_BENIH` is set and is shorter than 24 characters THEN the system SHALL stop with a plain error that does not contain the value.
+- WHEN the seed finds a seeded user that already exists THEN the system SHALL make the credential password of that user match the seed password: IF it does not match (or the credential row has no password) THEN the system SHALL replace it with a new hash and SHALL delete every login session of that user. IF it already matches THEN the system SHALL write nothing, so a second run from the same state changes no table.
+- The seed SHALL report how many passwords it replaced (`kataDitukar`).
+- WHEN the seed finds an existing seeded organisation whose name differs from the file THEN the system SHALL set the name back to the file value, and only then write.
+- WHEN the demo reset runs THEN the system SHALL restore the Tempah template organisation to its file at the frozen template instant: delete all its `tempahan`; delete its `sumber` whose Malay name is not in the file; set the English name, type, capacity and active flag of the remaining `sumber` back to the file values (writing only rows that differ); then seed the missing rows.
+- The restore SHALL NOT touch demo visitors: their clones have no `akaun` row and never use a password.
+- The password, its hash and `RANGKA_KATA_BENIH` SHALL NOT be printed, logged or written to an audit entry.
+- WHEN `deploy/deploy.sh` runs with demo on and the secrets file has no `RANGKA_KATA_BENIH` line THEN it SHALL append one random value, with file mode 0600 and without printing it. The deploy already runs the reset, so the new password reaches the database then.

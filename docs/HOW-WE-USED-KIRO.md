@@ -116,9 +116,9 @@ The custom agent runs three hooks (`.kiro/agents/rangka.json`); all call one scr
 - `agentSpawn`: the i18n check. It is configured but never fired in a headless V2 session (decision D12); it did run in the V3 session
   that used the power (D16).
 
-Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 1 Dec 2026: 145 of the 184 session logs
-name the `postToolUse` hook or quote its lines, and in 33 of them the hook reported a failing or timed-out check (the list is in the
-next section but one). Example from `P7-14`:
+Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 1 Dec 2026: 151 of the 185 session logs
+name the `postToolUse` hook (or "agent hooks") or quote its `[kait]` lines, and in 38 of them the hook reported a failing or
+timed-out check, by the rule printed in the table two sections below (the list of those sessions is there too). Example from `P7-14`:
 
 ```
 selepas-tulis apps/tempah/src/app/[locale]/o/[slug]/tindakan.ts [kait] vitest apps/tempah: problems
@@ -166,33 +166,34 @@ loads comes from `packages/`: Tempah 57 %, Hadir 48 %. Both scripts and the X-ra
 ## Who wrote what, counted from the logs
 
 The organisers asked (forum thread 45975, 30 Nov 2026) that work done with another AI coding tool be rebuilt by Kiro and disclosed.
-This section is the disclosure in numbers. `node scripts/bahagian-kiro.mjs --md` (written by Kiro in `J3-2` to `J3-4`) reads every
+This section is the disclosure in numbers. `node scripts/bahagian-kiro.mjs --md` (written by Kiro in `J3-2` to `J3-5`) reads every
 session log and prints the table below (output of 1 Dec 2026). It counts files and log sections, not lines: it cannot tell
 which lines in a file each tool wrote, so it reports no line shares. Kiro's numbers in this repo (sessions, credits, files) do not
 include Claude Code's work.
 
 | Measure | Value | Rule |
 |---|---|---|
-| `sesi.log` | 184 | Files `*.md` directly in `docs/kiro/sesi/`. |
+| `sesi.log` | 185 | Files `*.md` directly in `docs/kiro/sesi/`. |
 | `produk.failKini` | 913 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
 | `kiro.failDinamai` | 234 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
 | `kiro.failDinamaiMasihAda` | 220 | Of those, the files that exist in the working tree now. |
-| `kiro.logBentukPendek` | 149 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
-| `claude.logBahagian` | 148 | Logs with an "Edited by Claude Code" section. |
-| `claude.sebutan` | 49 | Product paths (file or short form) in those sections, once per log; listed below. |
+| `kiro.logBentukPendek` | 150 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
+| `claude.logBahagian` | 149 | Logs with an "Edited by Claude Code" section. |
+| `claude.sebutan` | 50 | Product paths (file or short form) in those sections, once per log; listed below. |
 | `claude.failBerbeza` | 30 | Distinct file paths among them. |
-| `hook.logPostToolUse` | 145 | Logs whose hook section mentions `postToolUse`, or that have a `## Hook…` heading section. |
-| `hook.logGagal` | 33 | Of those, logs whose hook section says problems, fail, red or timed out (listed below). |
+| `hook.logPostToolUse` | 151 | Logs that have a `## Hook…` heading section, or whose hook section mentions `postToolUse`, `agent hooks` or `[kait]`. |
+| `hook.logGagal` | 38 | Of those, logs whose hook section says problems, masalah, fail, red or timed out; a count of zero ("0 problems", "0 masalah", "0 failed") does not count (listed below). |
 
 The full list of product paths Claude Code named in its "Edited by Claude Code" sections, one row per log with the quoted line, is
-in [docs/kiro/bahagian-kiro.md](kiro/bahagian-kiro.md) (49 rows, 30 distinct file paths).
+in [docs/kiro/bahagian-kiro.md](kiro/bahagian-kiro.md) (50 rows, 30 distinct file paths).
 
-Sessions where the `postToolUse` hook reported a failing or timed-out check: J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J2-1-halaman-juri, J2-2-halaman-juri-baiki, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-4-hadir-jana-kulit, P9-5-hasil-ke-teras
+Sessions where the `postToolUse` hook reported a failing or timed-out check: J1-1-cta-juri, J1-2-hari-penuh, J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J2-1-halaman-juri, J2-2-halaman-juri-baiki, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P7-7-bar-tempah-panel, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-35-pastikan-dibenarkan, P9-4-hadir-jana-kulit, P9-5-hasil-ke-teras, P9-50-zon-ke-teras
 
 How to read the Claude Code list: each row quotes the log line that names the path. Most rows are deletions (Kiro cannot delete
 files), formatter runs, dependencies added before a session, ticked task boxes, generated output, or files only read to check a
 claim. A few are small hand edits (one CSS value in `P4-6`, one line in two spec designs in `P9-4` and `P9-10`, two package config
-files in `P4b-1`).
+files in `P4b-1`). One more is not in the table: in `P4b-1` Claude Code also changed one comment in `BarRangka.tsx` (a
+`biome-ignore` note); the log names it in its "After the session" line, which the script does not read.
 
 ## What Claude Code did
 

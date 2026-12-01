@@ -1682,3 +1682,16 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   check. Kiro credits 30.24 (J3-1 20.11, J3-2 3.64, J3-3 1.54, J3-4 4.95); `/usage` 1642.12 → 1672.36/4000.
 - **Rollback:** `git revert` the J3 commits (the old spec returns from history). Refresh the split after new logs:
   `node scripts/bahagian-kiro.mjs --md` (paste the summary; the file `docs/kiro/bahagian-kiro.md` is its output).
+
+## D106: The hook count reads every form the logs use (1 Dec 2026, jury round 2 J3, Kiro J3-5)
+
+- **Decision:** Kiro widened the hook rules of `scripts/bahagian-kiro.mjs` (session `J3-5`): the labels `Hook output`, `Hook log`,
+  `Hooks — honest status` and the plain bullets `- Hook note:` / `- Hook log:` start a hook section; `agent hooks` and `[kait]` count
+  as mentioning the hook; the Malay `[kait]` word `masalah` is a failure word; a count of zero (`0 "problems"`, `0 masalah`,
+  `0 failed`) is not a failure. One fixture test per form.
+- **Why:** an independent review opened five logs that say the hook caught a failure (J1-1, J1-2, P7-7, P9-35, P9-50) and found none
+  of them in the published list of 33. A list called "measured" must not leave out sessions a judge can open.
+- **Measured:** `hook.logGagal` 33 → 38 (the five added, none removed); `hook.logPostToolUse` 145 → 151 (one of the six is the J3-5
+  log itself). The six new tests fail on the J3-4 script and pass on the J3-5 script. `AI_USAGE.md` and `docs/HOW-WE-USED-KIRO.md`
+  now also name the one hand edit the script cannot see (a comment in `BarRangka.tsx`, P4b-1, in that log's "After the session" line).
+- **Rollback:** `git revert` this commit; the counts go back to the J3-4 rules.

@@ -29,22 +29,23 @@ What we did about it:
   then design, then tasks (session `J3-1`, 1 Dec 2026). The first draft stays in git history.
 - **Kiro's numbers do not count Claude Code's work.** The session logs, credits and file counts in this repo are Kiro sessions only.
   Claude Code's edits are listed separately, per session, under "Edited by Claude Code", and counted below.
-- **The split is measured, not estimated.** `node scripts/bahagian-kiro.mjs --md` (written by Kiro in sessions `J3-2` to `J3-4`)
+- **The split is measured, not estimated.** `node scripts/bahagian-kiro.mjs --md` (written by Kiro in sessions `J3-2` to `J3-5`)
   reads every session log and prints the table below and the full list of product paths Claude Code named. It counts files and
   log sections; it cannot tell lines apart, so it reports no line shares.
 
 | Measure (counted on 1 Dec 2026) | Value |
 | --- | --- |
-| Kiro session logs | 184 |
+| Kiro session logs | 185 |
 | Files now under `apps/`, `packages/`, `powers/`, `.kiro/specs/` | 913 |
-| Product files named by full path in the logs' "Files written by Kiro" parts | 234 (logs that also name files by a short name: 149; those are not counted) |
-| Logs with an "Edited by Claude Code" part | 148 |
+| Product files named by full path in the logs' "Files written by Kiro" parts | 234 (logs that also name files by a short name: 150; those are not counted) |
+| Logs with an "Edited by Claude Code" part | 149 |
 | Distinct product file paths named in those parts | 30 (each one, with the line that names it, in [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md)) |
 
 Most of those 30 are deletions (Kiro cannot delete files), formatter runs, a dependency added to a `package.json` before a session,
 a ticked task box, generated output, or a file Claude Code only read to check a claim. The rest are small hand edits: one CSS value
 (`P4-6`), one line in each of two spec designs (`P9-4`, `P9-10`) and two package config files (`P4b-1`). Each line is quoted, so a
-reader can see which is which.
+reader can see which is which. One hand edit is not in the table: in `P4b-1` Claude Code also changed one comment in `BarRangka.tsx`
+(a `biome-ignore` note). That log names it in its "After the session" line, which the script does not read.
 
 ## In the product
 

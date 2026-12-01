@@ -180,3 +180,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-01	J12-2	2.60	2255.43	meter sesi Kiro + kiro-cli /usage	docs/HOW-WE-USED-KIRO.md disemak semula Kiro dari log (ejen dua, contoh hook J10, ayat laluan Crew, Kiro Web tidak dipakai) (auto, --agent rangka-dokumen V2); 1741.97 → 1744.57/4000
 2026-12-01	J12-3	1.68	2253.75	meter sesi Kiro + kiro-cli /usage	draf blog dev.to ditulis Kiro dari log sesi (baris pembuka Kiro drafted it…, contoh hook J10) (auto, --agent rangka-dokumen V2); 1744.57 → 1746.25/4000
 2026-12-01	J12-4	1.10	2252.65	meter sesi Kiro + kiro-cli /usage	kit sesi Kiro Web 15 minit (tugas label My bookings, fail sasaran, rangka-web.txt) ditulis Kiro (auto, --agent rangka-dokumen V2); 1746.25 → 1747.35/4000
+2026-12-01	J12-5	1.59	2251.07	meter sesi Kiro + kiro-cli /usage	AI_USAGE.md disemak semula Kiro: jadual siapa menulis setiap dokumen sebelum/selepas 1 Dis (auto, --agent rangka-dokumen V2); 1747.35 → 1748.93/4000

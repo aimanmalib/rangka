@@ -1,0 +1,64 @@
+{
+  "name": "rangka-dokumen",
+  "description": "Writes Rangka repository documents (README, AI usage, Kiro write-up, blog draft, session kits) from the session logs, credit table and frozen numbers.",
+  "prompt": "file://./prompts/rangka-dokumen.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "glob",
+    "grep",
+    "@rangka"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "glob",
+    "grep",
+    "@rangka"
+  ],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "README.md",
+        "README.ms.md",
+        "AI_USAGE.md",
+        "docs/HOW-WE-USED-KIRO.md",
+        "docs/hantar/blog-devto.md",
+        "docs/kiro/WEB-SESSION-KIT.md"
+      ]
+    },
+    "execute_bash": {
+      "allowedCommands": [
+        "node scripts/angka.mjs --md",
+        "node scripts/bahagian-kiro.mjs --md",
+        "git status.*",
+        "git diff.*",
+        "git log.*"
+      ]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://docs/kiro/angka-beku.md"
+  ],
+  "hooks": {
+    "agentSpawn": [
+      {
+        "command": "bash scripts/kait/mula.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "bash scripts/kait/selepas-tulis.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": "bash scripts/kait/tamat.sh"
+      }
+    ]
+  },
+  "includeMcpJson": true,
+  "includePowers": true
+}

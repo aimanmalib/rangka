@@ -1862,3 +1862,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   sabotage controls and the live check after deploy are in the J10-1 session log.
 - **Rollback:** `bash deploy/deploy.sh --apl hadir --rollback` restores the previous image; the route and block disappear, nothing
   in the database changes shape (a join only adds a session row and a `demo.mula` audit row, like a demo start).
+
+## D116: Public documents are written by Kiro through a separate documents agent (2 Dec 2026, jury round 3 J12, Kiro sessions J12-1 to J12-5)
+
+- **Decision:** a second custom agent, `.kiro/agents/rangka-dokumen.json`, writes the public documents. It keeps the hooks, MCP and
+  steering of `rangka`, adds `docs/kiro/angka-beku.md` as a resource, and may write only `README.md`, `README.ms.md`,
+  `AI_USAGE.md`, `docs/HOW-WE-USED-KIRO.md`, `docs/hantar/blog-devto.md` and `docs/kiro/WEB-SESSION-KIT.md`; its shell allow-list is
+  read-only (`angka.mjs --md`, `bahagian-kiro.mjs --md`, `git status|diff|log`). One Kiro session per document (J12-1 README
+  sections, J12-2 HOW-WE-USED-KIRO, J12-3 blog draft, J12-4 web session kit, J12-5 AI_USAGE), each with a log and a credit row.
+  The product agent `rangka` is unchanged.
+- **Why:** the organisers answered on forum thread 45975 that documents should also be made with Kiro where possible. The product
+  agent cannot write documents (its write paths are product folders), and widening it would let product sessions edit the README.
+- **Measured:** J12-1 wrote only `README.md` (KAIT_LOG: two writes, both `README.md`); credits per session in `docs/kiro/kredit.tsv`.
+  The agent count in `node scripts/angka.mjs` (`kiro.ejen`) goes from 1 to 2; the second number freeze (J11) records it.
+- **Rollback:** delete the two agent files; the documents keep their text, and the session logs keep the record of who wrote it.

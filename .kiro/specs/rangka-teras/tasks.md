@@ -1,23 +1,70 @@
 # Tasks — rangka-teras
 
+Work is done: every box is ticked. Tasks are listed in build order; the phase tag in brackets is the build phase that delivered them.
+
 - [x] 1. Workspace scaffold (P2)
-  - Root `package.json` (private, `packageManager: pnpm@12.9.1`, engines node ≥ 22, scripts lint/typecheck/test/semak-i18n),
-    `pnpm-workspace.yaml`, `tsconfig.base.json` (strict), `biome.json`, `vitest.workspace.ts`, `.nvmrc` (22).
-  - `packages/teras`: `package.json`, `tsconfig.json`, `src/i18n.ts` (locales `ms`,`en`, default `ms`, `isLocale`), `src/index.ts`,
-    `mesej/{ms,en}.json` (app name, language names, common actions), unit test `src/i18n.test.ts`.
-  - `packages/ui`: `package.json`, `tsconfig.json`, `tokens.css` holding the REKA.md tokens, `src/index.ts` exporting token names, test.
-  - `apps/laman`: minimal Next.js App Router + next-intl, `/[locale]` home page using messages only, `mesej/{ms,en}.json`, BM/EN switch link.
+  - Root `package.json` (private, pinned pnpm, `engines` Node 22 or newer, scripts lint, typecheck, test, semak-i18n), `pnpm-workspace.yaml`, `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`), `biome.json`, root `vitest.config.ts` with projects.
+  - `packages/teras` with locales (`ms`, `en`, default `ms`) and `mesej/{ms,en}.json`; `packages/ui` with `tokens.css` and `namaToken`; `apps/laman` as a Next.js App Router app on next-intl with a BM/EN switch.
   - _Requirements: R1, R2, R7_
-- [x] 2. `scripts/semak-i18n.mjs` + `scripts/gerbang-ujian.sh` + test fixtures for semak-i18n (P2) — _R1, R2_
-- [x] 3. DB + Drizzle schema (organisasi, pengguna, ahli, tetapan, audit) + migrations (P3) — _R3, R4, R5, R6_
-- [x] 4. Settings schema + defaults file + service with audit (P3) — _R5, R6_
-- [x] 5. better-auth sign-in + role guard (P3) — _R4_
-- [x] 6. Admin settings screen (P3) — _R5_
-- [x] 7. Seed fictional demo data (P3) — _R9_
-- [x] 8. `packages/ui` components + app shell + PWA (P4) — _R7_
-- [x] 9. Kiro hooks + custom agent (P4) — _R1, R2_
-- [x] 10. Generator `pnpm rangka baharu` (P5) — _R8_
-- [x] 11. MCP server `packages/mcp-rangka` (P5) — _R8_
-- [x] 12. `apps/laman` content: what Rangka is, how to use, links to both demos (P5) — _R7_
-- [x] 13. X-ray data (P12b-1): `packages/aplikasi/src/xray/kawasan.json`, `scripts/asal-usul.mjs`, `scripts/peratus-rangka.mjs` (+ shared `scripts/xray-bersama.mjs`), root script `xray:jana`, tests in the `scripts` project, generated `asal-usul.json` and `peratus.json` — _R10_
-- [x] 14. X-ray UI (P12b-2): overlay in Tempah and Hadir (key `X` and a toggle, off by default, lines and labels from the generated files, BM/EN messages, no layout shift, no blur) — _R10_
+- [x] 2. `scripts/semak-i18n.mjs`, its tests, and `scripts/gerbang-ujian.sh` (P2)
+  - Key-parity check over every folder with an `ms.json` and `en.json`; gate that stops at the first failing step.
+  - _Requirements: R1, R2_
+- [x] 3. Database and Drizzle schema (P3)
+  - Tables `organisasi`, `pengguna` and the other better-auth tables, `ahli`, `tetapan`, `audit`; migration `0000`; `sambungDb`, `migrasiDb`, in-memory test database and fixtures.
+  - _Requirements: R3, R4, R5, R6_
+- [x] 4. Settings schema, defaults file and service with audit (P3)
+  - `skemaTetapan`, `tetapan.lalai.json`, `bacaTetapan`, `simpanTetapan` with role check, field errors and one-transaction audit; `catatAudit` and `senaraiAudit`.
+  - _Requirements: R5, R6_
+- [x] 5. better-auth sign-in and role guard (P3)
+  - `ciptaAuth`, `perananAhli`, `pastikanPeranan`, `RalatAkses`, `organisasiIkutSlug`, `pengawalPeranan`, `organisasiPengguna`.
+  - _Requirements: R3, R4_
+- [x] 6. Admin settings screen in Laman (P3)
+  - `/<locale>/o/<slug>/tetapan` with the form, a server action that re-checks session and role, and the read-only audit list.
+  - _Requirements: R5, R6_
+- [x] 7. Seed of fictional demo data (P3)
+  - `benih.json`, idempotent `semai`, CLI `jalan.ts`, root `pnpm seed`.
+  - _Requirements: R9_
+- [x] 8. UI components, app shell and PWA (P4)
+  - Form, table, calendar and state components, `KerangkaAplikasi` with bar, bottom bar and left rail, theme colour with contrast darkening, `manifestDari` and `pengepalaHttp`, navigation config.
+  - _Requirements: R7_
+- [x] 9. Kiro hooks and custom agent (P4)
+  - `.kiro/agents/rangka.json`, `.kiro/hooks/`, `scripts/kait/` with `konfig.json`.
+  - _Requirements: R1, R2_
+- [x] 10. Generator `pnpm rangka baharu` (P5)
+  - Pure functions, file writer, CLI, template folder `packages/penjana/templat`, reserved names and port allocation.
+  - _Requirements: R8_
+- [x] 11. MCP server `packages/mcp-rangka` (P5)
+  - Tools `senarai_modul`, `skema_tetapan`, `keperluan_spec`, `cipta_skrin`; `.kiro/settings/mcp.json`.
+  - _Requirements: R8_
+- [x] 12. `apps/laman` content: what Rangka is, how to use it, links to both demos (P5)
+  - _Requirements: R7_
+- [x] 13. Move `tarikhDiZon` and `tambahHari` from Laman to `packages/teras/src/waktu` (P6)
+  - Shared by Laman, Tempah and Hadir; no copy left behind.
+  - _Requirements: R1_
+- [x] 14. Move the server glue and sign-in form out of Laman into `@rangka/aplikasi` (P7)
+  - `ciptaPelayan`, `muatKonteksOrg`, `pengendaliAuth`, `BorangMasuk`, `sasaranSelamat`, the layout and shell helpers; Laman consumes them unchanged in behaviour.
+  - _Requirements: R1, R4_
+- [x] 15. Move shared helpers out of Tempah for Hadir (P9)
+  - Service result helpers (`hasil`), QR SVG (`qr`), the access and not-available panels (into `@rangka/ui`), and `keputusanLayout`, `BarRangkaApp`, `NavRangkaApp` (into `@rangka/aplikasi`).
+  - _Requirements: R1, R7_
+- [x] 16. Add `pastikanDibenarkan(db, org, aktor, semak)` to `akses.ts` (P10)
+  - Same `RalatAkses`; `pastikanPeranan` becomes its list form.
+  - _Requirements: R4_
+- [x] 17. Add `lebarPenuh` to `KerangkaAplikasi` (P10)
+  - Lifts the 960 px content cap for a projector page; passed on by `LayoutOrganisasiApp`.
+  - _Requirements: R7_
+- [x] 18. Move the zone helpers and the CSV helpers to `@rangka/teras` (P11)
+  - `waktu/zon.ts` (`tempatanKeUtc`, `bacaanTempatan`, `ofsetZon`) and `csv.ts` (`selCsv`, `janaCsv`), with their tests.
+  - _Requirements: R1_
+- [x] 19. Close public sign-up (P11b)
+  - `daftarAwam` option of `ciptaAuth`, the 403 wrapper in `pengendaliAuth`, seed and fixtures on a private instance.
+  - _Requirements: R4, R9_
+- [x] 20. X-ray data (P12b-1)
+  - `kawasan.json`, `scripts/asal-usul.mjs`, `scripts/peratus-rangka.mjs`, `scripts/xray-bersama.mjs`, root script `xray:jana`, tests in the `scripts` project, generated `asal-usul.json` and `peratus.json`.
+  - _Requirements: R10_
+- [x] 21. X-ray UI (P12b-2)
+  - Overlay mounted by `LayoutLokaliti`, key `X`, toggle, `?xray=` parameter, label placement, summary strip, `xray.*` messages in BM and EN.
+  - _Requirements: R10_
+- [x] 22. Third app `apps/pinjam` generated from the skeleton (P12c-2)
+  - Created with `pnpm rangka baharu pinjam`; added to the vitest projects.
+  - _Requirements: R1, R8_

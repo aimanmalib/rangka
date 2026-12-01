@@ -26,3 +26,5 @@ production page before the deploy: 6/32 (control: picture bottom at y = 1438.9 p
 ## Edited by Claude Code (orchestrator)
 
 - The prompt, this log, one row of `docs/kiro/kredit.tsv`.
+- `.kiro/agents/rangka-dokumen.json` (the J12 documents agent, written by the orchestrator in J12-1): `biome format --write`
+  only (arrays on one line; same keys and values). The project gate's full `biome check .` on Depot was red on this file since J12.

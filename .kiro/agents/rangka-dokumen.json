@@ -2,20 +2,8 @@
   "name": "rangka-dokumen",
   "description": "Writes Rangka repository documents (README, AI usage, Kiro write-up, blog draft, session kits) from the session logs, credit table and frozen numbers.",
   "prompt": "file://./prompts/rangka-dokumen.md",
-  "tools": [
-    "fs_read",
-    "fs_write",
-    "execute_bash",
-    "glob",
-    "grep",
-    "@rangka"
-  ],
-  "allowedTools": [
-    "fs_read",
-    "glob",
-    "grep",
-    "@rangka"
-  ],
+  "tools": ["fs_read", "fs_write", "execute_bash", "glob", "grep", "@rangka"],
+  "allowedTools": ["fs_read", "glob", "grep", "@rangka"],
   "toolsSettings": {
     "fs_write": {
       "allowedPaths": [
@@ -37,10 +25,7 @@
       ]
     }
   },
-  "resources": [
-    "file://.kiro/steering/**/*.md",
-    "file://docs/kiro/angka-beku.md"
-  ],
+  "resources": ["file://.kiro/steering/**/*.md", "file://docs/kiro/angka-beku.md"],
   "hooks": {
     "agentSpawn": [
       {

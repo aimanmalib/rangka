@@ -1,8 +1,7 @@
 # Submission text: Kiroween 2026 (Devpost)
 
 > Text v3 for the owner (jury round 2, J7). Paste field by field into the Devpost form at <https://kiroween.devpost.com/>. The owner
-> presses Submit by hand. Who may write what: `docs/hantar/POLISI-AI.md`. Machine check: `python3 ~/hackathon/semak_hantar.py
-> 2026-kiroween-2026`. Every number below comes from one frozen set, `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at
+> presses Submit by hand. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from one frozen set, `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at
 > commit `2cb87c7`), the same numbers the video and the README use. No Kiro session ran after that commit. Other sources are listed
 > at the end of this file.
 
@@ -17,7 +16,7 @@
 - [ ] The live links open in a private window and on a phone; "Try as admin" works.
 - [ ] Repository is public with the MIT licence shown in About.
 - [ ] Gallery: the eight images in `docs/hantar/galeri/`, in order, captions from `docs/hantar/GALERI.md`.
-- [ ] **You press Submit by hand.** Afterwards: `python3 ~/hackathon/entri.py status 2026-kiroween-2026 dihantar --url-projek <url>`.
+- [ ] **You press Submit by hand.**
 
 ---
 

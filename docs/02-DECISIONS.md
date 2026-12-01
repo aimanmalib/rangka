@@ -1749,3 +1749,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   Thursday 3 Dec showed neither title. After deploying `rangka-tempah:16e8ae6` (the deploy runs the reset): the same check shows
   "Latihan Krew Solekan" and "Larian Uji Lorong Tulang" in all four views, no horizontal overflow; `meta-awam` rc 0.
 - **Rollback:** `git revert` the J4-2/J4-3 commit and redeploy tempah; the haunted house then keeps whatever bookings it has.
+
+## D110: "Use it for your own office" documents the seed-file path that works today (1 Dec 2026, jury round 2 J5, docs edited by Claude Code)
+
+- **Decision:** README (EN) and README.ms.md (BM) gain a nine-line section: there is no command that creates an organisation; an
+  office edits the first organisation in `packages/teras/benih.json` (name, titles, staff, password), its rooms in
+  `apps/tempah/benih.json`, keeps the `slug`, runs `pnpm seed` and signs in to Tempah. No user quote: none was supplied.
+- **Why:** the jury asked how a real office would start. Writing only what runs on the current code avoids a feature (BEKU CIRI)
+  and avoids promising an onboarding screen that does not exist. The slug stays because `apps/hadir/src/benih/bantuBenih.ts` and the
+  demo reset look the organisation up by it; renaming it is a code change.
+- **Measured:** from `git archive HEAD` (`aa47a0b`) in an empty folder: `pnpm install --frozen-lockfile` rc 0; e-mails renamed in
+  the three seed files, organisation renamed "Pejabat Contoh", one room, `tempahan` empty, then `pnpm seed` rc 0 ("3 organisasi,
+  19 pengguna, 21 ahli" · "4 sumber, 2 tempahan" · "4 sesi, 20 kehadiran"; the extra rooms and bookings are the haunted house).
+  Emptying Hadir's `sesi` made `pnpm seed` fail (schema needs at least one), hence that line in the README. Tempah dev without
+  `RANGKA_DEMO_RAHSIA`: `POST /api/auth/sign-in/email` 200 for the office admin; `/en/o/sk-cempaka-biru` showed "Pejabat Contoh"
+  and "Meeting Room A" and none of the school's rooms (WebKit iPhone 13 screenshot, no horizontal overflow).
+- **Rollback:** remove the two sections; no code changed.

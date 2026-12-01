@@ -75,6 +75,20 @@ BETTER_AUTH_URL=http://localhost:3101 pnpm --filter @rangka/tempah dev
 Then open <http://localhost:3101/en/masuk> and press "Try as admin". Hadir runs the same way on port 3102
 (`pnpm --filter @rangka/hadir dev`). Make a new app with `pnpm rangka baharu <name>`. More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Use it for your own office
+
+There is no command yet that creates an organisation. An office starts from the seed files, the way the demo school does:
+
+1. `packages/teras/benih.json`: put your office's name and titles in the first organisation, your staff (name, e-mail, role
+   `pentadbir`, `staf` or `pengguna`) in `ahli`, and the password they all sign in with in `kataLaluanDemo`. Keep its `slug`, because Hadir
+   and the demo reset look the organisation up by it.
+2. `apps/tempah/benih.json`: your rooms in `sumber`, `tempahan` empty. Every e-mail in this file and in `apps/hadir/benih.json`
+   must be one of your staff, and Hadir needs at least one sample session.
+3. `pnpm seed`, start Tempah as above (no demo secret needed), sign in at `/en/masuk` and open `/en/o/<slug>`.
+
+Checked from a clean `git archive` on 1 December 2026: a fictional office with one room seeded with exit code 0 and its admin saw that
+room in Tempah. The workshop and haunted-house demo organisations are still seeded next to yours.
+
 ## Where each judging criterion is answered
 
 | Criterion | Where to look |

@@ -57,6 +57,20 @@ BETTER_AUTH_URL=http://localhost:3101 pnpm --filter @rangka/tempah dev
 Kemudian buka <http://localhost:3101/ms/masuk> dan tekan "Cuba sebagai pentadbir". Hadir berjalan pada port 3102. Aplikasi baharu:
 `pnpm rangka baharu <nama>`. Butiran lanjut dalam [CONTRIBUTING.md](CONTRIBUTING.md) (Inggeris).
 
+## Guna untuk pejabat sendiri
+
+Belum ada arahan untuk mencipta organisasi. Pejabat bermula dari fail benih, sama seperti sekolah demo:
+
+1. `packages/teras/benih.json`: letak nama dan tajuk pejabat dalam organisasi pertama, staf (nama, e-mel, peranan `pentadbir`,
+   `staf` atau `pengguna`) dalam `ahli`, dan kata laluan log masuk mereka semua dalam `kataLaluanDemo`. Kekalkan `slug`, kerana Hadir dan
+   set semula demo mencari organisasi itu dengannya.
+2. `apps/tempah/benih.json`: bilik dalam `sumber`, `tempahan` kosong. Setiap e-mel dalam fail ini dan dalam `apps/hadir/benih.json`
+   mesti salah seorang staf, dan Hadir perlukan sekurang-kurangnya satu sesi contoh.
+3. `pnpm seed`, jalankan Tempah seperti di atas (tanpa pemboleh ubah demo), log masuk di `/ms/masuk` dan buka `/ms/o/<slug>`.
+
+Disemak dari `git archive` bersih pada 1 Disember 2026: pejabat rekaan dengan satu bilik ditanam dengan kod keluar 0 dan pentadbirnya
+nampak bilik itu dalam Tempah. Organisasi demo bengkel dan rumah hantu masih ditanam di sebelah pejabat anda.
+
 ## Ujian
 
 Diukur pada 21 November 2026 atas komit `406beaa` (gerbang di Depot CI): lint, semakan jenis dan **2,595 ujian vitest dalam 259 fail

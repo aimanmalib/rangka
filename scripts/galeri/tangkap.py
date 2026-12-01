@@ -9,7 +9,7 @@ Three sources, all fictional data:
   video  — the last frame of the recorded Kiro session (P12c-2) from the owner's file drop, through ffmpeg.
 
 Usage (browser queue on the host):
-  ~/ops/autopilot/bin/ujian-pelayar.sh python3 scripts/galeri/tangkap.py <outdir> [--sahaja live|tempah|hadir,local,video]
+  ~/ops/autopilot/bin/ujian-pelayar.sh python3 scripts/galeri/tangkap.py <outdir> [--sahaja live|tempah|hadir|hadir-xray,local,video]
       [--url-tempah-lokal http://localhost:3106] [--video ~/portal/uploads/rangka-sesi-app3-dipadatkan.mp4]
 """
 
@@ -132,9 +132,7 @@ def live_hadir(b, peranti: dict, out: Path) -> None:
     pg.screenshot(path=str(out / "hadir-projektor-1440.png"))
     keadaan = ctx.storage_state()
     # X-ray last: the app remembers the toggle, so every screen after it would carry the labels.
-    pg.goto(f"{hadir}/en/o/{slug}?xray=1", wait_until="domcontentloaded", timeout=60_000)
-    tunggu(pg, 2500)
-    pg.screenshot(path=str(out / "hadir-xray-1440.png"))
+    xray_hadir(pg, hadir, slug, out, "hadir-xray-1440.png")
     ctx.close()
 
     ctx = b.new_context(**fon, storage_state=keadaan)
@@ -145,9 +143,30 @@ def live_hadir(b, peranti: dict, out: Path) -> None:
     pg.goto(f"{hadir}/en/o/{slug}/tetapan", wait_until="domcontentloaded", timeout=60_000)
     tunggu(pg)
     pg.screenshot(path=str(out / "hadir-tetapan-ip13.png"))
+    xray_hadir(pg, hadir, slug, out, "hadir-xray-ip13.png")
+    ctx.close()
+
+
+def xray_hadir(pg: Page, hadir: str, slug: str, out: Path, nama: str) -> None:
     pg.goto(f"{hadir}/en/o/{slug}?xray=1", wait_until="domcontentloaded", timeout=60_000)
     tunggu(pg, 2500)
-    pg.screenshot(path=str(out / "hadir-xray-ip13.png"))
+    pg.screenshot(path=str(out / nama))
+
+
+def live_hadir_xray(b, peranti: dict, out: Path) -> None:
+    """Only the two X-ray screens (gallery image 04), one demo press. Needs no open session, unlike live_hadir."""
+    hadir = asal("hadir-")
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=DSF)
+    pg = ctx.new_page()
+    pg.goto(f"{hadir}/en/masuk?demo=1", wait_until="domcontentloaded", timeout=60_000)
+    slug, _ = tekan_demo(pg, "en", "admin", 30.0)
+    print("hadir-xray", slug, flush=True)
+    tunggu(pg)
+    keadaan = ctx.storage_state()
+    xray_hadir(pg, hadir, slug, out, "hadir-xray-1440.png")
+    ctx.close()
+    ctx = b.new_context(**{**peranti["iPhone 13"], "device_scale_factor": DSF}, storage_state=keadaan)
+    xray_hadir(ctx.new_page(), hadir, slug, out, "hadir-xray-ip13.png")
     ctx.close()
 
 
@@ -187,13 +206,15 @@ def main() -> None:
     pilih = set(h.sahaja.split(","))
     if "video" in pilih:
         video(out, Path(h.video))
-    if pilih & {"live", "tempah", "hadir", "local"}:
+    if pilih & {"live", "tempah", "hadir", "hadir-xray", "local"}:
         with sync_playwright() as p:
             b = p.webkit.launch()
             if pilih & {"live", "tempah"}:
                 live_tempah(b, p.devices, out)
             if pilih & {"live", "hadir"}:
                 live_hadir(b, p.devices, out)
+            elif "hadir-xray" in pilih:
+                live_hadir_xray(b, p.devices, out)
             if "local" in pilih:
                 local(b, p.devices, out, h.url_tempah_lokal)
             b.close()

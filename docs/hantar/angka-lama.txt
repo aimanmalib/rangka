@@ -1,0 +1,6 @@
+# Numbers that were true in an earlier draft and must not reappear in the submission texts (extended regex, one per line).
+# Read by scripts/semak-angka-teks.sh. Current values live in docs/kiro/angka-beku.md; this list only names the stale ones.
+Hadir 48 ?%
+170 (logs?|so far|session)
+1,594
+804 keys

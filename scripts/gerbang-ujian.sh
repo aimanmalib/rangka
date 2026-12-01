@@ -56,6 +56,10 @@ echo ""
 echo "== semak padanan kunci BM/EN"
 pnpm semak-i18n
 
+echo ""
+echo "== semak angka teks hantar (angka beku, tiada angka draf lama)"
+bash scripts/semak-angka-teks.sh
+
 # ---------------------------------------------------------------------------
 # Ujian e2e Playwright Test — hanya jika playwright.config.ts wujud. Folder e2e/ juga memegang semakan geometri
 # Python (e2e/tempah-bar-geometri.py) yang perlukan pelayan dev hidup; ia dijalankan dengan tangan, bukan di sini.

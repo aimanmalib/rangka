@@ -50,8 +50,9 @@ async function utama(): Promise<void> {
     sekarang: Date.now(),
     semai: async (d, saatSemai, sekarang) => {
       await semaiTerasPenuh(d);
-      await semaiTempahDemo(d, saatSemai(templatTempah().aplikasi));
-      await semaiHadirDemo(d, sekarang); // Hadir seeds at the reset instant, as before the per-app instant of Tempah
+      // Template file at its frozen instant; the haunted house is re-anchored at the reset instant.
+      await semaiTempahDemo(d, saatSemai(templatTempah().aplikasi), sekarang);
+      await semaiHadirDemo(d, sekarang); // Hadir seeds at the reset instant
     },
     templat: [templatTempah(), templatHadir()],
   });

@@ -6,7 +6,7 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -34,7 +34,11 @@ function jalan(env = {}) {
   });
 }
 
-/** Every table of the database as sorted JSON rows; `audit` and `demo_templat.disemai_pada` are left out. */
+/**
+ * Every table of the database as sorted JSON rows; `audit`, `demo_templat.disemai_pada` and
+ * `tempahan.{id,dicipta_pada,dikemas_kini_pada}` are left out (the showcase organisation is
+ * re-anchored at the reset instant; what must stay equal is room, date, slots, title, status, owner).
+ */
 async function tebuk() {
   const klien = createClient({ url: `file:${failDb}` });
   try {
@@ -51,13 +55,53 @@ async function tebuk() {
             Object.fromEntries(
               rs.columns
                 .map((c, i) => [c, typeof baris[i] === "bigint" ? String(baris[i]) : baris[i]])
-                .filter(([c]) => !(name === "demo_templat" && c === "disemai_pada")),
+                .filter(
+                  ([c]) =>
+                    !(name === "demo_templat" && c === "disemai_pada") &&
+                    !(name === "tempahan" && ["id", "dicipta_pada", "dikemas_kini_pada"].includes(c)),
+                ),
             ),
           ),
         )
         .sort();
     }
     return hasil;
+  } finally {
+    klien.close();
+  }
+}
+
+const SLUG_PAMERAN = "rumah-hantu-bukit-kabus";
+
+/** Zone of the showcase organisation, read from the seed file. */
+function zonPameran() {
+  const benih = JSON.parse(readFileSync(join(akar, "packages", "teras", "benih.json"), "utf8"));
+  const org = benih.organisasi.find((o) => o.slug === SLUG_PAMERAN);
+  return org.tetapan.zonMasa;
+}
+
+/**
+ * The tempahan table must hold exactly 2 rows of the showcase organisation (other organisations have their own), each starting on a
+ * local date (the table stores UTC `mula`, no date column) that is not before today in its zone.
+ */
+async function semakTempahanPameran() {
+  const zon = zonPameran();
+  const format = new Intl.DateTimeFormat("en-CA", { timeZone: zon });
+  const hariIni = format.format(new Date());
+  const klien = createClient({ url: `file:${failDb}` });
+  try {
+    const org = await klien.execute({ sql: "SELECT id FROM organisasi WHERE slug = ?", args: [SLUG_PAMERAN] });
+    expect(org.rows).toHaveLength(1);
+    const rs = await klien.execute({
+      sql: "SELECT organisasi_id, mula FROM tempahan WHERE organisasi_id = ?",
+      args: [org.rows[0][0]],
+    });
+    expect(rs.rows).toHaveLength(2);
+    for (const baris of rs.rows) {
+      expect(baris[0]).toBe(org.rows[0][0]);
+      const tarikh = format.format(new Date(Number(baris[1])));
+      expect(tarikh >= hariIni, `${tarikh} < ${hariIni}`).toBe(true);
+    }
   } finally {
     klien.close();
   }
@@ -83,10 +127,12 @@ describe("demo-set-semula.ts", { timeout: MASA_HAD }, () => {
     expect(selepasSatu.demo_templat).toHaveLength(2);
     expect(selepasSatu.demo_organisasi).toEqual([]);
     expect(selepasSatu.demo_had).toEqual([]);
+    await semakTempahanPameran();
 
     const dua = jalan();
     expect(dua.status, dua.stderr).toBe(0);
     expect(await tebuk()).toEqual(selepasSatu);
+    await semakTempahanPameran();
 
     for (const hasil of [satu, dua]) {
       const baris = hasil.stdout.trim().split("\n");

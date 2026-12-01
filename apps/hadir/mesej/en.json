@@ -298,7 +298,7 @@
       "kehadiran": "View attendance",
       "kosong": {
         "tajuk": "No open sessions",
-        "teks": "Open a session to start taking attendance.",
+        "teks": "Nothing here but bones. Open a session to start taking attendance.",
         "tajukPengguna": "No sessions to check in to",
         "teksPengguna": "When a teacher or staff member opens a session, it will show up here."
       },
@@ -431,7 +431,7 @@
   },
   "tiada": {
     "tajuk": "Page not found",
-    "penerangan": "This link does not exist or has been moved.",
+    "penerangan": "Nothing here but bones. This link does not exist or has moved.",
     "utama": "Go to the home page"
   }
 }

@@ -1,0 +1,44 @@
+{
+  "organisasi": "rumah-hantu-bukit-kabus",
+  "pengguna": {
+    "pentadbir": "pentadbir@rumah-hantu-bukit-kabus.contoh.test",
+    "staf": "staf@rumah-hantu-bukit-kabus.contoh.test"
+  },
+  "sumber": [
+    {
+      "kunci": "bilik-cermin",
+      "namaMs": "Bilik Cermin",
+      "namaEn": "Hall of Mirrors",
+      "jenis": "bilik",
+      "kapasiti": 12
+    },
+    {
+      "kunci": "lorong-tulang",
+      "namaMs": "Lorong Tulang",
+      "namaEn": "Bone Corridor",
+      "jenis": "bilik",
+      "kapasiti": 20
+    },
+    { "kunci": "bilik-keranda", "namaMs": "Bilik Keranda", "namaEn": "Coffin Room", "jenis": "bilik", "kapasiti": 8 }
+  ],
+  "tempahan": [
+    {
+      "sumber": "bilik-cermin",
+      "hari": 0,
+      "mula": "19:30",
+      "tamat": "20:30",
+      "tajuk": "Latihan Krew Solekan",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "lorong-tulang",
+      "hari": 1,
+      "mula": "20:00",
+      "tamat": "21:00",
+      "tajuk": "Larian Uji Lorong Tulang",
+      "oleh": "staf",
+      "status": "menunggu"
+    }
+  ]
+}

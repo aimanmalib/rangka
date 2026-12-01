@@ -6,7 +6,9 @@ import { bacaTetapan, type Db } from "@rangka/teras/pelayan";
 import { buatOrganisasi, buatPenggunaDanAhli, tulisTetapanOrg } from "@rangka/teras/ujian";
 import { and, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
+import terasMentah from "../../../../packages/teras/benih.json" with { type: "json" };
 import benihMentah from "../../benih.json" with { type: "json" };
+import hantuMentah from "../../benih-rumah-hantu.json" with { type: "json" };
 import { semuaStatus, sumber, tempahan } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
 import { bacaTetapanTempah } from "../servis/tetapan";
@@ -50,6 +52,35 @@ describe("benih.json", () => {
     expect(
       skemaBenihTempah.safeParse({ ...asal, tempahan: [{ ...satu, mula: "10:00", tamat: "09:00" }] }).success,
     ).toBe(false);
+  });
+});
+
+describe("benih-rumah-hantu.json", () => {
+  const hantu = skemaBenihTempah.parse(hantuMentah);
+  const org = terasMentah.organisasi.find((o) => o.slug === hantu.organisasi);
+  const minit = (jam: string) => Number(jam.slice(0, 2)) * 60 + Number(jam.slice(3, 5));
+
+  it("parses with the schema and has 3 sumber and 2 tempahan", () => {
+    expect(hantu.sumber).toHaveLength(3);
+    expect(hantu.tempahan).toHaveLength(2);
+  });
+
+  it("names an organisation of the teras seed whose members include its pentadbir and staf", () => {
+    expect(org).toBeDefined();
+    const ahli = new Map((org?.ahli ?? []).map((a) => [a.emel, a.peranan]));
+    expect(ahli.get(hantu.pengguna.pentadbir)).toBe("pentadbir");
+    expect(ahli.get(hantu.pengguna.staf)).toBe("staf");
+  });
+
+  it("books only inside the opening hours of that organisation", () => {
+    const waktu = Object.values(org?.tetapan.waktuOperasi ?? {}).filter((w) => w !== null);
+    expect(waktu.length).toBeGreaterThan(0);
+    const buka = Math.max(...waktu.map((w) => minit(w.buka)));
+    const tutup = Math.min(...waktu.map((w) => minit(w.tutup)));
+    for (const t of hantu.tempahan) {
+      expect(minit(t.mula)).toBeGreaterThanOrEqual(buka);
+      expect(minit(t.tamat)).toBeLessThanOrEqual(tutup);
+    }
   });
 });
 

@@ -3,6 +3,7 @@
 
 import type { Db, TemplatDemo } from "@rangka/teras/pelayan";
 import dataBenih from "../../benih.json";
+import dataRumahHantu from "../../benih-rumah-hantu.json";
 import { semaiTempah, skemaBenihTempah } from "../benih/benih";
 import { aplikasiTemplatTempah } from "./index";
 
@@ -13,7 +14,9 @@ export function templatTempah(): TemplatDemo {
   return { aplikasi: aplikasiTemplatTempah, slug: bacaBenih().organisasi };
 }
 
-/** Run the idempotent Tempah seed at `sekarang` (epoch ms). The teras seed must have run first. */
+/** Run the idempotent Tempah seed at `sekarang` (epoch ms): the template file, then the haunted house. The teras seed must have run first. */
 export async function semaiTempahDemo(db: Db, sekarang: number): Promise<void> {
-  await semaiTempah(db, bacaBenih(), new Date(sekarang));
+  const masa = new Date(sekarang);
+  await semaiTempah(db, bacaBenih(), masa);
+  await semaiTempah(db, skemaBenihTempah.parse(dataRumahHantu), masa);
 }

@@ -105,7 +105,7 @@
       "hariTutupKeterangan": "Tiada slot untuk dipilih pada tarikh ini. Pilih hari lain.",
       "lompatHariBuka": "Tutup hari ini. Memaparkan {tarikh}, hari buka berikutnya.",
       "tiadaSumber": "Tiada sumber untuk dipaparkan",
-      "tiadaSumberKeterangan": "Tiada sumber aktif untuk jenis ini. Pilih jenis lain."
+      "tiadaSumberKeterangan": "Tiada apa-apa di sini, cuma tulang. Tiada sumber aktif untuk jenis ini. Pilih jenis lain."
     },
     "slot": {
       "kosong": "Kosong",
@@ -300,7 +300,7 @@
   },
   "tiada": {
     "tajuk": "Halaman tidak dijumpai",
-    "penerangan": "Pautan ini tidak wujud atau sudah dialihkan.",
+    "penerangan": "Tiada apa-apa di sini, cuma tulang. Pautan ini tidak wujud atau sudah dialihkan.",
     "utama": "Ke halaman utama"
   }
 }

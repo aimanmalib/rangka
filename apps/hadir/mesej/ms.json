@@ -298,7 +298,7 @@
       "kehadiran": "Lihat kehadiran",
       "kosong": {
         "tajuk": "Tiada sesi dibuka",
-        "teks": "Buka satu sesi untuk mula menanda hadir.",
+        "teks": "Tiada apa-apa di sini, cuma tulang. Buka satu sesi untuk mula menanda hadir.",
         "tajukPengguna": "Tiada sesi untuk ditanda hadir",
         "teksPengguna": "Apabila guru atau staf membuka sesi, ia akan muncul di sini."
       },
@@ -431,7 +431,7 @@
   },
   "tiada": {
     "tajuk": "Halaman tidak dijumpai",
-    "penerangan": "Pautan ini tidak wujud atau sudah dialihkan.",
+    "penerangan": "Tiada apa-apa di sini, cuma tulang. Pautan ini tidak wujud atau sudah dialihkan.",
     "utama": "Ke halaman utama"
   }
 }

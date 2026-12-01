@@ -8,10 +8,7 @@
     "poster": 4.0,
     "format": {
       "l": {
-        "saiz": [
-          1920,
-          1080
-        ],
+        "saiz": [1920, 1080],
         "nama": "16x9"
       }
     },
@@ -22,42 +19,15 @@
     }
   },
   "babak": {
-    "buka": [
-      0,
-      7.2
-    ],
-    "siapa": [
-      7.2,
-      26.0
-    ],
-    "tempah": [
-      26.0,
-      40.8
-    ],
-    "hadir": [
-      40.8,
-      51.6
-    ],
-    "xray": [
-      51.6,
-      66.4
-    ],
-    "tetapan": [
-      66.4,
-      74.2
-    ],
-    "kiro": [
-      74.2,
-      92.0
-    ],
-    "bukti": [
-      92.0,
-      108.4
-    ],
-    "tutup": [
-      108.4,
-      115.4
-    ]
+    "buka": [0, 7.2],
+    "siapa": [7.2, 26.0],
+    "tempah": [26.0, 40.8],
+    "hadir": [40.8, 51.6],
+    "xray": [51.6, 66.4],
+    "tetapan": [66.4, 74.2],
+    "kiro": [74.2, 92.0],
+    "bukti": [92.0, 108.4],
+    "tutup": [108.4, 115.4]
   },
   "suara": {
     "buka": 0.4,
@@ -92,52 +62,31 @@
   ],
   "peristiwa": {
     "o_x": {
-      "kata": [
-        "buka",
-        "x"
-      ],
+      "kata": ["buka", "x"],
       "anjak": 0.05
     },
     "s_bilik": {
-      "kata": [
-        "siapa",
-        "hall"
-      ],
+      "kata": ["siapa", "hall"],
       "anjak": -0.2
     },
     "s_angka": {
-      "kata": [
-        "siapa",
-        "10,238"
-      ],
+      "kata": ["siapa", "10,238"],
       "anjak": -0.1
     },
     "s_rangka": {
-      "kata": [
-        "rangka",
-        "rangka"
-      ],
+      "kata": ["rangka", "rangka"],
       "anjak": -0.2
     },
     "s_dua": {
-      "kata": [
-        "rangka",
-        "two"
-      ],
+      "kata": ["rangka", "two"],
       "anjak": -0.1
     },
     "t_pilih": {
-      "kata": [
-        "tempah",
-        "picks"
-      ],
+      "kata": ["tempah", "picks"],
       "anjak": -0.1
     },
     "t_hantar": {
-      "kata": [
-        "tempah",
-        "button"
-      ],
+      "kata": ["tempah", "button"],
       "anjak": -0.1
     },
     "t_tindih": {
@@ -145,164 +94,95 @@
       "anjak": -0.2
     },
     "t_merah": {
-      "kata": [
-        "bertindih",
-        "red"
-      ],
+      "kata": ["bertindih", "red"],
       "anjak": -0.1
     },
     "t_lulusA": {
-      "kata": [
-        "lulus",
-        "admin"
-      ],
+      "kata": ["lulus", "admin"],
       "anjak": -0.3
     },
     "t_lulusB": {
-      "kata": [
-        "lulus",
-        "approves"
-      ],
+      "kata": ["lulus", "approves"],
       "anjak": 0.5
     },
     "h_putar": {
-      "kata": [
-        "hadir",
-        "changes"
-      ],
+      "kata": ["hadir", "changes"],
       "anjak": -0.1
     },
     "h_kod": {
-      "kata": [
-        "hadir",
-        "type"
-      ],
+      "kata": ["hadir", "type"],
       "anjak": -0.2
     },
     "h_ok": {
-      "kata": [
-        "hadir",
-        "phones"
-      ],
+      "kata": ["hadir", "phones"],
       "anjak": 0.3
     },
     "h_kira": {
-      "kata": [
-        "hadir",
-        "count"
-      ],
+      "kata": ["hadir", "count"],
       "anjak": -0.1
     },
     "x_x": {
-      "kata": [
-        "xray",
-        "x"
-      ],
+      "kata": ["xray", "x"],
       "anjak": 0.05
     },
     "x_label": {
-      "kata": [
-        "xray",
-        "label"
-      ],
+      "kata": ["xray", "label"],
       "anjak": -0.1
     },
     "x_spec": {
-      "kata": [
-        "xray",
-        "requirement"
-      ],
+      "kata": ["xray", "requirement"],
       "anjak": -0.2
     },
     "x_sesi": {
-      "kata": [
-        "xray",
-        "session"
-      ],
+      "kata": ["xray", "session"],
       "anjak": -0.2
     },
     "x_kos": {
-      "kata": [
-        "xray",
-        "cost"
-      ],
+      "kata": ["xray", "cost"],
       "anjak": -0.2
     },
     "x_57": {
-      "kata": [
-        "xray",
-        "57%"
-      ],
+      "kata": ["xray", "57%"],
       "anjak": -0.1
     },
     "x_49": {
-      "kata": [
-        "xray",
-        "49%"
-      ],
+      "kata": ["xray", "49%"],
       "anjak": -0.1
     },
     "s_tiga": {
-      "kata": [
-        "tetapan",
-        "same"
-      ],
+      "kata": ["tetapan", "same"],
       "anjak": -0.2
     },
     "k_spec": {
-      "kata": [
-        "kiro",
-        "specs"
-      ],
+      "kata": ["kiro", "specs"],
       "anjak": -0.2
     },
     "k_kait": {
-      "kata": [
-        "kiro",
-        "hook"
-      ],
+      "kata": ["kiro", "hook"],
       "anjak": -0.2
     },
     "k_baru": {
-      "kata": [
-        "kiro2",
-        "third"
-      ],
+      "kata": ["kiro2", "third"],
       "anjak": -0.2
     },
     "k_kredit": {
-      "kata": [
-        "kiro2",
-        "real"
-      ],
+      "kata": ["kiro2", "real"],
       "anjak": -0.2
     },
     "b_kad1": {
-      "kata": [
-        "bukti",
-        "correctness"
-      ],
+      "kata": ["bukti", "correctness"],
       "anjak": -0.3
     },
     "b_kad2": {
-      "kata": [
-        "bukti",
-        "hook"
-      ],
+      "kata": ["bukti", "hook"],
       "anjak": -0.3
     },
     "b_kad3": {
-      "kata": [
-        "bukti",
-        "write"
-      ],
+      "kata": ["bukti", "write"],
       "anjak": 0.3
     },
     "b_angka": {
-      "kata": [
-        "bukti2",
-        "five"
-      ],
+      "kata": ["bukti2", "five"],
       "anjak": -0.3
     }
   },
@@ -310,36 +190,21 @@
     "_nota": "The recorded Kiro run (docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md): agg render with idle gaps cut to 3 s. siap.sh overlays it into the frame `kotak` (stage px), one `potongan` after another: stage seconds [mula, akhir] show recording seconds [dari, hingga], cropped to `potong` (fractions [x, y, w, h]) so the text is about twice its size. The recording is used only up to 72 s: its closing summary (from 78 s) is not shown.",
     "fail": "~/portal/uploads/rangka-sesi-app3-dipadatkan.mp4",
     "tempoh": 91.04,
-    "kotak": [
-      90,
-      150,
-      1220,
-      817
-    ],
+    "kotak": [90, 150, 1220, 817],
     "potongan": [
       {
         "mula": 82.2,
         "akhir": 85.6,
         "dari": 0,
         "hingga": 22,
-        "potong": [
-          0,
-          0,
-          0.62,
-          0.62
-        ]
+        "potong": [0, 0, 0.62, 0.62]
       },
       {
         "mula": 85.6,
         "akhir": 92.0,
         "dari": 22,
         "hingga": 72,
-        "potong": [
-          0,
-          0.38,
-          0.62,
-          0.62
-        ]
+        "potong": [0, 0.38, 0.62, 0.62]
       }
     ]
   },
@@ -359,13 +224,7 @@
       "db": -16
     },
     {
-      "t": [
-        "t_pilih",
-        "t_hantar",
-        "t_lulusB",
-        "h_kod",
-        "h_ok"
-      ],
+      "t": ["t_pilih", "t_hantar", "t_lulusB", "h_kod", "h_ok"],
       "fail": "interface/click_002.ogg",
       "db": -12
     },
@@ -375,10 +234,7 @@
       "db": -16
     },
     {
-      "t": [
-        "o_x",
-        "x_x"
-      ],
+      "t": ["o_x", "x_x"],
       "fail": "interface/click_004.ogg",
       "db": -8
     }
@@ -404,11 +260,7 @@
     "xray_sumber": "share of each app's loaded code that is skeleton · scripts/angka.mjs",
     "tetapan_k": "Settings, not code",
     "tetapan_h": "The office changes it.",
-    "tetapan_tiga": [
-      "A school",
-      "A workshop",
-      "A haunted house"
-    ],
+    "tetapan_tiga": ["A school", "A workshop", "A haunted house"],
     "tetapan_tiga_k": "Same code. Name, colour, rooms and hours from settings.",
     "kiro_k": "Kiro CLI · custom agent rangka · recorded 21 Nov 2026, 13:36–13:44 UTC",
     "kiro_kanan": "real time 8 min 6 s · 5.73 credits",
@@ -427,10 +279,7 @@
       "Claude Code wrote the end-to-end scripts, the docs and this video · AI_USAGE.md"
     ],
     "buka_k": "Tempah · room booking · live demo on a phone",
-    "buka_h": [
-      "A room booking app for a school office.",
-      "Press X. The skeleton shows."
-    ],
+    "buka_h": ["A room booking app for a school office.", "Press X. The skeleton shows."],
     "siapa_h": "Who booked the hall? Who came to the meeting?",
     "siapa_angka": "10,238",
     "siapa_angka_l": "government schools in Malaysia",
@@ -440,39 +289,18 @@
     "hadir_url": "hadir-rangka.sasateguh.com/en/o/…/sesi/…/paparan",
     "hadir_nota": "Recorded on the live demo, 1 Dec 2026. Address and QR code covered: they carry the demo's private name.",
     "xray_label": [
-      [
-        "skeleton · table",
-        "the skeleton part"
-      ],
-      [
-        "R7",
-        "the spec requirement behind it"
-      ],
-      [
-        "session P4b-2",
-        "the Kiro session that built it"
-      ],
-      [
-        "12.99 credits",
-        "what that session cost"
-      ]
+      ["skeleton · table", "the skeleton part"],
+      ["R7", "the spec requirement behind it"],
+      ["session P4b-2", "the Kiro session that built it"],
+      ["12.99 credits", "what that session cost"]
     ],
     "kiro_spec_k": "Kiro wrote the product code from five specs · .kiro/specs",
     "kiro_kait": "Hook on every write: .kiro/agents/rangka.json → postToolUse (fs_write) → scripts/kait/selepas-tulis.sh",
     "kiro_laju": "idle gaps cut to 3 s, then shown faster ({x}×); its closing summary is not shown",
     "kiro_baris": [
-      [
-        "MCP tool",
-        "[tool] Running: @rangka/keperluan_spec"
-      ],
-      [
-        "generator",
-        "[tool] Running: pnpm rangka baharu pinjam --tajuk-ms Pinjam --tajuk-en Lend"
-      ],
-      [
-        "tests",
-        "[tool] Running: pnpm -s vitest run --config apps/pinjam/vitest.config.ts --root apps/pinjam"
-      ]
+      ["MCP tool", "[tool] Running: @rangka/keperluan_spec"],
+      ["generator", "[tool] Running: pnpm rangka baharu pinjam --tajuk-ms Pinjam --tajuk-en Lend"],
+      ["tests", "[tool] Running: pnpm -s vitest run --config apps/pinjam/vitest.config.ts --root apps/pinjam"]
     ]
   }
 }

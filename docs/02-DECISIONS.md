@@ -1726,6 +1726,26 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** a seed on an empty database gives 9 rooms and 17 bookings (6 + 3, 15 + 2), a second run 0 and 0. The live 404
   pages answer 404 with the new sentence in BM and EN on all three hosts, no horizontal overflow at iPhone 13 and 320 px (WebKit).
   `e2e/tempah_demo.py` 6/6, `e2e/hadir_demo.py` 10/10, `e2e/demo_tolak.py` 15/15, `e2e/tempah-bar-geometri.py` 22/22, rc 0.
-  The haunted-house grid in WebKit iPhone 13 shows its three rooms and both bookings on the next open night.
+  Correction (D109): the haunted-house grid showed its three rooms but NO bookings on the next open night; the reset had seeded
+  them at the frozen template instant (21 and 22 Nov). An independent review found it; D109 fixes it.
 - **Rollback:** `git revert` the J4-1 commit and redeploy the three apps; the reset then stops seeding the haunted house (the revert does
   not delete rows it already wrote).
+
+## D109: The haunted house is re-seeded at every demo reset, at the reset instant (1 Dec 2026, jury round 2 J4 fix, Kiro J4-2 and J4-3)
+
+- **Decision:** Kiro (session `J4-2`, 6.11 credits) changed `semaiTempahDemo(db, saatTemplat, sekarang)`: `benih.json` (the demo
+  template) is still seeded at the frozen instant of its template row, and the haunted house through a new `semaiSemulaTempah`, which
+  deletes every booking of that organisation (rooms and settings stay) and seeds `benih-rumah-hantu.json` at the reset instant. The
+  nightly reset (03:00 MYT) and each deploy therefore put its two bookings on the next open nights. Session `J4-3` (2.63 credits)
+  changed `scripts/demo-set-semula.test.mjs` so two resets compare those rows without id and creation time, and assert two
+  haunted-house bookings not before today. `pnpm seed` (`jalan.ts`) keeps the idempotent behaviour.
+- **Why:** a review found the live haunted-house grid empty on the next open night: J4-1 seeded it at the template instant
+  (bookings on 21 and 22 Nov), and an idempotent seed on a persistent organisation would go stale after two open nights anyway.
+  Deleting all its bookings, not only the seed titles, means a booking a visitor made cannot clash with a re-seeded slot and fail
+  the reset; the organisation is a showcase, reset like the visitor tenants.
+- **Measured:** 6 new tests in `apps/tempah/src/demo/semai.test.ts` (Thursday seed, re-runs 7 and 11 days later including a
+  closed Monday, visitor booking on a seeded slot, rooms kept, plain `semaiTempah` keeps old dates); with the delete line removed 3 of
+  them fail. Targeted suite 9 files, 64 tests passed. Live, before the deploy: WebKit iPhone 13 and 1440, EN and MS, the grid of
+  Thursday 3 Dec showed neither title. After deploying `rangka-tempah:16e8ae6` (the deploy runs the reset): the same check shows
+  "Latihan Krew Solekan" and "Larian Uji Lorong Tulang" in all four views, no horizontal overflow; `meta-awam` rc 0.
+- **Rollback:** `git revert` the J4-2/J4-3 commit and redeploy tempah; the haunted house then keeps whatever bookings it has.

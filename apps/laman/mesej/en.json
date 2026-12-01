@@ -6,7 +6,7 @@
     "untukJuriNav": "For judges",
     "tandaJenama": "Rangka home",
     "wira": {
-      "kapsyen": "Real screens from the live demo with X-ray on. Each yellow label marks a part of the shared skeleton and the Kiro session that built it.",
+      "kapsyen": "Real screens from the live demo. They start with X-ray off, then switch it on: each yellow label names the part of the shared skeleton and the Kiro session that built it.",
       "altDesktop": "Tempah day grid in a browser with X-ray on. Yellow labels mark the shared top bar, navigation and table.",
       "altTelefon": "Hadir sessions list on a phone with X-ray on. Yellow labels mark the shared top bar and navigation.",
       "alamat": "tempah-rangka.sasateguh.com"
@@ -62,6 +62,14 @@
       "kriteriaTajuk": "Where each judging criterion is answered",
       "kolumKriteria": "Criterion",
       "kolumLihat": "Where to look",
+      "resit": {
+        "tajuk": "Receipts",
+        "teks": "Every number on this page links to the file or folder it is counted from.",
+        "kolumApa": "What",
+        "kolumAngka": "Number",
+        "kolumSumber": "Source",
+        "peratus": "{aplikasi}: percent of loaded code that is skeleton"
+      },
       "kriteria": {
         "impak": {
           "nama": "Potential Impact",

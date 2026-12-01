@@ -1876,3 +1876,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Measured:** J12-1 wrote only `README.md` (KAIT_LOG: two writes, both `README.md`); credits per session in `docs/kiro/kredit.tsv`.
   The agent count in `node scripts/angka.mjs` (`kiro.ejen`) goes from 1 to 2; the second number freeze (J11) records it.
 - **Rollback:** delete the two agent files; the documents keep their text, and the session logs keep the record of who wrote it.
+
+## D117: The judges' page shows the product on the first screen, as a two-frame X-ray picture, with receipts for its numbers (2 Dec 2026, jury round 3 J16, Kiro sessions J16-1 to J16-4)
+
+- **Decision:** from 1100 px wide the laman hero is two columns: text and CTAs on the left, the Tempah browser frame and the Hadir
+  phone frame on a papan panel on the right (below 1100 px the old order stays: text, then the stage). Each hero picture is a pair
+  of real WebKit captures of the same demo copy, X-ray off and X-ray on, stacked in one box; CSS fades the X-ray-on frame in and
+  out with `opacity` only, 3 cycles of 6 s, ending on X-ray on; `prefers-reduced-motion` shows only the X-ray-on frame. One alt
+  text per pair. For judges gains a Receipts table: one row per number on the page, the value read from `angka.json` /
+  `peratus.json`, the source path from `konfig.json` `resit`, linked into the repository. Timing lives in three CSS custom
+  properties on `.pentas`; the off-frame suffix and the receipts list live in `apps/laman/konfig.json`.
+- **Why:** the jury round 3 design review scored the page 37/45 against 40/45 for the best entry it compared: the product started
+  below the fold (y = 541 px), the X-ray pictures were still, and no number had a source a judge could click.
+- **Measured:** `e2e/laman_wira.py` against production before the deploy: 6/32 (Tempah picture bottom at y = 1438.9 px, no pairs,
+  no receipts); against this commit: 32/32 (bottom at y = 528.6 px at 1440×900, 2 pairs per page, animations touch only
+  `opacity`, 3 iterations, X-ray on at the end and under reduced motion, 9 receipts rows, no overflow at 320 px / iPhone 13 /
+  1440, BM + EN). `e2e/laman_juri.py` 42/42. vitest `apps/laman` 216 passed. The animation never uses `filter` or
+  `backdrop-filter` (house rule: animated filters crash WebKit).
+- **Rollback:** `bash deploy/deploy.sh --apl laman --rollback` (the previous image `rangka-laman:b2d089c`), or revert the J16 commits;
+  the `-tanpa` pictures are unused files without the code.

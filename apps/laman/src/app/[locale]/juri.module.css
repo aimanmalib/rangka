@@ -140,3 +140,107 @@
     font-size: 17.6px;
   }
 }
+
+/* Resit: jadual tiga lajur. Teks laluan boleh dipecah di mana-mana supaya halaman tidak melimpah pada 320 px;
+ * kotak membolehkan skrol dalaman jika masih terlalu lebar. Nombor rata kanan, tabular.
+ * Receipts: a three-column table. Path text may break anywhere so the page does not overflow at 320 px;
+ * the box scrolls inside itself if it is still too wide. Numbers right-aligned, tabular. */
+.resitKotak {
+  max-width: 960px;
+  overflow-x: auto;
+}
+
+.resit {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.resit th,
+.resit td {
+  padding: var(--ruang-2) var(--ruang-2) var(--ruang-2) 0;
+  border-top: 1px solid var(--tepi-papan);
+  text-align: left;
+  vertical-align: baseline;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.resit thead th {
+  color: var(--kapur-2);
+  font-weight: 700;
+}
+
+.resitApa {
+  font-weight: 400;
+}
+
+.resit th.resitAngka,
+.resit td.resitAngka {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding-right: var(--ruang-2);
+}
+
+.resitPautan {
+  display: inline;
+  color: var(--pensel);
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.resitPautan:hover {
+  color: var(--kapur);
+}
+
+/* Telefon sempit (< 560 px): setiap baris ialah blok kecil: label dan nombor satu baris, pautan di bawah.
+ * Pengepala dikecilkan secara visual tetapi kekal untuk pembaca skrin (peranan ARIA diulang dalam TSX).
+ * Narrow phone: each row is a small block, label and number on one line, link below; header hidden visually only. */
+@media (max-width: 559.98px) {
+  .resit,
+  .resit tbody {
+    display: block;
+  }
+
+  .resit thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .resit tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--ruang-2);
+    align-items: baseline;
+    padding: var(--ruang-2) 0;
+    border-top: 1px solid var(--tepi-papan);
+  }
+
+  .resit th,
+  .resit td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .resit th.resitAngka,
+  .resit td.resitAngka {
+    padding-right: 0;
+  }
+
+  .resit td.resitSumber {
+    grid-column: 1 / -1;
+  }
+
+  .resitPautan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

@@ -96,7 +96,16 @@
 
 .hero {
   min-width: 0;
-  padding-bottom: var(--ruang-6);
+}
+
+.heroKisi {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroTeks {
+  min-width: 0;
+  padding: var(--ruang-6) var(--ruang-2);
 }
 
 .tajuk {
@@ -260,6 +269,30 @@
 
   .dalam {
     padding-top: var(--ruang-8);
+  }
+
+  .heroTeks {
+    padding: var(--ruang-8) var(--ruang-6) var(--ruang-6);
+  }
+}
+
+/* Dua lajur dalam bekas 1200 px: teks kiri, pentas papan kanan. Tajuk tetap teks terbesar (h2 maks 2.75rem).
+ * Two columns inside the 1200 px container: text left, papan stage right. The h1 stays the largest text (h2 max 2.75rem). */
+@media (min-width: 1100px) {
+  .heroKisi {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--ruang-4);
+    align-items: start;
+    padding: var(--ruang-6) var(--ruang-6) var(--ruang-4);
+  }
+
+  .heroTeks {
+    padding: 0;
+  }
+
+  .heroKisi .tajuk {
+    font-size: clamp(2.75rem, 3.6vw, 3.75rem);
   }
 }
 

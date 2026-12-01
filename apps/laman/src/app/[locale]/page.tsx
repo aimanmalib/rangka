@@ -12,7 +12,6 @@ import Kaki from "./_laman/Kaki";
 import Kepala from "./_laman/Kepala";
 import Masalah from "./_laman/Masalah";
 import Organisasi from "./_laman/Organisasi";
-import Pentas from "./_laman/Pentas";
 import Rajah from "./_laman/Rajah";
 import UntukJuri from "./_laman/UntukJuri";
 import Xray from "./_laman/Xray";
@@ -43,11 +42,12 @@ export default async function LamanUtama({ params }: Props) {
     <div>
       <Kepala tawarkanMasuk={pengguna === null} />
       <main className={s.utama}>
-        <div className={s.dalam}>
-          {organisasi.length > 0 && <Organisasi organisasi={organisasi} />}
-          <Hero />
-        </div>
-        <Pentas />
+        {organisasi.length > 0 && (
+          <div className={s.dalam}>
+            <Organisasi organisasi={organisasi} />
+          </div>
+        )}
+        <Hero />
         <Masalah />
         <DuaAplikasi />
         <Xray />

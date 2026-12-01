@@ -11,9 +11,14 @@ export type UkuranMuka = { muka: string; lebar: number; tinggi: number };
 
 export type ProdukLaman = {
   laluan: string;
+  /** Suffix of the picture of the same screen with X-ray off, for example "-tanpa". */
+  akhiranTanpa: string;
   desktop: UkuranMuka;
   telefon: UkuranMuka;
 };
+
+/** One row of the Receipts table: which number, and the repo path it is counted from. */
+export type ResitLaman = { kunci: string; sumber: string };
 
 export type PautanLaman = {
   repo: string;
@@ -47,12 +52,16 @@ function sahkanMuka(mentah: unknown, lokasi: string): UkuranMuka {
 
 export function sahkanProduk(mentah: unknown): ProdukLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: produk must be an object");
-  const { laluan, desktop, telefon } = mentah;
+  const { laluan, akhiranTanpa, desktop, telefon } = mentah;
   if (typeof laluan !== "string" || !/^(\/[a-z0-9-]+)+$/.test(laluan)) {
     throw new Error('konfig.json: produk.laluan must be a path like "/produk"');
   }
+  if (typeof akhiranTanpa !== "string" || !/^-[a-z0-9]+(-[a-z0-9]+)*$/.test(akhiranTanpa)) {
+    throw new Error('konfig.json: produk.akhiranTanpa must be a suffix like "-tanpa"');
+  }
   return {
     laluan,
+    akhiranTanpa,
     desktop: sahkanMuka(desktop, "produk.desktop"),
     telefon: sahkanMuka(telefon, "produk.telefon"),
   };
@@ -78,7 +87,53 @@ export function sahkanPautan(mentah: unknown): PautanLaman {
   return hasil as PautanLaman;
 }
 
+const kunciResit = /^[A-Za-z][A-Za-z0-9]*$/;
+// Laluan repo relatif: segmen dengan huruf, angka, titik, garis; garis condong di hujung = folder.
+// Relative repo path: segments of letters, digits, dot, dash; a trailing slash means a folder.
+const laluanRepo = /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\/?$/;
+
+export function sahkanResit(mentah: unknown): ResitLaman[] {
+  if (!Array.isArray(mentah) || mentah.length === 0) {
+    throw new Error("konfig.json: resit must be a non-empty array");
+  }
+  const terpakai = new Set<string>();
+  return mentah.map((item: unknown, i): ResitLaman => {
+    const lokasi = `konfig.json: resit[${i}]`;
+    if (!ialahObjek(item)) throw new Error(`${lokasi} must be an object`);
+    const { kunci, sumber } = item;
+    if (typeof kunci !== "string" || !kunciResit.test(kunci)) {
+      throw new Error(`${lokasi}.kunci must be a key (letters and digits, starting with a letter)`);
+    }
+    if (terpakai.has(kunci)) throw new Error(`${lokasi}.kunci "${kunci}" is duplicated`);
+    terpakai.add(kunci);
+    const segmenBurukAtauKosong = typeof sumber === "string" && sumber.split("/").some((s) => s === ".." || s === ".");
+    if (typeof sumber !== "string" || !laluanRepo.test(sumber) || segmenBurukAtauKosong) {
+      throw new Error(`${lokasi}.sumber must be a relative repo path: "docs/kiro/sesi/" (folder) or "a/b.tsv" (file)`);
+    }
+    return { kunci, sumber };
+  });
+}
+
+// Pautan GitHub satu resit: garis condong di hujung = folder (/tree/main/), selainnya fail (/blob/main/).
+// GitHub link of one receipt: a trailing slash means a folder (/tree/main/), otherwise a file (/blob/main/).
+export function pautanResit(repo: string, sumber: string): string {
+  const jenis = sumber.endsWith("/") ? "tree" : "blob";
+  return `${repo.replace(/\/+$/, "")}/${jenis}/main/${sumber}`;
+}
+
 const produkSemasa: ProdukLaman = sahkanProduk((konfigMentah as Record<string, unknown>).produk);
+
+function binaGambar(app: string, muka: MukaGambar, locale: string, produk: ProdukLaman, akhiran: string): GambarProduk {
+  if (!/^[a-z][a-z0-9-]*$/.test(app)) throw new Error(`gambarProduk: bad app name "${app}"`);
+  if (!isLokaliti(locale)) throw new Error(`gambarProduk: locale "${locale}" must be one of: ${lokaliti.join(", ")}`);
+  const ukuran = produk[muka];
+  if (ukuran === undefined) throw new Error(`gambarProduk: unknown face "${muka}"`);
+  return {
+    src: `${produk.laluan}/${app}-${ukuran.muka}-${locale}${akhiran}.webp`,
+    lebar: ukuran.lebar,
+    tinggi: ukuran.tinggi,
+  };
+}
 
 // Gambar produk satu aplikasi: /produk/<aplikasi>-<muka>-<bahasa>.webp dengan ukuran dari konfig.
 // Product picture of one app: /produk/<app>-<face>-<lang>.webp with its size from the config.
@@ -88,13 +143,16 @@ export function gambarProduk(
   locale: string,
   produk: ProdukLaman = produkSemasa,
 ): GambarProduk {
-  if (!/^[a-z][a-z0-9-]*$/.test(app)) throw new Error(`gambarProduk: bad app name "${app}"`);
-  if (!isLokaliti(locale)) throw new Error(`gambarProduk: locale "${locale}" must be one of: ${lokaliti.join(", ")}`);
-  const ukuran = produk[muka];
-  if (ukuran === undefined) throw new Error(`gambarProduk: unknown face "${muka}"`);
-  return {
-    src: `${produk.laluan}/${app}-${ukuran.muka}-${locale}.webp`,
-    lebar: ukuran.lebar,
-    tinggi: ukuran.tinggi,
-  };
+  return binaGambar(app, muka, locale, produk, "");
+}
+
+// Skrin yang sama dengan X-ray dimatikan: /produk/<aplikasi>-<muka>-<bahasa><akhiranTanpa>.webp, ukuran sama.
+// The same screen with X-ray off: /produk/<app>-<face>-<lang><akhiranTanpa>.webp, same size.
+export function gambarProdukTanpa(
+  app: string,
+  muka: MukaGambar,
+  locale: string,
+  produk: ProdukLaman = produkSemasa,
+): GambarProduk {
+  return binaGambar(app, muka, locale, produk, produk.akhiranTanpa);
 }

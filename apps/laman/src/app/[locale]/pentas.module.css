@@ -5,6 +5,14 @@
 .pentas {
   --tepi-papan: color-mix(in srgb, var(--kapur) 22%, var(--papan));
 
+  /* Gerak dua bingkai: satu tempat untuk masa. Kitar = satu pusingan; mula = bahagian kitar yang dilangkau
+   * supaya bingkai X-ray mati dilihat dahulu; ulang = bilangan kitar (berhenti pada bingkai X-ray hidup).
+   * Two-frame motion: timing in one place. Cycle = one round; start = share of the cycle skipped so the
+   * X-ray-off frame shows first; repeat = number of cycles (it stops on the X-ray-on frame). */
+  --gerak-kitar: 6s;
+  --gerak-mula: 0.55;
+  --gerak-ulang: 3;
+
   background-color: var(--papan);
   color: var(--kapur-2);
   padding: var(--ruang-6) 0;
@@ -55,6 +63,66 @@
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+/* Dua bingkai bertindih: bingkai X-ray mati dalam aliran (kotak susun atur), bingkai X-ray hidup di atasnya.
+ * Hanya opacity dianimasi. Asas opacity 1 = bingkai X-ray hidup, jadi tanpa animasi itulah yang kelihatan.
+ * Two stacked frames: the X-ray-off frame in flow (the layout box), the X-ray-on frame over it. Only opacity
+ * animates. Base opacity 1 = X-ray-on frame, so without animation that is the one you see. */
+.gerak {
+  position: relative;
+  display: block;
+}
+
+.bingkaiTanpa {
+  display: block;
+}
+
+.bingkaiHidup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  animation: pudar-xray var(--gerak-kitar) ease-in-out calc(var(--gerak-kitar) * var(--gerak-mula) * -1)
+    var(--gerak-ulang) forwards;
+}
+
+/* Kitar bermula dan berakhir pada X-ray hidup, jadi kitar bersambung tanpa lompatan dan berhenti di situ.
+ * Mula pada 55%: bingkai mati sebentar, kemudian X-ray memudar masuk, kekal, memudar keluar, dan ulang.
+ * The cycle starts and ends on X-ray on, so cycles join without a jump and it stops there. */
+@keyframes pudar-xray {
+  0% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bingkaiHidup {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Telefon di bawah pelayar, rata kanan, bertindih ke atas / phone below the browser, right aligned, overlapping upwards */
@@ -112,5 +180,22 @@
     bottom: calc(-1 * var(--ruang-4));
     width: 26%;
     margin: 0;
+  }
+}
+
+/* Dari 1100 px pentas ialah panel papan di lajur kanan wira, bukan jalur penuh lebar.
+ * From 1100 px the stage is a papan panel in the right column of the hero, not a full-bleed band. */
+@media (min-width: 1100px) {
+  .pentas {
+    padding: var(--ruang-4) 0 var(--ruang-3);
+    border-radius: var(--jejari-panel);
+  }
+
+  .dalam {
+    padding: 0 var(--ruang-3);
+  }
+
+  .telefonPentas {
+    width: 28%;
   }
 }

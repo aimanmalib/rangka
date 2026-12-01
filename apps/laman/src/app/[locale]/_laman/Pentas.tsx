@@ -1,15 +1,20 @@
 import { useLocale, useTranslations } from "next-intl";
-import { gambarProduk } from "@/lib/konfigJuri";
+import { gambarProduk, gambarProdukTanpa } from "@/lib/konfigJuri";
 import p from "../pentas.module.css";
+import GambarXray from "./GambarXray";
 import TelefonBingkai from "./TelefonBingkai";
 
-// Pentas: jalur papan penuh lebar dengan bingkai pelayar (Tempah, desktop) dan bingkai telefon (Hadir) di atas gambar sebenar.
-// Stage: a full-bleed papan band with a browser frame (Tempah, desktop) and a phone frame (Hadir) around real screenshots.
+// Pentas: panel papan dengan bingkai pelayar (Tempah, desktop) dan bingkai telefon (Hadir) di atas gambar sebenar.
+// Setiap gambar bergerak: skrin tanpa X-ray, lalu bingkai X-ray memudar masuk (CSS, tiga kitaran, berhenti pada X-ray).
+// Stage: papan panel with a browser frame (Tempah, desktop) and a phone frame (Hadir) around real screenshots.
+// Each picture moves: the screen without X-ray, then the X-ray frame fades in (CSS, three cycles, ends on X-ray).
 export default function Pentas() {
   const t = useTranslations("laman.wira");
   const locale = useLocale();
   const desktop = gambarProduk("tempah", "desktop", locale);
+  const desktopTanpa = gambarProdukTanpa("tempah", "desktop", locale);
   const telefon = gambarProduk("hadir", "telefon", locale);
+  const telefonTanpa = gambarProdukTanpa("hadir", "telefon", locale);
 
   return (
     <div className={p.pentas}>
@@ -19,22 +24,20 @@ export default function Pentas() {
             <div className={p.jalurPelayar}>
               <span className={p.alamat}>{t("alamat")}</span>
             </div>
-            {/* biome-ignore lint/performance/noImgElement: static screenshots with fixed size from konfig.json */}
-            <img
-              className={p.gambarPelayar}
+            <GambarXray
+              kelas={p.gambarPelayar ?? ""}
               src={desktop.src}
-              width={desktop.lebar}
-              height={desktop.tinggi}
+              srcTanpa={desktopTanpa.src}
+              lebar={desktop.lebar}
+              tinggi={desktop.tinggi}
               alt={t("altDesktop")}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
             />
           </div>
           <div className={p.telefonPentas}>
             <TelefonBingkai
               terapung
               src={telefon.src}
+              srcTanpa={telefonTanpa.src}
               lebar={telefon.lebar}
               tinggi={telefon.tinggi}
               alt={t("altTelefon")}

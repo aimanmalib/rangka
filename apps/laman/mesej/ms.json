@@ -6,7 +6,7 @@
     "untukJuriNav": "Untuk juri",
     "tandaJenama": "Laman utama Rangka",
     "wira": {
-      "kapsyen": "Skrin sebenar dari demo hidup dengan X-ray dihidupkan. Setiap label kuning menanda bahagian rangka yang dikongsi dan sesi Kiro yang membinanya.",
+      "kapsyen": "Skrin sebenar dari demo hidup. Gambar bermula tanpa X-ray, kemudian X-ray dihidupkan: setiap label kuning menamakan bahagian rangka yang dikongsi dan sesi Kiro yang membinanya.",
       "altDesktop": "Grid hari Tempah dalam pelayar dengan X-ray dihidupkan. Label kuning menanda bar atas, navigasi dan jadual yang dikongsi.",
       "altTelefon": "Senarai sesi Hadir di telefon dengan X-ray dihidupkan. Label kuning menanda bar atas dan navigasi yang dikongsi.",
       "alamat": "tempah-rangka.sasateguh.com"
@@ -62,6 +62,14 @@
       "kriteriaTajuk": "Di mana setiap kriteria penilaian dijawab",
       "kolumKriteria": "Kriteria",
       "kolumLihat": "Di mana untuk melihat",
+      "resit": {
+        "tajuk": "Resit",
+        "teks": "Setiap angka di halaman ini dipautkan ke fail atau folder tempat ia dikira.",
+        "kolumApa": "Apa",
+        "kolumAngka": "Angka",
+        "kolumSumber": "Sumber",
+        "peratus": "{aplikasi}: peratus kod dimuat yang ialah rangka"
+      },
       "kriteria": {
         "impak": {
           "nama": "Potential Impact",

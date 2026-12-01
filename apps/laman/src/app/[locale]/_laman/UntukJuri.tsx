@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { demoUntukLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import b from "../bahagian.module.css";
 import j from "../juri.module.css";
+import Resit from "./Resit";
 
 const KRITERIA = ["impak", "teknologi", "reka", "inovasi", "persembahan"] as const;
 
@@ -65,6 +66,7 @@ export default function UntukJuri() {
             ))}
           </tbody>
         </table>
+        <Resit />
       </div>
     </section>
   );

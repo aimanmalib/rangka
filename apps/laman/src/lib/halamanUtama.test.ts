@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import peratus from "@rangka/aplikasi/xray/peratus.json" with { type: "json" };
 import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
@@ -14,7 +15,9 @@ import Pentas from "@/app/[locale]/_laman/Pentas";
 import TandaJenama from "@/app/[locale]/_laman/TandaJenama";
 import UntukJuri from "@/app/[locale]/_laman/UntukJuri";
 import Xray from "@/app/[locale]/_laman/Xray";
-import { gambarProduk } from "@/lib/konfigJuri";
+import juri from "@/app/[locale]/juri.module.css";
+import angka from "@/lib/angka.json" with { type: "json" };
+import { gambarProduk, gambarProdukTanpa, pautanResit } from "@/lib/konfigJuri";
 import { demoUntukLaman, konfigLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import en from "../../mesej/en.json" with { type: "json" };
 import ms from "../../mesej/ms.json" with { type: "json" };
@@ -68,24 +71,49 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(html).not.toMatch(/href="[^"]*\/masuk"/);
   });
 
-  it("stage: browser picture and phone picture with alt, size from config, both eager", () => {
+  it("stage: each frame is two stacked pictures, X-ray off in flow and X-ray on with the only alt, sizes from config, all eager", () => {
     const html = render(Pentas, l);
     const img = semua(html, /<img [^>]*>/g);
-    expect(img).toHaveLength(2);
+    expect(img).toHaveLength(4);
     const desktop = gambarProduk("tempah", "desktop", l);
+    const desktopTanpa = gambarProdukTanpa("tempah", "desktop", l);
     const telefon = gambarProduk("hadir", "telefon", l);
-    expect(img[0]).toContain(`src="${desktop.src}"`);
-    expect(img[0]).toContain(`width="${desktop.lebar}"`);
-    expect(img[0]).toContain(`height="${desktop.tinggi}"`);
-    expect(img[0]).toContain(`alt="${teks.wira.altDesktop}"`);
-    expect(img[1]).toContain(`src="${telefon.src}"`);
-    expect(img[1]).toContain(`alt="${teks.wira.altTelefon}"`);
+    const telefonTanpa = gambarProdukTanpa("hadir", "telefon", l);
+    const [dMati, dHidup, tMati, tHidup] = img;
+    expect(dMati).toContain(`src="${desktopTanpa.src}"`);
+    expect(dHidup).toContain(`src="${desktop.src}"`);
+    expect(tMati).toContain(`src="${telefonTanpa.src}"`);
+    expect(tHidup).toContain(`src="${telefon.src}"`);
+    for (const [mati, hidup, ukuran] of [
+      [dMati, dHidup, desktop],
+      [tMati, tHidup, telefon],
+    ] as const) {
+      for (const i of [mati, hidup]) {
+        expect(i).toContain(`width="${ukuran.lebar}"`);
+        expect(i).toContain(`height="${ukuran.tinggi}"`);
+      }
+      // exactly one non-empty alt per frame: the X-ray-on picture; the other is hidden from assistive tech
+      expect(mati).toContain('alt=""');
+      expect(mati).toContain('aria-hidden="true"');
+      expect(hidup).not.toContain('alt=""');
+      expect(hidup).not.toContain("aria-hidden");
+    }
+    expect(dHidup).toContain(`alt="${teks.wira.altDesktop}"`);
+    expect(tHidup).toContain(`alt="${teks.wira.altTelefon}"`);
+    expect(semua(html, /alt="[^"]+"/g)).toHaveLength(2);
     for (const i of img) {
       expect(i).toContain('loading="eager"');
       expect(i).toMatch(/fetchpriority="high"/i);
     }
     expect(html).toContain(teks.wira.alamat);
     expect(html).toContain(teks.wira.kapsyen);
+    expect(teks.wira).not.toHaveProperty("legenda");
+  });
+
+  it("hero: the stage is inside the hero section, after the text", () => {
+    const html = render(Hero, l);
+    expect(semua(html, /<img /g)).toHaveLength(4);
+    expect(html.indexOf("<h1")).toBeLessThan(html.indexOf("<img"));
   });
 
   it("two apps: a lazy phone picture with non-empty alt, a heading and a demo link without data-cta", () => {
@@ -134,9 +162,47 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(html).toContain(urlDemoLaman(sedia[0] ?? { urlAsas: "" }, l));
     const tbody = html.slice(html.indexOf("<tbody"), html.indexOf("</tbody>"));
     expect(semua(tbody, /<tr/g)).toHaveLength(5);
-    expect(semua(html, /<th scope="col"/g)).toHaveLength(2);
+    // the criteria table is the first one; the Receipts table has its own head
+    const kriteria = html.slice(0, html.indexOf('id="tajuk-resit"'));
+    expect(semua(kriteria, /<th scope="col"/g)).toHaveLength(2);
     expect(html).not.toContain("<caption");
     for (const k of Object.values(teks.juri.kriteria)) expect(tbody).toContain(k.nama);
+  });
+
+  it("receipts: heading, sentence, one row per config entry, numbers from the same JSON, links under the repo", () => {
+    const html = render(UntukJuri, l);
+    expect(html).toContain(`id="tajuk-resit"`);
+    expect(html).toContain(`>${teks.juri.resit.tajuk}</h3>`);
+    expect(html).toContain(teks.juri.resit.teks);
+    const jadual = html.slice(html.indexOf('aria-labelledby="tajuk-resit"'));
+    const tbody = jadual.slice(jadual.indexOf("<tbody"), jadual.indexOf("</tbody>"));
+    const baris = semua(tbody, /<tr [^>]*data-resit="[^"]+"[\s\S]*?<\/tr>/g);
+    expect(baris).toHaveLength(konfigLaman.resit.length);
+    const angkaBilangan = new Intl.NumberFormat(l, { maximumFractionDigits: 2 });
+    const peratusBilangan = new Intl.NumberFormat(l, { style: "percent" });
+    const nilai: Record<string, number> = { ...angka };
+    const peratusKunci: Record<string, number> = {
+      tempah: peratus.tempah.peratusRangka,
+      hadir: peratus.hadir.peratusRangka,
+    };
+    konfigLaman.resit.forEach(({ kunci, sumber }, i) => {
+      const b = baris[i] ?? "";
+      expect(b).toContain(`data-resit="${kunci}"`);
+      const sel = b.match(/<td[^>]*data-angka=""[^>]*>([^<]*)<\/td>/);
+      const sebutan = peratusKunci[kunci];
+      if (sebutan === undefined) {
+        expect(sel?.[1]).toBe(angkaBilangan.format(nilai[kunci] ?? Number.NaN));
+      } else {
+        expect(sel?.[1]).toBe(peratusBilangan.format(sebutan / 100));
+        expect(sel?.[1]).toContain("%");
+      }
+      // the number cell carries the class whose rule holds white-space: nowrap (checked in the CSS source below)
+      if (juri.resitAngka) expect(sel?.[0]).toContain(juri.resitAngka);
+      const href = b.match(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/);
+      expect(href?.[1]?.startsWith(konfigLaman.pautan.repo)).toBe(true);
+      expect(href?.[1]).toBe(pautanResit(konfigLaman.pautan.repo, sumber));
+      expect(href?.[2]).toBe(sumber);
+    });
   });
 
   it("limits: four list items", () => {
@@ -162,6 +228,13 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
 });
 
 describe("mesej laman", () => {
+  it("receipts CSS: the number cell never wraps and only the source path may break", () => {
+    const css = readFileSync(new URL("../app/[locale]/juri.module.css", import.meta.url), "utf8");
+    const aturan = css.match(/\.resit td\.resitAngka\s*\{[^}]*\}/);
+    expect(aturan?.[0]).toContain("white-space: nowrap");
+    expect(css).toMatch(/\.resitPautan\s*\{[^}]*overflow-wrap: anywhere/);
+  });
+
   it("no component still needs the removed demo and asas blocks", () => {
     for (const l of lokal) {
       expect(mesej[l].laman).not.toHaveProperty("demo");

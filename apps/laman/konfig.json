@@ -18,6 +18,7 @@
   ],
   "produk": {
     "laluan": "/produk",
+    "akhiranTanpa": "-tanpa",
     "desktop": { "muka": "1440", "lebar": 1440, "tinggi": 900 },
     "telefon": { "muka": "ip13", "lebar": 585, "tinggi": 996 }
   },
@@ -27,6 +28,17 @@
     "kiro": "https://github.com/aimanmalib/rangka/tree/main/.kiro",
     "sesi": "https://github.com/aimanmalib/rangka/tree/main/docs/kiro/sesi"
   },
+  "resit": [
+    { "kunci": "sesiLog", "sumber": "docs/kiro/sesi/" },
+    { "kunci": "kredit", "sumber": "docs/kiro/kredit.tsv" },
+    { "kunci": "spec", "sumber": ".kiro/specs/" },
+    { "kunci": "hooks", "sumber": ".kiro/hooks/" },
+    { "kunci": "steering", "sumber": ".kiro/steering/" },
+    { "kunci": "mcpAlat", "sumber": "packages/mcp-rangka/src/" },
+    { "kunci": "ejen", "sumber": ".kiro/agents/" },
+    { "kunci": "tempah", "sumber": "packages/aplikasi/src/xray/peratus.json" },
+    { "kunci": "hadir", "sumber": "packages/aplikasi/src/xray/peratus.json" }
+  ],
   "lokaliti": { "lalai": "en" },
   "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
   "meta": { "urlAsas": "https://rangka.sasateguh.com", "kadOg": { "lebar": 1200, "tinggi": 630, "bajetKb": 300 } },

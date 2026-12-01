@@ -1,7 +1,14 @@
 import { isLokaliti, isPeranan, type Lokaliti, lokaliti, type Peranan } from "@rangka/teras";
 import { type NamaIkon, namaIkon, warnaSah } from "@rangka/ui";
 import konfigMentah from "../../konfig.json" with { type: "json" };
-import { type PautanLaman, type ProdukLaman, sahkanPautan, sahkanProduk } from "./konfigJuri";
+import {
+  type PautanLaman,
+  type ProdukLaman,
+  type ResitLaman,
+  sahkanPautan,
+  sahkanProduk,
+  sahkanResit,
+} from "./konfigJuri";
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
 // No next/* imports here so next.config.ts can use this file.
@@ -39,6 +46,8 @@ export type KonfigLaman = {
   produk: ProdukLaman;
   /** Outside links of the home page. */
   pautan: PautanLaman;
+  /** Receipts table of the judges' section: number key to repo path, in page order. */
+  resit: ResitLaman[];
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
   pwa: PwaLaman;
@@ -163,7 +172,7 @@ function sahkanPwa(mentah: unknown): PwaLaman {
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, aplikasi, demo, produk, pautan, lokaliti: lok, pengepala, pwa } = mentah;
+  const { audit, papan, navigasi, aplikasi, demo, produk, pautan, resit, lokaliti: lok, pengepala, pwa } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -195,6 +204,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     demo: sahkanDemo(demo),
     produk: sahkanProduk(produk),
     pautan: sahkanPautan(pautan),
+    resit: sahkanResit(resit),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
     pwa: sahkanPwa(pwa),

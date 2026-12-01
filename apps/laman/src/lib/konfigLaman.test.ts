@@ -1,5 +1,8 @@
+import peratus from "@rangka/aplikasi/xray/peratus.json" with { type: "json" };
 import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
+import konfigMentah from "../../konfig.json" with { type: "json" };
+import angka from "./angka.json" with { type: "json" };
 import {
   demoUntukLaman,
   type KonfigLaman,
@@ -30,9 +33,14 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
     ],
     produk: {
       laluan: "/gambar-ujian",
+      akhiranTanpa: "-off",
       desktop: { muka: "wide", lebar: 300, tinggi: 200 },
       telefon: { muka: "tall", lebar: 100, tinggi: 250 },
     },
+    resit: [
+      { kunci: "satuAngka", sumber: "a/b/" },
+      { kunci: "duaAngka", sumber: "a/c.tsv" },
+    ],
     pautan: {
       repo: "https://a.example.test/r",
       lesen: "https://a.example.test/l",
@@ -78,11 +86,26 @@ describe("konfigLaman (the shipped konfig.json)", () => {
   });
 });
 
+describe("the shipped konfig.json, loaded through sahkanKonfigLaman", () => {
+  it("keeps lokaliti.lalai and one resit entry per number shown on the page", () => {
+    const hasil = sahkanKonfigLaman(konfigMentah);
+    expect(hasil.lokaliti.lalai).toBe("en");
+    // Resit.tsx shows every key of angka.json and of peratus.json, one row each.
+    const kunciAngka = [...Object.keys(angka), ...Object.keys(peratus)].sort();
+    expect(hasil.resit.map((r) => r.kunci).sort()).toEqual(kunciAngka);
+  });
+});
+
 describe("sahkanKonfigLaman: produk and pautan", () => {
-  it("keeps both sections", () => {
+  it("keeps all three sections", () => {
     const hasil = sahkanKonfigLaman(mentah());
     expect(hasil.produk).toEqual(fixture().produk);
     expect(hasil.pautan).toEqual(fixture().pautan);
+    expect(hasil.resit).toEqual(fixture().resit);
+  });
+  it("rejects a missing or bad resit", () => {
+    expect(() => sahkanKonfigLaman(mentah({ resit: undefined }))).toThrow(/resit/);
+    expect(() => sahkanKonfigLaman(mentah({ resit: [{ kunci: "x", sumber: "../a" }] }))).toThrow(/resit\[0\]\.sumber/);
   });
   it("rejects a missing or bad produk", () => {
     expect(() => sahkanKonfigLaman(mentah({ produk: undefined }))).toThrow(/produk/);

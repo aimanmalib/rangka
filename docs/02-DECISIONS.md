@@ -1695,3 +1695,18 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   log itself). The six new tests fail on the J3-4 script and pass on the J3-5 script. `AI_USAGE.md` and `docs/HOW-WE-USED-KIRO.md`
   now also name the one hand edit the script cannot see (a comment in `BarRangka.tsx`, P4b-1, in that log's "After the session" line).
 - **Rollback:** `git revert` this commit; the counts go back to the J3-4 rules.
+
+## D107: The hook count reads inline sentences and is published as a floor (1 Dec 2026, jury round 2 J3, Kiro J3-6)
+
+- **Decision:** Kiro taught `scripts/bahagian-kiro.mjs` (session `J3-6`) to read an inline `Hook log:` / `Hook output:` sentence
+  (not at a bullet start, not in a code span) as a hook section from the label to the end of its paragraph, and to treat
+  `timeout` / `timeouts` as failure words (`0 timeouts` is a zero count). The docs now say what the number is: the sessions whose
+  log records a failing or timed-out hook check, a floor, because the raw hook output (not in the repository) shows failures in
+  more sessions than the logs record.
+- **Why:** an independent review found P6-9 ("Hook log: 224 lines. Two runs … timed out at 5 s …") missing from the list, and that
+  the sentence "in 38 of them the hook reported a failing or timed-out check" read as a full count of hook failures.
+- **Measured:** `hook.logGagal` 38 → 45 (P6-9, P12-1, P11b-20, P9-18, P9-42, P9-7, P9-9; each log read, none removed);
+  `hook.logPostToolUse` 151 → 152 (the J3-6 log itself). Five of the six new tests fail on the J3-5 script; the sixth (a code span
+  that only names the label) is a guard that already held. Note: the D106 commit message said `AI_USAGE.md` carries the hook
+  figure; only `docs/HOW-WE-USED-KIRO.md` does.
+- **Rollback:** `git revert` the J3-6 and D107 commits; the counts go back to the J3-5 rules.

@@ -29,16 +29,16 @@ What we did about it:
   then design, then tasks (session `J3-1`, 1 Dec 2026). The first draft stays in git history.
 - **Kiro's numbers do not count Claude Code's work.** The session logs, credits and file counts in this repo are Kiro sessions only.
   Claude Code's edits are listed separately, per session, under "Edited by Claude Code", and counted below.
-- **The split is measured, not estimated.** `node scripts/bahagian-kiro.mjs --md` (written by Kiro in sessions `J3-2` to `J3-5`)
+- **The split is measured, not estimated.** `node scripts/bahagian-kiro.mjs --md` (written by Kiro in sessions `J3-2` to `J3-6`)
   reads every session log and prints the table below and the full list of product paths Claude Code named. It counts files and
   log sections; it cannot tell lines apart, so it reports no line shares.
 
 | Measure (counted on 1 Dec 2026) | Value |
 | --- | --- |
-| Kiro session logs | 185 |
+| Kiro session logs | 186 |
 | Files now under `apps/`, `packages/`, `powers/`, `.kiro/specs/` | 913 |
-| Product files named by full path in the logs' "Files written by Kiro" parts | 234 (logs that also name files by a short name: 150; those are not counted) |
-| Logs with an "Edited by Claude Code" part | 149 |
+| Product files named by full path in the logs' "Files written by Kiro" parts | 234 (logs that also name files by a short name: 151; those are not counted) |
+| Logs with an "Edited by Claude Code" part | 150 |
 | Distinct product file paths named in those parts | 30 (each one, with the line that names it, in [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md)) |
 
 Most of those 30 are deletions (Kiro cannot delete files), formatter runs, a dependency added to a `package.json` before a session,

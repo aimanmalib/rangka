@@ -1793,7 +1793,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   Implementation, Design, Innovation/Idea, Presentation). `AI_USAGE.md`, `docs/HOW-WE-USED-KIRO.md` (numbers table, credits by
   slice with P20 and J1–J4 rows, who-wrote-what table) and the blog draft read the same set; `docs/kiro/bahagian-kiro.md` is
   regenerated with `node scripts/bahagian-kiro.mjs --md` (155 of 189 logs record the hook, 45 record a failing check). The blog opens
-  with the disclosure line "Claude Code drafted it from the repository's logs and I edited it" instead of "I wrote this". The owner's
+  with the disclosure line "Claude Code drafted it from the repository's logs and I edited it" instead of a first-person authorship claim. The owner's
   age is dropped (not checkable from the repo); the other personal lines stay and are listed in the checklist for the owner to confirm.
   The owner's approval sentence is not in the text; only the owner adds it. A social preview card
   (`docs/images/social-preview.png`, 1280×640) is composed from two real captures and the logo by `docs/hantar/kad-sosial/jana.py`

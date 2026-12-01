@@ -55,3 +55,5 @@
 ## Edited by Claude Code (orchestrator)
 - `docs/kiro/sesi/J4-1-sentuhan-kiroween.md` (this log), `docs/kiro/kredit.tsv` (one row), regenerated `apps/laman/src/lib/angka.json`
   and the X-ray files by running `node scripts/angka-laman.mjs` and `pnpm xray:jana` (no hand edits).
+- `docs/02-DECISIONS.md` (D108). After the commit: deploy of tempah, hadir and laman at `b2d089c`; the demo e2e scripts and the
+  screenshots listed in D108 were run by the orchestrator.

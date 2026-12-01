@@ -1710,3 +1710,22 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   that only names the label) is a guard that already held. Note: the D106 commit message said `AI_USAGE.md` carries the hook
   figure; only `docs/HOW-WE-USED-KIRO.md` does.
 - **Rollback:** `git revert` the J3-6 and D107 commits; the counts go back to the J3-5 rules.
+
+## D108: A Kiroween touch with data and text only: the haunted house is seeded, empty pages say "Nothing here but bones" (1 Dec 2026, jury round 2 J4, Kiro J4-1)
+
+- **Decision:** Kiro (session `J4-1`, 6.57 credits) added a second Tempah seed file `apps/tempah/benih-rumah-hantu.json` for the
+  organisation "Rumah Hantu Bukit Kabus" that `packages/teras/benih.json` already had: three fictional rooms (Hall of Mirrors,
+  Bone Corridor, Coffin Room) and two bookings inside its existing 19:00–23:30 opening hours. The demo reset and `pnpm seed` load
+  it after `benih.json`, which stays the demo template. The 404 pages (site, Tempah, Hadir), the Tempah grid empty state and the
+  Hadir session-list empty state start with one light sentence, "Nothing here but bones." / "Tiada apa-apa di sini, cuma tulang.";
+  button labels did not change. No new feature (feature freeze of 28 Nov holds).
+- **Not done:** a third demo button "Try the haunted house". It would be a new entry point on the sign-in page; the haunted house is
+  reached by signing in to its demo accounts, as before.
+- **Why:** the haunted house showed "No resources to show", so the "three organisations" scene of the video and a judge who opens it
+  saw an empty grid; the jury asked for a Kiroween touch that does not add scope.
+- **Measured:** a seed on an empty database gives 9 rooms and 17 bookings (6 + 3, 15 + 2), a second run 0 and 0. The live 404
+  pages answer 404 with the new sentence in BM and EN on all three hosts, no horizontal overflow at iPhone 13 and 320 px (WebKit).
+  `e2e/tempah_demo.py` 6/6, `e2e/hadir_demo.py` 10/10, `e2e/demo_tolak.py` 15/15, `e2e/tempah-bar-geometri.py` 22/22, rc 0.
+  The haunted-house grid in WebKit iPhone 13 shows its three rooms and both bookings on the next open night.
+- **Rollback:** `git revert` the J4-1 commit and redeploy the three apps; the reset then stops seeding the haunted house (the revert does
+  not delete rows it already wrote).

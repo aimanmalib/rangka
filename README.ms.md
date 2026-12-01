@@ -75,9 +75,11 @@ slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/ang
 ## Pengisytiharan AI
 
 Kiro menulis kod produk melalui Kiro CLI dengan model `auto` dan `claude-haiku-4.5`, dan untuk satu modul, Task Runner Kiro Crew.
-Claude Code berjalan dalam saluran automatik di pelayan saya. Ia menulis prompt tugasan dan spec pertama, menyemak setiap perubahan,
+Claude Code berjalan dalam saluran automatik di pelayan saya. Ia menulis prompt tugasan, menyemak setiap perubahan,
 menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. Ia juga menderaf README ini dan dokumen lain dalam repo
-ini daripada log dan keputusan ujian repo. Semua nama dan data dalam demo ialah rekaan. Log: `docs/kiro/sesi/` (170 log),
+ini daripada log dan keputusan ujian repo. Ia juga menderaf spec pertama, yang dijana semula oleh Kiro daripada kod pada 1 Dis 2026
+(sesi `J3-1`). Penganjur meminta kerja alat AI lain dibina semula oleh Kiro dan didedahkan (forum 45975); pembahagian Kiro /
+Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo ialah rekaan. Log: `docs/kiro/sesi/` (170 log),
 kredit: `docs/kiro/kredit.tsv`.
 
 ## Lesen

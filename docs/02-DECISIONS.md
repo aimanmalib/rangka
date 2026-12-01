@@ -1658,3 +1658,27 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   overflow at 320; J1 `e2e/laluan_juri.py` still 40 checks 0 failed; `meta-awam` rc 0 on `/en` and `/ms`; `noindex` kept (J8).
 - **Rollback:** `git revert` the J2 commits; `deploy/deploy.sh --apl laman --rollback`. Refresh pictures after a visible app change:
   `python3 e2e/tangkap_laman.py`, then commit the WebP files. Refresh numbers: `node scripts/angka-laman.mjs`.
+
+## D105: Kiro rebuilds the one spec Claude Code drafted, and the Kiro / Claude Code split is counted from the logs (1 Dec 2026, jury round 2 J3, Kiro J3-1..J3-4)
+
+- **Decision:** (1) Kiro regenerated `.kiro/specs/rangka-teras/` (requirements, design, tasks) from the code in one spec-workflow
+  session (`J3-1`), keeping the ids R1–R10 that other specs and the X-ray region file cite and the properties X1–X3; the first draft by
+  Claude Code (P2) stays in git history. (2) A new script written by Kiro, `scripts/bahagian-kiro.mjs` (`J3-2`, rules fixed in
+  `J3-3` and `J3-4` after the orchestrator measured gaps on the real logs), counts from `docs/kiro/sesi/*.md`: product files named in
+  "Files written by Kiro", every product path named in "Edited by Claude Code" (with the quoted line), and the logs where the
+  `postToolUse` hook ran and where it reported a failing check. Its output is `docs/kiro/bahagian-kiro.md`; the summary is in
+  `AI_USAGE.md` and `docs/HOW-WE-USED-KIRO.md`, which also quote the organisers' forum answer (thread 45975, 30 Nov 2026) and state
+  that Kiro's numbers do not count Claude Code's work. The sentences "Claude Code wrote the first spec" became "drafted the first
+  spec, which Kiro regenerated on 1 Dec 2026 in session J3-1"; "Every session log since P4-3 quotes them" (never verified) became
+  the counted figure.
+- **Why:** the organisers answered that work done through another AI coding tool does not count as using Kiro and should be rebuilt
+  by Kiro and disclosed. The only product-adjacent artefact Claude Code wrote whole was this spec. The split is reported in files
+  and log sections, not lines: the logs cannot tell lines apart, so the script reports no line shares (no estimate).
+- **Measured:** spec counts after J3-1: `rangka-teras` 10 requirements, 3 properties, 22 tasks all done (was 14);
+  `pnpm -s vitest run packages/mcp-rangka scripts apps/laman` 22 files / 306 passed after J3-1. `scripts/bahagian-kiro.test.mjs`
+  19 passed. On a clean export of HEAD `98e5da0`: 184 logs; 913 files under the product folders; 234 product files named by full
+  path in Kiro parts (149 logs also use short names, not counted); 148 logs with an "Edited by Claude Code" part, 49 product-path
+  mentions, 30 distinct file paths; 145 logs name the `postToolUse` hook or quote its lines, 33 of them report a failing or timed-out
+  check. Kiro credits 30.24 (J3-1 20.11, J3-2 3.64, J3-3 1.54, J3-4 4.95); `/usage` 1642.12 → 1672.36/4000.
+- **Rollback:** `git revert` the J3 commits (the old spec returns from history). Refresh the split after new logs:
+  `node scripts/bahagian-kiro.mjs --md` (paste the summary; the file `docs/kiro/bahagian-kiro.md` is its output).

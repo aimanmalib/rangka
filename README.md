@@ -139,16 +139,18 @@ Two AI tools worked on this repository in different roles.
 
 - **Kiro wrote the product code.** The build pipeline refuses any change under `apps/` or `packages/` that comes without a new Kiro
   session log in `docs/kiro/sesi/` (170 logs) with the prompt, model, start and end time, credits and files touched. `docs/kiro/kredit.tsv` adds up to 1,594.42 credits.
-- **Claude Code orchestrated.** It ran in an automated pipeline on my server: it wrote the task prompts and the first spec
-  (`rangka-teras`), ran Kiro, reviewed each change, ran the tests and deployed. Small fixes it made itself are listed under
+- **Claude Code orchestrated.** It ran in an automated pipeline on my server: it wrote the task prompts and drafted the first
+  spec (`rangka-teras`), which Kiro regenerated from the code on 1 Dec 2026 (session `J3-1`). It ran Kiro, reviewed each change, ran the tests and deployed. Small fixes it made itself are listed under
   "Edited by Claude Code" in the session log of that change.
 
 ### AI disclosure
 
 Kiro wrote the product code, through Kiro CLI with the `auto` and `claude-haiku-4.5` models and, for one module, Kiro Crew's Task
-Runner. Claude Code ran in an automated pipeline on my server. It wrote the task prompts and the first spec, reviewed each change,
+Runner. Claude Code ran in an automated pipeline on my server. It wrote the task prompts, reviewed each change,
 ran the tests and made the small fixes listed in the session logs. It also drafted this README and the other documents in this
-repository from the repo's logs and test results. All names and data in the demo are fictional.
+repository from the repo's logs and test results. It also drafted the first spec, which Kiro regenerated on 1 Dec 2026 in
+session `J3-1`. The organisers asked that work from other AI tools be rebuilt by Kiro and disclosed (forum thread 45975); the
+Kiro / Claude Code split is counted in [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). All names and data in the demo are fictional.
 
 ## Pre-existing work
 

@@ -13,9 +13,14 @@
  *   2. A log has KIRO, CLAUDE and HOOK sections (bullet and heading forms, joined in file order). HOOK bullets
  *      also include the labels `Hook output`, `Hook log`, `Hooks — honest status`, and the plain bullets
  *      `- Hook note:` and `- Hook log:` (up to the next `- ` or `## ` line, or a blank line).
+ *      Inline form: the text `Hook log:` or `Hook output:` anywhere in a line, at the line start or preceded by
+ *      whitespace (the character before that whitespace not `-` and not a backtick), and not inside a code span,
+ *      starts a HOOK section: the rest of that line from the label, then the following lines up to a blank line
+ *      or a line starting with `- ` or `## ` (a line already in the section through another form is kept whole).
  *      A log mentions the hook (`hook.logPostToolUse`) with a `## Hook…` heading section, or a HOOK section
  *      containing `postToolUse`, `agent hooks` or `[kait]`. `hook.logGagal` also reads the Malay `masalah`
- *      and ignores a count of zero (`0 "problems"`, `0 problems`, `0 masalah`, `0 failed`).
+ *      and the words `timeout` / `timeouts`, and ignores a count of zero (`0 "problems"`, `0 problems`,
+ *      `0 masalah`, `0 failed`, `0 timeouts`).
  *   3. A code span is text between single backticks on one line; a product path is a code span without
  *      whitespace that starts with apps/, packages/, powers/ or .kiro/specs/. A FILE path does not end with "/"
  *      has none of `*{}` and is not an existing directory under the repo root (a path that does not exist,
@@ -58,9 +63,9 @@ const TAJUK_HOOK = ["## Hook"];
 const AWALAN_HOOK_BIASA = ["- Hook note:", "- Hook log:"];
 
 /** Rule 4 (`hook.logGagal`): the hook reported a failing check (English and Malay words). */
-const POLA_GAGAL = /\bproblems\b|\bmasalah\b|\bfail(?:s|ed|ing|ures?)?\b|\bred\b|timed out/i;
+const POLA_GAGAL = /\bproblems\b|\bmasalah\b|\bfail(?:s|ed|ing|ures?)?\b|\bred\b|timed out|\btimeouts?\b/i;
 /** Rule 4: a count of zero is not a failure; these are removed from the text before the failure test. */
-const POLA_SIFAR = /\b0 (?:"(?:problems|masalah|failed)"|(?:problems|masalah|failed)\b)/gi;
+const POLA_SIFAR = /\b0 (?:"(?:problems|masalah|failed)"|(?:problems|masalah|failed|timeouts?)\b)/gi;
 /** Rule 3: in a HOOK section these words mean the log mentions the hook. */
 const POLA_SEBUT_HOOK = /postToolUse|agent hooks|\[kait\]/;
 
@@ -122,9 +127,44 @@ function ambilTajuk(baris, awalan, hasil) {
   return ada;
 }
 
+/** Rule 2, inline form: a label `Hook log:` / `Hook output:` in the text of a line. */
+const POLA_LABEL_SEJARI = /Hook (?:log|output):/g;
+
+/**
+ * Rule 2, inline form: a label that is at the start of a line or preceded by whitespace, where the character
+ * before that whitespace is not `-` and not a backtick, and that is not inside a code span, starts a section:
+ * the rest of that line from the label, plus the following lines up to (not including) a blank line or a line
+ * starting with `- ` or `## `. Returns a Map of line index to the column where its text starts (0 = whole line).
+ */
+function ambilSejari(baris, hasil) {
+  const potong = new Map();
+  baris.forEach((b, i) => {
+    const span = [...b.matchAll(/`[^`]+`/g)].map((m) => [m.index, m.index + m[0].length]);
+    for (const m of b.matchAll(POLA_LABEL_SEJARI)) {
+      const p = m.index;
+      if (span.some(([a, z]) => p >= a && p < z)) continue;
+      if (p > 0) {
+        if (!/\s/.test(b[p - 1])) continue;
+        let q = p - 1;
+        while (q >= 0 && /\s/.test(b[q])) q -= 1;
+        if (q >= 0 && (b[q] === "-" || b[q] === "`")) continue;
+      }
+      if (!hasil.has(i) && !potong.has(i)) potong.set(i, p);
+      hasil.add(i);
+      for (let j = i + 1; j < baris.length; j += 1) {
+        const b2 = baris[j];
+        if (b2.trim() === "" || b2.startsWith("- ") || b2.startsWith("## ")) break;
+        hasil.add(j);
+      }
+      break;
+    }
+  });
+  return potong;
+}
+
 /** Lines `{ no, teks }` of a set of indexes, in file order (a line in two forms is kept once). */
-function garisDari(baris, indeks) {
-  return [...indeks].sort((a, b) => a - b).map((i) => ({ no: i + 1, teks: baris[i] }));
+function garisDari(baris, indeks, potong = new Map()) {
+  return [...indeks].sort((a, b) => a - b).map((i) => ({ no: i + 1, teks: baris[i].slice(potong.get(i) ?? 0) }));
 }
 
 /**
@@ -143,11 +183,12 @@ export function pisahBahagian(teks) {
   ambilBullet(baris, LABEL_HOOK, hook);
   ambilBiasa(baris, AWALAN_HOOK_BIASA, hook);
   const adaTajukHooks = ambilTajuk(baris, TAJUK_HOOK, hook);
+  const potongHook = ambilSejari(baris, hook);
   return {
     adaTajukClaude: claude.size > 0,
     adaTajukHooks,
     claude: garisDari(baris, claude),
-    hook: garisDari(baris, hook),
+    hook: garisDari(baris, hook, potongHook),
     kiro: garisDari(baris, kiro),
   };
 }
@@ -319,12 +360,12 @@ export function jadualMd(angka) {
     [
       "hook.logPostToolUse",
       angka.hook.logPostToolUse,
-      "Logs that have a `## Hook…` heading section, or whose hook section mentions `postToolUse`, `agent hooks` or `[kait]`.",
+      "Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`.",
     ],
     [
       "hook.logGagal",
       angka.hook.logGagal.length,
-      'Of those, logs whose hook section says problems, masalah, fail, red or timed out; a count of zero ("0 problems", "0 masalah", "0 failed") does not count (listed below).',
+      'Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below).',
     ],
   ].map(([k, v, r]) => `| \`${k}\` | ${v} | ${sel(r)} |`);
   const sebutan = angka.claude.sebutan.map(

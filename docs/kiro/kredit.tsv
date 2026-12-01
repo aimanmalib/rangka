@@ -168,3 +168,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-01	J3-3	1.54	2332.59	meter sesi Kiro + kiro-cli /usage	baiki label bahagian (kurungan (orchestrator), tajuk ## Hook) dalam bahagian-kiro.mjs (auto, --agent rangka V2); 1665.87 → 1667.41/4000
 2026-12-01	J3-4	4.95	2327.64	meter sesi Kiro + kiro-cli /usage	nama folder tanpa garis miring bukan fail dalam bahagian-kiro.mjs (auto, --agent rangka V2); 1667.41 → 1672.36/4000
 2026-12-01	J3-5	3.67	2323.97	meter sesi Kiro + kiro-cli /usage	peraturan hook bahagian-kiro.mjs diluaskan (label Hook output/log, bullet biasa, masalah, agent hooks/[kait], kiraan sifar) (auto, --agent rangka V2); 1672.36 → 1676.03/4000
+2026-12-01	J3-6	3.71	2320.26	meter sesi Kiro + kiro-cli /usage	bahagian-kiro.mjs membaca ayat hook sebaris (Hook log:/Hook output: dalam perenggan) + perkataan timeout(s) (auto, --agent rangka V2); 1676.03 → 1679.74/4000

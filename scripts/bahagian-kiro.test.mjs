@@ -373,3 +373,50 @@ describe("hook rules widened (J3-5)", () => {
     expect(lihat('- **Kiro features used:** agent hooks (10 "problems")\n').gagal).toBe(true);
   });
 });
+
+describe("inline hook sentences (J3-6)", () => {
+  it("a: a Result paragraph with `Hook log:` and the word timed out is a hook failure", () => {
+    const t =
+      "- **Kiro features used:** `postToolUse` ran.\n\n## Result\nKiro flagged it. Hook log: 224 lines. Two runs of the property file timed out at 5 s.\n";
+    const a = analisaLog("a", t);
+    expect(a.hookSebut).toBe(true);
+    expect(a.hookGagal).toBe(true);
+  });
+
+  it("b: the text before `Hook log:` is not hook text; the continuation line is", () => {
+    const t =
+      "- **Checks run by the orchestrator:** first run failed with x (y is not exported)\n  → fixed by Kiro. Hook log: typecheck OK; `postToolUse` vitest runs at host\n  load 30–40 had timeouts in unrelated tests\n\n- next\n";
+    const b = pisahBahagian(t);
+    expect(b.hook.map((g) => g.no)).toEqual([2, 3]);
+    expect(b.hook[0].teks.startsWith("Hook log:")).toBe(true);
+    expect(b.hook.map((g) => g.teks).join("\n")).not.toContain("failed");
+    const a = analisaLog("b", t);
+    expect(a.hookSebut).toBe(true);
+    expect(a.hookGagal).toBe(true);
+  });
+
+  it("b2: failure words before the label are ignored", () => {
+    const a = analisaLog("b2", "first run failed here. Hook log: `postToolUse` OK.\n");
+    expect(a.hookSebut).toBe(true);
+    expect(a.hookGagal).toBe(false);
+  });
+
+  it("c: an inline `Hook log: 3 lines, OK.` is a mention with no failure", () => {
+    const a = analisaLog("c", "Layout capped at 18ch. Hook log: 3 lines, [kait] OK.\n");
+    expect(a.hookSebut).toBe(true);
+    expect(a.hookGagal).toBe(false);
+  });
+
+  it("d: timeout / timeouts / TIMEOUTS count as failure; 0 timeouts does not", () => {
+    for (const w of ["hit the 5 s timeout under load", "reported DB-test TIMEOUTS", "known 5000 ms timeouts"]) {
+      expect(analisaLog("d", `- **Hook note:** \`postToolUse\` ${w}.\n`).hookGagal).toBe(true);
+    }
+    expect(analisaLog("d0", "- **Hook note:** `postToolUse` 0 timeouts.\n").hookGagal).toBe(false);
+  });
+
+  it("e: a code span naming the label does not start a section", () => {
+    const t = "Use plain `- Hook note:` / `- Hook log:` bullets, see `Hook log:` too; it failed.\n";
+    expect(pisahBahagian(t).hook).toEqual([]);
+    expect(analisaLog("e", t).hookSebut).toBe(false);
+  });
+});

@@ -5,7 +5,8 @@ For each app, face (1440x900 desktop, iPhone 13) and language (en, ms): open `<a
 "Try as admin" (a new demo copy, nothing typed), turn X-ray on the way a user does (X key on desktop, the top-bar toggle
 on the phone), wait two animation frames, take a PNG, then write WebP files with ffmpeg:
 
-  <keluar>/<app>-<face>-<lang>.webp     desktop 1440 px wide, phone 585 px wide (half of the 3x capture)
+  <keluar>/<app>-<face>-<lang>.webp        X-ray on; desktop 1440 px wide, phone 585 px wide (half of the 3x capture)
+  <keluar>/<app>-<face>-<lang>-tanpa.webp  the same demo copy a moment earlier, X-ray off (J16: the hero's first frame)
 
 The laman shows these files with <img>; they are generated output, never edited by hand. Rerun after a visible change in
 the apps, then commit the WebP files.
@@ -41,7 +42,7 @@ class _Catat:
         print(f"{'LULUS' if lulus else 'GAGAL'} {nama} {butir}", flush=True)
 
 
-def tangkap(b, app: str, face: str, lang: str, png: Path) -> None:
+def tangkap(b, app: str, face: str, lang: str, png: Path, png_tanpa: Path) -> None:
     opts = {"viewport": {"width": 1440, "height": 900}} if face == "1440" else dict(b._rangka_ip13)
     ctx, _ = konteks_demo(b, opts, f"{app}-{face}-{lang}")
     try:
@@ -49,6 +50,8 @@ def tangkap(b, app: str, face: str, lang: str, png: Path) -> None:
         pg.goto(f"{URL[app]}/{lang}/masuk?demo=1", wait_until="networkidle")
         tekan_demo(pg, lang, "admin", 45.0)
         pg.wait_for_load_state("networkidle")
+        pg.evaluate(DUA_BINGKAI_JS)
+        pg.screenshot(path=str(png_tanpa))
         hidupkan(_Catat(), pg, f"{app} {face}-{lang}", face == "ip13")
         pg.evaluate(DUA_BINGKAI_JS)
         sw, cw = limpah(pg)
@@ -84,8 +87,9 @@ def main() -> int:
                     for lang in ("en", "ms"):
                         nama = f"{app}-{face}-{lang}"
                         try:
-                            tangkap(b, app, face, lang, kerja / f"{nama}.png")
+                            tangkap(b, app, face, lang, kerja / f"{nama}.png", kerja / f"{nama}-tanpa.png")
                             webp(kerja / f"{nama}.png", keluar / f"{nama}.webp", lebar)
+                            webp(kerja / f"{nama}-tanpa.png", keluar / f"{nama}-tanpa.webp", lebar)
                             print(f"ditulis {nama}.webp ({(keluar / f'{nama}.webp').stat().st_size} bait)", flush=True)
                         except Exception as e:  # noqa: BLE001 — one failed capture must not stop the others
                             gagal += 1

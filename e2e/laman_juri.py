@@ -4,7 +4,8 @@
 Each check prints LULUS/GAGAL with its measurements:
   (a) the header holds an inline SVG brand mark with an accessible name, and a link to #untuk-juri;
   (b) the hero h1 is two lines of laman.tajukA / laman.tajukB (EN: "... Press X to see the bones.");
-  (c) every <img> on the page has a non-empty alt and has loaded (naturalWidth > 0), at least 3 of them;
+  (c) every <img> on the page that is not aria-hidden (J16: the hidden twin of a two-frame hero picture) has a
+      non-empty alt and has loaded (naturalWidth > 0), at least 3 of them;
   (d) the "For judges" section has an ordered list of 4 steps and a table whose rows name the five official criteria
       (from laman.juri.kriteria.*.nama);
   (e) no horizontal overflow (scrollWidth <= clientWidth), after scrolling to the bottom too;
@@ -41,7 +42,8 @@ UKUR_JS = """() => {
   const hdr = document.querySelector('header');
   const svg = hdr && hdr.querySelector('svg[role=img][aria-label]');
   const h1 = document.querySelector('h1');
-  const imgs = [...document.querySelectorAll('img')].map(i => ({alt: (i.getAttribute('alt') || '').trim(), w: i.naturalWidth, src: i.getAttribute('src')}));
+  const imgs = [...document.querySelectorAll('img')].filter(i => i.getAttribute('aria-hidden') !== 'true')
+    .map(i => ({alt: (i.getAttribute('alt') || '').trim(), w: i.naturalWidth, src: i.getAttribute('src')}));
   const juri = document.querySelector('#untuk-juri');
   const latar = (e) => { for (let x = e; x; x = x.parentElement) { const b = getComputedStyle(x).backgroundColor;
       if (b && !/rgba\\(.*,\\s*0\\)$/.test(b) && b !== 'transparent') return b; } return 'rgb(255, 255, 255)'; };

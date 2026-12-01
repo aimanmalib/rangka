@@ -10,7 +10,12 @@
  *
  * Rules (each one is repeated next to the code that implements it):
  *   1. A log is every `*.md` file directly in docs/kiro/sesi/, sorted by name; its id is the name without `.md`.
- *   2. A log has KIRO, CLAUDE and HOOK sections (bullet and heading forms, joined in file order).
+ *   2. A log has KIRO, CLAUDE and HOOK sections (bullet and heading forms, joined in file order). HOOK bullets
+ *      also include the labels `Hook output`, `Hook log`, `Hooks — honest status`, and the plain bullets
+ *      `- Hook note:` and `- Hook log:` (up to the next `- ` or `## ` line, or a blank line).
+ *      A log mentions the hook (`hook.logPostToolUse`) with a `## Hook…` heading section, or a HOOK section
+ *      containing `postToolUse`, `agent hooks` or `[kait]`. `hook.logGagal` also reads the Malay `masalah`
+ *      and ignores a count of zero (`0 "problems"`, `0 problems`, `0 masalah`, `0 failed`).
  *   3. A code span is text between single backticks on one line; a product path is a code span without
  *      whitespace that starts with apps/, packages/, powers/ or .kiro/specs/. A FILE path does not end with "/"
  *      has none of `*{}` and is not an existing directory under the repo root (a path that does not exist,
@@ -40,11 +45,24 @@ const LABEL_KIRO = ["Files written by Kiro", "File written by Kiro"];
 const TAJUK_KIRO = ["## Files written by Kiro"];
 const LABEL_CLAUDE = ["Edited by Claude Code"];
 const TAJUK_CLAUDE = ["## Edited by Claude Code"];
-const LABEL_HOOK = ["What the hooks caught", "Hook note", "Kiro features used"];
+const LABEL_HOOK = [
+  "What the hooks caught",
+  "Hook note",
+  "Kiro features used",
+  "Hook output",
+  "Hook log",
+  "Hooks — honest status",
+];
 const TAJUK_HOOK = ["## Hook"];
+/** Rule 2: a plain (non-bold) bullet that also starts a HOOK section. */
+const AWALAN_HOOK_BIASA = ["- Hook note:", "- Hook log:"];
 
-/** Rule 4 (`hook.logGagal`): the hook reported a failing check. */
-const POLA_GAGAL = /\bproblems\b|\bfail(?:s|ed|ing|ures?)?\b|\bred\b|timed out/i;
+/** Rule 4 (`hook.logGagal`): the hook reported a failing check (English and Malay words). */
+const POLA_GAGAL = /\bproblems\b|\bmasalah\b|\bfail(?:s|ed|ing|ures?)?\b|\bred\b|timed out/i;
+/** Rule 4: a count of zero is not a failure; these are removed from the text before the failure test. */
+const POLA_SIFAR = /\b0 (?:"(?:problems|masalah|failed)"|(?:problems|masalah|failed)\b)/gi;
+/** Rule 3: in a HOOK section these words mean the log mentions the hook. */
+const POLA_SEBUT_HOOK = /postToolUse|agent hooks|\[kait\]/;
 
 /** Longest `baris` in characters, the cut mark included. */
 const HAD_BARIS = 160;
@@ -71,6 +89,22 @@ function ambilBullet(baris, label, hasil) {
     for (let j = i + 1; j < baris.length; j += 1) {
       const b2 = baris[j];
       if (b2.trim() === "" || b2.startsWith("- **") || b2.startsWith("## ")) break;
+      hasil.add(j);
+    }
+  });
+}
+
+/**
+ * Rule 2, plain form: a non-bold bullet starting with one of `awalan`, up to (not including) the next
+ * line that starts with `- ` or `## `, or a blank line.
+ */
+function ambilBiasa(baris, awalan, hasil) {
+  baris.forEach((b, i) => {
+    if (!mulaDengan(b, awalan)) return;
+    hasil.add(i);
+    for (let j = i + 1; j < baris.length; j += 1) {
+      const b2 = baris[j];
+      if (b2.trim() === "" || b2.startsWith("- ") || b2.startsWith("## ")) break;
       hasil.add(j);
     }
   });
@@ -107,6 +141,7 @@ export function pisahBahagian(teks) {
   ambilBullet(baris, LABEL_CLAUDE, claude);
   ambilTajuk(baris, TAJUK_CLAUDE, claude);
   ambilBullet(baris, LABEL_HOOK, hook);
+  ambilBiasa(baris, AWALAN_HOOK_BIASA, hook);
   const adaTajukHooks = ambilTajuk(baris, TAJUK_HOOK, hook);
   return {
     adaTajukClaude: claude.size > 0,
@@ -179,8 +214,8 @@ export function analisaLog(id, teks, adalahFolder) {
   return {
     adaClaude: b.adaTajukClaude,
     failKiro: [...new Set(spanKiro.filter((s) => adalahLaluanFail(s, adalahFolder)))],
-    hookGagal: POLA_GAGAL.test(teksHook),
-    hookSebut: b.adaTajukHooks || /postToolUse/.test(teksHook),
+    hookGagal: POLA_GAGAL.test(teksHook.replace(POLA_SIFAR, "")),
+    hookSebut: b.adaTajukHooks || POLA_SEBUT_HOOK.test(teksHook),
     id,
     pendekKiro: spanKiro.some((s) => !adalahLaluanFail(s, adalahFolder)),
     sebutanClaude: sebutanClaude(b.claude, id, adalahFolder),
@@ -284,12 +319,12 @@ export function jadualMd(angka) {
     [
       "hook.logPostToolUse",
       angka.hook.logPostToolUse,
-      "Logs whose hook section mentions `postToolUse`, or that have a `## Hook…` heading section.",
+      "Logs that have a `## Hook…` heading section, or whose hook section mentions `postToolUse`, `agent hooks` or `[kait]`.",
     ],
     [
       "hook.logGagal",
       angka.hook.logGagal.length,
-      "Of those, logs whose hook section says problems, fail, red or timed out (listed below).",
+      'Of those, logs whose hook section says problems, masalah, fail, red or timed out; a count of zero ("0 problems", "0 masalah", "0 failed") does not count (listed below).',
     ],
   ].map(([k, v, r]) => `| \`${k}\` | ${v} | ${sel(r)} |`);
   const sebutan = angka.claude.sebutan.map(

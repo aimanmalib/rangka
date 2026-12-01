@@ -324,3 +324,52 @@ describe("the real script", () => {
     expect(hasil.stdout).toContain("#### Sessions where the postToolUse hook reported a failing check");
   });
 });
+
+describe("hook rules widened (J3-5)", () => {
+  const lihat = (teks) => {
+    const a = analisaLog("x", teks, () => false);
+    return { gagal: a.hookGagal, sebut: a.hookSebut };
+  };
+
+  it("a: the label `Hook output` starts a HOOK section", () => {
+    const t = "- **Hook output (`KAIT_LOG`, 14 lines):** [kait] 89 Test timed out\n";
+    expect(pisahBahagian(t).hook).toHaveLength(1);
+    expect(lihat(t)).toEqual({ gagal: true, sebut: true });
+  });
+
+  it("b: the Malay word `masalah` is a failure word", () => {
+    const t = "- **Hook output:** [kait] semak-i18n: 6 pasangan, 2 masalah ditemui\n";
+    expect(lihat(t)).toEqual({ gagal: true, sebut: true });
+  });
+
+  it("c: plain `- Hook note:` and `- Hook log:` bullets run to the next `- ` line, heading or blank line", () => {
+    const a = pisahBahagian(
+      ['- Hook note: 4 runs reported "problems"', "  more text", "- Other: no.ts", "", "after"].join("\n"),
+    );
+    expect(teksBaris(a.hook)).toEqual(['- Hook note: 4 runs reported "problems"', "  more text"]);
+    const b = pisahBahagian("- Hook log: one run reported 1 failed | 21 passed\n## Next\nx");
+    expect(teksBaris(b.hook)).toEqual(["- Hook log: one run reported 1 failed | 21 passed"]);
+    expect(lihat("- Hook log: one run reported 1 failed | 21 passed\n")).toEqual({ gagal: true, sebut: false });
+    expect(lihat('- Hook note: 4 runs reported "problems"\n')).toEqual({ gagal: true, sebut: false });
+  });
+
+  it("d: `agent hooks` in the HOOK section counts as mentioning the hook", () => {
+    const t =
+      '- **Kiro features used:** custom agent rangka, agent hooks (385 hook lines: 13 OK, 11 "problems" fixed)\n';
+    expect(lihat(t)).toEqual({ gagal: true, sebut: true });
+  });
+
+  it("e: the label `Hooks — honest status` starts a HOOK section", () => {
+    const t = "- **Hooks — honest status:** the [kait] lines showed a failed test\n";
+    expect(pisahBahagian(t).hook).toHaveLength(1);
+    expect(lihat(t)).toEqual({ gagal: true, sebut: true });
+  });
+
+  it("f: a count of zero is not a failure", () => {
+    for (const nol of ['0 "problems"', "0 problems", "0 masalah", "0 failed", '0 "failed"']) {
+      const t = `- **Kiro features used:** agent hooks (8 hook lines: 8 OK, ${nol})\n`;
+      expect(lihat(t)).toEqual({ gagal: false, sebut: true });
+    }
+    expect(lihat('- **Kiro features used:** agent hooks (10 "problems")\n').gagal).toBe(true);
+  });
+});

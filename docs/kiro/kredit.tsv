@@ -167,3 +167,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-01	J3-2	3.64	2334.13	meter sesi Kiro + kiro-cli /usage	skrip bahagian-kiro.mjs + ujian: fail ditulis Kiro, laluan disunting Claude Code, hook postToolUse, dikira dari log (auto, --agent rangka V2); 1662.23 → 1665.87/4000
 2026-12-01	J3-3	1.54	2332.59	meter sesi Kiro + kiro-cli /usage	baiki label bahagian (kurungan (orchestrator), tajuk ## Hook) dalam bahagian-kiro.mjs (auto, --agent rangka V2); 1665.87 → 1667.41/4000
 2026-12-01	J3-4	4.95	2327.64	meter sesi Kiro + kiro-cli /usage	nama folder tanpa garis miring bukan fail dalam bahagian-kiro.mjs (auto, --agent rangka V2); 1667.41 → 1672.36/4000
+2026-12-01	J3-5	3.67	2323.97	meter sesi Kiro + kiro-cli /usage	peraturan hook bahagian-kiro.mjs diluaskan (label Hook output/log, bullet biasa, masalah, agent hooks/[kait], kiraan sifar) (auto, --agent rangka V2); 1672.36 → 1676.03/4000

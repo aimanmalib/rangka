@@ -65,3 +65,14 @@ to finish.
 - Sabotage controls (file restored after each): `apps/hadir/src/demo/klon.ts` from `HEAD` → "the copy of a template whose open sesi
   was closed by expiry has exactly one open sesi …" and the J9-a property FAIL (2 failed, 9 passed); `apps/hadir/src/servis/sesiTutup.ts`
   from `HEAD` → "J9: closes nothing for a demo template …" FAILS (1 failed, 12 passed).
+
+## Deploy and live check (orchestrator, after commit `f159ba2`)
+
+- `deploy/deploy.sh --apl hadir`: `deployed rangka-hadir:f159ba2 … OK` (healthy on try 1; the reset ran, "tenan dipadam: 5").
+- Template state read from a read-only copy of the production database (no sign-in): "Perhimpunan Mingguan" is `dibuka` again,
+  the three sessions the seed file lists as closed stay `ditutup`.
+- `python3 e2e/laluan_juri.py --hadir https://hadir-rangka.sasateguh.com --hanya-hadir`, 2026-12-01 ≈20:12Z, WebKit iPhone 13 and
+  1440, EN and BM, four NEW demo copies: **rc 0**, 8 checks passed. Each list: `["Open", "Closed", "Closed", "Closed"]` /
+  `["Dibuka", "Ditutup", "Ditutup", "Ditutup"]`; each projector view shows a 6-digit code ("4/9 present").
+- J9a still holds after this deploy: template administrator + repository password on the Hadir host → 401.
+- `meta-awam https://hadir-rangka.sasateguh.com/en`: LULUS.

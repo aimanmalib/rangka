@@ -4,26 +4,69 @@
 
 import type { Db } from "@rangka/teras/pelayan";
 import { arbSekarang, klonUji, type TemplatDisemai } from "@rangka/teras/ujian/demo";
+import { and, eq } from "drizzle-orm";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
+import { sesiHadir } from "../db/skema";
 import { dbUjianHadir } from "../db/ujian";
 import { keadaanBerkesan } from "../domain/keadaan";
+import { tutupLuputSatu } from "../servis/sesiTutup";
 import { demoHadir } from "./index";
 import { semaiTemplatHadir } from "./ujian/fixture";
 import { kiraanHadir, proyeksiJangkaan, proyeksiKehadiran, proyeksiSesi, ringkasanHadir } from "./ujian/ringkasan";
 
 const SEMAI = Date.UTC(2030, 0, 7, 6, 0, 0);
+const MS_SEHARI = 86_400_000;
 const MASA_HAD = 30_000;
 const MASA_SEMAI = 120_000;
 const BIL_LARIAN = 15;
 
 let db: Db;
 let templat: TemplatDisemai;
+let dbTutup: Db;
+let templatTutup: TemplatDisemai;
 
 beforeAll(async () => {
   db = await dbUjianHadir();
   templat = await semaiTemplatHadir(db, SEMAI);
+  // The same template after the lazy close shut its open sesi at the planned end (what production did).
+  dbTutup = await dbUjianHadir();
+  templatTutup = await semaiTemplatHadir(dbTutup, SEMAI);
+  const terbuka = await dbTutup
+    .select()
+    .from(sesiHadir)
+    .where(and(eq(sesiHadir.organisasi_id, templatTutup.organisasiId), eq(sesiHadir.status, "dibuka")));
+  for (const s of terbuka) await tutupLuputSatu(dbTutup, s);
 }, MASA_SEMAI);
+
+describe("klon Hadir J9 (property)", { timeout: MASA_HAD }, () => {
+  it("J9-a: for any clone instant up to 30 days after the template, in both template states, the copy has a sesi open at that instant", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.integer({ min: 0, max: 30 * MS_SEHARI }),
+        fc.constantFrom("seeded", "tutup"),
+        fc.integer({ min: 0, max: 2 ** 31 - 1 }),
+        async (tambah, keadaan, benih) => {
+          const sekarang = SEMAI + tambah;
+          const [pangkalan, asal] = keadaan === "seeded" ? [db, templat] : [dbTutup, templatTutup];
+          const hasil = await klonUji(pangkalan, asal, demoHadir, { sekarang, benih });
+          const salinan = await pangkalan
+            .select()
+            .from(sesiHadir)
+            .where(eq(sesiHadir.organisasi_id, hasil.organisasiId));
+          const terbuka = salinan.filter(
+            (s) =>
+              keadaanBerkesan({ status: s.status, mula: s.mula, panjangMinit: s.panjang_minit }, sekarang).jenis ===
+              "dibuka",
+          );
+          expect(terbuka.length).toBeGreaterThanOrEqual(1);
+          expect(terbuka.every((s) => s.status === "dibuka" && s.tamat === null)).toBe(true);
+        },
+      ),
+      { numRuns: BIL_LARIAN },
+    );
+  });
+});
 
 describe("klon Hadir (property)", { timeout: MASA_HAD }, () => {
   it("D2 and D3: for any instant the copy equals the template shifted by the delta, keeps order and durations, holds no code, and the template is unchanged", async () => {

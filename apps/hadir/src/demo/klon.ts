@@ -2,7 +2,10 @@
 // organisation, inside the transaction that `klonTenan` opened.
 //
 // Every instant moves by the exact `delta` in ms, so an open sesi keeps its age: it is open in the copy for the rest of its
-// planned length, and the lazy close of Hadir closes it then. Not copied: `kod_tetingkap` and `cubaan_kod` (a copy holds
+// planned length, and the lazy close of Hadir closes it then.
+// One exception (J9): a template sesi that the lazy close shut at its planned end (`tamat = mula + panjang`) is copied as
+// open when its shifted planned end is still after the clone instant. See `kerapkanDibuka`.
+// Not copied: `kod_tetingkap` and `cubaan_kod` (a copy holds
 // no code and no wrong-attempt counter; the first projector load creates a code). The immutability triggers of `kehadiran`
 // only stop UPDATE and DELETE, so these INSERTs are allowed.
 
@@ -17,6 +20,25 @@ export interface HasilKlonHadir {
   kehadiran: number;
   /** Template rows (of the three tables together) that were not copied, for the reasons given at `klonHadir`. */
   dilangkau: number;
+  /** Sesi stored `ditutup` by the lazy close in the template that were copied as `dibuka` (J9). */
+  dibukaSemula: number;
+}
+
+const MS_SEMINIT = 60_000;
+
+/**
+ * True for a template sesi that the lazy close shut at its planned end and whose shifted planned end is still after the
+ * clone instant. In the copy's timeline that sesi has not reached its planned end yet, so the lazy close has not happened
+ * there; copying `ditutup` would give every copy a sesi that was closed only because the template is old. A sesi closed
+ * by hand (or before its planned end) has another `tamat` and is not matched.
+ */
+function kerapkanDibuka(
+  s: Pick<typeof sesiHadir.$inferSelect, "status" | "mula" | "tamat" | "panjang_minit">,
+  geser: (t: number) => number,
+  sekarang: number,
+): boolean {
+  const panjang = s.panjang_minit * MS_SEMINIT;
+  return s.status === "ditutup" && s.tamat === s.mula + panjang && geser(s.mula) + panjang > sekarang;
 }
 
 /**
@@ -31,6 +53,7 @@ export interface HasilKlonHadir {
 export async function klonHadir(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlonHadir> {
   const geser = (t: number): number => anjakMs(t, ctx.delta);
   let dilangkau = 0;
+  let dibukaSemula = 0;
 
   const [tetapanAsal] = await tx
     .select()
@@ -60,13 +83,15 @@ export async function klonHadir(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlon
     }
     const id = ctx.baruId();
     petaSesi.set(s.id, id);
+    const buka = kerapkanDibuka(s, geser, ctx.sekarang);
+    if (buka) dibukaSemula += 1;
     sesiBaharu.push({
       ...s,
       id,
       organisasi_id: ctx.baharuOrgId,
       pembuka_id: pembuka,
       mula: geser(s.mula),
-      tamat: s.tamat === null ? null : geser(s.tamat),
+      ...(buka ? { status: "dibuka" as const, tamat: null } : { tamat: s.tamat === null ? null : geser(s.tamat) }),
     });
   }
   if (sesiBaharu.length > 0) await tx.insert(sesiHadir).values(sesiBaharu);
@@ -115,5 +140,6 @@ export async function klonHadir(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlon
     jangkaan: jangkaanBaharu.length,
     kehadiran: kehadiranBaharu.length,
     dilangkau,
+    dibukaSemula,
   };
 }

@@ -9,7 +9,10 @@ WebKit, two profiles (iPhone 13 and 1440x900), BM and EN. Each check prints LULU
   (c) CLICK 2 = "Try as admin" -> the org home of a new demo copy shows a day grid with >= 3 booking cells, at least one
       pending; no horizontal overflow; no key was typed (the script never types);
   (d) Tempah /<lang> and Hadir /<lang> home pages carry the admin and teacher demo buttons themselves;
-  (e) /masuk without ?demo=1 on Tempah and Hadir: the demo block is above the password form.
+  (e) /masuk without ?demo=1 on Tempah and Hadir: the demo block is above the password form;
+  (f) Hadir /<lang>/masuk?demo=1 -> "Try as admin" -> the sessions list of the NEW demo copy has exactly one sesi with the
+      "Open" badge (text from the Hadir message file), and its projector view `/paparan` shows a code of digits only, of
+      the expected length (--kod-digit, default 6). It never signs in to the template organisation.
 --sabtu: the Tempah server runs with the test clock on a Saturday (e2e/jam_palsu.mjs, RANGKA_JAM_PALSU); only (c) is
   run there, and the grid must show the next open day (the date in ?tarikh-less view is not the server's Saturday),
   carry the "next open day" line, and hold >= 3 booking cells.
@@ -23,6 +26,7 @@ Usage (local dev servers; the Tempah/Hadir servers need RANGKA_DEMO_RAHSIA of >=
   NODE_OPTIONS="--import $PWD/e2e/jam_palsu.mjs" RANGKA_JAM_PALSU=2026-12-05T09:00:00+08:00):
   python3 e2e/laluan_juri.py --tempah http://localhost:3101 --sabtu --db state/rangka.db
 Live: --laman https://rangka.sasateguh.com --tempah https://tempah-rangka.sasateguh.com --hadir https://hadir-rangka.sasateguh.com
+--hanya-hadir: run (f) only (both profiles, both languages), for example right after a Hadir deploy or a nightly reset.
 Screenshots (--gambar or $AUTOPILOT_BUKTI_DIR): juri-<profil>-<lang>-<langkah>.png.
 """
 
@@ -145,6 +149,30 @@ def semak_rumah(s: Semakan, pg: Page, url: str, app: str, lang: str, label: str,
             k["blok"] is not None and k["emel"] is not None and k["blok"] < k["emel"], k)
 
 
+def semak_hadir_buka(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None) -> None:
+    """(f): a new Hadir demo copy has one open sesi, and its projector view shows a code."""
+    pg.goto(f"{a.hadir}/{lang}/masuk?demo=1", wait_until="networkidle", timeout=120_000)
+    slug, saat = tekan_demo(pg, lang, "admin", a.bajet_s)
+    pg.wait_for_load_state("networkidle")
+    teks_buka = mesej("hadir", lang, "status.hadir.dibuka")
+    baris = pg.locator("main ul > li")
+    lencana = [t.strip() for t in baris.locator("[data-lajur=keadaan]").all_inner_texts()]
+    buka = [i for i, t in enumerate(lencana) if t == teks_buka]
+    s.rekod(f"{label} {lang} (f) Hadir salinan baharu: tepat satu sesi Open", teks_buka is not None and len(buka) == 1,
+            {"lencana": lencana, "saat": saat, "slug_awalan": slug[:5]})
+    foto(pg, d, f"juri-{label}-{lang}-hadir-senarai")
+    if len(buka) != 1:
+        return
+    href = baris.nth(buka[0]).locator("a").first.get_attribute("href") or ""
+    pg.goto(f"{asal_url(pg.url)}{href.rstrip('/')}/paparan", wait_until="networkidle", timeout=120_000)
+    kod_el = pg.locator("[data-kod]").first
+    kod_el.wait_for(timeout=60_000)
+    kod = kod_el.inner_text().strip()
+    s.rekod(f"{label} {lang} (f) Hadir projektor: kod {a.kod_digit} digit", kod.isdigit() and len(kod) == a.kod_digit,
+            {"digit": len(kod), "nombor_sahaja": kod.isdigit(), "laluan_akhir": urlparse(pg.url).path.rsplit("/", 1)[-1]})
+    foto(pg, d, f"juri-{label}-{lang}-hadir-paparan")
+
+
 def profil(p) -> dict:
     return {"iphone13": dict(p.devices["iPhone 13"]), "1440": {"viewport": {"width": 1440, "height": 900}}}
 
@@ -155,6 +183,9 @@ def jalan(s: Semakan, b, p, a, d: Path | None) -> None:
             ctx, _ = konteks_demo(b, opts, f"{label}-{lang}")
             pg = ctx.new_page()
             try:
+                if a.hanya_hadir:
+                    langkah(s, f"{label} {lang} (f)", lambda: semak_hadir_buka(s, pg, a, lang, label, d))
+                    continue
                 if a.sabtu:
                     pg.goto(f"{a.tempah}/{lang}/masuk?demo=1", wait_until="networkidle", timeout=120_000)
                     langkah(s, f"{label} {lang} (c) Sabtu", lambda: semak_grid(s, pg, a, lang, label, d, True))
@@ -173,6 +204,7 @@ def jalan(s: Semakan, b, p, a, d: Path | None) -> None:
                     langkah(s, f"{label} {lang} (c)", lambda: semak_grid(s, pg, a, lang, label, d, False))
                 for app, url in (("tempah", a.tempah), ("hadir", a.hadir)):
                     langkah(s, f"{label} {lang} (d/e) {app}", lambda: semak_rumah(s, pg, url, app, lang, label, d))
+                langkah(s, f"{label} {lang} (f)", lambda: semak_hadir_buka(s, pg, a, lang, label, d))
             finally:
                 ctx.close()
 
@@ -208,6 +240,8 @@ def main() -> int:
     ap.add_argument("--sabtu", action="store_true", help="the Tempah server runs on the Saturday test clock")
     ap.add_argument("--gambar", default=os.environ.get("AUTOPILOT_BUKTI_DIR"))
     ap.add_argument("--bajet-s", type=float, default=60.0)
+    ap.add_argument("--hanya-hadir", action="store_true", help="run check (f) only")
+    ap.add_argument("--kod-digit", type=int, default=6, help="expected length of the projector code (Hadir settings)")
     a = ap.parse_args()
     db = Path(a.db).resolve() if a.db else None
     d = Path(a.gambar) if a.gambar else None

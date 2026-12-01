@@ -1,4 +1,4 @@
-import { RalatAkses } from "@rangka/teras/pelayan";
+import { RalatAkses, skema } from "@rangka/teras/pelayan";
 import { beforeEach, describe, expect, it } from "vitest";
 import { dbUjianHadir } from "../db/ujian";
 import {
@@ -166,6 +166,21 @@ describe("tutupLuput", () => {
     expect(await bacaBaris(db, belum.id)).toMatchObject({ status: "dibuka" });
     expect(await bacaBaris(db, luput.id)).toMatchObject({ status: "ditutup", tamat: TAMAT_RANCANGAN });
     expect(await auditTindakan(db, d.a.id, "sesi.tutup")).toHaveLength(2);
+  });
+
+  it("J9: closes nothing for a demo template (a demo_templat row), however late, and still closes an ordinary organisation", async () => {
+    const templat = await bukaOk(db, d.a);
+    const biasa = await bukaOk(db, d.b);
+    await db.insert(skema.demoTemplat).values({ aplikasi: "hadir", organisasi_id: d.a.id, disemai_pada: T });
+    const sebelum = await salinanOrg(db, d.a.id);
+
+    expect(await tutupLuput(db, d.a.id, TAMAT_RANCANGAN + 600 * MINIT)).toBe(0);
+    expect(await bacaBaris(db, templat.id)).toMatchObject({ status: "dibuka", tamat: null });
+    expect(await salinanOrg(db, d.a.id)).toBe(sebelum);
+    expect(await auditTindakan(db, d.a.id, "sesi.tutup")).toHaveLength(0);
+
+    expect(await tutupLuput(db, d.b.id, TAMAT_RANCANGAN + 600 * MINIT)).toBe(1);
+    expect(await bacaBaris(db, biasa.id)).toMatchObject({ status: "ditutup", tamat: TAMAT_RANCANGAN });
   });
 
   it("a sesi opened and then read as expired through bacaSesi stays stored open until swept", async () => {

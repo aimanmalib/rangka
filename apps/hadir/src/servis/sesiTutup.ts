@@ -2,7 +2,7 @@
 // The lazy close of a sesi past its planned length lives here once: a request that sees an expired `dibuka` sesi closes it
 // inside its own transaction, with `tamat` = the planned end (not the time of the sweep), and erases its codes.
 
-import { catatAudit, type Db } from "@rangka/teras/pelayan";
+import { catatAudit, type Db, skema } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
 import { kodTetingkap, sesiHadir } from "../db/skema";
 import { type Keadaan, keadaanBerkesan, tamatRancangan } from "../domain/keadaan";
@@ -94,8 +94,18 @@ async function cariLuput(db: Pick<Db, "select">, organisasiId: string, sekarang:
  * Close every open sesi of the organisation that has reached its planned end (`sekarang >= mula + panjang`). Returns how
  * many were closed. Each gets `tamat` = its planned end, never the time of the sweep. A plain read decides first, so a
  * list load with nothing expired takes no write lock; the write transaction reads again before it closes anything.
+ *
+ * A demo template (an organisation with a `demo_templat` row) is never swept (J9): its seeded open sesi must stay open,
+ * because every demo copy is made from it. The one extra read runs once per list load. Check-in, the projector payload
+ * and manual marks close a template sesi lazily as before, through `tutupLuputSatu`.
  */
 export async function tutupLuput(db: Db, organisasiId: string, sekarang: number): Promise<number> {
+  const [templat] = await db
+    .select({ aplikasi: skema.demoTemplat.aplikasi })
+    .from(skema.demoTemplat)
+    .where(eq(skema.demoTemplat.organisasi_id, organisasiId))
+    .limit(1);
+  if (templat !== undefined) return 0;
   if ((await cariLuput(db, organisasiId, sekarang)).length === 0) return 0;
   return db.transaction(async (tx) => {
     let bil = 0;

@@ -52,7 +52,8 @@ async function utama(): Promise<void> {
       await semaiTerasPenuh(d);
       // Template file at its frozen instant; the haunted house is re-anchored at the reset instant.
       await semaiTempahDemo(d, saatSemai(templatTempah().aplikasi), sekarang);
-      await semaiHadirDemo(d, sekarang); // Hadir seeds at the reset instant
+      // Hadir seeds at the reset instant; a template sesi that the lazy close shut is reopened against the template instant (J9).
+      await semaiHadirDemo(d, saatSemai(templatHadir().aplikasi), sekarang);
     },
     templat: [templatTempah(), templatHadir()],
   });

@@ -131,3 +131,10 @@ by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles
 - The restore SHALL NOT touch demo visitors: their clones have no `akaun` row and never use a password.
 - The password, its hash and `RANGKA_KATA_BENIH` SHALL NOT be printed, logged or written to an audit entry.
 - WHEN `deploy/deploy.sh` runs with demo on and the secrets file has no `RANGKA_KATA_BENIH` line THEN it SHALL append one random value, with file mode 0600 and without printing it. The deploy already runs the reset, so the new password reaches the database then.
+
+## R10 — An open seeded sesi stays open in every copy (J9)
+**User story:** As a judge, I want the Hadir demo to open with a running sesi and a projector view, so that I can try the rotating code at once.
+- WHEN a Hadir tenan demo is cloned AND a template sesi is stored `ditutup` with `tamat` equal to `mula + panjang_minit × 60 000` (closed by the lazy close at its planned end) AND its shifted planned end is after the clone instant THEN the system SHALL copy it as `dibuka` with `tamat` null. A template sesi closed by hand, or closed before its planned end, SHALL be copied as `ditutup` with its `tamat` shifted, as before.
+- WHILE an organisation is a demo template (it has a row in `demo_templat`) THEN the lazy sweep of a sesi list load (`tutupLuput`) SHALL close nothing and SHALL return 0. Other organisations SHALL keep the sweep unchanged. Check-in, projector and manual-mark paths SHALL keep their own lazy close.
+- WHEN the demo reset runs THEN the system SHALL set every template sesi that the seed file lists as not closed back to `dibuka` with `tamat` null, IF it is `ditutup` and its planned end is after the template instant. It SHALL write only that one column pair of `sesi_hadir`, never a `kehadiran` row, and a second run SHALL write nothing.
+- The clone SHALL NOT read the seed file.

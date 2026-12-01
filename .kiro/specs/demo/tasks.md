@@ -76,3 +76,14 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Requirements: R9_
 - [x] 23. `deploy/deploy.sh` creates `RANGKA_KATA_BENIH` once when demo is on.
   - _Requirements: R9_
+
+## J9 — open sesi in every Hadir copy
+
+- [x] 24. Spec: R10 in `requirements.md`, design section, these tasks.
+  - _Requirements: R10_
+- [x] 25. `klonHadir` copies an expiry-closed sesi as open when its shifted planned end is after the clone instant; header comment updated; tests in `klon.test.ts` and `klon.property.test.ts`.
+  - _Requirements: R10_
+- [x] 26. `tutupLuput` closes nothing for a demo template; tests in `sesiTutup.test.ts`.
+  - _Requirements: R10_
+- [x] 27. `pulihTemplatHadir`, new `semaiHadirDemo(db, saatTemplat, sekarang)`, the one call in `scripts/demo-set-semula.ts`; tests in `semai.test.ts`.
+  - _Requirements: R10_

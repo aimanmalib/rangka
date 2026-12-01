@@ -1826,3 +1826,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** `bash deploy/deploy.sh --apl tempah --rollback` (and `hadir`) restores the previous image; the rotated hashes stay,
   which is the safe state. Removing the `RANGKA_KATA_BENIH` line from the secrets file and redeploying puts the file password back
   (do not do that while the repository is public).
+
+## D114: A seeded open Hadir session stays open in every demo copy (2 Dec 2026, jury round 3 J9, Kiro session J9-1)
+
+- **Decision:** the Hadir clone copies a template session that the lazy close shut at its planned end (`tamat = mula + panjang`)
+  as OPEN when its shifted planned end is still after the clone instant: in the copy's timeline that session has not reached its
+  end, so the lazy close has not happened there. A session closed by hand, or before its planned end, is copied closed as before.
+  The rule reads only the stored rows, not `benih.json`, so it also holds for a template seeded from another file. The organisation
+  sweep `tutupLuput` (run on every session-list load) skips an organisation that has a `demo_templat` row, and the nightly reset
+  reopens such a template session (`pulihTemplatHadir`, judged against the frozen template instant; `kehadiran` rows are immutable
+  and stay as they are). Not done: the single-session lazy close on check-in, projector payload and manual marks still applies to
+  the template; it needs a sign-in to the template, which production refuses since J9a.
+- **Why:** an independent review found three new demo copies with every session "Closed" and no projector view. Production data:
+  the template's open session was closed by the lazy close on 1 Dec (audit `sesi.tutup`, reason `tamat`, no actor), and every copy
+  inherited the stored status.
+- **Measured:** before the fix, `e2e/laluan_juri.py --hanya-hadir` against production gave rc 1 (four new copies, four "Closed"
+  badges each). Tests and sabotage controls in the J9-1 session log; the live check after deploy is in the same log.
+- **Rollback:** `bash deploy/deploy.sh --apl hadir --rollback` restores the previous image; a reopened template session stays open
+  (the seeded state), which the previous image also expects.

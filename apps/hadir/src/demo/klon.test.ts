@@ -9,6 +9,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { cubaanKod, kehadiran, kodTetingkap, sesiHadir, tetapanHadir } from "../db/skema";
 import { dbUjianHadir } from "../db/ujian";
 import { keadaanBerkesan, tamatRancangan } from "../domain/keadaan";
+import { bacaDenyut } from "../servis/denyut";
+import { tutupLuputSatu, tutupManual } from "../servis/sesiTutup";
 import { demoHadir } from "./index";
 import { semaiTemplatHadir } from "./ujian/fixture";
 import { kiraanHadir, proyeksiJangkaan, proyeksiKehadiran, proyeksiSesi, ringkasanHadir } from "./ujian/ringkasan";
@@ -214,5 +216,86 @@ describe("klon Hadir: D2 and D3", { timeout: MASA_HAD }, () => {
       .from(kehadiran)
       .where(eq(kehadiran.id, baris?.id ?? ""));
     expect(lepas?.pada).toBe(baris?.pada);
+  });
+});
+
+// J9: the lazy close shut the template's open sesi after its planned end, and every copy inherited the close.
+// Each test here changes its own template, so each describe seeds a database of its own.
+describe("klon Hadir: J9, a sesi shut by the lazy close is open in the copy", { timeout: MASA_HAD }, () => {
+  let dbTamat: Db;
+  let templatTamat: TemplatDisemai;
+  let asalTerbuka: typeof sesiHadir.$inferSelect;
+  let dbTangan: Db;
+  let templatTangan: TemplatDisemai;
+  let tamatTangan: number;
+  let tajukTangan: string;
+
+  beforeAll(async () => {
+    dbTamat = await dbUjianHadir();
+    templatTamat = await semaiTemplatHadir(dbTamat, SEMAI);
+    const [terbuka] = await dbTamat
+      .select()
+      .from(sesiHadir)
+      .where(and(eq(sesiHadir.organisasi_id, templatTamat.organisasiId), eq(sesiHadir.status, "dibuka")));
+    if (terbuka === undefined) throw new Error("the fixture template has no open sesi");
+    asalTerbuka = terbuka;
+    // What production did: the expiry close, tamat = mula + panjang.
+    expect(await tutupLuputSatu(dbTamat, terbuka)).toBe(true);
+
+    dbTangan = await dbUjianHadir();
+    templatTangan = await semaiTemplatHadir(dbTangan, SEMAI);
+    const [tangan] = await dbTangan
+      .select()
+      .from(sesiHadir)
+      .where(and(eq(sesiHadir.organisasi_id, templatTangan.organisasiId), eq(sesiHadir.status, "dibuka")));
+    if (tangan === undefined) throw new Error("the fixture template has no open sesi");
+    tajukTangan = tangan.tajuk;
+    tamatTangan = SEMAI + 60_000; // well before the planned end
+    expect(await tutupManual(dbTangan, tangan, tangan.pembuka_id, tamatTangan)).toBe(true);
+  }, MASA_HAD);
+
+  it("the copy of a template whose open sesi was closed by expiry has exactly one open sesi, and its projector view works", async () => {
+    const hasil = await klonUji(dbTamat, templatTamat, demoHadir, { sekarang: SEKARANG, benih: 7 });
+    const salinan = await dbTamat.select().from(sesiHadir).where(eq(sesiHadir.organisasi_id, hasil.organisasiId));
+    const terbuka = salinan.filter((s) => s.status === "dibuka");
+    expect(terbuka).toHaveLength(1);
+    const [satu] = terbuka;
+    expect(satu?.tamat).toBeNull();
+    expect(satu?.mula).toBe(asalTerbuka.mula + DELTA);
+    expect(
+      keadaanBerkesan({ status: "dibuka", mula: satu?.mula ?? 0, panjangMinit: satu?.panjang_minit ?? 0 }, SEKARANG)
+        .jenis,
+    ).toBe("dibuka");
+
+    const denyut = await bacaDenyut(dbTamat, {
+      organisasiId: hasil.organisasiId,
+      aktorId: satu?.pembuka_id ?? "",
+      sesiId: satu?.id ?? "",
+      sekarang: SEKARANG,
+    });
+    expect(denyut.ok).toBe(true);
+    if (!denyut.ok || denyut.denyut.keadaan !== "dibuka") throw new Error("the projector payload is not open");
+    expect(denyut.denyut.kod).toMatch(/^\d+$/);
+    expect(denyut.denyut.kod).toHaveLength(satu?.panjang_kod ?? -1);
+  });
+
+  it("the template itself is unchanged by that clone: its sesi stays closed", async () => {
+    const sebelum = await ringkasanHadir(dbTamat, templatTamat.organisasiId);
+    await klonUji(dbTamat, templatTamat, demoHadir, { sekarang: SEKARANG, benih: 8 });
+    expect(await ringkasanHadir(dbTamat, templatTamat.organisasiId)).toBe(sebelum);
+    const [asal] = await dbTamat.select().from(sesiHadir).where(eq(sesiHadir.id, asalTerbuka.id));
+    expect(asal).toMatchObject({
+      status: "ditutup",
+      tamat: tamatRancangan({ mula: asalTerbuka.mula, panjangMinit: asalTerbuka.panjang_minit }),
+    });
+  });
+
+  it("a template sesi closed by hand before its planned end is copied still closed, with its tamat shifted", async () => {
+    const hasil = await klonUji(dbTangan, templatTangan, demoHadir, { sekarang: SEKARANG, benih: 9 });
+    const salinan = await dbTangan.select().from(sesiHadir).where(eq(sesiHadir.organisasi_id, hasil.organisasiId));
+    expect(salinan.some((s) => s.status === "dibuka")).toBe(false);
+    const dia = salinan.find((s) => s.tajuk === tajukTangan);
+    expect(dia?.status).toBe("ditutup");
+    expect(dia?.tamat).toBe(tamatTangan + DELTA);
   });
 });

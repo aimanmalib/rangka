@@ -57,6 +57,9 @@ its run ends, so the times are 17–24 minutes after the writes. The orchestrato
 - Biome formatting of the Kiro files (`biome format --write`, layout only).
 - `.kiro/specs/demo/tasks.md`: tasks 21–23 ticked after the checks below passed.
 - This log, `docs/kiro/kredit.tsv` (one row), `docs/02-DECISIONS.md` (D113).
+- `packages/aplikasi/src/xray/peratus.json` regenerated with `pnpm xray:jana` (generated file; the Depot test gate
+  `scripts/peratus-rangka.test.mjs` compares it with a fresh run): Tempah app lines 6,321 → 6,366, Tempah share 57 % → 56 %. The
+  submission texts keep the frozen set of `docs/kiro/angka-beku.md` until the second freeze (J11).
 
 ## Checks (orchestrator)
 

@@ -109,6 +109,7 @@
   min-width: 0;
   padding: var(--ruang-3);
   background-color: var(--papan);
+  color: var(--kapur);
   border-radius: var(--jejari-panel);
 }
 

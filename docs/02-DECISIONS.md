@@ -1632,7 +1632,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
 - **Rollback:** `git revert` the J1 commit; deployed apps `deploy/deploy.sh --apl <laman|tempah|hadir> --rollback`. The day-0 rows a
   reset added to the template stay harmless after a revert (they are ordinary template bookings; the next nightly reset keeps them).
 
-## D104: The laman is the judges' page: real product pictures on the first screen, and the numbers read from the repository (1 Dec 2026, jury round 2 J2, Kiro J2-1..J2-2)
+## D104: The laman is the judges' page: real product pictures on the first screen, and the numbers read from the repository (1 Dec 2026, jury round 2 J2, Kiro J2-1..J2-3)
 
 - **Decision:** `rangka.sasateguh.com/<lang>` is one page in story order: header with the SVG brand mark and a "For judges" link;
   hero "One skeleton, two apps. / Press X to see the bones." with the two "Try" links, over a papan stage holding a browser frame
@@ -1649,7 +1649,9 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   regenerated from the live demo by one script.
 - **Measured:** `e2e/laman_juri.py` (WebKit iPhone 13, 320 px and 1440 px; BM + EN): 36/36 on the new page (local dev server), 12/36
   rc 1 on the old live page (control). Unit tests `apps/laman scripts packages/aplikasi/src/xray` 28 files / 380 passed; typecheck,
-  `semak-i18n`, biome and `pagar semak` clean; Impeccable detector 0 findings on the changed laman files. Kiro credits 38.69 (J2-1
-  28.96, J2-2 9.73).
+  `semak-i18n`, biome and `pagar semak` clean; Impeccable detector 0 findings on the changed laman files. After the first deploy the
+  house design gate (`rupa`) still found 5 text samples at 1.35:1 (the shared-skeleton list items inherited dark ink on papan); J2-3
+  gave the panel a light foreground and `e2e/laman_juri.py` gained the same contrast check (g): 36/42 on the live page before the fix (the Deployed line has the result after).
+  Kiro credits 40.56 (J2-1 28.96, J2-2 9.73, J2-3 1.87).
 - **Rollback:** `git revert` the J2 commit; `deploy/deploy.sh --apl laman --rollback`. Refresh pictures after a visible app change:
   `python3 e2e/tangkap_laman.py`, then commit the WebP files. Refresh numbers: `node scripts/angka-laman.mjs`.

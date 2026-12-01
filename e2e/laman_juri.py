@@ -8,7 +8,9 @@ Each check prints LULUS/GAGAL with its measurements:
   (d) the "For judges" section has an ordered list of 4 steps and a table whose rows name the five official criteria
       (from laman.juri.kriteria.*.nama);
   (e) no horizontal overflow (scrollWidth <= clientWidth), after scrolling to the bottom too;
-  (f) no element uses backdrop-filter or a blur filter.
+  (f) no element uses backdrop-filter or a blur filter;
+  (g) every p/li/td/dd with more than 20 characters: WCAG contrast of its computed colour against the nearest ancestor
+      background >= 4.5 (the sampling rule of the house design gate, so a dark-on-dark container colour fails here too).
 Full-page screenshots go to --gambar or $AUTOPILOT_BUKTI_DIR as laman-<face>-<lang>.png.
 
 Usage: python3 e2e/laman_juri.py [--url https://rangka.sasateguh.com]
@@ -20,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -40,7 +43,14 @@ UKUR_JS = """() => {
   const h1 = document.querySelector('h1');
   const imgs = [...document.querySelectorAll('img')].map(i => ({alt: (i.getAttribute('alt') || '').trim(), w: i.naturalWidth, src: i.getAttribute('src')}));
   const juri = document.querySelector('#untuk-juri');
+  const latar = (e) => { for (let x = e; x; x = x.parentElement) { const b = getComputedStyle(x).backgroundColor;
+      if (b && !/rgba\\(.*,\\s*0\\)$/.test(b) && b !== 'transparent') return b; } return 'rgb(255, 255, 255)'; };
+  const nampak = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const teks = [...document.querySelectorAll('p, li, td, dd, blockquote')]
+    .filter(e => e.innerText && e.innerText.trim().length > 20 && nampak(e))
+    .map(e => [getComputedStyle(e).color, latar(e), e.innerText.trim().slice(0, 40)]);
   return {
+    teks,
     sw: d.scrollWidth, cw: d.clientWidth, kabur,
     jenama: svg ? svg.getAttribute('aria-label') : null,
     navJuri: !!(hdr && hdr.querySelector('a[href$="#untuk-juri"]')),
@@ -50,6 +60,24 @@ UKUR_JS = """() => {
     kriteria: juri ? [...juri.querySelectorAll('table tbody tr')].map(r => r.innerText.replace(/\\s+/g, ' ').trim()) : [],
   };
 }"""
+
+def _rgb(css: str) -> tuple[float, float, float] | None:
+    m = re.match(r"rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)", css or "")
+    return tuple(float(x) for x in m.groups()) if m else None
+
+
+def kontras(a: str, b: str) -> float | None:
+    """WCAG 2.x contrast ratio of two CSS rgb()/rgba() colours; None when one cannot be parsed."""
+    def lum(c: tuple[float, float, float]) -> float:
+        v = [x / 255 for x in c]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    ca, cb = _rgb(a), _rgb(b)
+    if ca is None or cb is None:
+        return None
+    la, lb = sorted((lum(ca), lum(cb)), reverse=True)
+    return round((la + 0.05) / (lb + 0.05), 2)
+
 
 def tatal(pg) -> None:
     """Scroll down one screen at a time so lazy images load, then wait (<= 20 s) until every image is complete."""
@@ -108,6 +136,8 @@ def main() -> int:
                 rekod(f"(e) {t} tiada limpahan mendatar", u["sw"] <= u["cw"] and sw0 <= u["cw"],
                       {"scrollWidth": u["sw"], "scrollWidthAtas": sw0, "clientWidth": u["cw"]})
                 rekod(f"(f) {t} tiada backdrop-filter / blur", u["kabur"] == 0, {"elemen": u["kabur"]})
+                rendah = [(k, tx) for c, bg, tx in u["teks"] if (k := kontras(c, bg)) is not None and k < 4.5]
+                rekod(f"(g) {t} kontras teks >= 4.5", not rendah, {"sampel": len(u["teks"]), "bawah": rendah[:5]})
                 if a.gambar:
                     pg.screenshot(path=str(Path(a.gambar) / f"laman-{t}.png"), full_page=True)
                 ctx.close()

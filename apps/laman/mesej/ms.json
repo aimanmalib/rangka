@@ -1,6 +1,100 @@
 {
   "laman": {
-    "pengenalan": "Rangka ialah asas SaaS dua bahasa untuk sekolah dan perniagaan kecil Malaysia — auth, peranan, tetapan, jejak audit, dan antara muka pengguna dalam satu pakej yang boleh dikembangkan.",
+    "tajukA": "Satu rangka, dua aplikasi.",
+    "tajukB": "Tekan X untuk melihat tulangnya.",
+    "pengenalan": "Rangka ialah asas dikongsi untuk sistem kecil yang dijalankan pejabat sekolah di Malaysia. Tempah menempah bilik dan peralatan. Hadir merekod kehadiran. Kedua-duanya berjalan di telefon, dalam Bahasa Melayu dan Inggeris.",
+    "untukJuriNav": "Untuk juri",
+    "tandaJenama": "Laman utama Rangka",
+    "wira": {
+      "kapsyen": "Skrin sebenar dari demo hidup dengan X-ray dihidupkan. Setiap label kuning menanda bahagian rangka yang dikongsi dan sesi Kiro yang membinanya.",
+      "altDesktop": "Grid hari Tempah dalam pelayar dengan X-ray dihidupkan. Label kuning menanda bar atas, navigasi dan jadual yang dikongsi.",
+      "altTelefon": "Senarai sesi Hadir di telefon dengan X-ray dihidupkan. Label kuning menanda bar atas dan navigasi yang dikongsi.",
+      "alamat": "tempah-rangka.sasateguh.com"
+    },
+    "masalah": {
+      "tajuk": "Malaysia ada 10,238 sekolah kerajaan.",
+      "teks": "Setiap satu ada bilik untuk dikongsi dan kehadiran untuk direkod. Sistem kecil untuk kerja itu biasanya dibina dari kosong, satu demi satu. Rangka untuk orang yang menguruskan pejabat itu, dan untuk pembangun yang membina sistem seterusnya.",
+      "sumber": "Sumber: data.gov.my, sekolah mengikut daerah, 30 Jun 2025 (7,778 rendah dan 2,460 menengah)."
+    },
+    "aplikasi": {
+      "tajuk": "Dua aplikasi atas rangka yang sama",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Tempah bilik atau peralatan mengikut slot masa. Staf memohon, pentadbir meluluskan, dan grid hari menunjukkan siapa memegang apa.",
+        "alt": "Tempah di telefon: grid hari dengan tempahan, X-ray dihidupkan."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Buka sesi, paparkan kod berputar pada projektor, dan lihat kehadiran masuk. Laporan dan eksport CSV sudah tersedia.",
+        "alt": "Hadir di telefon: senarai sesi, X-ray dihidupkan."
+      }
+    },
+    "xray": {
+      "tajuk": "X-ray: rangka menunjukkan dirinya",
+      "teks": "Tekan X dalam mana-mana aplikasi, atau butang X-ray di bar atas. Garis kuning menanda setiap bahagian yang dikongsi, bersama keperluan spec di sebaliknya dan sesi Kiro yang membinanya.",
+      "peratus": "{peratus} % {aplikasi} ialah rangka",
+      "kaedah": "Dikira oleh skrip yang mengikut import setiap aplikasi: {rangka} baris rangka dan {baris} baris kod aplikasi itu sendiri."
+    },
+    "kiro": {
+      "tajuk": "Dibina dengan Kiro",
+      "teks": "Kiro menulis kod produk daripada spec, melalui Kiro CLI dengan ejen khas, hook dan pelayan MCP kami sendiri. Claude Code menjalankan saluran kerja di sekelilingnya: ia menulis prompt tugasan dan draf spec pertama, menyemak setiap perubahan, menjalankan ujian dan membuat deploy. Setiap sesi Kiro ada log dengan prompt, model, masa dan kreditnya.",
+      "label": "Kiro dalam angka, dikira dari repositori",
+      "sesiLog": "Log sesi Kiro",
+      "kredit": "Kredit Kiro dilog",
+      "spec": "Spec",
+      "hooks": "Hook",
+      "steering": "Fail steering",
+      "mcpAlat": "Alat pelayan MCP",
+      "ejen": "Ejen khas",
+      "pautanKiro": "Buka folder .kiro",
+      "pautanSesi": "Baca log sesi"
+    },
+    "juri": {
+      "tajuk": "Untuk juri",
+      "pengenalan": "Cuba dalam dua minit. Tiada pendaftaran dan tiada kata laluan: setiap pelawat mendapat salinan peribadi sebuah sekolah rekaan, dipadam selepas 24 jam.",
+      "langkahTajuk": "Empat langkah",
+      "langkah1": "Buka Tempah dan tekan Cuba sebagai pentadbir.",
+      "langkah2": "Tempah slot kosong pada hari bekerja. Kemudian buka Kelulusan dan luluskan satu tempahan yang menunggu.",
+      "langkah3": "Tekan X, atau butang X-ray di bar atas.",
+      "langkah4": "Buka Hadir, tekan Cuba sebagai pentadbir, buka sesi bertanda Dibuka, kemudian Paparan projektor. Kod bertukar setiap 30 saat.",
+      "bukaTempah": "Buka Tempah",
+      "bukaHadir": "Buka Hadir",
+      "kriteriaTajuk": "Di mana setiap kriteria penilaian dijawab",
+      "kolumKriteria": "Kriteria",
+      "kolumLihat": "Di mana untuk melihat",
+      "kriteria": {
+        "impak": {
+          "nama": "Potential Impact",
+          "lihat": "Dua kerja harian pejabat atas satu asas, dalam BM dan Inggeris, dengan setiap peraturan dalam skrin tetapan. Belum ada sekolah yang memakainya; lihat Had di bawah."
+        },
+        "teknologi": {
+          "nama": "Technological Implementation",
+          "lihat": "Folder .kiro (ejen khas, hook, spec, steering, pelayan MCP) dan log sesi, setiap satu dengan prompt dan kreditnya."
+        },
+        "reka": {
+          "nama": "Design",
+          "lihat": "Dua aplikasi hidup di telefon. Kedua-duanya diuji dalam WebKit dengan profil iPhone 13 dan pada lebar 320 piksel."
+        },
+        "inovasi": {
+          "nama": "Innovation/Idea",
+          "lihat": "Mod X-ray: tekan X pada mana-mana skrin kedua-dua aplikasi."
+        },
+        "persembahan": { "nama": "Presentation", "lihat": "Halaman ini, README dan empat langkah di atas." }
+      }
+    },
+    "had": {
+      "tajuk": "Had",
+      "satu": "Belum ada sekolah yang memakai Rangka hari ini. Sekolah dalam demo ialah rekaan.",
+      "dua": "Kod kehadiran ialah kod berputar biasa. Orang dalam bilik boleh membacakannya kepada kawan di luar. Hadir tidak menyemak lokasi, peranti atau rangkaian.",
+      "tiga": "Pinjam, aplikasi ketiga, belum di-deploy. Ia ada satu skrin dan satu modul yang diuji.",
+      "empat": "Kiro IDE dan aplikasi web Kiro tidak dipakai."
+    },
+    "kaki": {
+      "repo": "Kod sumber di GitHub",
+      "lesen": "Lesen MIT",
+      "pembina": "Dibina di Malaysia oleh Aiman Malib · Sasa Teguh",
+      "acara": "Kiroween 2026 · Skeleton Crew"
+    },
     "tajukMeta": "Rangka — Asas SaaS Malaysia",
     "kadOgAlt": "Logo dan nama Rangka atas papan hijau Rangka",
     "keteranganMeta": "Rangka ialah asas SaaS dua bahasa untuk sekolah dan perniagaan kecil Malaysia, dengan dua aplikasi dibina di atasnya.",
@@ -16,7 +110,6 @@
     },
     "garis": "rangka · laman",
     "organisasiAnda": "Organisasi anda",
-    "tajuk": "Satu asas untuk sistem kecil sekolah dan kedai",
     "rajah": {
       "tajuk": "Satu rangka, banyak aplikasi",
       "pengenalan": "Bahagian yang sama untuk semua aplikasi ditulis sekali dalam rangka. Setiap aplikasi hanya menambah apa yang khusus untuknya.",
@@ -50,34 +143,6 @@
       "langkah2": "Tulis spec aplikasi dalam <kod>{spec}</kod>, kemudian bina bersama ejen Kiro <kod>rangka</kod>. Ejen boleh bertanya kepada rangka melalui pelayan MCP dengan empat alat: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> dan <kod>cipta_skrin</kod>.",
       "spec": ".kiro/specs/<nama>/",
       "langkah3": "Pentadbir organisasi menukar nama, waktu dan warna dari skrin Tetapan, tanpa kod."
-    },
-    "demo": {
-      "tajuk": "Cuba demo",
-      "belumSedia": "Sedang dibina",
-      "buka": "Buka demo",
-      "tempah": {
-        "nama": "Tempah",
-        "teks": "Tempah bilik dan peralatan sekolah atau kedai anda."
-      },
-      "hadir": {
-        "nama": "Hadir",
-        "teks": "Tanda kehadiran kelas dengan kod yang berputar."
-      }
-    },
-    "asas": {
-      "tajuk": "Apa setiap aplikasi dapat",
-      "peranan": {
-        "tajuk": "Log masuk dan peranan",
-        "teks": "Setiap organisasi mempunyai pentadbir, staf dan pengguna dengan kebenaran masing-masing."
-      },
-      "tetapan": {
-        "tajuk": "Tetapan tanpa kod",
-        "teks": "Pentadbir menukar nama, logo, warna, zon masa, waktu operasi dan tajuk halaman pada satu skrin. Setiap perubahan direkod dalam log audit."
-      },
-      "dwibahasa": {
-        "tajuk": "Dua bahasa",
-        "teks": "Bahasa Melayu dan English tersedia pada setiap skrin, dengan pilihan yang kekal."
-      }
     }
   },
   "komponen": {

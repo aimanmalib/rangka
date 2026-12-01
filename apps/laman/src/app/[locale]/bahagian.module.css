@@ -1,0 +1,258 @@
+/* bahagian.module.css — bahagian laman utama: masalah, dua aplikasi, X-ray, Kiro, untuk juri, had, kaki.
+ * Hanya token dari packages/ui/tokens.css. Tiada bayang, gradien atau penapis kabur.
+ * Home page sections. Tokens only. */
+
+.bahagian {
+  padding-top: var(--ritma);
+}
+
+.dalam {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--ruang-2);
+}
+
+.tajukBesar {
+  margin: 0 0 var(--ruang-3);
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.tajukKecil {
+  margin: 0 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.teks {
+  margin: 0 0 var(--ruang-2);
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dakwat);
+  overflow-wrap: anywhere;
+}
+
+.sumber {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--lembut);
+}
+
+.pautanTeks {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.pautanTeks:hover {
+  color: var(--dakwat);
+}
+
+/* --- Dua aplikasi: baris berselang-seli, bukan kad / two apps: alternating rows, not cards --- */
+
+.baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ruang-3);
+  align-items: center;
+  margin-top: var(--ruang-6);
+}
+
+.gambarBaris {
+  width: 100%;
+  max-width: 280px;
+  min-width: 0;
+}
+
+.teksBaris {
+  min-width: 0;
+  max-width: 56ch;
+}
+
+/* --- X-ray: satu palang setiap aplikasi / one bar per app --- */
+
+.palangSenarai {
+  display: grid;
+  gap: var(--ruang-4);
+  max-width: 720px;
+  margin: var(--ruang-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.palangItem {
+  min-width: 0;
+}
+
+.palangLabel {
+  margin: 0 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--dakwat);
+}
+
+.palangTrek {
+  height: 16px;
+  overflow: hidden;
+  background-color: var(--garis);
+  border: 1px solid var(--papan);
+  border-radius: var(--jejari-kecil);
+}
+
+.palangIsi {
+  height: 100%;
+  background-color: var(--pensel);
+}
+
+.kaedah {
+  margin: var(--ruang-1) 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--lembut);
+}
+
+/* --- Kiro dalam angka: senarai dua lajur bergaris / ruled two-column list --- */
+
+.angka {
+  max-width: 720px;
+  margin: var(--ruang-4) 0 var(--ruang-3);
+  padding: 0;
+  border-top: 1px solid var(--garis);
+}
+
+.angkaBaris {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ruang-2);
+  padding: var(--ruang-1) 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.angkaIstilah {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.angkaNilai {
+  margin: 0;
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: var(--saiz-lg);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pautanBaris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruang-3);
+  margin: 0;
+}
+
+/* --- Had --- */
+
+.senaraiTeks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-1);
+  max-width: 68ch;
+  margin: 0;
+  padding: 0 0 0 var(--ruang-3);
+  line-height: 1.5;
+}
+
+/* --- Kaki --- */
+
+.kaki {
+  --tepi-papan: color-mix(in srgb, var(--kapur) 22%, var(--papan));
+
+  padding: var(--ruang-6) 0;
+  background-color: var(--papan);
+  color: var(--kapur);
+  border-top: 1px solid var(--tepi-papan);
+}
+
+.kakiAtas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruang-3);
+  margin-bottom: var(--ruang-2);
+}
+
+.kakiPautan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruang-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pautanKaki {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--kapur);
+  text-decoration: underline;
+}
+
+.pautanKaki:hover {
+  color: var(--pensel);
+}
+
+.kakiTeks {
+  margin: 0 0 var(--ruang-1);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--kapur-2);
+}
+
+@media (min-width: 768px) {
+  .dalam {
+    padding: 0 var(--ruang-6);
+  }
+
+  .baris {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: var(--ruang-8);
+  }
+
+  .songsang {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  }
+
+  .songsang .gambarBaris {
+    order: 2;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .teks,
+  .senaraiTeks {
+    font-size: 17.6px;
+  }
+}

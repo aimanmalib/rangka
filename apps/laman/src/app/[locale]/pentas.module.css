@@ -1,0 +1,116 @@
+/* pentas.module.css — pentas papan penuh lebar: bingkai pelayar dan bingkai telefon CSS di atas gambar sebenar.
+ * Hanya token. Satu bayang sahaja: bingkai telefon di pentas.
+ * Full-bleed papan stage: CSS browser frame and phone frame around real screenshots. Tokens only. */
+
+.pentas {
+  --tepi-papan: color-mix(in srgb, var(--kapur) 22%, var(--papan));
+
+  background-color: var(--papan);
+  color: var(--kapur-2);
+  padding: var(--ruang-6) 0;
+}
+
+.dalam {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--ruang-2);
+}
+
+.susunan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pelayar {
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--kertas);
+  border: 1px solid var(--tepi-papan);
+  border-radius: var(--jejari-panel);
+}
+
+.jalurPelayar {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--ruang-2);
+  background-color: var(--kertas);
+  border-bottom: 1px solid var(--garis);
+}
+
+.alamat {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--lembut);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gambarPelayar {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Telefon di bawah pelayar, rata kanan, bertindih ke atas / phone below the browser, right aligned, overlapping upwards */
+.telefonPentas {
+  position: relative;
+  width: 55%;
+  min-width: 0;
+  margin: calc(-1 * var(--ruang-6)) 0 0 auto;
+}
+
+.telefon {
+  min-width: 0;
+  padding: 9px;
+  background-color: var(--dakwat);
+  border: 1px solid var(--tepi-papan, transparent);
+  border-radius: 32px;
+}
+
+.terapung {
+  box-shadow: var(--bayang-terapung);
+}
+
+.gambarTelefon {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+.kapsyen {
+  margin: var(--ruang-3) 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--kapur-2);
+}
+
+@media (min-width: 768px) {
+  .pentas {
+    padding: var(--ruang-8) 0;
+  }
+
+  .dalam {
+    padding: 0 var(--ruang-6);
+  }
+
+  .susunan {
+    margin-bottom: var(--ruang-4);
+  }
+
+  .telefonPentas {
+    position: absolute;
+    right: var(--ruang-3);
+    bottom: calc(-1 * var(--ruang-4));
+    width: 26%;
+    margin: 0;
+  }
+}

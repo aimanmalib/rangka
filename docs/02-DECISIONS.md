@@ -1631,3 +1631,25 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `meta-awam` rc 0 on all three; `x-robots-tag: noindex, nofollow` kept (removed in J8).
 - **Rollback:** `git revert` the J1 commit; deployed apps `deploy/deploy.sh --apl <laman|tempah|hadir> --rollback`. The day-0 rows a
   reset added to the template stay harmless after a revert (they are ordinary template bookings; the next nightly reset keeps them).
+
+## D104: The laman is the judges' page: real product pictures on the first screen, and the numbers read from the repository (1 Dec 2026, jury round 2 J2, Kiro J2-1..J2-2)
+
+- **Decision:** `rangka.sasateguh.com/<lang>` is one page in story order: header with the SVG brand mark and a "For judges" link;
+  hero "One skeleton, two apps. / Press X to see the bones." with the two "Try" links, over a papan stage holding a browser frame
+  (Tempah day grid) and a phone frame (Hadir sessions), both real WebKit captures of the live demo with X-ray on; the problem
+  (10,238 schools, with source); the two apps; X-ray with the skeleton share of each app; Built with Kiro; For judges (four steps and
+  a table of the five official criteria); limits; footer. The pictures are files (`apps/laman/public/produk/<app>-<face>-<lang>.webp`)
+  made by `e2e/tangkap_laman.py`; their size, folder and the GitHub links live in `apps/laman/konfig.json`; the Kiro numbers come from
+  `apps/laman/src/lib/angka.json`, written by `scripts/angka-laman.mjs` from `scripts/angka.mjs` (a freshness test fails when a new
+  session log or credit row lands without a rerun); the percentages from `packages/aplikasi/src/xray/peratus.json`. The page names
+  Claude Code's role next to Kiro's. "ApaDapat" (three equal cards) and "CubaDemo" are gone; the two-apps section replaces them.
+- **Why:** the jury round 2 review scored the old page 25/45 on the house design rubric (0 images, text-only brand, the product only
+  linked in the fifth section, no judge section, low-contrast samples). Content of the demo site, not a product feature (BEKU CIRI).
+  Pictures over a live iframe: they load fast on a phone, cannot break when a demo copy expires, and stay honest because they are
+  regenerated from the live demo by one script.
+- **Measured:** `e2e/laman_juri.py` (WebKit iPhone 13, 320 px and 1440 px; BM + EN): 36/36 on the new page (local dev server), 12/36
+  rc 1 on the old live page (control). Unit tests `apps/laman scripts packages/aplikasi/src/xray` 28 files / 380 passed; typecheck,
+  `semak-i18n`, biome and `pagar semak` clean; Impeccable detector 0 findings on the changed laman files. Kiro credits 38.69 (J2-1
+  28.96, J2-2 9.73).
+- **Rollback:** `git revert` the J2 commit; `deploy/deploy.sh --apl laman --rollback`. Refresh pictures after a visible app change:
+  `python3 e2e/tangkap_laman.py`, then commit the WebP files. Refresh numbers: `node scripts/angka-laman.mjs`.

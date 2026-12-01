@@ -1,6 +1,97 @@
 {
   "laman": {
-    "pengenalan": "Rangka is a bilingual SaaS skeleton for Malaysian schools and small businesses — auth, roles, settings, audit log, and UI all in one extensible package.",
+    "tajukA": "One skeleton, two apps.",
+    "tajukB": "Press X to see the bones.",
+    "pengenalan": "Rangka is the shared base for the small systems a Malaysian school office runs. Tempah books rooms and equipment. Hadir takes attendance. Both work on a phone, in Malay and English.",
+    "untukJuriNav": "For judges",
+    "tandaJenama": "Rangka home",
+    "wira": {
+      "kapsyen": "Real screens from the live demo with X-ray on. Each yellow label marks a part of the shared skeleton and the Kiro session that built it.",
+      "altDesktop": "Tempah day grid in a browser with X-ray on. Yellow labels mark the shared top bar, navigation and table.",
+      "altTelefon": "Hadir sessions list on a phone with X-ray on. Yellow labels mark the shared top bar and navigation.",
+      "alamat": "tempah-rangka.sasateguh.com"
+    },
+    "masalah": {
+      "tajuk": "Malaysia has 10,238 government schools.",
+      "teks": "Each one has rooms to share and attendance to take. The small systems for those jobs usually get built from nothing, one at a time. Rangka is for the person who runs that office, and for the developer who builds its next system.",
+      "sumber": "Source: data.gov.my, schools by district, 30 June 2025 (7,778 primary and 2,460 secondary)."
+    },
+    "aplikasi": {
+      "tajuk": "Two apps on the same skeleton",
+      "tempah": {
+        "nama": "Tempah",
+        "teks": "Book a room or a piece of equipment by time slot. Staff ask, the admin approves, and the day grid shows who has what.",
+        "alt": "Tempah on a phone: the day grid with bookings, X-ray on."
+      },
+      "hadir": {
+        "nama": "Hadir",
+        "teks": "Open a session, show the rotating code on a projector, and watch attendance come in. Reports and CSV export are built in.",
+        "alt": "Hadir on a phone: the sessions list, X-ray on."
+      }
+    },
+    "xray": {
+      "tajuk": "X-ray: the skeleton shows itself",
+      "teks": "Press X in either app, or the X-ray button in the top bar. Yellow lines mark every shared part, with the spec requirement behind it and the Kiro session that built it.",
+      "peratus": "{peratus} % of {aplikasi} is skeleton",
+      "kaedah": "Counted by a script that follows each app's imports: {rangka} skeleton lines and {baris} lines of the app's own code."
+    },
+    "kiro": {
+      "tajuk": "Built with Kiro",
+      "teks": "Kiro wrote the product code from specs, through Kiro CLI with a custom agent, hooks and an MCP server of our own. Claude Code ran the pipeline around it: it wrote the task prompts and the first spec drafts, reviewed each change, ran the tests and deployed. Every Kiro session has a log with its prompt, model, time and credits.",
+      "label": "Kiro in numbers, counted from the repository",
+      "sesiLog": "Kiro session logs",
+      "kredit": "Kiro credits logged",
+      "spec": "Specs",
+      "hooks": "Hooks",
+      "steering": "Steering files",
+      "mcpAlat": "MCP server tools",
+      "ejen": "Custom agents",
+      "pautanKiro": "Open the .kiro folder",
+      "pautanSesi": "Read the session logs"
+    },
+    "juri": {
+      "tajuk": "For judges",
+      "pengenalan": "Try it in two minutes. No sign-up and no password: each visitor gets a private copy of a fictional school, deleted after 24 hours.",
+      "langkahTajuk": "Four steps",
+      "langkah1": "Open Tempah and press Try as admin.",
+      "langkah2": "Book a free slot on a weekday. Then open Approvals and approve a waiting booking.",
+      "langkah3": "Press X, or the X-ray button in the top bar.",
+      "langkah4": "Open Hadir, press Try as admin, open the session marked Open, then Projector view. The code changes every 30 seconds.",
+      "bukaTempah": "Open Tempah",
+      "bukaHadir": "Open Hadir",
+      "kriteriaTajuk": "Where each judging criterion is answered",
+      "kolumKriteria": "Criterion",
+      "kolumLihat": "Where to look",
+      "kriteria": {
+        "impak": {
+          "nama": "Potential Impact",
+          "lihat": "Two everyday office jobs on one base, in Malay and English, with every rule in a settings screen. No school uses it yet; see Limits below."
+        },
+        "teknologi": {
+          "nama": "Technological Implementation",
+          "lihat": "The .kiro folder (custom agent, hooks, specs, steering, MCP server) and the session logs, each with its prompt and credits."
+        },
+        "reka": {
+          "nama": "Design",
+          "lihat": "The two live apps on a phone. Both are tested in WebKit on the iPhone 13 profile and at 320 pixels wide."
+        },
+        "inovasi": { "nama": "Innovation/Idea", "lihat": "X-ray mode: press X on any screen of either app." },
+        "persembahan": { "nama": "Presentation", "lihat": "This page, the README and the four steps above." }
+      }
+    },
+    "had": {
+      "tajuk": "Limits",
+      "satu": "No school uses Rangka today. The school in the demo is fictional.",
+      "dua": "The attendance code is a plain rotating code. Someone in the room can read it out to a friend outside. Hadir does not check location, device or network.",
+      "tiga": "Pinjam, a third app, is not deployed. It has one screen and one tested module.",
+      "empat": "Kiro's IDE and web app were not used."
+    },
+    "kaki": {
+      "repo": "Source code on GitHub",
+      "lesen": "MIT licence",
+      "pembina": "Built in Malaysia by Aiman Malib · Sasa Teguh",
+      "acara": "Kiroween 2026 · Skeleton Crew"
+    },
     "tajukMeta": "Rangka — Malaysian SaaS Skeleton",
     "kadOgAlt": "Rangka logo and name on the Rangka green board",
     "keteranganMeta": "Rangka is a bilingual SaaS skeleton for Malaysian schools and SMEs, with two apps built on it.",
@@ -16,7 +107,6 @@
     },
     "garis": "rangka · laman",
     "organisasiAnda": "Your organisations",
-    "tajuk": "One foundation for small school and shop systems",
     "rajah": {
       "tajuk": "One skeleton, many apps",
       "pengenalan": "The parts every app needs are written once, in the skeleton. Each app adds only what is specific to it.",
@@ -50,34 +140,6 @@
       "langkah2": "Write the app's spec in <kod>{spec}</kod>, then build it with the Kiro agent <kod>rangka</kod>. The agent can ask the skeleton through the MCP server, which has four tools: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> and <kod>cipta_skrin</kod>.",
       "spec": ".kiro/specs/<nama>/",
       "langkah3": "The organisation's admin changes names, hours and colours from the Settings screen, without code."
-    },
-    "demo": {
-      "tajuk": "Try the demos",
-      "belumSedia": "Being built",
-      "buka": "Open demo",
-      "tempah": {
-        "nama": "Tempah",
-        "teks": "Book rooms and equipment at your school or shop."
-      },
-      "hadir": {
-        "nama": "Hadir",
-        "teks": "Mark class attendance with a rotating code."
-      }
-    },
-    "asas": {
-      "tajuk": "What every app gets",
-      "peranan": {
-        "tajuk": "Sign-in and roles",
-        "teks": "Every organisation has managers, staff and users, each with their own permissions."
-      },
-      "tetapan": {
-        "tajuk": "Settings without code",
-        "teks": "An admin changes the name, logo, colour, time zone, opening hours and page titles on one screen. Every change is kept in the audit log."
-      },
-      "dwibahasa": {
-        "tajuk": "Two languages",
-        "teks": "Bahasa Melayu and English are available on every screen, and the choice is remembered."
-      }
     }
   },
   "komponen": {

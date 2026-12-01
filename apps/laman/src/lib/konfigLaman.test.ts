@@ -28,6 +28,17 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
       { kunci: "ujianA", urlAsas: "https://a.example.test", sedia: true },
       { kunci: "ujianB", urlAsas: "https://b.example.test", sedia: false },
     ],
+    produk: {
+      laluan: "/gambar-ujian",
+      desktop: { muka: "wide", lebar: 300, tinggi: 200 },
+      telefon: { muka: "tall", lebar: 100, tinggi: 250 },
+    },
+    pautan: {
+      repo: "https://a.example.test/r",
+      lesen: "https://a.example.test/l",
+      kiro: "https://a.example.test/k",
+      sesi: "https://a.example.test/s",
+    },
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
     pwa: pwaFixture(),
@@ -64,6 +75,24 @@ describe("konfigLaman (the shipped konfig.json)", () => {
   it("passes its own validation and has at least one navigation item", () => {
     expect(konfigLaman.navigasi.length).toBeGreaterThan(0);
     expect(konfigLaman.papan.hadAudit).toBeGreaterThan(0);
+  });
+});
+
+describe("sahkanKonfigLaman: produk and pautan", () => {
+  it("keeps both sections", () => {
+    const hasil = sahkanKonfigLaman(mentah());
+    expect(hasil.produk).toEqual(fixture().produk);
+    expect(hasil.pautan).toEqual(fixture().pautan);
+  });
+  it("rejects a missing or bad produk", () => {
+    expect(() => sahkanKonfigLaman(mentah({ produk: undefined }))).toThrow(/produk/);
+    expect(() => sahkanKonfigLaman(mentah({ produk: { ...fixture().produk, laluan: "x" } }))).toThrow(/produk\.laluan/);
+  });
+  it("rejects a missing or non-https pautan", () => {
+    expect(() => sahkanKonfigLaman(mentah({ pautan: undefined }))).toThrow(/pautan/);
+    expect(() => sahkanKonfigLaman(mentah({ pautan: { ...fixture().pautan, repo: "http://a.example.test" } }))).toThrow(
+      /pautan\.repo/,
+    );
   });
 });
 

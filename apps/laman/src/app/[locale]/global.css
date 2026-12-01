@@ -10,6 +10,9 @@
 }
 
 html {
+  /* Jarak antara bahagian laman utama: 64 px, 96 px pada >= 1024 px / spacing between home page sections */
+  --ritma: var(--ruang-8);
+
   /* Fon asas dan saiz baris */
   font-family: var(--fon-badan);
   font-size: 16px;
@@ -37,6 +40,12 @@ a {
 
 a:hover {
   color: var(--lembut);
+}
+
+@media (min-width: 1024px) {
+  html {
+    --ritma: calc(var(--ruang-8) * 1.5);
+  }
 }
 
 h1,

@@ -1,17 +1,32 @@
-/* laman.module.css — laman utama. Hanya token dari packages/ui/tokens.css.
- * Tiada bayang, tiada penapis kabur, tiada gradien. */
+/* laman.module.css — kepala, wira dan bahagian dikongsi laman utama. Hanya token dari packages/ui/tokens.css.
+ * Tiada bayang, tiada penapis kabur, tiada gradien.
+ * Header, hero and shared parts of the home page. Tokens only. */
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ruang-2);
+  gap: 0 var(--ruang-2);
   width: 100%;
-  height: 56px;
+  min-height: 56px;
   padding: 0 var(--ruang-2);
   background-color: var(--papan);
   color: var(--kapur);
   border-radius: var(--jejari-bar);
+}
+
+.jenama {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruang-1);
+  min-height: 44px;
+  color: var(--kapur);
+  text-decoration: none;
+}
+
+.jenama:hover {
+  color: var(--kapur);
 }
 
 .nama {
@@ -23,17 +38,19 @@
 
 .kanan {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ruang-1);
+  justify-content: flex-end;
+  gap: 0 var(--ruang-1);
   min-width: 0;
 }
 
-.masukBar {
+.pautanBar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--ruang-1);
   border-radius: var(--jejari-kecil);
   color: var(--kapur);
   font-size: 14px;
@@ -42,32 +59,65 @@
   white-space: nowrap;
 }
 
-.masukBar:hover {
+.pautanBar:hover {
   color: var(--pensel);
 }
 
-.lajur {
-  max-width: 960px;
+/* Tanda jenama / brand mark */
+.tanda {
+  display: block;
+  flex-shrink: 0;
+}
+
+.tandaLatar {
+  fill: var(--papan);
+}
+
+.tandaGaris {
+  stroke: var(--pensel);
+}
+
+/* Lajur kandungan: maks 1200 px, rata kiri / content column: max 1200 px, left aligned */
+.dalam {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: var(--ruang-6) var(--ruang-3) var(--ruang-8);
+  padding: var(--ruang-6) var(--ruang-2) 0;
+}
+
+.dalamBahagian {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--ritma) var(--ruang-2) 0;
+}
+
+.utama {
+  padding-bottom: var(--ritma);
 }
 
 .hero {
-  margin-bottom: var(--ruang-8);
+  min-width: 0;
+  padding-bottom: var(--ruang-6);
 }
 
 .tajuk {
   margin: var(--ruang-2) 0;
   font-family: var(--fon-tajuk);
-  font-size: 31px;
-  line-height: 1.2;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   color: var(--dakwat);
   overflow-wrap: anywhere;
 }
 
+.barisTajuk {
+  display: block;
+  text-wrap: balance;
+}
+
 .pengenalan {
   margin: 0 0 var(--ruang-4);
-  max-width: 72ch;
+  max-width: 68ch;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -110,6 +160,7 @@
 }
 
 .butangKedua:hover {
+  color: var(--dakwat);
   border-color: var(--papan);
 }
 
@@ -137,7 +188,7 @@
 
 /* Panel "Organisasi anda" (hanya bila log masuk) / "Your organisations" panel (signed in only) */
 .organisasi {
-  margin-bottom: var(--ruang-6);
+  margin-bottom: var(--ruang-4);
   padding: var(--ruang-3);
   background-color: var(--kertas);
   border: 1px solid var(--garis);
@@ -164,6 +215,10 @@
   text-decoration: none;
 }
 
+.pautanOrg:hover {
+  color: var(--dakwat);
+}
+
 .pautanOrg:hover .namaOrg {
   text-decoration: underline;
 }
@@ -186,14 +241,9 @@
     align-items: stretch;
   }
 
-  .butangUtama {
-    text-align: center;
-    padding-block: var(--ruang-1);
-  }
-
+  .butangUtama,
   .butangKedua {
     text-align: center;
-    padding-block: var(--ruang-1);
   }
 }
 
@@ -202,12 +252,23 @@
     padding: 0 var(--ruang-4);
   }
 
-  .lajur {
+  .dalam,
+  .dalamBahagian {
     padding-left: var(--ruang-6);
     padding-right: var(--ruang-6);
   }
 
+  .dalam {
+    padding-top: var(--ruang-8);
+  }
+}
+
+@media (min-width: 1024px) {
   .tajuk {
-    font-size: 39px;
+    max-width: none;
+  }
+
+  .pengenalan {
+    font-size: 17.6px;
   }
 }

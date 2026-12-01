@@ -6,6 +6,11 @@
   margin-bottom: var(--ruang-8);
 }
 
+/* Bahagian terakhir dalam lajurnya: jarak ke bawah datang dari bahagian seterusnya / last section: the next section supplies the gap */
+.bahagian:last-child {
+  margin-bottom: 0;
+}
+
 .tajukBahagian {
   margin: 0 0 var(--ruang-2);
   font-family: var(--fon-tajuk);
@@ -135,17 +140,6 @@
   min-width: 0;
 }
 
-/* --- (b) Apa setiap aplikasi dapat --- */
-
-.senarai {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--ruang-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 /* --- (c) Cara memulakan / how to start --- */
 
 .langkah {
@@ -164,59 +158,6 @@
   font-size: 16px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-/* --- (d) Demo --- */
-
-.demo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ruang-1);
-  height: 100%;
-}
-
-.pautanDemo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  min-height: 44px;
-  margin-top: var(--ruang-1);
-  padding: 0 var(--ruang-3);
-  border-radius: var(--jejari-kecil);
-  background-color: var(--papan);
-  color: var(--kapur);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.pautanDemo:hover {
-  color: var(--kapur);
-  text-decoration: underline;
-}
-
-.belumSedia {
-  margin: var(--ruang-1) 0 0;
-  font-size: 14px;
-  color: var(--lembut);
-}
-
-@media (max-width: 479.98px) {
-  .pautanDemo {
-    align-self: stretch;
-  }
-}
-
-@media (min-width: 640px) {
-  .senarai {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .senarai {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 768px) {

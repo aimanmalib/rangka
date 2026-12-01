@@ -1,6 +1,7 @@
 import { isLokaliti, isPeranan, type Lokaliti, lokaliti, type Peranan } from "@rangka/teras";
 import { type NamaIkon, namaIkon, warnaSah } from "@rangka/ui";
 import konfigMentah from "../../konfig.json" with { type: "json" };
+import { type PautanLaman, type ProdukLaman, sahkanPautan, sahkanProduk } from "./konfigJuri";
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
 // No next/* imports here so next.config.ts can use this file.
@@ -34,6 +35,10 @@ export type KonfigLaman = {
   /** Where the other apps live, for links from this site (the demo cards carry their own `urlAsas`). */
   aplikasi: { tempah: { urlAsas: string } };
   demo: DemoLaman[];
+  /** Product pictures of the home page (see `gambarProduk` in konfigJuri.ts). */
+  produk: ProdukLaman;
+  /** Outside links of the home page. */
+  pautan: PautanLaman;
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
   pwa: PwaLaman;
@@ -158,7 +163,7 @@ function sahkanPwa(mentah: unknown): PwaLaman {
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, aplikasi, demo, lokaliti: lok, pengepala, pwa } = mentah;
+  const { audit, papan, navigasi, aplikasi, demo, produk, pautan, lokaliti: lok, pengepala, pwa } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -188,6 +193,8 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     navigasi: navigasiSah,
     aplikasi: sahkanAplikasi(aplikasi),
     demo: sahkanDemo(demo),
+    produk: sahkanProduk(produk),
+    pautan: sahkanPautan(pautan),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
     pwa: sahkanPwa(pwa),

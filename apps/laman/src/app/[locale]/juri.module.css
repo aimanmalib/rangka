@@ -1,0 +1,142 @@
+/* juri.module.css — bahagian "Untuk juri": jalur papan dengan langkah dan jadual kriteria.
+ * Teks atas papan: --kapur dan --kapur-2 sahaja, pautan --pensel. Hanya token.
+ * "For judges": a papan band with the steps and the criteria table. On papan only kapur, kapur-2 and pensel text. */
+
+.jalur {
+  --tepi-papan: color-mix(in srgb, var(--kapur) 22%, var(--papan));
+
+  margin-top: var(--ritma);
+  padding: var(--ritma) 0;
+  background-color: var(--papan);
+  color: var(--kapur);
+}
+
+.tajukBesar {
+  margin: 0 0 var(--ruang-3);
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--kapur);
+  overflow-wrap: anywhere;
+}
+
+.tajukKecil {
+  margin: var(--ruang-4) 0 var(--ruang-1);
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--kapur);
+}
+
+.teks {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--kapur-2);
+}
+
+.pautan {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--ruang-1);
+  color: var(--pensel);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.pautan:hover {
+  color: var(--kapur);
+}
+
+.langkah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruang-2);
+  max-width: 68ch;
+  margin: 0;
+  padding: 0 0 0 var(--ruang-3);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.langkah li {
+  min-width: 0;
+  padding-left: var(--ruang-1);
+  overflow-wrap: anywhere;
+}
+
+.jadual {
+  width: 100%;
+  max-width: 960px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.jadual th,
+.jadual td {
+  padding: var(--ruang-2) var(--ruang-2) var(--ruang-2) 0;
+  border-top: 1px solid var(--tepi-papan);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.jadual thead th {
+  color: var(--kapur-2);
+  font-weight: 700;
+}
+
+.namaKriteria {
+  width: 30%;
+  font-family: var(--fon-tajuk);
+  font-weight: 700;
+}
+
+/* Telefon (< 640 px): baris ditindan, th di atas td, tanpa skrol mendatar */
+@media (max-width: 639.98px) {
+  .jadual,
+  .jadual tbody,
+  .jadual tr,
+  .jadual th,
+  .jadual td {
+    display: block;
+    width: auto;
+  }
+
+  .jadual thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .jadual tr {
+    padding: var(--ruang-2) 0;
+    border-top: 1px solid var(--tepi-papan);
+  }
+
+  .jadual th,
+  .jadual td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .jadual th.namaKriteria {
+    width: auto;
+    padding-bottom: var(--ruang-1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .teks,
+  .langkah {
+    font-size: 17.6px;
+  }
+}

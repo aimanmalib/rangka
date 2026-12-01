@@ -481,6 +481,11 @@
           "id": "P12b-3",
           "kredit": 26.35,
           "log": "docs/kiro/sesi/P12b-3-ui-xray.md"
+        },
+        {
+          "id": "J12-4",
+          "kredit": 1.1,
+          "log": "docs/kiro/sesi/J12-4-kit-sesi-web.md"
         }
       ],
       "spec": "rangka-teras R7"

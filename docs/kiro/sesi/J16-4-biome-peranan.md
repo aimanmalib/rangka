@@ -28,3 +28,6 @@ production page before the deploy: 6/32 (control: picture bottom at y = 1438.9 p
 - The prompt, this log, one row of `docs/kiro/kredit.tsv`.
 - `.kiro/agents/rangka-dokumen.json` (the J12 documents agent, written by the orchestrator in J12-1): `biome format --write`
   only (arrays on one line; same keys and values). The project gate's full `biome check .` on Depot was red on this file since J12.
+- Generated output only, after the J12 and J16 session logs: `node scripts/angka-laman.mjs` (rewrites
+  `apps/laman/src/lib/angka.json`) and `pnpm xray:jana` (`packages/aplikasi/src/xray/asal-usul.json` gains the J12-4 entry;
+  `peratus.json` unchanged). Both freshness tests had been red on Depot since J12.

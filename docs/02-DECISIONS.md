@@ -1653,5 +1653,8 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   house design gate (`rupa`) still found 5 text samples at 1.35:1 (the shared-skeleton list items inherited dark ink on papan); J2-3
   gave the panel a light foreground and `e2e/laman_juri.py` gained the same contrast check (g): 36/42 on the live page before the fix (the Deployed line has the result after).
   Kiro credits 40.56 (J2-1 28.96, J2-2 9.73, J2-3 1.87).
-- **Rollback:** `git revert` the J2 commit; `deploy/deploy.sh --apl laman --rollback`. Refresh pictures after a visible app change:
+- **Deployed (1 Dec 2026 UTC):** laman @`01f4b18`, then @`4d0a16c` (J2-3). Live: `e2e/laman_juri.py` 42/42 (iPhone 13, 320, 1440;
+  BM + EN); `rupa banding` 0 house-taste violations, 4 images, brand mark in the header, contrast minimum 5.12 over 45 samples, no
+  overflow at 320; J1 `e2e/laluan_juri.py` still 40 checks 0 failed; `meta-awam` rc 0 on `/en` and `/ms`; `noindex` kept (J8).
+- **Rollback:** `git revert` the J2 commits; `deploy/deploy.sh --apl laman --rollback`. Refresh pictures after a visible app change:
   `python3 e2e/tangkap_laman.py`, then commit the WebP files. Refresh numbers: `node scripts/angka-laman.mjs`.

@@ -60,6 +60,8 @@ its run ends, so the times are 17–24 minutes after the writes. The orchestrato
 - `packages/aplikasi/src/xray/peratus.json` regenerated with `pnpm xray:jana` (generated file; the Depot test gate
   `scripts/peratus-rangka.test.mjs` compares it with a fresh run): Tempah app lines 6,321 → 6,366, Tempah share 57 % → 56 %. The
   submission texts keep the frozen set of `docs/kiro/angka-beku.md` until the second freeze (J11).
+- `apps/laman/src/lib/angka.json` regenerated with `node scripts/angka-laman.mjs` (generated file; `scripts/angka-laman.test.mjs`
+  compares it with the repository): 189 → 190 session logs, 1,744.23 → 1,754.81 credits. The laman is redeployed in J11.
 
 ## Checks (orchestrator)
 

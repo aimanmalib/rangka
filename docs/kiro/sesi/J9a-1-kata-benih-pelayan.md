@@ -68,3 +68,13 @@ its run ends, so the times are 17–24 minutes after the writes. The orchestrato
   FAILS (1 failed, 3 passed).
 - `vitest run scripts/demo-set-semula.test.mjs packages/teras/src/demo/setSemula.test.ts`: 2 files, 9 tests passed.
 - `tsc --noEmit` in `packages/teras` and `apps/tempah`: rc 0. `biome check` on the changed folders and `e2e`: clean after formatting.
+
+## Deploy and live check (orchestrator, after commit `9707cbb`)
+
+- `deploy/deploy.sh --apl tempah` then `--apl hadir`: both `deployed … 9707cbb … OK` (healthy on try 2, reset ran: "tenan dipadam: 0").
+  The secrets file of each app now holds one `RANGKA_KATA_BENIH` line (counted, not printed).
+- `POST https://<host>/api/auth/sign-in/email` with the template administrator and the repository password, 2026-12-01T19:21Z:
+  `tempah-rangka.sasateguh.com` → **401**, `hadir-rangka.sasateguh.com` → **401**; the jury seed account → 401 on both.
+- "Try as admin" on `/en/masuk?demo=1`, WebKit iPhone 13, one press per app: Tempah reaches a new demo copy's day grid in 1.59 s
+  (bookings shown, 5 waiting for approval); Hadir reaches the sessions list in 1.28 s.
+- `meta-awam`: LULUS on `https://tempah-rangka.sasateguh.com/en` and `https://hadir-rangka.sasateguh.com/en`.

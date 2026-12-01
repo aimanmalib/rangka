@@ -1820,8 +1820,9 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   the random server password already gives 401, and a second gate would also block local demo testing.
 - **Why:** an independent review measured HTTP 200 for the template administrator with the repository password on the Tempah and
   Hadir hosts. A public repository would let anyone edit the template that every visitor copy inherits.
-- **Measured:** see the J9a-1 session log (tests, sabotage controls) and the deploy check in the plan row (401 on both hosts after
-  deploy).
+- **Measured:** after deploying `9707cbb`, sign-in with the template administrator and the repository password answers 401 on the
+  Tempah and Hadir hosts (the jury seed account too); "Try as admin" still reaches a new demo copy on both. Tests and sabotage
+  controls in the J9a-1 session log.
 - **Rollback:** `bash deploy/deploy.sh --apl tempah --rollback` (and `hadir`) restores the previous image; the rotated hashes stay,
   which is the safe state. Removing the `RANGKA_KATA_BENIH` line from the secrets file and redeploying puts the file password back
   (do not do that while the repository is public).

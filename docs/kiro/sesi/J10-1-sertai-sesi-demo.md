@@ -65,3 +65,18 @@ between 40 and 106; all 20 of those lines read `vitest <package>: problems` (tes
 - J9 recheck after the nightly reset (19:00Z), `python3 e2e/laluan_juri.py --hadir https://hadir-rangka.sasateguh.com --hanya-hadir`,
   2026-12-01 21:00Z, image `f159ba2`: **rc 0**, 8 checks; four NEW copies each `["Open", "Closed", "Closed", "Closed"]` /
   `["Dibuka", "Ditutup", "Ditutup", "Ditutup"]` and a 6-digit projector code.
+
+## Deploy and live check (orchestrator, after commit `3adc612`)
+
+- `deploy/deploy.sh --apl hadir`: `deployed rangka-hadir:3adc612 … OK` (healthy on try 2; the reset ran, "tenan dipadam: 11").
+- `python3 e2e/hadir_dua_peranti.py --hadir https://hadir-rangka.sasateguh.com`, 2026-12-01 21:24Z, WebKit: **rc 0**, 10 checks.
+  EN and BM, each with a NEW demo copy: the phone (iPhone 13, no cookies) sees "Join this session" / "Sertai sesi ini" above the
+  demo buttons with no sideways overflow (390 = 390), lands on the SAME `/<lang>/o/<slug>/hadir/<id>`, the projector code gives
+  `berjaya`, and the projector count goes **0/9 → 1/9** ("0/9 present" → "1/9 present"; "0/9 hadir" → "1/9 hadir") on the same
+  page without a reload.
+- Width 320 (WebKit), EN and BM, the check-in address of a new copy with no cookies: join block present, `scrollWidth` 320 = 320.
+- `/api/demo/sertai`: GET → 405; a foreign Origin → 403; a join aimed at the template organisation → 303 to the sign-in page with
+  no `Set-Cookie` (this host's address had used its demo starts for the window, so the rate limit answered first: `?demo=had`).
+- J9 after this deploy: `e2e/laluan_juri.py --hanya-hadir` rc 0 (8 checks). J9a after this deploy: template administrator +
+  repository password on the Tempah and Hadir hosts → **401** and **401**.
+- `meta-awam https://hadir-rangka.sasateguh.com/en`: LULUS.

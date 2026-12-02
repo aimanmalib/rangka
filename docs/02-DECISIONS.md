@@ -1909,3 +1909,20 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   5.21 credits, 6.7 min, 0/14 failures, formatter-only review (+21 −14), 123 spec lines + 330 lines in three new files (26 tests).
   One task and one run per arm: it measures cost and test depth, not defect rates.
 - **Rollback:** delete the two branches and the new section of HOW-WE-USED-KIRO; main has no code from the experiment.
+
+## D119: Second number freeze after the last Kiro session; all three apps deployed on the freeze commit (2 Dec 2026, jury round 3 J11, Kiro session J11-1, numbers filled by Claude Code)
+
+- **Decision:** after the last code and document sessions of round 3 (J9a to J15) and one small README session (J11-1), the
+  numbers are frozen again: `docs/kiro/angka-beku.md` gets the header `Frozen at commit fdaabef on 2026-12-02` above the output of
+  `node scripts/angka.mjs --md`. After this only `kiro.sesiLog`, `kiro.kredit.baris` and `kiro.kredit.jumlah` may grow (later Kiro
+  document sessions). Every text (README, HOW-WE-USED-KIRO, AI_USAGE, blog draft, HANTAR, social brief, gallery 08) reads this set;
+  Claude Code filled the values in as edits named in the J11-1 log. The submitted video stays v2, recorded at `f54b257` with 189
+  logs and "Hadir 49%": the README says so in one sentence, `angka-lama.txt` lets "had 189" / "ada 189" through, and
+  `semak-angka-teks.sh` skips the narration file only. Gallery 04 (Hadir X-ray on a new demo copy: one session Open since J9) and
+  06 (haunted house with its seeded rooms, local dev server over a fresh demo database) were captured again.
+- **Why:** the live judges' page showed 187 logs / 1,735.49 credits while the texts said 189 / 1,744.23; round 3 added 17 sessions.
+  Gallery 04 showed only Closed sessions and 06 an empty haunted house, both fixed by J9 and J4.
+- **Measured:** 206 session logs, 1,830.10 credits over 190 rows, 870 keys, 273 test files, 37 e2e scripts, Tempah 57 %, Hadir 48 %;
+  `scripts/semak-angka-teks.sh` LULUS; `e2e/laluan_juri.py --hanya-hadir` 8/8 on new demo copies before the session.
+- **Rollback:** `git revert` the freeze commit (the texts and `angka-beku.md` return to the first set) and redeploy the laman at the
+  previous tag with `bash deploy/deploy.sh --apl laman --rollback`.

@@ -8,7 +8,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 beku=docs/kiro/angka-beku.md
 nilai() { awk -F'|' -v k="\`$1\`" '{gsub(/ /,"",$2)} $2==k {gsub(/ /,"",$3); print $3}' "$beku"; }
-teks=(README*.md AI_USAGE.md docs/HANTAR.md docs/HOW-WE-USED-KIRO.md docs/hantar/*.md)
+# docs/hantar/NARATOR.md is left out: it is the narration of the recorded video (v2, commit f54b257), whose numbers are that day's;
+# the README says so in the video sentence (J11).
+teks=(README*.md AI_USAGE.md docs/HANTAR.md docs/HOW-WE-USED-KIRO.md)
+for f in docs/hantar/*.md; do [ "$f" = docs/hantar/NARATOR.md ] || teks+=("$f"); done
 gagal=0
 while IFS= read -r corak; do
   [[ -z "$corak" || "$corak" == \#* ]] && continue

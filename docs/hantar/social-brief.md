@@ -17,11 +17,11 @@
 
 | Fact | Where it comes from |
 | --- | --- |
-| Kiro wrote the product code; there is one session log per Kiro run, 189 in all | `docs/kiro/angka-beku.md` (`kiro.sesiLog`) |
+| Kiro wrote the product code; there is one session log per Kiro run, 206 in all | `docs/kiro/angka-beku.md` (`kiro.sesiLog`) |
 | One spec task = one Kiro session = one commit; the schema task took 74 seconds and 1.43 credits | `docs/kiro/sesi/P3-1-skema-db.md` |
 | A hook runs the matching test after every file Kiro writes; it caught a daylight-saving bug nobody was looking for | `docs/HOW-WE-USED-KIRO.md` "Hooks" |
 | Press X in the app and the skeleton draws itself, with the Kiro session that built each part | live demo |
-| Tempah is 57 % skeleton, Hadir 49 % | `docs/kiro/angka-beku.md` (from `packages/aplikasi/src/xray/peratus.json`) |
+| Tempah is 57 % skeleton, Hadir 48 % | `docs/kiro/angka-beku.md` (from `packages/aplikasi/src/xray/peratus.json`) |
 | Kiro made a third app from one command in 8 min 6 s for 5.73 credits | `docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md` |
 | Live demo with no password | <https://rangka.sasateguh.com/en> |
 

@@ -40,3 +40,25 @@
 ## Edited by Claude Code (orchestrator)
 
 - The prompt, this log, the `kredit.tsv` row; regenerated output only (`node scripts/angka-laman.mjs`, `pnpm xray:jana`).
+- **After the session, the second number freeze (J11, commit after `fdaabef`):** `docs/kiro/angka-beku.md` = a header line
+  `Frozen at commit fdaabef on 2026-12-02` + `node scripts/angka.mjs --md`; `docs/kiro/bahagian-kiro.md` = its header + `node
+  scripts/bahagian-kiro.mjs --md`.
+- **Frozen numbers filled in by Claude Code** (numbers and their dates only, every value copied from those two files; no sentence
+  rewritten otherwise):
+  - `README.md`: "How AI was used" 206 logs and 1,830.10 credits (this section was written by Kiro in `J12-1`); "What is in the box"
+    Hadir 48 %. `README.ms.md`: 206 logs. The video sentence Kiro wrote above keeps 189 on purpose.
+  - `docs/HOW-WE-USED-KIRO.md` (Kiro, `J12-2`): the numbers table (206 logs, 1,830.10 over 190 rows, requirements 10 + 14 + 14 + 11
+    + 4, spec tasks 22 + 24 + 36 + 34 with demo tasks 28 to 33 named as unticked, 273 test files, 37 browser scripts, 870 keys); one
+    new row `J9a–J16` (85.87 credits, the sum of the J9a-1 to J11-1 rows of `kredit.tsv`) in the credits-by-slice table, which now
+    adds up to 1,830.10; the sentence under that table; `claude-haiku-4.5` named in 21 logs (`grep -l`); the hook sentence (172 of
+    206, 51); the who-wrote-what table and the hook-failure list copied from `docs/kiro/bahagian-kiro.md`; Hadir 48 %.
+  - `AI_USAGE.md` (Kiro, `J12-5`): the tool table evidence cell, the frozen-set sentence, the who-wrote-what table (206, 934, 260 /
+    169, 170, 33), "Most of those 33", the `ls` comment.
+  - `docs/hantar/blog-devto.md` (Kiro, `J12-3`): 206 logs, 1,830.10 credits, 870 keys, Hadir 48 %.
+  - Claude Code's own texts: `docs/HANTAR.md` (206, 1,830.10, 190 rows, 172 / 51, 870 keys, Hadir 48 %, freeze commit
+    `fdaabef`), `docs/hantar/social-brief.md` (206, Hadir 48 %).
+- `docs/hantar/angka-lama.txt`: the first-freeze values (189 except after "had" / "ada", 1,744.23, 173 rows, 859 keys, 155 hook
+  logs) are now stale patterns; "Hadir 48 %" removed from the list because it is the current value again.
+- `scripts/semak-angka-teks.sh`: `docs/hantar/NARATOR.md` (the narration of the recorded video v2, which says "Hadir 49%") is left
+  out of the check, with a comment. `bash scripts/semak-angka-teks.sh`: LULUS (10 files).
+- Gallery (commit `fdaabef`): images 04, 06 and 08 captured again and caption 6 changed in `scripts/galeri/galeri.json`.

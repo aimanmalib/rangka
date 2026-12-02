@@ -1,6 +1,12 @@
 # Numbers that were true in an earlier draft and must not reappear in the submission texts (extended regex, one per line).
 # Read by scripts/semak-angka-teks.sh. Current values live in docs/kiro/angka-beku.md; this list only names the stale ones.
-Hadir 48 ?%
 170 (logs?|so far|session)
 1,594
 804 keys
+# First freeze (J6, 2cb87c7), stale since the second freeze (J11). The video lines "had 189 session logs" / "ada 189 log sesi"
+# name the commit the submitted video shows and stay; the pattern skips 'had 189' and 'ada 189' only.
+([^da] |[(*|])189\b
+1,744\.23
+173 rows
+859 keys
+155 (of the|logs record)

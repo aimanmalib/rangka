@@ -23,7 +23,7 @@ them, through the agent `rangka-dokumen`, which may write only document files (d
 | Document | Before 1 Dec 2026 | Now | Evidence |
 | --- | --- | --- | --- |
 | `README.md`, sections "How Kiro was used" and "How AI was used" | Claude Code | Kiro | session `J12-1` |
-| `README.md`, other sections | Claude Code | Claude Code (unchanged) | `README.md`, "How AI was used" |
+| `README.md`, other sections | Claude Code | Kiro rewrote the "Tests" paragraph and the video sentence in session `J11-1`; the rest is still Claude Code | `README.md`, "How AI was used"; session `J11-1` |
 | `docs/HOW-WE-USED-KIRO.md` | Claude Code | Kiro | session `J12-2`, with the orchestrator's named edits in that log |
 | `docs/hantar/blog-devto.md` | Claude Code | Kiro; the owner edits it before publishing | session `J12-3` |
 | `docs/kiro/WEB-SESSION-KIT.md` | did not exist | Kiro | session `J12-4` |

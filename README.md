@@ -120,8 +120,8 @@ The Kiro IDE and Kiro on the web were not used: no `IDE-*` or `WEB-*` session lo
 
 ## Tests
 
-Measured on 21 November 2026 on commit `406beaa` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
-**2,595 vitest tests in 259 files passed**, BM/EN message check 0 problems.
+Measured on 2 December 2026 on commit `6e9cbef` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
+**2,887 vitest tests in 273 files passed**, BM/EN message check 0 problems.
 
 - **Property-based tests:** 45 `*.property.test.ts` files with fast-check, one or more per correctness property in the specs. They
   found real bugs. Tempah P10 (two bookings at once on two connections) showed that the libsql driver kept a lock after `SQLITE_BUSY`,
@@ -166,7 +166,7 @@ Two AI tools worked on this repository in different roles, and a third made the 
 Kiro wrote the product code, through Kiro CLI with the `auto` and `claude-haiku-4.5` models and, for one module, Kiro Crew's Task
 Runner. Claude Code ran in an automated pipeline on my server. It wrote the task prompts, reviewed each change, ran the tests and
 made the small fixes listed in the session logs. It also drafted the first skeleton spec, which Kiro regenerated on 1 Dec 2026 in
-session `J3-1`. The narration of the demo video is an AI clone of my own voice made with ElevenLabs, declared on the video's end card.
+session `J3-1`. The narration of the demo video is an AI clone of my own voice made with ElevenLabs, declared on the video's end card. The demo video was recorded at commit `f54b257`, when the repository had 189 session logs, so its number cards show the counts of that day; the counts in this README come from `docs/kiro/angka-beku.md`.
 
 Kiro wrote the two README sections "How Kiro was used" and "How AI was used" in session `J12-1`, with the `rangka-dokumen` agent.
 Claude Code drafted the rest of this README and the other documents from the repo's logs and test results, unless

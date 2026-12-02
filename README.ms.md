@@ -73,7 +73,7 @@ nampak bilik itu dalam Tempah. Organisasi demo bengkel dan rumah hantu masih dit
 
 ## Ujian
 
-Diukur pada 21 November 2026 atas komit `406beaa` (gerbang di Depot CI): lint, semakan jenis dan **2,595 ujian vitest dalam 259 fail
+Diukur pada 2 Disember 2026 atas komit `6e9cbef` (gerbang di Depot CI): lint, semakan jenis dan **2,887 ujian vitest dalam 273 fail
 lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 31 skrip ujian pelayar WebKit (iPhone 13, 320 px,
 1440 px, BM dan EN). Ujian sifat menemui pepijat sebenar, contohnya tempahan merentas pertukaran waktu musim panas yang diterima walaupun
 slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/angka.mjs --md` atau dari larian yang dinamakan.
@@ -94,7 +94,7 @@ menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. 
 ini daripada log dan keputusan ujian repo. Ia juga menderaf spec pertama, yang dijana semula oleh Kiro daripada kod pada 1 Dis 2026
 (sesi `J3-1`). Penganjur meminta kerja alat AI lain dibina semula oleh Kiro dan didedahkan (forum 45975); pembahagian Kiro /
 Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo ialah rekaan. Log: `docs/kiro/sesi/` (189 log),
-kredit: `docs/kiro/kredit.tsv`.
+kredit: `docs/kiro/kredit.tsv`. Video demo dirakam pada komit `f54b257`, ketika repositori ada 189 log sesi, jadi kad nombor dalam video menunjukkan kiraan hari itu; kiraan dalam README ini datang dari `docs/kiro/angka-beku.md`.
 
 ## Lesen
 

@@ -1926,3 +1926,7 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `scripts/semak-angka-teks.sh` LULUS; `e2e/laluan_juri.py --hanya-hadir` 8/8 on new demo copies before the session.
 - **Rollback:** `git revert` the freeze commit (the texts and `angka-beku.md` return to the first set) and redeploy the laman at the
   previous tag with `bash deploy/deploy.sh --apl laman --rollback`.
+- **Addendum (same day, J11-2):** the first deploy of the freeze (`cd8460d`) showed "1,830.1" credits on the judges' page because
+  the page formatted every number with at most two decimals. Kiro (session `J11-2`, 4.24 credits) moved the decimals per number into
+  `apps/laman/konfig.json` (`perpuluhan`), and the numbers were frozen again at `b209007`: 207 session logs, 1,834.34 credits over
+  191 rows; every other value is unchanged. The texts, gallery 08 and the three apps carry this set.

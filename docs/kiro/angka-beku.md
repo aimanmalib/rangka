@@ -1,4 +1,4 @@
-Frozen at commit fdaabef on 2026-12-02 (second freeze, J11): `node scripts/angka.mjs --md` on that commit's tree. Only `kiro.sesiLog`, `kiro.kredit.baris` and `kiro.kredit.jumlah` may grow after it (later Kiro document sessions).
+Frozen at commit b209007 on 2026-12-02 (second freeze, J11): `node scripts/angka.mjs --md` on that commit's tree. Only `kiro.sesiLog`, `kiro.kredit.baris` and `kiro.kredit.jumlah` may grow after it (later Kiro document sessions).
 
 | Number | Value | Source |
 |---|---|---|
@@ -8,10 +8,10 @@ Frozen at commit fdaabef on 2026-12-02 (second freeze, J11): `node scripts/angka
 | `kiro.ejen` | 2 | `.kiro/agents/*.json` |
 | `kiro.hooks` | 2 | `.kiro/hooks/*.json` |
 | `kiro.kredit.abaikan` | - | `docs/kiro/kredit.tsv` |
-| `kiro.kredit.baris` | 190 | `docs/kiro/kredit.tsv` |
-| `kiro.kredit.jumlah` | 1830.1 | `docs/kiro/kredit.tsv` |
+| `kiro.kredit.baris` | 191 | `docs/kiro/kredit.tsv` |
+| `kiro.kredit.jumlah` | 1834.34 | `docs/kiro/kredit.tsv` |
 | `kiro.mcpAlat` | 4 | `packages/mcp-rangka/src/**/*.ts` |
-| `kiro.sesiLog` | 206 | `docs/kiro/sesi/*.md` |
+| `kiro.sesiLog` | 207 | `docs/kiro/sesi/*.md` |
 | `kiro.steering` | 4 | `.kiro/steering/*.md` |
 | `peratusRangka.hadir.aplikasi.baris` | 9025 | `packages/aplikasi/src/xray/peratus.json` |
 | `peratusRangka.hadir.aplikasi.fail` | 128 | `packages/aplikasi/src/xray/peratus.json` |

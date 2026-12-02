@@ -10,3 +10,7 @@
 173 rows
 859 keys
 155 (of the|logs record)
+# Intermediate freeze at fdaabef (J11 before the credit-format fix J11-2), live on the judges page for under an hour.
+1,830\.10
+\b206 (session )?logs
+206 in all

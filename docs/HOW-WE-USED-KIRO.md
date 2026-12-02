@@ -10,15 +10,15 @@ account on every commit because the pipeline commits Kiro's work.
 Kiro CLI 2.37.0 runs headless on my server: `kiro-cli chat --no-interactive --agent rangka --trust-tools=<narrow list>`, one spec task
 per run, on my own Kiro account. A second tool, Claude Code, wrote the task prompts and drafted the first spec (Kiro regenerated it on 1 Dec 2026), ran Kiro, reviewed the result,
 ran the tests and deployed. My build gate refuses any change under `apps/`, `packages/`, `konsep/` or `powers/` that does not come with
-a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **206 session logs**. Each one has the
+a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **207 session logs**. Each one has the
 prompt, the model, the start and end time, the credits, the files Kiro wrote, the hook output and anything Claude Code changed by hand.
 
 ## The numbers
 
 | What | Value | Source |
 | --- | --- | --- |
-| Kiro session logs | 206 | `docs/kiro/sesi/*.md` |
-| Credits logged | 1,830.10 over 190 rows | `docs/kiro/kredit.tsv` |
+| Kiro session logs | 207 | `docs/kiro/sesi/*.md` |
+| Credits logged | 1,834.34 over 191 rows | `docs/kiro/kredit.tsv` |
 | Specs | 5 (`rangka-teras`, `tempah`, `hadir`, `demo`, `pinjam`) | `.kiro/specs/` |
 | Requirements | 10 + 14 + 14 + 11 + 4 | `## R<n>` headings in each `requirements.md` |
 | Correctness properties | Tempah 16, Hadir 19, demo 10, skeleton 3 (48) | each `design.md` |
@@ -43,10 +43,10 @@ Where the credits went, by slice (summed from `docs/kiro/kredit.tsv`):
 | P13–P14 | live quality sweep and fixes, Kiro Crew, repo numbers script | 64.17 |
 | P20 | link-preview metadata and the social card script | 11.56 |
 | J1–J4 | jury round 2: judge path and demo buttons, judge page, skeleton spec regenerated, who-wrote-what script, Kiroween touches | 138.25 |
-| J9a–J16 | jury round 3: seed password on the server, one Open Hadir session per demo copy, join the scanned demo copy, documents by the `rangka-dokumen` agent, judge page hero and Receipts, the vibe-against-spec experiment, README before the second freeze | 85.87 |
+| J9a–J16 | jury round 3: seed password on the server, one Open Hadir session per demo copy, join the scanned demo copy, documents by the `rangka-dokumen` agent, judge page hero and Receipts, the vibe-against-spec experiment, README before the second freeze, two decimals for credits on the judges' page | 90.11 |
 
-The sessions after the first freeze (J9a-1 to J11-1) are in these tables since the second freeze on 2 Dec 2026
-(`docs/kiro/angka-beku.md`, commit `fdaabef`).
+The sessions after the first freeze (J9a-1 to J11-2) are in these tables since the second freeze on 2 Dec 2026
+(`docs/kiro/angka-beku.md`, commit `b209007`).
 
 ## CLI, Crew and IDE
 
@@ -149,8 +149,8 @@ Both custom agents (`.kiro/agents/rangka.json` and `rangka-dokumen.json`) run th
 - `agentSpawn`: the i18n check. It is configured but never fired in a headless V2 session (decision D12); it did run in the V3 session
   that used the power (D16).
 
-Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 2 Dec 2026: 172 of the 206 session logs
-name the `postToolUse` hook (or "agent hooks") or quote its `[kait]` lines, and in 51 of them the session log records that the hook
+Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 2 Dec 2026: 173 of the 207 session logs
+name the `postToolUse` hook (or "agent hooks") or quote its `[kait]` lines, and in 52 of them the session log records that the hook
 reported a failing or timed-out check, by the rule printed in the table two sections below (the list of those sessions is there too).
 That is a floor, not a full count: the raw hook output (`KAIT_LOG`, not in the repository) shows failures in more sessions than the
 logs record. Example from `P7-14`:
@@ -218,21 +218,21 @@ include Claude Code's work.
 
 | Measure | Value | Rule |
 |---|---|---|
-| `sesi.log` | 206 | Files `*.md` directly in `docs/kiro/sesi/`. |
+| `sesi.log` | 207 | Files `*.md` directly in `docs/kiro/sesi/`. |
 | `produk.failKini` | 934 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
-| `kiro.failDinamai` | 260 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
-| `kiro.failDinamaiMasihAda` | 244 | Of those, the files that exist in the working tree now. |
-| `kiro.logBentukPendek` | 169 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
-| `claude.logBahagian` | 170 | Logs with an "Edited by Claude Code" section. |
-| `claude.sebutan` | 63 | Product paths (file or short form) in those sections, once per log; listed below. |
-| `claude.failBerbeza` | 33 | Distinct file paths among them. |
-| `hook.logPostToolUse` | 172 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
-| `hook.logGagal` | 51 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
+| `kiro.failDinamai` | 262 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
+| `kiro.failDinamaiMasihAda` | 246 | Of those, the files that exist in the working tree now. |
+| `kiro.logBentukPendek` | 170 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
+| `claude.logBahagian` | 171 | Logs with an "Edited by Claude Code" section. |
+| `claude.sebutan` | 65 | Product paths (file or short form) in those sections, once per log; listed below. |
+| `claude.failBerbeza` | 35 | Distinct file paths among them. |
+| `hook.logPostToolUse` | 173 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
+| `hook.logGagal` | 52 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
 
 The full list of product paths Claude Code named in its "Edited by Claude Code" sections, one row per log with the quoted line, is
-in [docs/kiro/bahagian-kiro.md](kiro/bahagian-kiro.md) (63 rows, 33 distinct file paths).
+in [docs/kiro/bahagian-kiro.md](kiro/bahagian-kiro.md) (65 rows, 35 distinct file paths).
 
-Sessions whose log records that the `postToolUse` hook reported a failing or timed-out check (a floor, see above): J1-1-cta-juri, J1-2-hari-penuh, J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J10-1-sertai-sesi-demo, J10-2-penanda-xray-sertai, J15-2-eksperimen-spec, J16-1-wira-xray-resit, J16-3-resit-telefon-kapsyen, J2-1-halaman-juri, J2-2-halaman-juri-baiki, J9a-1-kata-benih-pelayan, P11b-20-demo-butang, P12-1-alat-set-semula, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P6-9-grid-semakan-reka, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P7-7-bar-tempah-panel, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-18-mesej-hadir, P9-35-pastikan-dibenarkan, P9-4-hadir-jana-kulit, P9-42-saya-semakan, P9-5-hasil-ke-teras, P9-50-zon-ke-teras, P9-7-panel-ke-ui, P9-9-layout-ke-aplikasi.
+Sessions whose log records that the `postToolUse` hook reported a failing or timed-out check (a floor, see above): J1-1-cta-juri, J1-2-hari-penuh, J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J10-1-sertai-sesi-demo, J10-2-penanda-xray-sertai, J11-2-kredit-dua-perpuluhan, J15-2-eksperimen-spec, J16-1-wira-xray-resit, J16-3-resit-telefon-kapsyen, J2-1-halaman-juri, J2-2-halaman-juri-baiki, J9a-1-kata-benih-pelayan, P11b-20-demo-butang, P12-1-alat-set-semula, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P6-9-grid-semakan-reka, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P7-7-bar-tempah-panel, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-18-mesej-hadir, P9-35-pastikan-dibenarkan, P9-4-hadir-jana-kulit, P9-42-saya-semakan, P9-5-hasil-ke-teras, P9-50-zon-ke-teras, P9-7-panel-ke-ui, P9-9-layout-ke-aplikasi.
 
 How to read the Claude Code list: each row quotes the log line that names the path. Most rows are deletions (Kiro cannot delete
 files), formatter runs, dependencies added before a session, ticked task boxes, generated output, or files only read to check a

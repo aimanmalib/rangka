@@ -63,7 +63,7 @@ No sign-up and no password. Each visitor gets a private copy of a fictional scho
 to share and attendance to take. Rangka puts both jobs on a phone, in two languages, with the opening hours, slot length and
 approval rules in a settings screen. No school uses it yet. I say so again under Limitations.
 
-**Technological Implementation.** Kiro wrote the product code from five specs. There are 206 session logs in the repository, each
+**Technological Implementation.** Kiro wrote the product code from five specs. There are 207 session logs in the repository, each
 with its prompt, model, time and credits. A custom agent, hooks, our own MCP server, a Kiro power and Kiro Crew's Task Runner each
 did real work. "How Kiro was used" below answers every question in the rules.
 
@@ -114,8 +114,8 @@ recorded run: 8 minutes 6 seconds and 5.73 credits.
 Kiro wrote the product code. I did not type it, and I want to be plain about how it was made.
 
 Kiro CLI runs headless on my server as the custom agent `rangka`, usually one spec task per run. A build gate rejects any change
-under `apps/` or `packages/` that has no new Kiro session log beside it. The 206 logs are in `docs/kiro/sesi/`.
-`docs/kiro/kredit.tsv` adds up to 1,830.10 credits.
+under `apps/` or `packages/` that has no new Kiro session log beside it. The 207 logs are in `docs/kiro/sesi/`.
+`docs/kiro/kredit.tsv` adds up to 1,834.34 credits.
 
 A second AI tool, Claude Code, ran the pipeline around Kiro. It wrote the task prompts, read each diff, ran the tests and deployed.
 It also drafted the first spec, which Kiro regenerated on 1 December 2026 in session `J3-1`. The organisers' guidance is that work
@@ -178,7 +178,7 @@ list, the run refused it and Kiro said so in its report. That kept each session 
 
 **Agent hooks.** The agent runs three hooks through one script, `scripts/kait/kait.mjs`. `postToolUse` fires after every file Kiro
 writes and runs only the matching check: the language-key check for message files, vitest for the package or app that changed.
-`stop` runs the language check and the typecheck. 172 of the 206 session logs record the hook, and 51 of them record it reporting a
+`stop` runs the language check and the typecheck. 173 of the 207 session logs record the hook, and 52 of them record it reporting a
 failing or timed-out check (`docs/kiro/bahagian-kiro.md`). The daylight-saving bug first appeared as
 `[kait] Error: Property failed after 14 tests` in one of them. `agentSpawn` never fired in a headless V2 session, and the two IDE
 hook files in `.kiro/hooks/` have not run in the IDE. I say so in the repo.
@@ -268,8 +268,8 @@ next-intl · zod · fast-check · vitest · playwright · biome · pnpm
 | 30-second code | `apps/hadir/konfig.json` → `saatPutaran` |
 | 24 hours per demo copy | `.kiro/specs/demo/requirements.md` (expiry from settings, default 24 h) |
 | 57 % and 48 % skeleton | `packages/aplikasi/src/xray/peratus.json`, frozen in `docs/kiro/angka-beku.md` |
-| 206 logs, 1,830.10 credits (190 rows), 870 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `fdaabef`, second freeze) |
-| 172 logs record the hook, 51 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
+| 207 logs, 1,834.34 credits (191 rows), 870 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `b209007`, second freeze) |
+| 173 logs record the hook, 52 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
 | 8 min 6 s and 5.73 credits for Pinjam | `docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md`, `docs/kiro/kredit.tsv` |
 | 74 s and 1.43 credits; 8.12 credits and 26 failing tests | `docs/kiro/sesi/P3-1-skema-db.md`, `docs/kiro/sesi/P3-2-tetapan-audit.md` |
 | about 7.5 credits for three concept sketches | `docs/kiro/kredit.tsv` row P1 (16.45 = steering 0.92 + sketch K1 ~2.5 + K2/K3 ~5 + polish ~8) |

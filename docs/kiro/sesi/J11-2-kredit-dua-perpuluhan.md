@@ -47,3 +47,12 @@ format), and OK on the 3 writes after Kiro changed that test.
 
 - `npx biome check --write` on `apps/laman/src/lib/konfigLaman.ts` and `apps/laman/src/lib/halamanUtama.test.ts` (line wrapping
   only). The prompt, this log, the `kredit.tsv` row; regenerated output only (`node scripts/angka-laman.mjs`, `pnpm xray:jana`).
+- **The freeze again, after this session:** `docs/kiro/angka-beku.md` = `Frozen at commit b209007 on 2026-12-02` + `node
+  scripts/angka.mjs --md` (only `kiro.sesiLog`, `kiro.kredit.baris`, `kiro.kredit.jumlah` differ from the `fdaabef` freeze);
+  `docs/kiro/bahagian-kiro.md` regenerated. In the places listed in the J11-1 log, Claude Code replaced the `fdaabef` values with
+  these: 207 session logs, 1,834.34 credits over 191 rows (`README.md`, `README.ms.md`, `docs/HOW-WE-USED-KIRO.md`, `AI_USAGE.md`,
+  `docs/hantar/blog-devto.md`, `docs/HANTAR.md`, `docs/hantar/social-brief.md`); the slice row `J9a–J16` 90.11 (sum of the J9a-1 to
+  J11-2 rows); "J9a-1 to J11-2" and commit `b209007` under the slice table; hook 173 of 207, 52; who-wrote-what 262 / 170, 171, 35
+  and the hook-failure list from `bahagian-kiro.md`; `docs/HANTAR.md` freeze commit `b209007`. Gallery 08 rendered again
+  (`scripts/galeri/susun.py`). `docs/hantar/angka-lama.txt` lists the `fdaabef` values as stale. In the J11-1 log, one note
+  appended and the model name in one line replaced by "the small-model count" (so the log does not add itself to that count).

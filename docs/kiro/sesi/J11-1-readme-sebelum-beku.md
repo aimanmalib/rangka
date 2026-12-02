@@ -50,7 +50,7 @@
   - `docs/HOW-WE-USED-KIRO.md` (Kiro, `J12-2`): the numbers table (206 logs, 1,830.10 over 190 rows, requirements 10 + 14 + 14 + 11
     + 4, spec tasks 22 + 24 + 36 + 34 with demo tasks 28 to 33 named as unticked, 273 test files, 37 browser scripts, 870 keys); one
     new row `J9a–J16` (85.87 credits, the sum of the J9a-1 to J11-1 rows of `kredit.tsv`) in the credits-by-slice table, which now
-    adds up to 1,830.10; the sentence under that table; `claude-haiku-4.5` named in 21 logs (`grep -l`); the hook sentence (172 of
+    adds up to 1,830.10; the sentence under that table; the small-model count (21 logs name it, `grep -l`); the hook sentence (172 of
     206, 51); the who-wrote-what table and the hook-failure list copied from `docs/kiro/bahagian-kiro.md`; Hadir 48 %.
   - `AI_USAGE.md` (Kiro, `J12-5`): the tool table evidence cell, the frozen-set sentence, the who-wrote-what table (206, 934, 260 /
     169, 170, 33), "Most of those 33", the `ls` comment.
@@ -62,3 +62,6 @@
 - `scripts/semak-angka-teks.sh`: `docs/hantar/NARATOR.md` (the narration of the recorded video v2, which says "Hadir 49%") is left
   out of the check, with a comment. `bash scripts/semak-angka-teks.sh`: LULUS (10 files).
 - Gallery (commit `fdaabef`): images 04, 06 and 08 captured again and caption 6 changed in `scripts/galeri/galeri.json`.
+- **Note added after J11-2 (same day):** the first deploy of this freeze (`cd8460d`) showed the credits as "1,830.1" on the judges'
+  page. Kiro fixed that in session `J11-2`, and the numbers were frozen again at `b209007`. The values above (206 logs, 1,830.10
+  credits, 190 rows and the counts that follow from them) were then replaced in the same places; the J11-2 log lists the new values.

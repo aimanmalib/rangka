@@ -7,6 +7,8 @@ export const konfig = muatKonfig(konfigMentah);
 export interface TetapanPinjaman {
   readonly hariLalai: number;
   readonly hariMaks: number;
+  /** Most units one loan may take. */
+  readonly unitMaks: number;
 }
 
 /** Typed `tetapan.pinjaman` from `konfig.json` (the file is the single source; nothing is hard-coded here). */

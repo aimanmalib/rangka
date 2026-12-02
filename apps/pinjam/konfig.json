@@ -13,6 +13,6 @@
     "warnaLatar": "#F3F5F2"
   },
   "tetapan": {
-    "pinjaman": { "hariLalai": 7, "hariMaks": 30 }
+    "pinjaman": { "hariLalai": 7, "hariMaks": 30, "unitMaks": 5 }
   }
 }

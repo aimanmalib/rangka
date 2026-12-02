@@ -31,6 +31,9 @@ export function bolehPinjam(
   had: number,
 ): boolean {
   return (
-    Number.isInteger(bilangan) && bilangan >= 1 && bilangan <= had && bilangan <= stokTersedia(kuantiti, pinjaman, sekarang)
+    Number.isInteger(bilangan) &&
+    bilangan >= 1 &&
+    bilangan <= had &&
+    bilangan <= stokTersedia(kuantiti, pinjaman, sekarang)
   );
 }

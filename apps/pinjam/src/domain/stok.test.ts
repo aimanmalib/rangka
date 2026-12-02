@@ -31,15 +31,20 @@ describe("stokTersedia", () => {
 
   it("property: within 0..kuantiti, and equals the reference count", () => {
     fc.assert(
-      fc.property(fc.integer({ min: 0, max: 50 }), fc.array(arbPinjaman, { maxLength: 10 }), fc.integer({ min: 0, max: 1000 }), (k, p, t) => {
-        const r = stokTersedia(k, p, t);
-        const keluar = p
-          .filter((x) => x.mulaPada <= t && !(typeof x.dipulangkanPada === "number" && x.dipulangkanPada <= t))
-          .reduce((a, x) => a + x.bilangan, 0);
-        expect(r).toBe(Math.max(0, k - keluar));
-        expect(r).toBeGreaterThanOrEqual(0);
-        expect(r).toBeLessThanOrEqual(k);
-      }),
+      fc.property(
+        fc.integer({ min: 0, max: 50 }),
+        fc.array(arbPinjaman, { maxLength: 10 }),
+        fc.integer({ min: 0, max: 1000 }),
+        (k, p, t) => {
+          const r = stokTersedia(k, p, t);
+          const keluar = p
+            .filter((x) => x.mulaPada <= t && !(typeof x.dipulangkanPada === "number" && x.dipulangkanPada <= t))
+            .reduce((a, x) => a + x.bilangan, 0);
+          expect(r).toBe(Math.max(0, k - keluar));
+          expect(r).toBeGreaterThanOrEqual(0);
+          expect(r).toBeLessThanOrEqual(k);
+        },
+      ),
     );
   });
 });

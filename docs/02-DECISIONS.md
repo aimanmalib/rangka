@@ -1960,7 +1960,10 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `docker exec` probe, so the deploy path does not depend on these numbers.
 - **Measured (before):** 0 of 3 containers followed the policy; the probes cost 0.026 CPU cores over 300 s (about 0.17 CPU-seconds
   per probe, 47 probes). One `http.get` run costs about 0.07 CPU-seconds against 0.12 for `fetch` (node 22 slim). A test container
-  built with `--start-interval=2s` turned healthy in 3 s. Expected after: about 0.004 cores. The numbers after the deploy are added
-  here when the three apps run the new image.
+  built with `--start-interval=2s` turned healthy in 3 s. Expected after: about 0.004 cores.
+- **Measured (after, 2 Dec 2026 02:10–02:23 UTC, image `10016e0`):** deployed one app at a time with `deploy/deploy.sh` (laman,
+  tempah, hadir). Each container turned healthy 3 s after start (first passing probe 3.4 s, 3.5 s and 3.4 s after `StartedAt`);
+  no rollback was needed and all three URLs in `deploy/urls.txt` answer 200. 3 of 3 containers follow the policy. Over 300 s the
+  probes cost 0.003 CPU cores (0.88 CPU-seconds, 7 probes, about 0.13 CPU-seconds per probe), down from 0.026: about 89 % less.
 - **Rollback:** `bash deploy/deploy.sh --apl <app> --rollback` per app (image `:undur`); in code, `git revert` this commit and
   deploy as usual.

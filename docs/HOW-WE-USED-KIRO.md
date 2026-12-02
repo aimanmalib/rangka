@@ -44,7 +44,7 @@ Where the credits went, by slice (summed from `docs/kiro/kredit.tsv`):
 | P20 | link-preview metadata and the social card script | 11.56 |
 | J1–J4 | jury round 2: judge path and demo buttons, judge page, skeleton spec regenerated, who-wrote-what script, Kiroween touches | 138.25 |
 
-Sessions after the freeze (J9a-1, J9-1, J10-1, J10-2 and the J12 document sessions) are logged in `docs/kiro/sesi/`
+Sessions after the freeze (J9a-1, J9-1, J10-1, J10-2, the J12 document sessions, J15-1 and J15-2) are logged in `docs/kiro/sesi/`
 with credit rows in `docs/kiro/kredit.tsv`. They are not in these tables until the second freeze.
 
 ## CLI, Crew and IDE
@@ -110,6 +110,32 @@ They found real bugs:
 - **Tempah P6** generators widened ranges without checking for clock changes; a London date failed and the generator was fixed (D32).
 
 For every fix the logs show a sabotage check: put the bug back and the property test turns red.
+
+## Vibe prompt against spec: one small experiment
+
+Session J15 built one small task twice from the same `main` commit (`db2b466`): the Pinjam stock rule, pure domain code in
+`apps/pinjam/src/domain/stok.ts` with one owner setting, with the same task text in both runs. The vibe run used one free prompt and no
+spec (`eksperimen/vibe`, log `J15-1-eksperimen-vibe.md`). The spec run used the spec workflow (`eksperimen/spec`, log
+`J15-2-eksperimen-spec.md`). Both branches are throw-away and are not merged into main. Claude Code wrote a hidden acceptance check of
+14 tests before both runs and never showed it to Kiro; after each run it ran that check, then `biome check` and typecheck.
+
+| Measure | Vibe (J15-1) | Spec (J15-2) |
+| --- | --- | --- |
+| Credits metered | 1.51 | 5.21 |
+| Minutes (wall clock) | 6.3 | 6.7 |
+| Hidden acceptance tests failed on the first run | 0 of 14 | 0 of 14 |
+| Lines changed in review (formatter only, no logic) | +18 −10 (2 files) | +21 −14 (1 file) |
+| Lines Kiro wrote: spec / code / tests (number of tests) | 0 / 36 / 81 (7 tests, 2 of them properties) | 123 / 42 / 288 (26 tests, 10 of them properties) |
+
+Both runs passed all 14 hidden checks on the first run, and both needed only a formatter pass. The spec run cost about 3.5 times the
+credits for about the same minutes. It wrote a spec and far more tests, including property tests taken from the design (S1 to S7). This
+is one task, run once per way, and the task was small and its prompt was already precise. It shows cost and test depth. It does not show
+that one way gives fewer bugs. Each count of code lines is the new `stok.ts` only; both runs also changed `apps/pinjam/konfig.json` and
+`apps/pinjam/src/konfig.ts` by a few lines, and the spec count is `requirements.md` 57, `design.md` 51 and `tasks.md` 15.
+
+Two things the logs record: in the spec run the three spec files were written in one batch (all within 0.1 s), not as separate
+phases with a review between them; and Kiro's report said the `pinjam-stok` spec folder already existed, which the git history shows is
+false (no commit had touched it before the run).
 
 ## Hooks
 

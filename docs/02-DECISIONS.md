@@ -1895,3 +1895,17 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `backdrop-filter` (house rule: animated filters crash WebKit).
 - **Rollback:** `bash deploy/deploy.sh --apl laman --rollback` (the previous image `rangka-laman:b2d089c`), or revert the J16 commits;
   the `-tanpa` pictures are unused files without the code.
+
+## D118: One measured vibe-against-spec comparison, kept on two throw-away branches (2 Dec 2026, jury round 3 J15, Kiro sessions J15-1 to J15-3)
+
+- **Decision:** the same small task (the Pinjam stock rule: `stokTersedia`, `bolehPinjam`, setting `tetapan.pinjaman.unitMaks`)
+  was built twice by Kiro from `main` at `db2b466`: once from one free prompt with no spec (`eksperimen/vibe`, J15-1), once
+  through the spec workflow (`eksperimen/spec`, J15-2, spec `pinjam-stok`). Both branches are pushed as evidence and are **not
+  merged**: the feature freeze of 28 Nov holds, so main gains no product code. Both runs were judged by one hidden acceptance
+  check (14 tests, written by Claude Code before both runs, same sha256 on both branches), `biome check` and typecheck. The
+  results go into `docs/HOW-WE-USED-KIRO.md` (J15-3, Kiro through `rangka-dokumen`) and later one sentence in `docs/HANTAR.md` (J14).
+- **Why:** the rules ask how the spec workflow compared to vibe coding; the text so far said no controlled comparison was run.
+- **Measured:** vibe 1.51 credits, 6.3 min, 0/14 acceptance failures, formatter-only review (+18 −10), 117 lines in two new files (7 tests); spec
+  5.21 credits, 6.7 min, 0/14 failures, formatter-only review (+21 −14), 123 spec lines + 330 lines in three new files (26 tests).
+  One task and one run per arm: it measures cost and test depth, not defect rates.
+- **Rollback:** delete the two branches and the new section of HOW-WE-USED-KIRO; main has no code from the experiment.

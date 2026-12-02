@@ -185,3 +185,6 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-01	J16-2	3.12	2233.27	meter sesi Kiro + kiro-cli /usage	laman: pulih kunci lokaliti konfig.json yang J16-1 buang, format biome, ujian muat konfig sebenar (auto, --agent rangka V2); 1763.61 → 1766.73/4000
 2026-12-01	J16-3	4.70	2228.57	meter sesi Kiro + kiro-cli /usage	laman: Receipts pada telefon 320 px (blok setiap baris), sebaris garis dasar, tanda peratus, satu kapsyen wira (auto, --agent rangka V2); 1766.73 → 1771.43/4000
 2026-12-01	J16-4	1.19	2227.37	meter sesi Kiro + kiro-cli /usage	laman: biome-ignore beralasan untuk peranan jadual Receipts, susun import ujian (auto, --agent rangka V2); 1771.43 → 1772.63/4000
+2026-12-02	J15-1	1.51	2225.87	meter sesi Kiro + kiro-cli /usage	eksperimen vibe: aturan stok Pinjam dari satu prompt bebas tanpa spec, cawangan buangan eksperimen/vibe (auto, --agent rangka V2); 1772.63 → 1774.13/4000
+2026-12-02	J15-2	5.21	2220.65	meter sesi Kiro + kiro-cli /usage	eksperimen spec: aturan stok Pinjam melalui aliran spec pinjam-stok, cawangan buangan eksperimen/spec (auto, --agent rangka V2); 1774.13 → 1779.35/4000
+2026-12-02	J15-3	0.98	2219.67	meter sesi Kiro + kiro-cli /usage	HOW-WE-USED-KIRO: jadual eksperimen vibe lawan spec dari log J15-1 dan J15-2 (auto, --agent rangka-dokumen V2); 1779.35 → 1780.33/4000

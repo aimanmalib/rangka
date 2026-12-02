@@ -1946,3 +1946,21 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `packages/teras/mesej/en.json`.
 - **Rollback:** `git revert` the J14 commit; v3 returns. If an owner IDE or web session is logged later, its sentence is added from
   that log only.
+
+## D121: The shared Dockerfile healthcheck follows the host policy for web containers (2 Dec 2026, host housekeeping, Claude Code)
+
+- **Decision:** the one `HEALTHCHECK` in `Dockerfile` (used by `rangka-laman`, `rangka-tempah` and `rangka-hadir`) probes every
+  120 s instead of 30 s, keeps `--timeout=5s` and `--retries=3`, waits `--start-period=30s` and probes every 2 s inside it
+  (`--start-interval=2s`), and runs `require('http').get(...)` instead of `fetch(...)`. Only a direct 200 on `/en` counts:
+  `node:http` does not follow redirects, and the three apps answer `/en` with 200 today. `scripts/semak-sihat.test.mjs` checks the
+  flags and runs the probe against a stub server (200 = exit 0; 500, 307 and a closed port = exit 1). No product code changes.
+- **Why:** the host's healthcheck policy (class `web`: 120 s; start period at least 30 s; start interval at most 3 s) applies to
+  every container whose traffic goes through a traefik file route, where the health status does not steer traffic and an uptime
+  check runs every 5 minutes. The start interval keeps a deploy as fast as before. `deploy/deploy.sh` waits with its own
+  `docker exec` probe, so the deploy path does not depend on these numbers.
+- **Measured (before):** 0 of 3 containers followed the policy; the probes cost 0.026 CPU cores over 300 s (about 0.17 CPU-seconds
+  per probe, 47 probes). One `http.get` run costs about 0.07 CPU-seconds against 0.12 for `fetch` (node 22 slim). A test container
+  built with `--start-interval=2s` turned healthy in 3 s. Expected after: about 0.004 cores. The numbers after the deploy are added
+  here when the three apps run the new image.
+- **Rollback:** `bash deploy/deploy.sh --apl <app> --rollback` per app (image `:undur`); in code, `git revert` this commit and
+  deploy as usual.

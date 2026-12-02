@@ -46,9 +46,11 @@ VOLUME /data
 USER node
 EXPOSE 3000
 
-# slim image has no curl/wget: use node's global fetch
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/en').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"]
+# Host healthcheck policy for web containers (D121): probe every 120 s, but every 2 s while the container starts, so a deploy
+# still turns healthy in seconds. The slim image has no curl/wget; node:http is cheaper per probe than fetch and does not follow
+# redirects, so only a direct 200 counts. Tested by scripts/semak-sihat.test.mjs.
+HEALTHCHECK --interval=120s --timeout=5s --start-period=30s --start-interval=2s --retries=3 \
+  CMD ["node", "-e", "require('http').get('http://127.0.0.1:3000/en',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
 
 # standalone server lives at /app/apps/<APP>/server.js (not WORKDIR-relative)
 CMD ["sh", "-c", "exec node /app/apps/$APP/server.js"]

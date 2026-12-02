@@ -3,6 +3,13 @@
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The container healthcheck probes every 120 s (every 2 s while starting) with `node:http` instead of `fetch`, following the
+  host policy for web containers (D121).
+
 ## [0.1.0] - 2026-11-21
 
 First version, built for the Kiroween 2026 hackathon (Skeleton Crew).

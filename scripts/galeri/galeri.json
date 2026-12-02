@@ -121,7 +121,7 @@
           "label": "a haunted house"
         }
       ],
-      "kapsyen": "One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house. Name, colour and hours are settings, and the haunted house added no code. The workshop and the haunted house start with no rooms until their admin adds some.",
+      "kapsyen": "One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house. Name, colour and hours are settings, and the haunted house added no code. The haunted house has three fictional rooms and two evening bookings, one waiting for approval; the workshop starts with no rooms until its admin adds some.",
       "sumber": "packages/teras/benih.json (three organisations), decision D92"
     },
     {

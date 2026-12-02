@@ -10,6 +10,7 @@ import {
   lokalitiLalaiLaman,
   navigasiUntuk,
   pengepalaLaman,
+  pilihanAngka,
   sahkanKonfigLaman,
   urlAsasTempah,
   urlDemoLaman,
@@ -48,6 +49,7 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
       sesi: "https://a.example.test/s",
     },
     lokaliti: { lalai: ubah.lalai ?? "ms" },
+    perpuluhan: { kredit: 2 },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
     pwa: pwaFixture(),
   };
@@ -306,6 +308,46 @@ describe("sahkanKonfigLaman: pwa", () => {
   });
   it("rejects a missing pwa section", () => {
     expect(() => sahkanKonfigLaman(mentah({ pwa: undefined }))).toThrow(/pwa/);
+  });
+});
+
+describe("pilihanAngka and sahkanKonfigLaman: perpuluhan", () => {
+  const k = fixture();
+  const pilih = (kunci: string) => pilihanAngka(kunci, k);
+
+  it("a listed key shows its fixed decimals in en and ms", () => {
+    expect(new Intl.NumberFormat("en", pilih("kredit")).format(1830.1)).toBe("1,830.10");
+    expect(new Intl.NumberFormat("en", pilih("kredit")).format(12.5)).toBe("12.50");
+    expect(new Intl.NumberFormat("ms", pilih("kredit")).format(1830.1)).toBe(
+      new Intl.NumberFormat("ms", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(1830.1),
+    );
+    expect(new Intl.NumberFormat("ms", pilih("kredit")).format(1830.1)).toMatch(/[.,]10$/);
+  });
+  it("an unlisted key keeps the default options", () => {
+    expect(pilih("sesiLog")).toEqual({ maximumFractionDigits: 2 });
+    expect(new Intl.NumberFormat("en", pilih("sesiLog")).format(206)).toBe("206");
+  });
+  it("does not treat inherited object keys as listed", () => {
+    expect(pilih("toString")).toEqual({ maximumFractionDigits: 2 });
+  });
+  it("reads the number of decimals from the config, not from the function", () => {
+    expect(pilihanAngka("kredit", { perpuluhan: { kredit: 3 } })).toEqual({
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3,
+    });
+    expect(sahkanKonfigLaman(mentah({ perpuluhan: { kredit: 1 } })).perpuluhan).toEqual({ kredit: 1 });
+  });
+  it("the shipped konfig.json lists kredit and the default options come from it", () => {
+    const n = (konfigMentah as { perpuluhan: Record<string, number> }).perpuluhan.kredit;
+    expect(konfigLaman.perpuluhan.kredit).toBe(n);
+    expect(pilihanAngka("kredit")).toEqual({ minimumFractionDigits: n, maximumFractionDigits: n });
+  });
+  it.each([-1, 21, 1.5, "2", null])("rejects decimals %j", (nilai) => {
+    expect(() => sahkanKonfigLaman(mentah({ perpuluhan: { kredit: nilai } }))).toThrow(/perpuluhan\.kredit/);
+  });
+  it("rejects a missing section and a bad key", () => {
+    expect(() => sahkanKonfigLaman(mentah({ perpuluhan: undefined }))).toThrow(/perpuluhan/);
+    expect(() => sahkanKonfigLaman(mentah({ perpuluhan: { "a b": 2 } }))).toThrow(/perpuluhan/);
   });
 });
 

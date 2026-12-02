@@ -39,6 +39,7 @@
     { "kunci": "tempah", "sumber": "packages/aplikasi/src/xray/peratus.json" },
     { "kunci": "hadir", "sumber": "packages/aplikasi/src/xray/peratus.json" }
   ],
+  "perpuluhan": { "kredit": 2 },
   "lokaliti": { "lalai": "en" },
   "pengepala": { "noindex": true, "cacheHtml": "private, no-cache, no-transform" },
   "meta": { "urlAsas": "https://rangka.sasateguh.com", "kadOg": { "lebar": 1200, "tinggi": 630, "bajetKb": 300 } },

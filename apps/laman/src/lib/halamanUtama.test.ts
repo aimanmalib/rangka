@@ -18,7 +18,7 @@ import Xray from "@/app/[locale]/_laman/Xray";
 import juri from "@/app/[locale]/juri.module.css";
 import angka from "@/lib/angka.json" with { type: "json" };
 import { gambarProduk, gambarProdukTanpa, pautanResit } from "@/lib/konfigJuri";
-import { demoUntukLaman, konfigLaman, urlDemoLaman } from "@/lib/konfigLaman";
+import { demoUntukLaman, konfigLaman, pilihanAngka, urlDemoLaman } from "@/lib/konfigLaman";
 import en from "../../mesej/en.json" with { type: "json" };
 import ms from "../../mesej/ms.json" with { type: "json" };
 
@@ -178,7 +178,6 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     const tbody = jadual.slice(jadual.indexOf("<tbody"), jadual.indexOf("</tbody>"));
     const baris = semua(tbody, /<tr [^>]*data-resit="[^"]+"[\s\S]*?<\/tr>/g);
     expect(baris).toHaveLength(konfigLaman.resit.length);
-    const angkaBilangan = new Intl.NumberFormat(l, { maximumFractionDigits: 2 });
     const peratusBilangan = new Intl.NumberFormat(l, { style: "percent" });
     const nilai: Record<string, number> = { ...angka };
     const peratusKunci: Record<string, number> = {
@@ -191,7 +190,7 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
       const sel = b.match(/<td[^>]*data-angka=""[^>]*>([^<]*)<\/td>/);
       const sebutan = peratusKunci[kunci];
       if (sebutan === undefined) {
-        expect(sel?.[1]).toBe(angkaBilangan.format(nilai[kunci] ?? Number.NaN));
+        expect(sel?.[1]).toBe(new Intl.NumberFormat(l, pilihanAngka(kunci)).format(nilai[kunci] ?? Number.NaN));
       } else {
         expect(sel?.[1]).toBe(peratusBilangan.format(sebutan / 100));
         expect(sel?.[1]).toContain("%");

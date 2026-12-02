@@ -1,6 +1,6 @@
 import { useFormatter, useTranslations } from "next-intl";
 import angka from "@/lib/angka.json" with { type: "json" };
-import { konfigLaman } from "@/lib/konfigLaman";
+import { konfigLaman, pilihanAngka } from "@/lib/konfigLaman";
 import b from "../bahagian.module.css";
 
 const BARIS = ["sesiLog", "kredit", "spec", "hooks", "steering", "mcpAlat", "ejen"] as const;
@@ -21,7 +21,7 @@ export default function BinaKiro() {
           {BARIS.map((kunci) => (
             <div key={kunci} className={b.angkaBaris}>
               <dt className={b.angkaIstilah}>{t(kunci)}</dt>
-              <dd className={b.angkaNilai}>{format.number(angka[kunci], { maximumFractionDigits: 2 })}</dd>
+              <dd className={b.angkaNilai}>{format.number(angka[kunci], pilihanAngka(kunci))}</dd>
             </div>
           ))}
         </dl>

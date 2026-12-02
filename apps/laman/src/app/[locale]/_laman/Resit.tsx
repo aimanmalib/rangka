@@ -2,7 +2,7 @@ import peratus from "@rangka/aplikasi/xray/peratus.json" with { type: "json" };
 import { useFormatter, useTranslations } from "next-intl";
 import angka from "@/lib/angka.json" with { type: "json" };
 import { pautanResit } from "@/lib/konfigJuri";
-import { konfigLaman } from "@/lib/konfigLaman";
+import { konfigLaman, pilihanAngka } from "@/lib/konfigLaman";
 import j from "../juri.module.css";
 
 type KunciAngka = keyof typeof angka;
@@ -26,7 +26,7 @@ export default function Resit() {
         kunci,
         sumber,
         apa: t(`kiro.${kunci}`),
-        nilai: format.number(angka[kunci], { maximumFractionDigits: 2 }),
+        nilai: format.number(angka[kunci], pilihanAngka(kunci)),
       };
     }
     if (adaPeratus(kunci)) {

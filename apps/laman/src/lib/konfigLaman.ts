@@ -48,6 +48,8 @@ export type KonfigLaman = {
   pautan: PautanLaman;
   /** Receipts table of the judges' section: number key to repo path, in page order. */
   resit: ResitLaman[];
+  /** Fixed number of decimals for the page numbers named here (key of angka.json). Other keys keep the default. */
+  perpuluhan: Record<string, number>;
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
   pwa: PwaLaman;
@@ -168,11 +170,39 @@ function sahkanPwa(mentah: unknown): PwaLaman {
   };
 }
 
+function sahkanPerpuluhan(mentah: unknown): Record<string, number> {
+  if (!ialahObjek(mentah)) throw new Error("konfig.json: perpuluhan must be an object");
+  const hasil: Record<string, number> = {};
+  for (const [kunci, nilai] of Object.entries(mentah)) {
+    if (!/^[A-Za-z][A-Za-z0-9]*$/.test(kunci)) {
+      throw new Error(`konfig.json: perpuluhan key "${kunci}" must be a number key (letters and digits)`);
+    }
+    if (typeof nilai !== "number" || !Number.isInteger(nilai) || nilai < 0 || nilai > 20) {
+      throw new Error(`konfig.json: perpuluhan.${kunci} must be an integer from 0 to 20`);
+    }
+    hasil[kunci] = nilai;
+  }
+  return hasil;
+}
+
 // Semakan manual: zod tidak boleh diresolve dari apps/laman (pnpm ketat).
 // Manual validation: zod is not resolvable from apps/laman under strict pnpm.
 export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
   if (!ialahObjek(mentah)) throw new Error("konfig.json: must be an object");
-  const { audit, papan, navigasi, aplikasi, demo, produk, pautan, resit, lokaliti: lok, pengepala, pwa } = mentah;
+  const {
+    audit,
+    papan,
+    navigasi,
+    aplikasi,
+    demo,
+    produk,
+    pautan,
+    resit,
+    perpuluhan,
+    lokaliti: lok,
+    pengepala,
+    pwa,
+  } = mentah;
   if (!ialahObjek(audit) || typeof audit.had !== "number" || !Number.isInteger(audit.had) || audit.had <= 0) {
     throw new Error("konfig.json: audit.had must be a positive integer");
   }
@@ -205,6 +235,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     produk: sahkanProduk(produk),
     pautan: sahkanPautan(pautan),
     resit: sahkanResit(resit),
+    perpuluhan: sahkanPerpuluhan(perpuluhan),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
     pwa: sahkanPwa(pwa),
@@ -229,6 +260,17 @@ export function demoUntukLaman(konfig: KonfigLaman = konfigLaman): DemoLaman[] {
 // Link of a demo card to that app's sign-in page, in the current laman locale. Laman never starts a demo.
 export function urlDemoLaman(demo: Pick<DemoLaman, "urlAsas">, locale: string): string {
   return `${demo.urlAsas}/${encodeURIComponent(locale)}/masuk?demo=1`;
+}
+
+// Pilihan Intl.NumberFormat untuk satu kunci angka: perpuluhan tetap jika disenaraikan dalam konfig, jika tidak lalai.
+// Intl.NumberFormat options for one number key: fixed decimals when listed in the config, otherwise the default.
+export function pilihanAngka(
+  kunci: string,
+  konfig: Pick<KonfigLaman, "perpuluhan"> = konfigLaman,
+): Intl.NumberFormatOptions {
+  const n = Object.hasOwn(konfig.perpuluhan, kunci) ? konfig.perpuluhan[kunci] : undefined;
+  if (n === undefined) return { maximumFractionDigits: 2 };
+  return { minimumFractionDigits: n, maximumFractionDigits: n };
 }
 
 export function lokalitiLalaiLaman(konfig: KonfigLaman = konfigLaman): Lokaliti {

@@ -17,22 +17,24 @@ const arbPinjaman = (sekarang: number): fc.Arbitrary<PinjamanStok> =>
   fc.record({
     bilangan: fc.integer({ min: 1, max: 20 }),
     mulaPada: arbOfset.map((o) => sekarang + o),
-    dipulangkanPada: fc.oneof(fc.constant(undefined), fc.constant(null), arbOfset.map((o) => sekarang + o)),
+    dipulangkanPada: fc.oneof(
+      fc.constant(undefined),
+      fc.constant(null),
+      arbOfset.map((o) => sekarang + o),
+    ),
   });
 
 // Loans with `dipulangkanPada` left out entirely when undefined, so "absent" is really absent.
 const bersih = (p: PinjamanStok): PinjamanStok =>
   p.dipulangkanPada === undefined ? { bilangan: p.bilangan, mulaPada: p.mulaPada } : p;
 
-const arbKes = fc
-  .tuple(arbKuantiti, arbSekarang)
-  .chain(([kuantiti, sekarang]) =>
-    fc.record({
-      kuantiti: fc.constant(kuantiti),
-      sekarang: fc.constant(sekarang),
-      pinjaman: fc.array(arbPinjaman(sekarang).map(bersih), { maxLength: 30 }),
-    }),
-  );
+const arbKes = fc.tuple(arbKuantiti, arbSekarang).chain(([kuantiti, sekarang]) =>
+  fc.record({
+    kuantiti: fc.constant(kuantiti),
+    sekarang: fc.constant(sekarang),
+    pinjaman: fc.array(arbPinjaman(sekarang).map(bersih), { maxLength: 30 }),
+  }),
+);
 
 // Reference model, written independently of stok.ts: a loan counts when it has begun and has no return at or before now.
 function model(kuantiti: number, pinjaman: readonly PinjamanStok[], sekarang: number): number {
@@ -155,10 +157,15 @@ describe("S5 back and not yet started", () => {
 describe("S6 decision", () => {
   it("is true iff 1 <= bilangan <= had and bilangan <= units available", () => {
     fc.assert(
-      fc.property(arbKes, fc.integer({ min: -3, max: 60 }), arbHad, ({ kuantiti, pinjaman, sekarang }, bilangan, had) => {
-        const dijangka = bilangan >= 1 && bilangan <= had && bilangan <= model(kuantiti, pinjaman, sekarang);
-        expect(bolehPinjam(kuantiti, pinjaman, bilangan, sekarang, had)).toBe(dijangka);
-      }),
+      fc.property(
+        arbKes,
+        fc.integer({ min: -3, max: 60 }),
+        arbHad,
+        ({ kuantiti, pinjaman, sekarang }, bilangan, had) => {
+          const dijangka = bilangan >= 1 && bilangan <= had && bilangan <= model(kuantiti, pinjaman, sekarang);
+          expect(bolehPinjam(kuantiti, pinjaman, bilangan, sekarang, had)).toBe(dijangka);
+        },
+      ),
       pilihan,
     );
   });

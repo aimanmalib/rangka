@@ -1,19 +1,22 @@
 # Submission text: Kiroween 2026 (Devpost)
 
-> Text v3 for the owner (jury round 2, J7). Paste field by field into the Devpost form at <https://kiroween.devpost.com/>. The owner
-> presses Submit by hand. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from one frozen set, `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at
-> commit `2cb87c7`), the same numbers the video and the README use. No Kiro session ran after that commit. Other sources are listed
-> at the end of this file.
+> Text v4 for the owner (jury round 3, J14). Paste field by field into the Devpost form at <https://kiroween.devpost.com/>. The owner
+> presses Submit by hand. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the second freeze,
+> `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at commit `b209007`, 2 December 2026), the same numbers the README and
+> the judges' page use. After that commit only the session-log and credit counts may grow. The video was recorded earlier, at
+> commit `f54b257`, and its number cards show the counts of that day. Other sources are listed at the end of this file.
 
 ## Checklist before Submit (a machine cannot check these)
 
 - [ ] Rules re-read on the day of submitting (deadline, video limit, category text).
 - [ ] Read every field once. Three lines speak about you and cannot be checked from the repository: "Part of my work is small
       systems for schools and small offices" (Inspiration), "I have built booking and school systems before" (Pre-existing code)
-      and the studio sentence (Best Startup Project). Remove or correct any that is not right.
-- [ ] YouTube video (`rangka-video-v2.mp4`) is **Public** and **"No, it's not made for kids"**; its link replaces the video line under "Try it".
+      and the studio sentence with your LinkedIn link (Best Startup Project). Remove or correct any that is not right.
+- [ ] YouTube video (`rangka-video-v3.mp4` if it exists, otherwise `rangka-video-v2.mp4`; never `rangka-video-akhir.mp4`) is **Public** and **"No, it's not made for kids"**; its link replaces the video line under "Try it".
 - [ ] Blog link added under "Try it" only after you publish a post you wrote or edited yourself.
-- [ ] The live links open in a private window and on a phone; "Try as admin" works.
+- [ ] The live links open in a private window and on a phone; "Try as admin" works, and a phone that scans the Hadir projector
+      QR code sees **Join this session**.
+- [ ] YouTube title and description: copy them from the last section of this file.
 - [ ] Repository is public with the MIT licence shown in About.
 - [ ] Gallery: the eight images in `docs/hantar/galeri/`, in order, captions from `docs/hantar/GALERI.md`.
 - [ ] **You press Submit by hand.**
@@ -49,13 +52,14 @@ It is for the person who runs a school office in Malaysia, and for the developer
 
 ## Try it in two minutes
 
-No sign-up and no password. Each visitor gets a private copy of a fictional school, deleted after 24 hours.
+No sign-up and no password. Each visitor gets a private copy of a fictional school. It is deleted after 24 hours.
 
 1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
-2. Pick a free slot on a weekday and book it. Open **Approvals** and approve one of the waiting bookings.
+2. Pick a free slot on a weekday and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
 3. Press **X**, or the X-ray button in the top bar.
-4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1>, press **Try as admin**, open the session marked Open, then
+4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. Open the session marked **Open**, then
    **Projector view**. The code changes every 30 seconds.
+5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
 
 ## Judging criteria at a glance
 
@@ -64,15 +68,16 @@ to share and attendance to take. Rangka puts both jobs on a phone, in two langua
 approval rules in a settings screen. No school uses it yet. I say so again under Limitations.
 
 **Technological Implementation.** Kiro wrote the product code from five specs. There are 207 session logs in the repository, each
-with its prompt, model, time and credits. A custom agent, hooks, our own MCP server, a Kiro power and Kiro Crew's Task Runner each
-did real work. "How Kiro was used" below answers every question in the rules.
+with its prompt, model, time and credits. I used two Kiro surfaces: the CLI for the build and Crew's Task Runner for one module.
+Two custom agents, hooks, our own MCP server and a Kiro power each did real work. "How Kiro was used" below answers every question in the rules.
 
 **Design.** Two complete apps, not two screens: sign-in, roles, settings, approvals, reports, CSV export, printable QR signs, empty
 states, error states and 404 pages. Tested in WebKit with the iPhone 13 profile and at 320 pixels wide.
 
 **Innovation/Idea.** A skeleton is the part nobody sees, so this one shows itself inside the product. X-ray mode marks what is
 shared, which requirement asked for it and which Kiro session wrote it. A script follows each app's imports and counts the result:
-Tempah is 57 % skeleton, Hadir 48 %.
+Tempah is 57 % skeleton, Hadir 48 %. The same code also runs a haunted house: a third organisation with its own colour, rooms and
+hours, made from settings and seed data only.
 
 **Presentation.** The video opens on the booking app with X-ray mode, then shows both apps on a phone, three organisations on the
 same code, and a recorded Kiro run that generates a third app in 8 minutes 6 seconds.
@@ -118,8 +123,10 @@ under `apps/` or `packages/` that has no new Kiro session log beside it. The 207
 `docs/kiro/kredit.tsv` adds up to 1,834.34 credits.
 
 A second AI tool, Claude Code, ran the pipeline around Kiro. It wrote the task prompts, read each diff, ran the tests and deployed.
-It also drafted the first spec, which Kiro regenerated on 1 December 2026 in session `J3-1`. The organisers' guidance is that work
-done through another AI tool does not count as using Kiro, so none of it is counted in the Kiro numbers on this page. Its own small
+It also drafted the first spec and the first version of the documents. The organisers' guidance is that work done through another
+AI tool does not count as using Kiro, so Kiro regenerated that spec on 1 December 2026 in session `J3-1`, and a second Kiro agent,
+`rangka-dokumen`, rewrote the README's Kiro and AI sections, the Kiro write-up and `AI_USAGE.md` from the session logs on
+2 December 2026. None of Claude Code's work is counted in the Kiro numbers on this page. Its own small
 edits are listed in each session log under "Edited by Claude Code". `AI_USAGE.md` lists everything it made.
 
 My part was the goal, the house rules, the budget and the yes or no on what goes public. The four rules in
@@ -171,10 +178,12 @@ Pinjam's loan-period rules, in two runs (21.77 and 10.34 credits). The differenc
 ran each step in a fresh session and committed each one. A sabotage check afterwards showed one untested boundary, a loan returned
 at the exact due instant, and a normal Kiro session added that test. I did not use the Kiro IDE or Kiro on the web.
 
-**Custom agents.** One agent, `rangka`, used in Kiro CLI. Its resources are the steering files, every spec and the design brief.
+**Custom agents.** Two agents, both used in Kiro CLI. `rangka` builds the product. Its resources are the steering files, every spec and the design brief.
 File writes are limited to the product folders. Shell commands come from an allow-list: vitest, typecheck, lint, the language
 check, `git status` and `git diff`, `pnpm install`, the generator and migration generation. When Kiro tried something outside the
-list, the run refused it and Kiro said so in its report. That kept each session inside its task.
+list, the run refused it and Kiro said so in its report. That kept each session inside its task. The second agent, `rangka-dokumen`, keeps the same steering, hooks and MCP server but may
+write only the public documents, and its shell list is read-only. It wrote the README's Kiro and AI sections, the Kiro write-up, the
+blog draft and `AI_USAGE.md`, one logged session each.
 
 **Agent hooks.** The agent runs three hooks through one script, `scripts/kait/kait.mjs`. `postToolUse` fires after every file Kiro
 writes and runs only the matching check: the language-key check for message files, vitest for the package or app that changed.
@@ -190,7 +199,8 @@ style, then design and tasks in a second session after reading the requirements 
 requirements. Tempah has 14 requirements, 16 correctness properties and 24 tasks. Hadir has 14, 19 and 36. One task is usually one
 Kiro session and one commit. Hadir's 36 tasks took 51 sessions, because review findings went back to Kiro as new sessions. Compared
 with vibe coding: the three concept sketches at the start were vibe coded in three sessions for about 7.5 credits, and only one was
-used. I ran no controlled comparison, so I claim no number for the difference. What the specs gave me was a task small enough to
+used. One small task was built twice by Kiro on throw-away branches: both passed all 14 hidden acceptance tests on the first run;
+the spec run cost 5.21 credits against 1.51 and wrote 26 tests against 7 (one task, one run each). What the specs gave me was a task small enough to
 check.
 
 **Steering docs.** Four files, always included: product, tech, structure and `bahasa` (language). The rule that paid off most is in
@@ -231,8 +241,8 @@ are fictional and the demo resets every night.
 
 ## Best Startup Project
 
-I am the founder of Sasa Teguh, a one-person software studio in Malaysia (<https://sasateguh.com>). I build websites and small
-systems for schools and small businesses. Rangka packs the parts I rebuild for each client system into one open source base under
+I am the founder of Sasa Teguh, a one-person software studio in Malaysia. Website: <https://sasateguh.com>. LinkedIn:
+<https://www.linkedin.com/in/aimanmalib>. I build websites and small systems for schools and small businesses. Rangka packs the parts I rebuild for each client system into one open source base under
 the MIT licence.
 
 ## Limitations
@@ -241,6 +251,7 @@ the MIT licence.
 - The attendance code is a plain rotating code. Someone in the room can read it out to a friend outside. Hadir does not check
   location, device or network, on purpose.
 - Pinjam is not deployed. It has one screen and one tested module.
+- An office cannot create its own organisation from the browser yet. It starts from the seed files, as the README shows.
 - Kiro's IDE and web app were not used. The property tests are fast-check files that Kiro CLI wrote, not runs of the IDE's
   property test runner.
 - Git shows my account on every commit because the pipeline commits Kiro's work. Who wrote what is in the session logs.
@@ -254,7 +265,9 @@ the MIT licence.
   regenerated on 1 December 2026 in session `J3-1`.
 - **In the video:** the narration is an AI clone of my own voice (ElevenLabs). Every product screen is a capture of the real apps
   or of a real Kiro run; the number cards are generated from the repository. No music. Claude Code assembled the video.
-- **On this page:** Claude Code drafted this text, the README and the blog post from the repository's logs and test results.
+- **In the documents:** Kiro wrote the README's "How Kiro was used" and "How AI was used" sections, `docs/HOW-WE-USED-KIRO.md`,
+  the blog draft and `AI_USAGE.md` through the `rangka-dokumen` agent, one logged session each. Claude Code drafted the rest of
+  the README, the earlier versions of those documents and this submission text, from the repository's logs and test results.
 
 ## Built with
 kiro · kiro-cli · kiro-crew · model-context-protocol · typescript · next.js · react · sqlite · libsql · drizzle-orm · better-auth ·
@@ -277,3 +290,18 @@ next-intl · zod · fast-check · vitest · playwright · biome · pnpm
 | 51 sessions for Hadir's 36 tasks | `docs/HOW-WE-USED-KIRO.md`, `docs/kiro/sesi/P9-*` |
 | `8:00:00 PG` | decision D8 in `docs/02-DECISIONS.md` |
 | `J3-1`, 1 December 2026 | `docs/kiro/sesi/J3-1-spec-rangka-teras-semula.md` |
+| two custom agents; documents by `rangka-dokumen` | `docs/kiro/angka-beku.md` (`kiro.ejen`), decision D116, `docs/kiro/sesi/J12-*` |
+| 14 hidden tests, 5.21 against 1.51 credits, 26 against 7 tests | decision D118, `docs/kiro/sesi/J15-*` |
+
+## For the owner: YouTube title and description (not a Devpost field)
+
+Title: Rangka: one skeleton, two school-office apps (Kiroween 2026, Skeleton Crew)
+
+Rangka is the shared base for the small systems a Malaysian school office runs. Tempah books rooms. Hadir takes attendance with a
+code on the projector. Press X on any screen and the skeleton shows itself, with the Kiro session that built each part.
+
+Try it, no password: rangka.sasateguh.com/en
+Code (MIT): github.com/aimanmalib/rangka
+
+Built with Kiro for the Kiroween 2026 hackathon, category Skeleton Crew. Kiro wrote the product code. The narration is an AI clone
+of my own voice. No music. All names and data in the demo are fictional.

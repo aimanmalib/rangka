@@ -1930,3 +1930,19 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   the page formatted every number with at most two decimals. Kiro (session `J11-2`, 4.24 credits) moved the decimals per number into
   `apps/laman/konfig.json` (`perpuluhan`), and the numbers were frozen again at `b209007`: 207 session logs, 1,834.34 credits over
   191 rows; every other value is unchanged. The texts, gallery 08 and the three apps carry this set.
+
+## D120: Submission text v4 says only what is true on 2 December 2026 (2 Dec 2026, jury round 3 J14, text by Claude Code)
+
+- **Decision:** `docs/HANTAR.md` v4 takes the round-3 blocks of the review (rules A/B) only where their condition holds today.
+  Kept: the Hadir steps "open the session marked Open" and "scan the QR code and press Join this session" (J9 and J10 deployed,
+  D114, D115); the documents written by the `rangka-dokumen` agent (J12, D116); the vibe-against-spec sentence (J15, D118); the
+  haunted-house sentence (J4); the LinkedIn link under Best Startup Project; the limitation that an office cannot create its
+  organisation from the browser. Dropped: every Kiro IDE and Kiro web sentence (no owner session is logged), so the text says
+  "two Kiro surfaces" (CLI, Crew's Task Runner). The YouTube title and description sit in a last section for the owner. Numbers
+  are the second freeze (`b209007`).
+- **Why:** jury round 3 asked for text v4 with the second-freeze numbers and no slot filled by an estimate.
+- **Measured:** `scripts/semak-angka-teks.sh` LULUS; `legasi semak --ciptaan hk-2026-kiroween-2026 --kandidat docs/HANTAR.md` and
+  `--lintas` LULUS; `gilap sumbang --gaya docs/HANTAR.md` LULUS. Button labels checked against `apps/*/mesej/en.json` and
+  `packages/teras/mesej/en.json`.
+- **Rollback:** `git revert` the J14 commit; v3 returns. If an owner IDE or web session is logged later, its sentence is added from
+  that log only.

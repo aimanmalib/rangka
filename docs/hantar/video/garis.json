@@ -1,10 +1,10 @@
 {
-  "_nota": "Timeline of demo video v2 (vp kit; storyboard docs/hantar/SKRIP-VIDEO.md). Voice start times and scene ranges in seconds; events are tied to spoken words, so a new voice take moves them. Sources for every number on screen: skrip.json _nota, bukti.js (scripts/angka.mjs, equal to docs/kiro/angka-beku.md).",
+  "_nota": "Timeline of demo video v3 (vp kit; storyboard docs/hantar/SKRIP-VIDEO.md; v3 = v2 + the haunted-house beat `hantu`, everything after it 7.0 s later). Voice start times and scene ranges in seconds; events are tied to spoken words, so a new voice take moves them. Sources for every number on screen: skrip.json _nota, bukti.js (scripts/angka.mjs, equal to docs/kiro/angka-beku.md).",
   "video": {
     "nama": "rangka-video",
     "awalan_filedrop": "rangka-vp-",
     "fps": 30,
-    "panjang": 115.4,
+    "panjang": 122.4,
     "poster": 4.0,
     "format": {
       "l": {
@@ -25,9 +25,10 @@
     "hadir": [40.8, 51.6],
     "xray": [51.6, 66.4],
     "tetapan": [66.4, 74.2],
-    "kiro": [74.2, 92.0],
-    "bukti": [92.0, 108.4],
-    "tutup": [108.4, 115.4]
+    "hantu": [74.2, 81.2],
+    "kiro": [81.2, 99.0],
+    "bukti": [99.0, 115.4],
+    "tutup": [115.4, 122.4]
   },
   "suara": {
     "buka": 0.4,
@@ -39,11 +40,12 @@
     "hadir": 41.2,
     "xray": 52.0,
     "tetapan": 66.8,
-    "kiro": 74.6,
-    "kiro2": 83.4,
-    "bukti": 92.4,
-    "bukti2": 99.4,
-    "tutup": 109.0
+    "hantu": 74.6,
+    "kiro": 81.6,
+    "kiro2": 90.4,
+    "bukti": 99.4,
+    "bukti2": 106.4,
+    "tutup": 116.0
   },
   "sari_kata": [
     "buka",
@@ -55,6 +57,7 @@
     "hadir",
     "xray",
     "tetapan",
+    "hantu",
     "kiro",
     "kiro2",
     "bukti",
@@ -141,17 +144,25 @@
       "kata": ["xray", "cost"],
       "anjak": -0.2
     },
-    "x_57": {
-      "kata": ["xray", "57%"],
+    "x_tem": {
+      "kata": ["xray", "56%"],
       "anjak": -0.1
     },
-    "x_49": {
-      "kata": ["xray", "49%"],
+    "x_had": {
+      "kata": ["xray", "48%"],
       "anjak": -0.1
     },
     "s_tiga": {
       "kata": ["tetapan", "same"],
       "anjak": -0.2
+    },
+    "hn_tekan": {
+      "kata": ["hantu", "button"],
+      "anjak": -0.1
+    },
+    "hn_rumah": {
+      "ruj": "hn_tekan",
+      "anjak": 0.45
     },
     "k_spec": {
       "kata": ["kiro", "specs"],
@@ -193,15 +204,15 @@
     "kotak": [90, 150, 1220, 817],
     "potongan": [
       {
-        "mula": 82.2,
-        "akhir": 85.6,
+        "mula": 89.2,
+        "akhir": 92.6,
         "dari": 0,
         "hingga": 22,
         "potong": [0, 0, 0.62, 0.62]
       },
       {
-        "mula": 85.6,
-        "akhir": 92.0,
+        "mula": 92.6,
+        "akhir": 99.0,
         "dari": 22,
         "hingga": 72,
         "potong": [0, 0.38, 0.62, 0.62]
@@ -216,6 +227,7 @@
         "babak.hadir",
         "babak.xray",
         "babak.tetapan",
+        "babak.hantu",
         "babak.kiro",
         "babak.bukti",
         "babak.tutup"
@@ -224,7 +236,7 @@
       "db": -16
     },
     {
-      "t": ["t_pilih", "t_hantar", "t_lulusB", "h_kod", "h_ok"],
+      "t": ["t_pilih", "t_hantar", "t_lulusB", "h_kod", "h_ok", "hn_tekan"],
       "fail": "interface/click_002.ogg",
       "db": -12
     },
@@ -262,10 +274,13 @@
     "tetapan_h": "The office changes it.",
     "tetapan_tiga": ["A school", "A workshop", "A haunted house"],
     "tetapan_tiga_k": "Same code. Name, colour, rooms and hours from settings.",
+    "hantu_k": "Tempah · sign-in page · third demo button",
+    "hantu_h": ["Same skeleton, another tenant.", "Your own haunted house."],
+    "hantu_f": "One press makes a private copy of Rumah Hantu Bukit Kabus (Misty Hill Haunted House), deleted after 24 hours. Captured on the live demo, 3 Dec 2026.",
     "kiro_k": "Kiro CLI · custom agent rangka · recorded 21 Nov 2026, 13:36–13:44 UTC",
     "kiro_kanan": "real time 8 min 6 s · 5.73 credits",
     "bukti_k": "Real files from the repo",
-    "tutup_tag": "One skeleton, two apps, and room for a third.",
+    "tutup_tag": "One skeleton, two apps, and room for a third app.",
     "tutup_url": [
       "rangka.sasateguh.com",
       "tempah-rangka.sasateguh.com",
@@ -273,10 +288,8 @@
       "github.com/aimanmalib/rangka"
     ],
     "tutup_kredit": [
-      "Built in Malaysia by Aiman, Sasa Teguh · Kiroween 2026, Skeleton Crew",
-      "Narration: AI clone of my own voice (ElevenLabs) · no music",
-      "Product code written by Kiro · every session logged in docs/kiro/sesi",
-      "Claude Code wrote the end-to-end scripts, the docs and this video · AI_USAGE.md"
+      "Product code and docs written by Kiro, one logged session each.",
+      "Claude Code ran the pipeline and assembled this video."
     ],
     "buka_k": "Tempah · room booking · live demo on a phone",
     "buka_h": ["A room booking app for a school office.", "Press X. The skeleton shows."],

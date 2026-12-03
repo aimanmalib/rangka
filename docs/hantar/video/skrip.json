@@ -1,5 +1,5 @@
 {
-  "_nota": "Narration of video v2 (owner's cloned voice, English, declared on the end card). Every claim has a source: docs/HANTAR.md (10,238 schools, data.gov.my), docs/kiro/angka-beku.md (frozen counts: specs, properties, session logs, 57% / 49%), docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md (the recorded run), .kiro/agents/rangka.json (the postToolUse hook on fs_write). `sari` = burned-in caption, `peta` = caption word -> spoken words.",
+  "_nota": "Narration of video v3 (owner's cloned voice, English; v2 lines reused from the audio cache unless their text changed). Every claim has a source: docs/HANTAR.md (10,238 schools, data.gov.my), docs/kiro/angka-beku.md (third freeze, c3c59cd: specs, properties, session logs, 56% / 48%), docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md (the recorded run), .kiro/agents/rangka.json (the postToolUse hook on fs_write), apps/tempah/konfig.json tetapanDemo (the third demo button, 'Try the haunted house'). `sari` = burned-in caption, `peta` = caption word -> spoken words.",
   "baris": [
     {
       "id": "buka",
@@ -31,11 +31,15 @@
     },
     {
       "id": "xray",
-      "sari": "Press X on any screen. Each yellow label names the skeleton part, the spec requirement behind it, and the Kiro session that built it, with its cost. Counted by imports, Tempah is 57% skeleton and Hadir 49%."
+      "sari": "Press X on any screen. Each yellow label names the skeleton part, the spec requirement behind it, and the Kiro session that built it, with its cost. Counted by imports, Tempah is 56% skeleton and Hadir 48%."
     },
     {
       "id": "tetapan",
       "sari": "The office changes the rules, not the code. The same code runs a school, a workshop and a haunted house."
+    },
+    {
+      "id": "hantu",
+      "sari": "Same skeleton, another tenant. One button gives you your own haunted house."
     },
     {
       "id": "kiro",
@@ -51,19 +55,19 @@
     },
     {
       "id": "bukti2",
-      "sari": "Five specs. Forty-eight correctness properties. A hundred and eighty-nine session logs, all counted from the repo by a script."
+      "sari": "Five specs. Forty-eight correctness properties. Two hundred and nineteen session logs, all counted from the repo by a script."
     },
     {
       "id": "tutup",
-      "sari": "Rangka. One skeleton, two apps, and room for a third.",
-      "baca": "Rangka. One skeleton. Two apps. And room for a third."
+      "sari": "Rangka. One skeleton, two apps, and room for a third app.",
+      "baca": "Rangka. One skeleton, two apps, and room for a third app."
     }
   ],
   "peta": {
     "10,238": "ten thousand two hundred and thirty-eight",
     "30": "thirty",
-    "57%": "fifty-seven percent",
-    "49%.": "forty-nine percent.",
+    "56%": "fifty-six percent",
+    "48%.": "forty-eight percent.",
     "8": "eight",
     "5.73": "five point seven three"
   },

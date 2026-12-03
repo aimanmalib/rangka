@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Rangka — demo video v2 stage (vp)</title>
+<html lang="en"><head><meta charset="utf-8"><title>Rangka — demo video v3 stage (vp)</title>
 <!-- Stage for `vp` (~/ops/video-pembelajaran): every frame = seek(t), a pure function of time. Tokens = docs/REKA.md.
-     Screens = real WebKit captures (tangkap.py, tangkap_v2.py from the live demo, scripts/galeri/tangkap.py); texts = garis.json `teks`; numbers and file
-     lines = bukti.js (bina.py: scripts/angka.mjs + bukti.json). The Kiro recording is overlaid by siap.sh into `rakaman.kotak`. -->
+     Screens = real WebKit captures (tangkap.py, tangkap_v2.py and tangkap_v3.py from the live demo, scripts/galeri/tangkap.py); boxes of
+     captured elements = KO (work/aset/kotak.json, written by tangkap_v3.py); texts = garis.json `teks`; numbers and file lines = bukti.js
+     (bina.py: scripts/angka.mjs + bukti.json). The Kiro recording is overlaid by siap.sh into `rakaman.kotak`. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="pentas.css">
@@ -82,7 +83,7 @@ function tekanKekunci(k, t, tk, muncul = tk - .6) {
 
 // ---------- 1 OPENER: the product on a phone, already signed in; X draws the skeleton over it ----------
 const bBuka = el('div', 'b');
-const of = fon(bBuka, 300, 70, 1.25, ['v2-tempah-fon', 'v2-tempah-fon-xray']);
+const of = fon(bBuka, 300, 70, 1.25, ['v3-tempah-fon', 'v3-tempah-fon-xray']);
 const imbas = el('div', 'imbas', {opacity: 0}, null, of.lap);
 const oKol = el('div', '', {position: 'absolute', left: '930px', top: '250px', width: '880px'}, null, bBuka);
 el('div', 'kicker', {marginBottom: '34px'}, X.buka_k, oKol);
@@ -102,8 +103,8 @@ const sR = el('div', '', {position: 'absolute', left: '120px', top: '300px', wid
 const sLg = el('img', '', {width: '110px', height: '110px', display: 'block', marginBottom: '22px'}, null, sR); sLg.src = 'aset/logo.svg';
 el('div', 'h', {fontSize: '140px'}, 'Rangka', sR);
 el('div', 'fakta', {fontSize: '40px', color: 'var(--kapur)', marginTop: '16px'}, X.siapa_rangka, sR);
-const sf1 = fon(bSia, 990, 150, 1.1, ['v2-tempah-fon-xray']);
-const sf2 = fon(bSia, 1450, 150, 1.1, ['v2-hadir-fon-xray']);
+const sf1 = fon(bSia, 990, 150, 1.1, ['v3-tempah-fon-xray']);
+const sf2 = fon(bSia, 1450, 150, 1.1, ['v3-hadir-fon-xray']);
 el('div', 'label', {left: '990px', width: '449px', top: '922px'}, 'Tempah', bSia);
 el('div', 'label', {left: '1450px', width: '449px', top: '922px'}, 'Hadir', bSia);
 const sU = el('div', 'ukur', {left: '1000px', width: '889px', top: '104px', opacity: 0}, `<span>${X.siapa_ukur}</span>`, bSia);
@@ -126,7 +127,7 @@ el('div', 'h', {position: 'absolute', left: '1380px', top: '104px', width: '460p
 
 // ---------- 5 X-RAY: one label, read part by part; then the share of skeleton ----------
 const bX = el('div', 'b');
-const xf = fon(bX, 260, 100, 1.25, ['v2-tempah-fon-xray', 'v2-hadir-fon-xray']);
+const xf = fon(bX, 260, 100, 1.25, ['v3-tempah-fon-xray', 'v3-hadir-fon-xray']);
 const xKol = el('div', '', {position: 'absolute', left: '900px', top: '110px', width: '960px'}, null, bX);
 el('div', 'kicker', {marginBottom: '30px'}, X.xray_k, xKol);
 const xH = el('div', 'h', {fontSize: '60px', opacity: 0}, X.xray_h, xKol);
@@ -138,7 +139,8 @@ const xS = el('div', '', {position: 'absolute', left: '900px', top: '420px', wid
 const xSi = [['tempah', 'Tempah'], ['hadir', 'Hadir']].map(([k, n], i) => { const w = el('div', '', {position: 'absolute', left: px(i * 460), top: 0}, null, xS);
   el('div', 'angka', {fontSize: '150px'}, `${U.peratusRangka[k].peratusRangka}%`, w); el('div', 'fakta', {fontSize: '30px', marginTop: '10px', color: 'var(--kapur)'}, `of ${n} is skeleton`, w); return w; });
 el('div', 'fakta', {position: 'absolute', left: 0, top: '250px', fontSize: '20px'}, X.xray_sumber, xS);
-const XP = {x: 167, y: 449}, XQ = {x: 195, y: 360};  // label centre in the capture (CSS px) -> where it settles on screen
+// label centre in the capture (CSS px, measured by tangkap_v3.py) -> where it settles on screen
+const XL = KO.xray_label, XP = XL ? {x: XL.x + XL.width / 2, y: XL.y + XL.height / 2} : {x: 167, y: 449}, XQ = {x: 195, y: 360};
 
 // ---------- 6 SETTINGS + three tenants ----------
 const bSet = el('div', 'b');
@@ -152,6 +154,17 @@ const sB = el('div', '', {position: 'absolute', inset: 0, opacity: 0}, null, bSe
 el('div', 'kicker', {position: 'absolute', left: '120px', top: '150px'}, X.tetapan_tiga_k, sB);
 const tiga = ['penyewa-sk-cempaka-biru-ip13', 'penyewa-bengkel-seri-jati-ip13', 'v2-penyewa-rumah-hantu'].map((n, i) => {
   const f = fon(sB, 120 + i * 580, 250, 1.3, [n], 440); el('div', 'label', {left: px(120 + i * 580), width: '527px', top: '852px'}, X.tetapan_tiga[i], sB); return f; });
+
+// ---------- 6b HAUNTED HOUSE: Tempah's third demo button on its sign-in page makes a private copy of the haunted house ----------
+const bHan = el('div', 'b');
+const hnf = fon(bHan, 300, 70, 1.25, ['v3-masuk-hantu', 'v3-hantu-grid']);
+const hnR = el('div', 'riak', {opacity: 0}, null, hnf.lap);   // the tap, in CSS px of the capture
+const HB = KO.hantu_butang || {x: 49, y: 528, width: 292, height: 44};
+const hnKol = el('div', '', {position: 'absolute', left: '930px', top: '250px', width: '880px'}, null, bHan);
+el('div', 'kicker', {marginBottom: '34px'}, X.hantu_k, hnKol);
+el('div', 'h', {fontSize: '72px'}, X.hantu_h[0], hnKol);
+const hnH2 = el('div', 'h', {fontSize: '72px', color: 'var(--pensel)', marginTop: '26px', opacity: 0}, X.hantu_h[1], hnKol);
+const hnF = el('div', 'fakta', {marginTop: '28px', maxWidth: '760px', opacity: 0}, X.hantu_f, hnKol);
 
 // ---------- 7 KIRO: the five specs, then the real recording (siap.sh overlays it into rakaman.kotak) ----------
 const bKir = el('div', 'b');
@@ -196,7 +209,7 @@ const lg = el('img', '', {width: '110px', height: '110px', display: 'block', mar
 const tW = el('div', 'h', {fontSize: '140px'}, 'Rangka', tt);
 const tTag = el('div', 'fakta', {fontSize: '36px', color: 'var(--kapur)', marginTop: '16px'}, X.tutup_tag, tt);
 const tUrl = el('div', '', {marginTop: '38px'}, X.tutup_url.map(u => `<div class="url">${u}</div>`).join(''), tt);
-const tKr = el('div', '', {marginTop: '32px'}, X.tutup_kredit.map(k => `<div class="fakta" style="font-size:22px">${k}</div>`).join(''), tt);
+const tKr = el('div', '', {marginTop: '32px'}, X.tutup_kredit.map(k => `<div class="fakta" style="font-size:26px">${k}</div>`).join(''), tt);
 
 const sari = sariKata({semasa: '#F2B705', lepas: '#F3F5F2', belum: 'rgba(243,245,242,.5)', saiz: 36, atas: 978});
 
@@ -238,20 +251,26 @@ function seek(t) {
   k = babakK(t, B.xray); bX.style.opacity = k.o;
   tekanKekunci(xKey, t, T.x_x, B.xray[0] + .2);
   muncul(xH, t, T.x_x + .1);
-  const zk = eio(pr(t, T.x_label - .4, T.x_label + .4)) * (1 - eio(pr(t, T.x_57 - .7, T.x_57 - .1)));
+  const zk = eio(pr(t, T.x_label - .4, T.x_label + .4)) * (1 - eio(pr(t, T.x_tem - .7, T.x_tem - .1)));
   const zz = 1 + .25 * zk, tx = lerp(XP.x, XQ.x, zk) - zz * XP.x, ty = lerp(XP.y, XQ.y, zk) - zz * XP.y;
   xf.lap.style.transform = `scale(${xf.s}) translate(${tx}px,${ty}px) scale(${zz})`;
   [T.x_label, T.x_spec, T.x_sesi, T.x_kos].forEach((a, i) => muncul(xLi[i], t, a - .1, .35, 16));
-  xL.style.opacity = 1 - pr(t, T.x_57 - .5, T.x_57 - .2);
-  xS.style.opacity = eo(pr(t, T.x_57 - .1, T.x_57 + .3));
-  xSi[1].style.opacity = eo(pr(t, T.x_49 - .1, T.x_49 + .3));
-  urutan(xf.imgs, t, [0, T.x_49 - .3]);
+  xL.style.opacity = 1 - pr(t, T.x_tem - .5, T.x_tem - .2);
+  xS.style.opacity = eo(pr(t, T.x_tem - .1, T.x_tem + .3));
+  xSi[1].style.opacity = eo(pr(t, T.x_had - .1, T.x_had + .3));
+  urutan(xf.imgs, t, [0, T.x_had - .3]);
 
   // 6 settings, then the three tenants
   k = babakK(t, B.tetapan); bSet.style.opacity = k.o;
   sA.style.opacity = 1 - pr(t, T.s_tiga - .3, T.s_tiga);
   sB.style.opacity = eo(pr(t, T.s_tiga, T.s_tiga + .4));
   tiga.forEach((f, i) => { const kk = eo(pr(t, T.s_tiga + i * .18, T.s_tiga + i * .18 + .5)); f.w.style.transform = `translateY(${(1 - kk) * 80}px)`; });
+
+  // 6b haunted house: the third button is pressed, the private copy opens
+  k = babakK(t, B.hantu); bHan.style.opacity = k.o; hnf.w.style.transform = `translateY(${(1 - k.k) * 60}px)`;
+  riak(hnR, t, T.hn_tekan, HB.x + HB.width / 2, HB.y + HB.height / 2, 1.6);
+  urutan(hnf.imgs, t, [0, T.hn_rumah], .35);
+  muncul(hnH2, t, T.hn_rumah); muncul(hnF, t, T.hn_rumah + .3);
 
   // 7 kiro
   k = babakK(t, B.kiro); bKir.style.opacity = k.o;

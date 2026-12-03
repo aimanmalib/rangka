@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prepare the video's work folder: screens, numbers and file excerpts. Run from anywhere: python3 docs/hantar/video/bina.py
+  (--bukti: only work/bukti.js, for a checkout without the gallery's raw screens, e.g. a worktree that already holds work/aset)
 
   work/aset/*.png   gallery raw screens (state/galeri/mentah, from scripts/galeri/tangkap.py) next to this folder's own
                     captures (tangkap.py); desktop screens are scaled to 2880 px wide (enough for a 1920 px frame)
@@ -10,6 +11,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -53,5 +55,6 @@ def bukti() -> None:
 
 
 if __name__ == "__main__":
-    aset()
+    if "--bukti" not in sys.argv[1:]:
+        aset()
     bukti()

@@ -54,12 +54,32 @@
   font-family: var(--fon-tajuk);
   font-weight: 700;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.2;
   color: var(--kapur);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   min-width: 0;
+}
+
+/* Skrin sempit: dua baris pada saiz lebih kecil supaya nama penuh muat dalam bar 56 px.
+ * Narrow screens: two lines at a smaller size so the whole name fits the 56 px bar. */
+@media (max-width: 400px) {
+  .namaOrg {
+    font-size: 14px;
+  }
+}
+
+/* 360 px dan ke bawah: tiga baris (3 x 14 px x 1.2 = 50.4 px, muat dalam bar 56 px).
+ * 360 px and less: three lines (50.4 px fits the 56 px bar). */
+@media (max-width: 360px) {
+  .namaOrg {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
 }
 
 /* Language toggle nav — two inline links */

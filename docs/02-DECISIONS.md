@@ -2027,3 +2027,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   `docs/HOW-WE-USED-KIRO.md`; it built 10 slides (2.3 MB) with no overflow and no network request. `pakej/dek/semak.py` found every
   link alive except the GitHub repository, which is private until the owner opens it.
 - **Rollback:** delete `docs/deck.pdf` and `deck/`, and the deck link in the two READMEs.
+
+## D125: The uptime check runs until 10 Feb 2027 and needs each app's own page title, not only HTTP 200 (3 Dec 2026, jury round 4 J26 prep, Claude Code)
+
+- **Decision:** `deploy/uptime.sh` checks until `HINGGA=2027-02-10` (was 2027-01-29) and counts a 200 response whose page has no
+  `<title>` naming Rangka, Tempah or Hadir (`PENANDA`) as down (`url=200-tiada-tajuk` in the alert). `deploy/uji-skrip.sh` fakes the
+  page body and tests both cases.
+- **Why:** judging runs 16 Dec 2026 to 29 Jan 2027 and the winners are announced on or around 3 Feb 2027 (official rules §1), so the
+  demo must stay testable past 29 Jan; and an error page served with 200 would pass a status-only check (house lesson PL-148).
+  The branch lock after the 5 Dec close is the house's `gilap beku` cron (ruleset `judging-freeze-*`, 5 minutes after the close).
+- **Measured:** `bash deploy/uji-skrip.sh` ok 14/14; with the title check removed, 13/14 (the new test fails); a live run against the
+  three URLs: `up 0`.
+- **Rollback:** `git revert` this commit; the cron line is unchanged.

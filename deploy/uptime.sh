@@ -8,7 +8,8 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 URLS_FAIL="${URLS_FAIL:-$DIR/urls.txt}"
 STATE_DIR="${STATE_DIR:-$HOME/.config/rangka}"
 NOTIFY="${NOTIFY:-$HOME/bin/notify.sh}"
-HINGGA="${HINGGA:-2027-01-29}"   # last day to check (UTC) / hari terakhir
+HINGGA="${HINGGA:-2027-02-10}"   # last day to check (UTC): judging ends 29 Jan 2027, winners about 3 Feb / hari terakhir
+PENANDA="${PENANDA:-<title>[^<]*(Rangka|Tempah|Hadir)}" # a 200 page without this title (an error page) counts as down
 CURL_MASA="${CURL_MASA:-25}"
 GAGAL_AMARAN="${GAGAL_AMARAN:-2}" # failures in a row before alerting
 STATE_FAIL="$STATE_DIR/uptime-state"
@@ -33,8 +34,12 @@ if [[ -f "$URLS_FAIL" ]]; then
   while IFS= read -r url; do
     url="${url%$'\r'}"
     [[ -z "${url//[[:space:]]/}" || "$url" == \#* ]] && continue
-    kod="$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (rangka-uptime)' -m "$CURL_MASA" "$url" 2>/dev/null || true)"
+    badan="$(mktemp)"
+    kod="$(curl -s -o "$badan" -w '%{http_code}' -A 'Mozilla/5.0 (rangka-uptime)' -m "$CURL_MASA" "$url" 2>/dev/null || true)"
     [[ "$kod" =~ ^[0-9]{3}$ ]] || kod=000
+    # HTTP 200 alone is not proof the app works: the page must carry its own title (house lesson PL-148).
+    if [[ "$kod" == 200 ]] && ! grep -qE "$PENANDA" "$badan"; then kod=200-tiada-tajuk; fi
+    rm -f "$badan"
     [[ "$kod" == 200 ]] || bermasalah+="${bermasalah:+ }$url=$kod"
   done < "$URLS_FAIL"
 fi

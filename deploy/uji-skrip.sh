@@ -26,6 +26,10 @@ EOF
 cat > "$BIN/curl" <<'EOF'
 #!/usr/bin/env bash
 echo x >> "$FAKE_DIR/curl.log"
+keluar=""; while [[ $# -gt 0 ]]; do [[ "$1" == -o ]] && keluar="$2"; shift; done
+if [[ -n "$keluar" && "$keluar" != /dev/null ]]; then
+  if [[ -f "$FAKE_DIR/badan" ]]; then cat "$FAKE_DIR/badan" > "$keluar"; else echo '<html><title>Rangka: one skeleton</title></html>' > "$keluar"; fi
+fi
 if [[ -f "$FAKE_DIR/code" ]]; then cat "$FAKE_DIR/code"; else printf 200; fi
 EOF
 cat > "$BIN/notify.sh" <<'EOF'
@@ -71,6 +75,15 @@ if [[ "$(baris "$F/notify.log")" == 2 ]] && tail -n 1 "$F/notify.log" | grep -q 
 else
   semak "uptime: recovery, one info" 1
 fi
+ulang
+# 200 with an error page (no app title) = down; with the title again = up
+ulang; rm -f "$F/code"; echo "up 0" > "$T/state/uptime-state"
+echo '<html><title>500: Internal Server Error</title></html>' > "$F/badan"
+bash "$DIR/uptime.sh" >/dev/null 2>&1; bash "$DIR/uptime.sh" >/dev/null 2>&1
+periksa "uptime: 200 without the app title = down, one warn" grep -q '=200-tiada-tajuk' "$F/notify.log"
+rm -f "$F/badan"; ulang
+bash "$DIR/uptime.sh" >/dev/null 2>&1
+periksa "uptime: title back = up again" grep -q '^up 0$' "$T/state/uptime-state"
 ulang
 HINGGA=2000-01-01 bash "$DIR/uptime.sh" >/dev/null 2>&1; rc=$?
 if [[ "$rc" == 0 && ! -e "$F/curl.log" ]]; then

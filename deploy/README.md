@@ -14,7 +14,7 @@ Single-host Docker deploy of a Rangka app behind traefik (Coolify proxy).
 | `urls.txt` | Live URLs. A line is added only after the public check passes and `X-Robots-Tag: noindex` is present. |
 | `apl.tempah.env`, `apl.hadir.env` | Same keys as `apl.env` for Tempah (`tempah-rangka.sasateguh.com`) and Hadir (`hadir-rangka.sasateguh.com`), each with `DEMO=1`. |
 | `demo-set-semula.sh` | Nightly demo reset for every app with `DEMO=1`. Logs to `~/.config/rangka/demo-set-semula.log`, alerts through `notify.sh`. |
-| `uptime.sh` | Checks every URL in `urls.txt`. Alerts only on a change of state, after 2 failures in a row. Stops checking after `HINGGA` (default `2027-01-29`). |
+| `uptime.sh` | Checks every URL in `urls.txt`. Alerts only on a change of state, after 2 failures in a row. Stops checking after `HINGGA` (default `2027-02-10`, a week after the winners are announced); a 200 page without the app title (`PENANDA`) counts as down. |
 | `uji-skrip.sh` | Offline test of the two scripts above (fake `docker`, `curl`, `notify.sh`). Prints `ok N/N`. |
 
 ## Apps

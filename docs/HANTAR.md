@@ -180,7 +180,7 @@ office using it.
 
 ## How Kiro was used
 
-**Kiro IDE, CLI, Web, Crew.** Almost everything ran through Kiro CLI, headless: `kiro-cli chat --no-interactive --agent rangka`
+**Kiro CLI and Kiro Crew.** The Kiro IDE and Kiro on the web were not used (no IDE or web session log exists). Almost everything ran through Kiro CLI, headless: `kiro-cli chat --no-interactive --agent rangka`
 with a narrow `--trust-tools` list, usually one spec task per call. CLI fits a server pipeline. It runs without a screen, its output
 goes into the session log, and long runs resume with `--resume-id`. Kiro Crew's Task Runner built one module of the third app,
 Pinjam's loan-period rules, in two runs (21.77 and 10.34 credits). The difference from CLI: Crew split the task file into steps,

@@ -15,7 +15,9 @@
       "!**/coverage",
       "!konsep",
       "!docs/hantar/video/work",
-      "!**/drizzle/meta"
+      "!**/drizzle/meta",
+      "!deck",
+      "!video/JANA.json"
     ]
   },
   "formatter": {

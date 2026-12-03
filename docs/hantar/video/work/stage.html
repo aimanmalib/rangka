@@ -120,9 +120,12 @@ const tH = X.tempah_h.map((h, i) => { const w = el('div', '', {position: 'absolu
 // ---------- 4 HADIR: recorded on the live demo (production address) ----------
 const bHad = el('div', 'b');
 el('div', 'kicker', {position: 'absolute', left: '80px', top: '58px'}, X.hadir_k, bHad);
-const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, X.hadir_url, ['v2-hadir-proj-0', 'v2-hadir-proj-putar', 'v2-hadir-proj-1']);
+const hm = meja(bHad, {x: 80, y: 110, w: 1220, h: 52 + 762}, X.hadir_url, ['v3-hadir-proj-0', 'v3-hadir-proj-putar', 'v3-hadir-proj-1']);
+// v3: a ring on the projector count (its box measured by tangkap_v3.py, CSS px of the capture) so the rise 4/9 -> 5/9 is seen
+const KI = KO.hadir_kiraan, hK = KI ? el('div', '', {position: 'absolute', left: px(KI.x - 16), top: px(KI.y - 10),
+  width: px(KI.width + 32), height: px(KI.height + 20), border: '4px solid var(--pensel)', borderRadius: '12px', opacity: 0}, null, hm.lap) : null;
 el('div', 'fakta', {position: 'absolute', left: '80px', top: '932px', fontSize: '17px'}, X.hadir_nota, bHad);
-const hf = fon(bHad, 1380, 236, 1.0, ['v2-hadir-kod', 'v2-hadir-berjaya']);
+const hf = fon(bHad, 1380, 236, 1.0, ['v3-hadir-kod', 'v3-hadir-berjaya']);
 el('div', 'h', {position: 'absolute', left: '1380px', top: '104px', width: '460px', fontSize: '44px'}, X.hadir_h, bHad);
 
 // ---------- 5 X-RAY: one label, read part by part; then the share of skeleton ----------
@@ -246,6 +249,7 @@ function seek(t) {
   urutan(hm.imgs, t, [0, T.h_putar, T.h_kira + .4]);
   urutan(hf.imgs, t, [0, T.h_ok]);
   hf.w.style.transform = `translateX(${(1 - eo(pr(t, T.h_kod - .5, T.h_kod))) * 760}px)`;
+  if (hK) { const kk = eo(pr(t, T.h_kira - .3, T.h_kira + .1)); hK.style.opacity = kk; hK.style.transform = `scale(${1.25 - .25 * kk})`; }
 
   // 5 x-ray: zoom onto one label while its parts are named, back out for the shares
   k = babakK(t, B.xray); bX.style.opacity = k.o;

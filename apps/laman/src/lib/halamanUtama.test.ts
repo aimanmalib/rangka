@@ -164,13 +164,21 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(html).toContain(`href="${konfigLaman.pautan.sesi}"`);
   });
 
-  it("for judges: anchor target, five steps, a table with five criterion rows", () => {
+  it("for judges: anchor target, six steps in key order, a table with five criterion rows", () => {
     const html = render(UntukJuri, l);
     expect(html).toContain('id="untuk-juri"');
     expect(html).toContain(`>${teks.juri.langkahTajuk}</h3>`);
     const lis = html.slice(html.indexOf("<ol"), html.indexOf("</ol>"));
-    expect(semua(lis, /<li/g)).toHaveLength(5);
-    expect(lis).toContain(teks.juri.langkah5);
+    const kunciLangkah = Object.keys(teks.juri).filter((k) => /^langkah\d+$/.test(k));
+    expect(kunciLangkah).toHaveLength(6);
+    expect(semua(lis, /<li/g)).toHaveLength(kunciLangkah.length);
+    const html1 = (s: string) => s.replace(/&/g, "&amp;").replace(/'/g, "&#x27;");
+    const kedudukan = kunciLangkah.map((k) =>
+      lis.indexOf(html1((teks.juri as unknown as Record<string, string>)[k] ?? "\u0000")),
+    );
+    expect(kedudukan.every((n) => n >= 0)).toBe(true);
+    expect([...kedudukan].sort((a, c) => a - c)).toEqual(kedudukan);
+    expect(lis).toContain(html1(teks.juri.langkah6));
     expect(html).toContain(urlDemoLaman(sedia[0] ?? { urlAsas: "" }, l));
     const tbody = html.slice(html.indexOf("<tbody"), html.indexOf("</tbody>"));
     expect(semua(tbody, /<tr/g)).toHaveLength(5);
@@ -179,7 +187,7 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(semua(kriteria, /<th scope="col"/g)).toHaveLength(2);
     expect(html).not.toContain("<caption");
     for (const k of Object.values(teks.juri.kriteria)) expect(tbody).toContain(k.nama);
-    expect(teks.juri.kriteria.persembahan.lihat).toContain(l === "en" ? "five steps" : "lima langkah");
+    expect(teks.juri.kriteria.persembahan.lihat).toContain(l === "en" ? "six steps" : "enam langkah");
   });
 
   it("step 5 names the join button with the exact label of the sign-in block (root messages)", () => {

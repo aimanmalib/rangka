@@ -16,6 +16,7 @@ import {
   kiraAlatMcp,
   kiraHookEjen,
   kiraKeperluan,
+  kiraKeputusan,
   kiraKredit,
   kiraKunciDaun,
   kiraSifat,
@@ -168,6 +169,24 @@ describe("kiraAlatMcp", () => {
   });
 });
 
+describe("kiraKeputusan", () => {
+  it("counts `## D<number>:` headings once each and ignores other lines", () => {
+    const teks = [
+      "# Decisions",
+      "## D1: first",
+      "text mentioning ## D9: not a heading",
+      "### D2: deeper heading",
+      "## D2: second",
+      "## D2: repeated id",
+      "## D10: tenth",
+      "## Dx: not a number",
+      "## D11 no colon",
+    ].join("\n");
+    expect(kiraKeputusan(teks)).toBe(3);
+    expect(kiraKeputusan("")).toBe(0);
+  });
+});
+
 describe("cariFail", () => {
   it("finds matching files and skips node_modules, .next and dist", () => {
     tulis("pokok/a/x.test.ts", "");
@@ -202,6 +221,7 @@ describe("kumpulAngka on a fixture repo", () => {
     t("scripts/c.test.mjs", "");
     t("e2e/one.py", "");
     t("e2e/notes.md", "");
+    t("docs/02-DECISIONS.md", "# Decisions\n## D1: a\n## D2: b\nbody\n");
     t(".kiro/steering/s.md", "");
     t(".kiro/hooks/h.json", "{}");
     t(".kiro/agents/a.json", "{}");
@@ -216,6 +236,7 @@ describe("kumpulAngka on a fixture repo", () => {
 
     const angka = kumpulAngka(r);
     expect(angka.aplikasi).toEqual(["satu"]);
+    expect(angka.dokumen).toEqual({ keputusan: 2 });
     expect(angka.i18n).toEqual({ kunci: 3, pasangan: 2 });
     expect(angka.kiro).toEqual({
       ejen: 1,
@@ -237,7 +258,7 @@ describe("kumpulAngka on a fixture repo", () => {
 });
 
 describe("the real script", () => {
-  const KUNCI_ATAS = ["aplikasi", "i18n", "kiro", "peratusRangka", "spec", "ujian"];
+  const KUNCI_ATAS = ["aplikasi", "dokumen", "i18n", "kiro", "peratusRangka", "spec", "ujian"];
 
   function jalan(...args) {
     return spawnSync(process.execPath, [join(akar, "scripts", "angka.mjs"), ...args], {
@@ -264,6 +285,8 @@ describe("the real script", () => {
     expect(Array.isArray(angka.kiro.kredit.abaikan)).toBe(true);
     expect(Number.isFinite(angka.kiro.kredit.jumlah) && angka.kiro.kredit.jumlah >= 0).toBe(true);
     expect(Object.keys(angka.i18n)).toEqual(["kunci", "pasangan"]);
+    expect(Object.keys(angka.dokumen)).toEqual(["keputusan"]);
+    expect(bulat(angka.dokumen.keputusan)).toBe(true);
     expect(bulat(angka.i18n.kunci) && bulat(angka.i18n.pasangan)).toBe(true);
     expect(Object.keys(angka.ujian)).toEqual(["e2e", "fail", "sifat"]);
     for (const k of ["e2e", "fail", "sifat"]) expect(bulat(angka.ujian[k])).toBe(true);

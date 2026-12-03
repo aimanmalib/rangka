@@ -53,12 +53,13 @@
     "juri": {
       "tajuk": "For judges",
       "pengenalan": "Try it in two minutes. No sign-up and no password: each visitor gets a private copy of a fictional school, deleted after 24 hours.",
-      "langkahTajuk": "Five steps",
+      "langkahTajuk": "Six steps",
       "langkah1": "Open Tempah and press Try as admin.",
       "langkah2": "Book a free slot on a weekday. Then open Approvals and approve a waiting booking.",
       "langkah3": "Press X, or the X-ray button in the top bar.",
       "langkah4": "Open Hadir, press Try as admin, open the session marked Open, then Projector view. The code changes every 30 seconds.",
       "langkah5": "Scan the QR code with your phone and press Join this session. Type the code. The count on the projector goes up.",
+      "langkah6": "Back on Tempah's sign-in page, press Try the haunted house. Same skeleton, same app, a very different tenant.",
       "bukaTempah": "Open Tempah",
       "bukaHadir": "Open Hadir",
       "video": "Watch the 2-minute video",
@@ -105,8 +106,11 @@
           "nama": "Design",
           "lihat": "The two live apps on a phone. Both are tested in WebKit on the iPhone 13 profile and at 320 pixels wide."
         },
-        "inovasi": { "nama": "Innovation/Idea", "lihat": "X-ray mode: press X on any screen of either app." },
-        "persembahan": { "nama": "Presentation", "lihat": "This page, the README and the five steps above." }
+        "inovasi": {
+          "nama": "Innovation/Idea",
+          "lihat": "X-ray mode: press X on any screen of either app. One skeleton also runs a haunted house: Tempah's third demo button opens a private copy of it."
+        },
+        "persembahan": { "nama": "Presentation", "lihat": "This page, the README and the six steps above." }
       }
     },
     "had": {

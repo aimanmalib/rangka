@@ -53,12 +53,13 @@
     "juri": {
       "tajuk": "Untuk juri",
       "pengenalan": "Cuba dalam dua minit. Tiada pendaftaran dan tiada kata laluan: setiap pelawat mendapat salinan peribadi sebuah sekolah rekaan, dipadam selepas 24 jam.",
-      "langkahTajuk": "Lima langkah",
+      "langkahTajuk": "Enam langkah",
       "langkah1": "Buka Tempah dan tekan Cuba sebagai pentadbir.",
       "langkah2": "Tempah slot kosong pada hari bekerja. Kemudian buka Kelulusan dan luluskan satu tempahan yang menunggu.",
       "langkah3": "Tekan X, atau butang X-ray di bar atas.",
       "langkah4": "Buka Hadir, tekan Cuba sebagai pentadbir, buka sesi bertanda Dibuka, kemudian Paparan projektor. Kod bertukar setiap 30 saat.",
       "langkah5": "Imbas kod QR dengan telefon dan tekan Sertai sesi ini. Taip kodnya. Kiraan di projektor bertambah.",
+      "langkah6": "Kembali ke halaman log masuk Tempah, tekan Cuba rumah hantu. Rangka yang sama, aplikasi yang sama, penyewa yang sangat berbeza.",
       "bukaTempah": "Buka Tempah",
       "bukaHadir": "Buka Hadir",
       "video": "Tonton video 2 minit",
@@ -107,9 +108,9 @@
         },
         "inovasi": {
           "nama": "Innovation/Idea",
-          "lihat": "Mod X-ray: tekan X pada mana-mana skrin kedua-dua aplikasi."
+          "lihat": "Mod X-ray: tekan X pada mana-mana skrin kedua-dua aplikasi. Satu rangka juga menjalankan rumah hantu: butang demo ketiga Tempah membuka salinan peribadinya."
         },
-        "persembahan": { "nama": "Presentation", "lihat": "Halaman ini, README dan lima langkah di atas." }
+        "persembahan": { "nama": "Presentation", "lihat": "Halaman ini, README dan enam langkah di atas." }
       }
     },
     "had": {

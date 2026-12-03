@@ -114,6 +114,11 @@ export function kiraSifat(teks) {
   return id.size;
 }
 
+/** Decision headings of docs/02-DECISIONS.md: lines of the form `## D<number>:` (distinct ids). */
+export function kiraKeputusan(teks) {
+  return new Set([...teks.matchAll(/^## (D\d+):/gm)].map((m) => m[1])).size;
+}
+
 /** Top-level task checkboxes (column 0 only; indented sub-tasks are not counted). */
 export function kiraTugas(teks) {
   const semua = [...teks.matchAll(/^- \[( |x|X)\]/gm)];
@@ -193,10 +198,12 @@ export function kumpulAngka(akar) {
   const laluanPeratus = join(akar, "packages", "aplikasi", "src", "xray", "peratus.json");
   if (!existsSync(laluanPeratus))
     throw new Error("packages/aplikasi/src/xray/peratus.json is missing, run pnpm xray:jana");
+  const keputusan = bacaTeks(join(akar, "docs", "02-DECISIONS.md"));
   return {
     aplikasi: senaraiNama(join(akar, "apps"), "folder").filter((n) =>
       existsSync(join(akar, "apps", n, "package.json")),
     ),
+    dokumen: { keputusan: keputusan === null ? 0 : kiraKeputusan(keputusan) },
     i18n: angkaI18n(akar),
     kiro: {
       ejen: kiraFailDalam(join(akar, ".kiro", "agents"), /\.json$/),
@@ -226,6 +233,7 @@ export function sumberAngka(laluan) {
   }
   const tetap = {
     aplikasi: "apps/*/package.json",
+    "dokumen.keputusan": "docs/02-DECISIONS.md",
     "i18n.kunci": "apps/*/mesej/ms.json, packages/*/mesej/ms.json",
     "i18n.pasangan": "apps/*/mesej/{ms,en}.json, packages/*/mesej/{ms,en}.json",
     "kiro.ejen": ".kiro/agents/*.json",

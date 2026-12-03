@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useMessages, useTranslations } from "next-intl";
 import { urlVideo, type VideoLaman } from "@/lib/konfigJuri";
 import { demoUntukLaman, konfigLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import b from "../bahagian.module.css";
@@ -19,6 +19,15 @@ export default function UntukJuri({ video = konfigLaman.video }: { video?: Video
   const urlTempah = urlApp("tempah");
   const urlHadir = urlApp("hadir");
   const urlFilem = urlVideo(video);
+  // The steps are the keys langkah1, langkah2 … present in the message file, in numeric order.
+  const juri = (useMessages() as { laman?: { juri?: Record<string, unknown> } }).laman?.juri ?? {};
+  const kunciLangkah = Object.keys(juri)
+    .filter((k) => /^langkah\d+$/.test(k))
+    .sort((a, c) => Number(a.slice(7)) - Number(c.slice(7)));
+  const pautanLangkah: Record<string, { url: string | null; teks: string } | undefined> = {
+    langkah1: { url: urlTempah, teks: "bukaTempah" },
+    langkah4: { url: urlHadir, teks: "bukaHadir" },
+  };
 
   return (
     <section id="untuk-juri" className={j.jalur} aria-labelledby="tajuk-juri">
@@ -34,25 +43,19 @@ export default function UntukJuri({ video = konfigLaman.video }: { video?: Video
         )}
         <h3 className={j.tajukKecil}>{t("langkahTajuk")}</h3>
         <ol className={j.langkah}>
-          <li>
-            {t("langkah1")}
-            {urlTempah !== null && (
-              <a href={urlTempah} className={j.pautan}>
-                {t("bukaTempah")}
-              </a>
-            )}
-          </li>
-          <li>{t("langkah2")}</li>
-          <li>{t("langkah3")}</li>
-          <li>
-            {t("langkah4")}
-            {urlHadir !== null && (
-              <a href={urlHadir} className={j.pautan}>
-                {t("bukaHadir")}
-              </a>
-            )}
-          </li>
-          <li>{t("langkah5")}</li>
+          {kunciLangkah.map((kunci) => {
+            const pautan = pautanLangkah[kunci];
+            return (
+              <li key={kunci}>
+                {t(kunci)}
+                {pautan !== undefined && pautan.url !== null && (
+                  <a href={pautan.url} className={j.pautan}>
+                    {t(pautan.teks)}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ol>
         <Soalan />
         <h3 id="tajuk-kriteria" className={j.tajukKecil}>

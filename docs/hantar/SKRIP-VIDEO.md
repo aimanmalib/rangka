@@ -4,43 +4,57 @@
 > Had panjang = `hantar.json` `video[].had_saat` (V1). UI SEBENAR aplikasi sahaja — rakaman atau tangkapan keadaan sebenar yang
 > disusun ikut kaedah v2 (V9, `~/bifrost-meter-video-baru/README.md`) — kecuali `POLISI-AI.md` membenarkan lain. Sari kata Inggeris dibakar (V7).
 
-- **Sasaran panjang:** ≤ 2:35 (had acara 3:00; gerbang juri pusingan 2: ≤ 175 s). v2 = 1:55.
+- **Sasaran panjang:** ≤ 2:35 (had acara 3:00; gerbang juri pusingan 2: ≤ 175 s). v2 = 1:55, v3 = 2:02.
 - **Akhir v2 (J6, 1 Dis 2026):** `rangka-video-v2.mp4` (+ `.srt`) dalam folder FILE DROP (`$VP_FILEDROP`). v1 = `rangka-video-akhir.mp4` KEKAL sebagai sandaran
   (jangan tindih). Keputusan + ukuran: `docs/02-DECISIONS.md` D111 (v1: D97, D98, D101). Angka di skrin = `docs/kiro/angka-beku.md`.
+- **v3 (3 Dis 2026, cawangan `video-v3`, menunggu semakan pemilik):** `rangka-video-v3.mp4` (+ `.srt`) dalam FILE DROP; v2 dan v1 tidak
+  ditindih. Beza dengan v2 sahaja: (1) grid Tempah telefon ditangkap semula dari demo hidup dengan sel **Free** (v2 dirakam selepas slot
+  terakhir hari itu: setiap sel "Not bookable"; `tangkap_v3.py` membuka hari pertama selepas hari ini yang ada sel Free); (2) angka =
+  pembekuan ketiga (c3c59cd) di skrin dan dalam narasi; (3) rentak baharu 1:14–1:21: butang demo ketiga "Try the haunted house"
+  ditekan → salinan peribadi Rumah Hantu Bukit Kabus; (4) baris penutup dibaca "…room for a third app." (v2: "third" didengar
+  "tip"/"tail"; v3 = satu daripada lapan ambilan, bacaan berkoma, yang ketiga-tiga penyalin — Scribe, whisper small.en, whisper medium —
+  dengar "third"); (5) kad akhir = dua ayat peranan + URL sahaja (tiada baris suara, ikut arahan 3 Dis).
 - **Cerita (V7, V9):** bingkai 0 = produk SEBENAR di telefon, sudah log masuk → kekunci X melukis rangka → siapa + kenapa (10,238 sekolah,
   bersumber) dalam 20 s pertama → Tempah → Hadir dari demo HIDUP (`hadir-rangka.sasateguh.com`) → satu label X-ray dibaca → tiga penyewa →
-  lima spec + rakaman SEBENAR Kiro (≤ 15 s, dizum, tanpa ringkasan penutup) → fail sebenar + angka beku → kad akhir (label AI, peranan Claude Code).
-- **Narasi (V2):** suara klon pemilik (ElevenLabs, EN, `vp suara`; baris yang teksnya sama dipakai semula dari cache), diisytihar pada kad akhir.
+  butang demo rumah hantu (v3) → lima spec + rakaman SEBENAR Kiro (≤ 15 s, dizum, tanpa ringkasan penutup) → fail sebenar + angka beku →
+  kad akhir (v3: peranan Kiro dan Claude Code + URL).
+- **Narasi (V2):** suara klon pemilik (ElevenLabs, EN, `vp suara`; baris yang teksnya sama dipakai semula dari cache). v2 mengisytiharnya
+  pada kad akhir; kad akhir v3 tidak menyebut suara (arahan 3 Dis) — `AI_USAGE.md` dan `README.md` masih berkata "declared on the end card".
 - **Audio (V3–V6, V8):** tanpa muzik; SFX Kenney CC0 sahaja (klik, hentak lembut); −16.5 LUFS, puncak ≤ −1.5 dBTP (`siap.sh`).
 
-## Babak (v2)
+## Babak (v3)
 
 | # | Masa | Di skrin (UI SEBENAR) | Kapsyen / teks (EN) |
 |---|---|---|---|
-| 1 | 0:00–0:07 | Tempah di telefon (demo hidup, "Try as teacher"), kekunci X → skrin X-ray menyapu dari atas | "A room booking app for a school office." |
-| 2 | 0:07–0:26 | Tempah + Hadir X-ray sebelah-menyebelah; 10,238 dengan sumber data.gov.my; tanda + "Rangka" | "One skeleton, two apps." |
+| 1 | 0:00–0:07 | Tempah di telefon (demo hidup, "Try as teacher", hari esok dengan sel Free; `tangkap_v3.py`), kekunci X → skrin X-ray menyapu dari atas | "A room booking app for a school office." |
+| 2 | 0:07–0:26 | Tempah + Hadir X-ray sebelah-menyebelah (tangkapan v3: label aplikasi 56 % / 48 %); 10,238 dengan sumber data.gov.my; tanda + "Rangka" | "One skeleton, two apps." |
 | 3 | 0:26–0:41 | Telefon Tempah (tangkapan v1, `tangkap.py`): pilih → hantar → bertindih (zum) → kelulusan | 4 tajuk `garis.json teks.tempah_h`; fakta R7/P10 |
 | 4 | 0:41–0:52 | Projektor Hadir 1440 dari demo hidup (bar alamat produksi; alamat + QR yang membawa slug demo ditutup, `tutup_alamat.py`) → telefon taip kod → berjaya → kiraan naik | "The code changes. The count goes up." |
-| 5 | 0:52–1:06 | Zum pada SATU label X-ray (skeleton · table · R7 · session P4b-2 · 12.99 credits), bahagiannya dinamakan; 57 % / 49 % | "Every yellow label is a receipt." |
+| 5 | 0:52–1:06 | Zum pada SATU label X-ray (skeleton · table · R7 · session P4b-2 · 12.99 credits; kedudukan dari `kotak.json`), bahagiannya dinamakan; angka peratus rangka dari `bukti.js` | "Every yellow label is a receipt." |
 | 6 | 1:06–1:14 | Tetapan → sekolah, bengkel, rumah hantu (berisi bilik sejak J4) | "Same code. Name, colour, rooms and hours from settings." |
-| 7 | 1:14–1:32 | Lima spec (`angka.mjs`) + hook `postToolUse`; rakaman P12c-2 0–72 s dalam dua potongan dizum (`rakaman.potongan`) + tiga baris alat sebenar | jam UTC + 5.73 kredit + nota kelajuan |
-| 8 | 1:32–1:48 | 3 kad fail sebenar (sifat P10, hook, `bahasa.md`) → 6 angka beku | `scripts/angka.mjs` = `angka-beku.md` |
-| 9 | 1:48–1:55 | Kad akhir: logo, 3 URL + repo, kredit, suara klon, "Product code written by Kiro", peranan Claude Code | |
+| 6b | 1:14–1:21 | BAHARU v3: halaman log masuk Tempah (demo hidup, `?demo=1`), butang ketiga "Try the haunted house" ditekan (riak pada kotak butang sebenar) → grid salinan peribadi Rumah Hantu Bukit Kabus (bar ungu; Hall of Mirrors, Coffin Room, Bone Corridor; sel Free) | "Same skeleton, another tenant." → "Your own haunted house." |
+| 7 | 1:21–1:39 | Lima spec (`angka.mjs`) + hook `postToolUse`; rakaman P12c-2 0–72 s dalam dua potongan dizum (`rakaman.potongan`) + tiga baris alat sebenar | jam UTC + 5.73 kredit + nota kelajuan |
+| 8 | 1:39–1:55 | 3 kad fail sebenar (sifat P10, hook, `bahasa.md`) → 6 angka beku (pembekuan ketiga) | `scripts/angka.mjs` = `angka-beku.md` |
+| 9 | 1:55–2:02 | Kad akhir: logo, "One skeleton, two apps, and room for a third app.", 3 URL + repo, "Product code and docs written by Kiro, one logged session each. Claude Code ran the pipeline and assembled this video." | |
 
 ## Cara menghasilkan semula
 
 Semua dari `docs/hantar/video/` (Node 22 di hadapan PATH; pelayar melalui `~/ops/autopilot/bin/ujian-pelayar.sh`).
 
-1. **Tangkap v2** (demo HIDUP, butang "Try as" awam, dalam had kadar demo; melalui baris gilir pelayar hos): `python3
-   docs/hantar/video/tangkap_v2.py` kemudian `python3 docs/hantar/video/tutup_alamat.py` (tutup slug demo pada projektor).
-   Babak Tempah dan tetapan masih dari tangkapan tempatan v1 di bawah.
+1. **Tangkap v3** (demo HIDUP, tiga tekanan butang demo; melalui baris gilir pelayar hos): `~/ops/autopilot/bin/ujian-pelayar.sh
+   python3 docs/hantar/video/tangkap_v3.py` → `v3-*.png` + `work/aset/kotak.json` (kotak butang rumah hantu, label X-ray). Nilai =
+   `tangkap.json` `v3`. Babak projektor Hadir masih dari **tangkap v2**: `python3 docs/hantar/video/tangkap_v2.py hadir` kemudian
+   `python3 docs/hantar/video/tutup_alamat.py` (tutup slug demo pada projektor). Babak Tempah dan tetapan masih dari tangkapan tempatan v1 di bawah.
    **Tangkap v1** (DB salinan benih, BUKAN DB demo): `RANGKA_DB_URL=file:$PWD/state/video/demo.db pnpm seed`, pelayan dev Tempah :3156 + Hadir :3152
    atas DB itu (arahan dalam kepala `tangkap.py`), kemudian `python3 docs/hantar/video/tangkap.py --db state/video/demo.db`. Skrin galeri
    (`state/galeri/mentah`, `scripts/galeri/tangkap.py`) disalin oleh `python3 bina.py` (+ `work/bukti.js`: angka + petikan fail).
    Benih semula = hentikan pelayan dev DAHULU (ia memegang fail DB lama → log masuk gagal); `--sahaja tempah` = babak Tempah sahaja.
+   `python3 bina.py --bukti` = `work/bukti.js` sahaja (angka + petikan fail), untuk checkout tanpa `state/galeri/mentah`.
 2. **Suara:** `vp suara .` (cache sha256 — tukar ayat dalam `skrip.json` sahaja menjana semula baris itu; banding "dibaca/didengar").
 3. **Garis masa:** `garis.json` (masa babak, mula suara, peristiwa diikat pada perkataan, teks skrin). `vp data .` → `vp pegun . l <t>…` untuk semak.
-4. **Render:** `vp render . l --selari 3` → `vp bunyi .` → `VP_FILEDROP=work vp gabung .` → `bash siap.sh` (tindih rakaman Kiro, LUFS, ukur,
-   salin ke `$VP_FILEDROP/rangka-video-v2.mp4`).
+4. **Render:** `vp render . l --selari 3` → `vp bunyi .` → `VP_FILEDROP=work vp gabung .` → `bash siap.sh <keluar.mp4>` (tindih rakaman Kiro,
+   LUFS, ukur, `.srt` di sebelahnya). v3 menjalankan langkah yang sama sebagai SATU kerja `berat` (kerja berat bukan di hos):
+   `berat-render.sh` menyalin bahan (pentas, aset, suara, kit vp, SFX, rakaman) ke folder sementara dan menjalankan `berat-jalan.sh`
+   di Depot (`--hanya depot`: kolam bukan root, tiada ffmpeg/pip); hasil → `~/kolam-hasil/<id>/rangka-video-v3.mp4` (+ `.srt`).
 5. **Bukti enjin (JANA):** dari akar repo, `pakej video akhir . --masuk <video siap>` → `video/demo.mp4` (loudnorm dua laluan, imej disalin
    tanpa diubah) + `video/JANA.json` (asal suara setiap baris, ukuran V3–V5, sha256 fail juri). Filem TIDAK dibina semula (D101).

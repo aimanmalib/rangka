@@ -11,5 +11,5 @@
 | 4 | `04-xray-hadir.png` | X-ray mode in Hadir: each label names the skeleton part, its spec requirement and the Kiro session that built it. | packages/aplikasi/src/xray/peratus.json (scripts/peratus-rangka.mjs) |
 | 5 | `05-tetapan.png` | Settings in both apps: slot length, booking limits, approval, resource types and code timing change without code. | live demo (admin), /o/<slug>/tetapan in each app |
 | 6 | `06-tiga-penyewa.png` | One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house that added no code. | packages/teras/benih.json (three organisations), decision D92 |
-| 7 | `07-kiro-aplikasi-ketiga.png` | Kiro CLI builds Pinjam, a third app, from `pnpm rangka baharu` in one recorded run: 8 min 6 s, 5.73 credits. | docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md, docs/kiro/kredit.tsv |
+| 7 | `07-kiro-aplikasi-ketiga.png` | Kiro CLI builds Pinjam, a third app, from pnpm rangka baharu in one recorded run: 8 min 6 s, 5.73 credits. | docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md, docs/kiro/kredit.tsv |
 | 8 | `08-cara-dibina.png` | How the pieces fit: the skeleton packages, the two apps on top, and the Kiro steering, specs, agent, hooks and MCP. | node scripts/angka.mjs --md |

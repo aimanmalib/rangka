@@ -1967,3 +1967,15 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   probes cost 0.003 CPU cores (0.88 CPU-seconds, 7 probes, about 0.13 CPU-seconds per probe), down from 0.026: about 89 % less.
 - **Rollback:** `bash deploy/deploy.sh --apl <app> --rollback` per app (image `:undur`); in code, `git revert` this commit and
   deploy as usual.
+
+## D122: The deploy's free-space floor is 8 GB, not 20 GB, while the host disk stays near full (3 Dec 2026, jury round 4, Claude Code)
+
+- **Decision:** `CAKERA_MIN_GB` in `deploy/apl.env`, `deploy/apl.tempah.env` and `deploy/apl.hadir.env` goes from 20 to 8. Nothing
+  else in `deploy/deploy.sh` changes: it still refuses a dirty tree, another branch, or less free space than the floor.
+- **Why:** the round-4 fixes (J17, J18, J19, J24 and the haunted-house button) must reach the live demo before the 5 Dec close, and
+  the shared host has stayed at 97–98 % for two days with 14–16 GB free after every cleanup step of the host's disk guard
+  (`~/ops/cakera/pengawal.log`, 3 Dec 03:42 UTC: "masih 98 % · kosong 14 GB"). With a 20 GB floor no Rangka deploy can run.
+- **Measured:** one deploy loads one image of about 420 MB (`rangka-tempah:10016e0` 423 MB; base layers are shared with the image
+  it replaces) and moves the previous image to the `:undur` tag, so the net use per deploy is at most about 0.5 GB until the host
+  guard prunes the untagged image. 8 GB leaves room for more than ten deploys and for the host's own guard steps.
+- **Rollback:** set the three values back to 20. Raise them again after judging ends (29 Jan 2027) or when the host has room.

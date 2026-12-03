@@ -101,7 +101,7 @@ app in 8 minutes 6 seconds.
 I'm Aiman. I'm 23, a diploma student at Innovative University College in Malaysia, and I run Sasa Teguh, a one-person software
 studio. Part of my work is small systems for schools and small offices.
 
-They all start the same way. Sign-in. Roles. Malay and English. A settings screen, so the office can change its opening hours
+They all start the same way. Sign-in. Roles. Malay and English. A settings screen, so the office can change its own rules
 without calling me. An audit log, so there is a record of who changed what.
 
 When those rules live in the code, the office waits for a developer every time a rule changes. I wanted the shared parts built once
@@ -254,7 +254,7 @@ I built Rangka alone and I am a student, so every member of this team is a stude
 
 - School: Innovative University College (IUC), Malaysia
 - Programme and year: Diploma in Hajj and Umrah Management, final year, expected to finish in March 2027
-- Student email: my college writes to me at my personal address, the email on my Devpost account
+- Student email: my college writes to me at a personal Gmail address, so I am not giving a college address here. Please use the email on my Devpost account to reach me.
 - LinkedIn: <https://www.linkedin.com/in/aimanmalib>
 
 I can send my student card or an enrolment letter if you ask for it.

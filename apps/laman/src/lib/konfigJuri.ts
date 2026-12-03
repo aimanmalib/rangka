@@ -29,6 +29,36 @@ export type PautanLaman = {
 
 export type GambarProduk = { src: string; lebar: number; tinggi: number };
 
+/** The video of the judges' section: `youtube` is empty (no link) or an https YouTube watch URL. */
+export type VideoLaman = { youtube: string };
+
+/** Hosts a video link may point at (YouTube only, no embed, no third-party script). */
+const hostYoutube = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
+
+export function sahkanVideo(mentah: unknown): VideoLaman {
+  if (!ialahObjek(mentah)) throw new Error("konfig.json: video must be an object");
+  const { youtube } = mentah;
+  if (typeof youtube !== "string") throw new Error("konfig.json: video.youtube must be a string");
+  const url = youtube.trim();
+  if (url === "") return { youtube: "" };
+  let hos = "";
+  try {
+    const u = new URL(url);
+    if (u.protocol === "https:") hos = u.hostname.toLowerCase();
+  } catch {
+    // falls through to the error below
+  }
+  if (!hostYoutube.has(hos)) {
+    throw new Error("konfig.json: video.youtube must be empty or an https://www.youtube.com or https://youtu.be URL");
+  }
+  return { youtube: url };
+}
+
+/** The link to show: the configured YouTube URL, or null when the value is empty. */
+export function urlVideo(video: VideoLaman): string | null {
+  return video.youtube === "" ? null : video.youtube;
+}
+
 const kunciPautan = ["repo", "lesen", "kiro", "sesi"] as const;
 
 function ialahObjek(v: unknown): v is Record<string, unknown> {

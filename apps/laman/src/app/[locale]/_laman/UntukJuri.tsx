@@ -1,12 +1,14 @@
 import { useLocale, useTranslations } from "next-intl";
-import { demoUntukLaman, urlDemoLaman } from "@/lib/konfigLaman";
+import { urlVideo, type VideoLaman } from "@/lib/konfigJuri";
+import { demoUntukLaman, konfigLaman, urlDemoLaman } from "@/lib/konfigLaman";
 import b from "../bahagian.module.css";
 import j from "../juri.module.css";
 import Resit from "./Resit";
+import Soalan from "./Soalan";
 
 const KRITERIA = ["impak", "teknologi", "reka", "inovasi", "persembahan"] as const;
 
-export default function UntukJuri() {
+export default function UntukJuri({ video = konfigLaman.video }: { video?: VideoLaman }) {
   const t = useTranslations("laman.juri");
   const locale = useLocale();
   const demo = demoUntukLaman();
@@ -16,6 +18,7 @@ export default function UntukJuri() {
   };
   const urlTempah = urlApp("tempah");
   const urlHadir = urlApp("hadir");
+  const urlFilem = urlVideo(video);
 
   return (
     <section id="untuk-juri" className={j.jalur} aria-labelledby="tajuk-juri">
@@ -24,6 +27,11 @@ export default function UntukJuri() {
           {t("tajuk")}
         </h2>
         <p className={j.teks}>{t("pengenalan")}</p>
+        {urlFilem !== null && (
+          <a href={urlFilem} className={j.pautan} target="_blank" rel="noopener noreferrer" data-video="">
+            {t("video")}
+          </a>
+        )}
         <h3 className={j.tajukKecil}>{t("langkahTajuk")}</h3>
         <ol className={j.langkah}>
           <li>
@@ -44,7 +52,9 @@ export default function UntukJuri() {
               </a>
             )}
           </li>
+          <li>{t("langkah5")}</li>
         </ol>
+        <Soalan />
         <h3 id="tajuk-kriteria" className={j.tajukKecil}>
           {t("kriteriaTajuk")}
         </h3>

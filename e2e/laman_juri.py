@@ -6,8 +6,8 @@ Each check prints LULUS/GAGAL with its measurements:
   (b) the hero h1 is two lines of laman.tajukA / laman.tajukB (EN: "... Press X to see the bones.");
   (c) every <img> on the page that is not aria-hidden (J16: the hidden twin of a two-frame hero picture) has a
       non-empty alt and has loaded (naturalWidth > 0), at least 3 of them;
-  (d) the "For judges" section has an ordered list of 4 steps and a table whose rows name the five official criteria
-      (from laman.juri.kriteria.*.nama);
+  (d) the "For judges" section has an ordered list with one step per laman.juri.langkahN message (five since J19) and a
+      table whose rows name the five official criteria (from laman.juri.kriteria.*.nama);
   (e) no horizontal overflow (scrollWidth <= clientWidth), after scrolling to the bottom too;
   (f) no element uses backdrop-filter or a blur filter;
   (g) every p/li/td/dd with more than 20 characters: WCAG contrast of its computed colour against the nearest ancestor
@@ -59,6 +59,7 @@ UKUR_JS = """() => {
     h1: h1 ? h1.innerText.replace(/\\s+/g, ' ').trim() : null,
     imgs,
     langkah: juri ? juri.querySelectorAll('ol > li').length : 0,
+    soalan: juri ? juri.querySelectorAll('details > summary').length : 0,
     kriteria: juri ? [...juri.querySelectorAll('table tbody tr')].map(r => r.innerText.replace(/\\s+/g, ' ').trim()) : [],
   };
 }"""
@@ -131,8 +132,11 @@ def main() -> int:
                        "tak_dimuat": [i["src"] for i in imgs if i["w"] == 0]})
                 nama = [k["nama"] for k in m["juri"]["kriteria"].values()]
                 ada = [n for n in nama if any(r.startswith(n) for r in u["kriteria"])]
-                rekod(f"(d) {t} For judges: 4 langkah + 5 kriteria rasmi", u["langkah"] == 4 and len(ada) == 5,
-                      {"langkah": u["langkah"], "kriteria": ada})
+                n_langkah = len([k for k in MESEJ[lang]["juri"] if re.fullmatch(r"langkah\d+", k)])
+                n_soalan = len(MESEJ[lang]["juri"].get("soalan", {}))
+                rekod(f"(d) {t} For judges: {n_langkah} langkah + 5 kriteria rasmi + {n_soalan} soalan",
+                      u["langkah"] == n_langkah and len(ada) == 5 and u["soalan"] == n_soalan,
+                      {"langkah": u["langkah"], "kriteria": ada, "soalan": u["soalan"]})
                 pg.evaluate("() => window.scrollTo(0, 0)")
                 sw0 = pg.evaluate("() => document.documentElement.scrollWidth")
                 rekod(f"(e) {t} tiada limpahan mendatar", u["sw"] <= u["cw"] and sw0 <= u["cw"],

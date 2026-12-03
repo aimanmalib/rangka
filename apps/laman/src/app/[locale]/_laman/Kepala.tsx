@@ -4,12 +4,7 @@ import TogolBahasaLaman from "@/kerangka/TogolBahasaLaman";
 import s from "../laman.module.css";
 import TandaJenama from "./TandaJenama";
 
-interface Props {
-  /** True when nobody is signed in: the header then shows the Sign in link. */
-  tawarkanMasuk: boolean;
-}
-
-export default function Kepala({ tawarkanMasuk }: Props) {
+export default function Kepala() {
   const t = useTranslations();
 
   return (
@@ -23,11 +18,6 @@ export default function Kepala({ tawarkanMasuk }: Props) {
           {t("laman.untukJuriNav")}
         </a>
         <TogolBahasaLaman />
-        {tawarkanMasuk && (
-          <Link href="/masuk" className={s.pautanBar}>
-            {t("laman.masuk")}
-          </Link>
-        )}
       </div>
     </header>
   );

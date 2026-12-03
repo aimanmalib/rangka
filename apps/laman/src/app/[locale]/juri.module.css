@@ -70,6 +70,46 @@
   overflow-wrap: anywhere;
 }
 
+/* Soalan lazim: <details> tanpa skrip. Ringkasan ≥ 44 px dengan cincin fokus --pensel; hanya token.
+ * FAQ: <details> without script. The summary is at least 44 px with the --pensel focus ring; tokens only. */
+.soalanSenarai {
+  max-width: 68ch;
+}
+
+.soalan {
+  border-top: 1px solid var(--tepi-papan);
+}
+
+.soalan:last-child {
+  border-bottom: 1px solid var(--tepi-papan);
+}
+
+.soalanTanya {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--ruang-1) 0;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--kapur);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.soalanTanya:focus-visible {
+  outline: 2px solid var(--pensel);
+  outline-offset: 2px;
+}
+
+.soalanJawab {
+  margin: 0;
+  padding: 0 0 var(--ruang-2);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--kapur-2);
+  overflow-wrap: anywhere;
+}
+
 .jadual {
   width: 100%;
   max-width: 960px;

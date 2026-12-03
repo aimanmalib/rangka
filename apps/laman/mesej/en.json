@@ -42,7 +42,8 @@
       "sesiLog": "Kiro session logs",
       "kredit": "Kiro credits logged",
       "spec": "Specs",
-      "hooks": "Hooks",
+      "hookEjen": "Agent hooks",
+      "logHook": "Session logs that quote a hook",
       "steering": "Steering files",
       "mcpAlat": "MCP server tools",
       "ejen": "Custom agents",
@@ -52,13 +53,34 @@
     "juri": {
       "tajuk": "For judges",
       "pengenalan": "Try it in two minutes. No sign-up and no password: each visitor gets a private copy of a fictional school, deleted after 24 hours.",
-      "langkahTajuk": "Four steps",
+      "langkahTajuk": "Five steps",
       "langkah1": "Open Tempah and press Try as admin.",
       "langkah2": "Book a free slot on a weekday. Then open Approvals and approve a waiting booking.",
       "langkah3": "Press X, or the X-ray button in the top bar.",
       "langkah4": "Open Hadir, press Try as admin, open the session marked Open, then Projector view. The code changes every 30 seconds.",
+      "langkah5": "Scan the QR code with your phone and press Join this session. Type the code. The count on the projector goes up.",
       "bukaTempah": "Open Tempah",
       "bukaHadir": "Open Hadir",
+      "video": "Watch the 2-minute video",
+      "soalanTajuk": "Questions",
+      "soalan": {
+        "benar": {
+          "tanya": "Is any of the data real?",
+          "jawab": "No. Every name, school and booking in the demo is fictional. Each visitor gets a private copy that is deleted after 24 hours."
+        },
+        "guna": {
+          "tanya": "Can my office use it today?",
+          "jawab": "Yes, if someone in the office can run a Node app. The README shows how an office starts from the seed files. There is no screen yet that creates an organisation, and no school uses Rangka today."
+        },
+        "kiro": {
+          "tanya": "What did Kiro write?",
+          "jawab": "The product code, from five specs, in {sesiLog} logged sessions. Claude Code ran the pipeline around Kiro, and its small edits are listed in each session log."
+        },
+        "xray": {
+          "tanya": "What does X-ray count?",
+          "jawab": "A script follows each app's imports and counts the lines that come from the skeleton. That is {tempah} % of Tempah and {hadir} % of Hadir."
+        }
+      },
       "kriteriaTajuk": "Where each judging criterion is answered",
       "kolumKriteria": "Criterion",
       "kolumLihat": "Where to look",
@@ -84,7 +106,7 @@
           "lihat": "The two live apps on a phone. Both are tested in WebKit on the iPhone 13 profile and at 320 pixels wide."
         },
         "inovasi": { "nama": "Innovation/Idea", "lihat": "X-ray mode: press X on any screen of either app." },
-        "persembahan": { "nama": "Presentation", "lihat": "This page, the README and the four steps above." }
+        "persembahan": { "nama": "Presentation", "lihat": "This page, the README and the five steps above." }
       }
     },
     "had": {
@@ -100,15 +122,14 @@
       "pembina": "Built in Malaysia by Aiman Malib · Sasa Teguh",
       "acara": "Kiroween 2026 · Skeleton Crew"
     },
-    "tajukMeta": "Rangka — Malaysian SaaS Skeleton",
+    "tajukMeta": "Rangka: one skeleton, two school-office apps",
     "kadOgAlt": "Rangka logo and name on the Rangka green board",
-    "keteranganMeta": "Rangka is a bilingual SaaS skeleton for Malaysian schools and SMEs, with two apps built on it.",
+    "keteranganMeta": "One skeleton, two school-office apps in Malay and English. Tempah books rooms and Hadir takes attendance. Press X on any screen to see the skeleton.",
     "bahasa": "Language",
     "lokaliti": {
       "ms": "BM",
       "en": "EN"
     },
-    "masuk": "Sign in",
     "cuba": {
       "tempah": "Try Tempah",
       "hadir": "Try Hadir"

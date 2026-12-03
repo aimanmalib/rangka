@@ -3,7 +3,7 @@ import angka from "@/lib/angka.json" with { type: "json" };
 import { konfigLaman, pilihanAngka } from "@/lib/konfigLaman";
 import b from "../bahagian.module.css";
 
-const BARIS = ["sesiLog", "kredit", "spec", "hooks", "steering", "mcpAlat", "ejen"] as const;
+const BARIS = ["sesiLog", "kredit", "spec", "hookEjen", "logHook", "steering", "mcpAlat", "ejen"] as const;
 
 export default function BinaKiro() {
   const t = useTranslations("laman.kiro");

@@ -3,6 +3,7 @@ import { lokaliti } from "@rangka/teras";
 import { describe, expect, it } from "vitest";
 import konfigMentah from "../../konfig.json" with { type: "json" };
 import angka from "./angka.json" with { type: "json" };
+import { urlVideo } from "./konfigJuri";
 import {
   demoUntukLaman,
   type KonfigLaman,
@@ -50,6 +51,7 @@ function fixture(ubah: { lalai?: string; noindex?: boolean; cache?: string } = {
     },
     lokaliti: { lalai: ubah.lalai ?? "ms" },
     perpuluhan: { kredit: 2 },
+    video: { youtube: "" },
     pengepala: { noindex: ubah.noindex ?? false, cacheHtml: ubah.cache ?? "x-cache-fixture" },
     pwa: pwaFixture(),
   };
@@ -308,6 +310,44 @@ describe("sahkanKonfigLaman: pwa", () => {
   });
   it("rejects a missing pwa section", () => {
     expect(() => sahkanKonfigLaman(mentah({ pwa: undefined }))).toThrow(/pwa/);
+  });
+});
+
+describe("sahkanKonfigLaman: video.youtube", () => {
+  const video = (youtube: unknown) => mentah({ video: { youtube } });
+
+  it("accepts an empty value and then shows no link", () => {
+    const hasil = sahkanKonfigLaman(video(""));
+    expect(hasil.video.youtube).toBe("");
+    expect(urlVideo(hasil.video)).toBeNull();
+  });
+  it("treats a blank value as empty", () => {
+    expect(urlVideo(sahkanKonfigLaman(video("   ")).video)).toBeNull();
+  });
+  it.each([
+    "https://www.youtube.com/watch?v=abc123",
+    "https://youtu.be/abc123",
+    "https://m.youtube.com/watch?v=abc123",
+  ])("accepts %s and returns it as the link", (url) => {
+    expect(urlVideo(sahkanKonfigLaman(video(url)).video)).toBe(url);
+  });
+  it.each([
+    "http://www.youtube.com/watch?v=a",
+    "https://vimeo.com/1",
+    "https://youtube.com.evil.example.test/watch?v=a",
+    "https://evil.example.test/?u=https://youtu.be/a",
+    "javascript:alert(1)",
+    "www.youtube.com/watch?v=a",
+    5,
+    null,
+  ])("rejects %j", (url) => {
+    expect(() => sahkanKonfigLaman(video(url))).toThrow(/video\.youtube/);
+  });
+  it("rejects a missing section", () => {
+    expect(() => sahkanKonfigLaman(mentah({ video: undefined }))).toThrow(/video/);
+  });
+  it("the shipped config has the key", () => {
+    expect(typeof konfigLaman.video.youtube).toBe("string");
   });
 });
 

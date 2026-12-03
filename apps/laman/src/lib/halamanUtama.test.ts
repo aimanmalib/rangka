@@ -12,13 +12,17 @@ import Hero from "@/app/[locale]/_laman/Hero";
 import Kaki from "@/app/[locale]/_laman/Kaki";
 import Masalah from "@/app/[locale]/_laman/Masalah";
 import Pentas from "@/app/[locale]/_laman/Pentas";
+import Soalan from "@/app/[locale]/_laman/Soalan";
 import TandaJenama from "@/app/[locale]/_laman/TandaJenama";
 import UntukJuri from "@/app/[locale]/_laman/UntukJuri";
 import Xray from "@/app/[locale]/_laman/Xray";
 import juri from "@/app/[locale]/juri.module.css";
+import PautanDemo from "@/app/[locale]/masuk/PautanDemo";
 import angka from "@/lib/angka.json" with { type: "json" };
 import { gambarProduk, gambarProdukTanpa, pautanResit } from "@/lib/konfigJuri";
 import { demoUntukLaman, konfigLaman, pilihanAngka, urlDemoLaman } from "@/lib/konfigLaman";
+import terasEn from "../../../../packages/teras/mesej/en.json" with { type: "json" };
+import terasMs from "../../../../packages/teras/mesej/ms.json" with { type: "json" };
 import en from "../../mesej/en.json" with { type: "json" };
 import ms from "../../mesej/ms.json" with { type: "json" };
 
@@ -26,6 +30,7 @@ import ms from "../../mesej/ms.json" with { type: "json" };
 // Shape and wiring only; text is read from the message files, not typed here.
 
 const mesej = { en, ms } as const;
+const terasMesej = { en: terasEn, ms: terasMs } as const;
 type Lokal = keyof typeof mesej;
 const lokal: Lokal[] = ["en", "ms"];
 
@@ -144,21 +149,28 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     }
   });
 
-  it("Kiro: a labelled list of seven numbers and the two links from config", () => {
+  it("Kiro: a labelled list of eight numbers (agent hooks, not IDE hook files) and the two links from config", () => {
     const html = render(BinaKiro, l);
     expect(html).toContain("<dl");
     expect(html).toContain(`aria-label="${teks.kiro.label}"`);
-    expect(semua(html, /<dt/g)).toHaveLength(7);
-    expect(semua(html, /<dd/g)).toHaveLength(7);
+    expect(semua(html, /<dt/g)).toHaveLength(8);
+    expect(semua(html, /<dd/g)).toHaveLength(8);
+    expect(html).toContain(`>${teks.kiro.hookEjen}</dt>`);
+    expect(html).toContain(`>${teks.kiro.logHook}</dt>`);
+    expect(html).not.toContain(`>${(teks.kiro as Record<string, string>).hooks}</dt>`);
+    expect(teks.kiro).not.toHaveProperty("hooks");
+    expect(angka).not.toHaveProperty("hooks");
     expect(html).toContain(`href="${konfigLaman.pautan.kiro}"`);
     expect(html).toContain(`href="${konfigLaman.pautan.sesi}"`);
   });
 
-  it("for judges: anchor target, four steps, a table with five criterion rows", () => {
+  it("for judges: anchor target, five steps, a table with five criterion rows", () => {
     const html = render(UntukJuri, l);
     expect(html).toContain('id="untuk-juri"');
+    expect(html).toContain(`>${teks.juri.langkahTajuk}</h3>`);
     const lis = html.slice(html.indexOf("<ol"), html.indexOf("</ol>"));
-    expect(semua(lis, /<li/g)).toHaveLength(4);
+    expect(semua(lis, /<li/g)).toHaveLength(5);
+    expect(lis).toContain(teks.juri.langkah5);
     expect(html).toContain(urlDemoLaman(sedia[0] ?? { urlAsas: "" }, l));
     const tbody = html.slice(html.indexOf("<tbody"), html.indexOf("</tbody>"));
     expect(semua(tbody, /<tr/g)).toHaveLength(5);
@@ -167,6 +179,86 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(semua(kriteria, /<th scope="col"/g)).toHaveLength(2);
     expect(html).not.toContain("<caption");
     for (const k of Object.values(teks.juri.kriteria)) expect(tbody).toContain(k.nama);
+    expect(teks.juri.kriteria.persembahan.lihat).toContain(l === "en" ? "five steps" : "lima langkah");
+  });
+
+  it("step 5 names the join button with the exact label of the sign-in block (root messages)", () => {
+    expect(teks.juri.langkah5).toContain(terasMesej[l].demo.sertai.butang);
+  });
+
+  it("FAQ: four details right after the steps and before the criteria table, no script", () => {
+    const html = render(UntukJuri, l);
+    const mula = html.indexOf("</ol>");
+    const soalan = html.slice(html.indexOf("<details"), html.lastIndexOf("</details>"));
+    expect(mula).toBeGreaterThan(-1);
+    expect(html.indexOf("<details")).toBeGreaterThan(mula);
+    expect(html.lastIndexOf("</details>")).toBeLessThan(html.indexOf('id="tajuk-kriteria"'));
+    expect(semua(html, /<details/g)).toHaveLength(4);
+    expect(semua(html, /<summary/g)).toHaveLength(4);
+    expect(html).not.toContain("<script");
+    for (const s of Object.values(teks.juri.soalan)) expect(soalan).toContain(s.tanya);
+  });
+
+  it("FAQ answers take their numbers from the generated files through placeholders", () => {
+    const html = render(Soalan, l);
+    const nf = new Intl.NumberFormat(l);
+    expect(html).toContain(nf.format(angka.sesiLog));
+    expect(html).toContain(`${nf.format(peratus.tempah.peratusRangka)} %`);
+    expect(html).toContain(`${nf.format(peratus.hadir.peratusRangka)} %`);
+    expect(html).not.toMatch(/[{}]/);
+  });
+
+  it("FAQ messages hold placeholders, not the current numbers", () => {
+    const j = teks.juri.soalan;
+    expect(j.kiro.jawab).toContain("{sesiLog}");
+    expect(j.xray.jawab).toContain("{tempah}");
+    expect(j.xray.jawab).toContain("{hadir}");
+    for (const nilai of [angka.sesiLog, peratus.tempah.peratusRangka, peratus.hadir.peratusRangka]) {
+      for (const a of [j.kiro.jawab, j.xray.jawab]) expect(a).not.toMatch(new RegExp(`(?<![\\w{])${nilai}(?![\\w}])`));
+    }
+    // apart from the placeholders these two answers hold no digit at all
+    for (const a of [j.kiro.jawab, j.xray.jawab]) expect(a.replace(/\{[^}]*\}/g, "")).not.toMatch(/\d/);
+  });
+
+  it("video: no link while video.youtube is empty, one link that opens a new tab when it holds a YouTube URL", () => {
+    expect(konfigLaman.video.youtube).toBe("");
+    expect(render(UntukJuri, l)).not.toContain("data-video");
+    expect(render(UntukJuri, l, { video: { youtube: "" } })).not.toContain(teks.juri.video);
+    const url = "https://www.youtube.com/watch?v=abc123";
+    const html = render(UntukJuri, l, { video: { youtube: url } });
+    const pautan = html.match(/<a [^>]*data-video=""[^>]*>[^<]*<\/a>/)?.[0] ?? "";
+    expect(pautan).toContain(`href="${url}"`);
+    expect(pautan).toContain('target="_blank"');
+    expect(pautan).toContain("noopener");
+    expect(pautan).toContain(`>${teks.juri.video}</a>`);
+    expect(html).not.toMatch(/<iframe|<script/);
+  });
+
+  it("sign-in page: one line with two demo links built from the config", () => {
+    const html = render(PautanDemo, l);
+    const a = semua(html, /<a [^>]*>[^<]*<\/a>/g);
+    expect(a).toHaveLength(sedia.length);
+    sedia.forEach((d, i) => {
+      expect(a[i]).toContain(`href="${urlDemoLaman(d, l)}"`);
+      expect(a[i]).toContain(`>${teks.cuba[d.kunci as "tempah" | "hadir"]}</a>`);
+    });
+  });
+
+  it("header: exactly one link to the judges' section and none to the sign-in page", () => {
+    const kod = readFileSync(new URL("../app/[locale]/_laman/Kepala.tsx", import.meta.url), "utf8");
+    expect(kod.match(/href="#untuk-juri"/g)).toHaveLength(1);
+    expect(kod).toContain('t("laman.untukJuriNav")');
+    expect(kod).not.toContain("cubaDemo");
+    expect(kod).not.toContain("/masuk");
+    expect(kod).not.toContain('"laman.masuk"');
+    expect(teks).not.toHaveProperty("masuk");
+  });
+
+  it("title and description no longer call Rangka a SaaS skeleton", () => {
+    for (const nilai of [teks.tajukMeta, teks.keteranganMeta, ...Object.values(konfigLaman.pwa.keterangan)]) {
+      expect(nilai).not.toMatch(/saas/i);
+    }
+    expect(teks.tajukMeta.length).toBeGreaterThan(0);
   });
 
   it("receipts: heading, sentence, one row per config entry, numbers from the same JSON, links under the repo", () => {

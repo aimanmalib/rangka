@@ -36,3 +36,21 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+/* Baris pautan demo di atas borang: dua pautan, sasaran sentuh ≥ 44 px, boleh dibungkus pada 320 px.
+ * The demo link line above the form: two links, touch targets of at least 44 px, may wrap at 320 px. */
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ruang-3);
+  margin: var(--ruang-2) 0 0;
+}
+
+.demoPautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--papan);
+  font-weight: 700;
+  text-decoration: underline;
+}

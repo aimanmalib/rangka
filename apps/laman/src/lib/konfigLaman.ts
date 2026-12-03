@@ -8,6 +8,8 @@ import {
   sahkanPautan,
   sahkanProduk,
   sahkanResit,
+  sahkanVideo,
+  type VideoLaman,
 } from "./konfigJuri";
 
 // Tiada import next/* di sini supaya next.config.ts boleh guna.
@@ -50,6 +52,8 @@ export type KonfigLaman = {
   resit: ResitLaman[];
   /** Fixed number of decimals for the page numbers named here (key of angka.json). Other keys keep the default. */
   perpuluhan: Record<string, number>;
+  /** Video link of the judges' section; empty = nothing shown. */
+  video: VideoLaman;
   lokaliti: { lalai: string };
   pengepala: { noindex: boolean; cacheHtml: string };
   pwa: PwaLaman;
@@ -199,6 +203,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     pautan,
     resit,
     perpuluhan,
+    video,
     lokaliti: lok,
     pengepala,
     pwa,
@@ -236,6 +241,7 @@ export function sahkanKonfigLaman(mentah: unknown): KonfigLaman {
     pautan: sahkanPautan(pautan),
     resit: sahkanResit(resit),
     perpuluhan: sahkanPerpuluhan(perpuluhan),
+    video: sahkanVideo(video),
     lokaliti: { lalai: lok.lalai },
     pengepala: { noindex: pengepala.noindex, cacheHtml: pengepala.cacheHtml },
     pwa: sahkanPwa(pwa),

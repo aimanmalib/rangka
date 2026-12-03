@@ -3,7 +3,8 @@
 
 WebKit, two profiles (iPhone 13 and 1440x900), BM and EN. Each check prints LULUS/GAGAL with measurements:
   (a) laman /<lang>: the hero has one "Try <app>" link per ready demo of apps/laman/konfig.json (`a[data-cta=<kunci>]`),
-      each pointing at `<urlAsas>/<lang>/masuk?demo=1`; the hero has no sign-in link; the header has one;
+      each pointing at `<urlAsas>/<lang>/masuk?demo=1`; neither the hero nor the header links to the laman's sign-in form
+      (J19: a judge has no account there), and the header links to the judges' section #untuk-juri;
   (b) CLICK 1 = the Tempah hero link (local run: its path is opened on --tempah, the origin of the konfig URL is the live
       host), then the demo block sits ABOVE the password form;
   (c) CLICK 2 = "Try as admin" -> the org home of a new demo copy shows a day grid with >= 3 booking cells, at least one
@@ -117,8 +118,9 @@ def semak_laman(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None) 
         hasil[dm["kunci"]] = href
     masuk_wira = hero.locator(f"a[href$='/{lang}/masuk']").count()
     masuk_kepala = pg.locator(f"header a[href$='/{lang}/masuk']").count()
-    s.rekod(f"{label} {lang} (a) Sign in di kepala sahaja", masuk_wira == 0 and masuk_kepala == 1,
-            {"wira": masuk_wira, "kepala": masuk_kepala})
+    juri_kepala = pg.locator("header a[href$='#untuk-juri']").count()
+    s.rekod(f"{label} {lang} (a) tiada Sign in buntu; kepala ke #untuk-juri", masuk_wira == 0 and masuk_kepala == 0
+            and juri_kepala >= 1, {"wira": masuk_wira, "kepala": masuk_kepala, "kepala_juri": juri_kepala})
     sw, cw = limpah(pg)
     s.rekod(f"{label} {lang} (a) tiada limpahan laman", sw <= cw, {"scrollWidth": sw, "clientWidth": cw})
     foto(pg, d, f"juri-{label}-{lang}-laman")

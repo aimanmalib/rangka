@@ -42,7 +42,8 @@
       "sesiLog": "Log sesi Kiro",
       "kredit": "Kredit Kiro dilog",
       "spec": "Spec",
-      "hooks": "Hook",
+      "hookEjen": "Hook ejen",
+      "logHook": "Log sesi yang memetik hook",
       "steering": "Fail steering",
       "mcpAlat": "Alat pelayan MCP",
       "ejen": "Ejen khas",
@@ -52,13 +53,34 @@
     "juri": {
       "tajuk": "Untuk juri",
       "pengenalan": "Cuba dalam dua minit. Tiada pendaftaran dan tiada kata laluan: setiap pelawat mendapat salinan peribadi sebuah sekolah rekaan, dipadam selepas 24 jam.",
-      "langkahTajuk": "Empat langkah",
+      "langkahTajuk": "Lima langkah",
       "langkah1": "Buka Tempah dan tekan Cuba sebagai pentadbir.",
       "langkah2": "Tempah slot kosong pada hari bekerja. Kemudian buka Kelulusan dan luluskan satu tempahan yang menunggu.",
       "langkah3": "Tekan X, atau butang X-ray di bar atas.",
       "langkah4": "Buka Hadir, tekan Cuba sebagai pentadbir, buka sesi bertanda Dibuka, kemudian Paparan projektor. Kod bertukar setiap 30 saat.",
+      "langkah5": "Imbas kod QR dengan telefon dan tekan Sertai sesi ini. Taip kodnya. Kiraan di projektor bertambah.",
       "bukaTempah": "Buka Tempah",
       "bukaHadir": "Buka Hadir",
+      "video": "Tonton video 2 minit",
+      "soalanTajuk": "Soalan lazim",
+      "soalan": {
+        "benar": {
+          "tanya": "Adakah mana-mana data itu sebenar?",
+          "jawab": "Tidak. Setiap nama, sekolah dan tempahan dalam demo ialah rekaan. Setiap pelawat mendapat salinan peribadi yang dipadam selepas 24 jam."
+        },
+        "guna": {
+          "tanya": "Bolehkah pejabat saya menggunakannya hari ini?",
+          "jawab": "Boleh, jika ada orang di pejabat yang boleh menjalankan aplikasi Node. README menunjukkan cara pejabat bermula daripada fail benih. Belum ada skrin untuk mencipta organisasi, dan belum ada sekolah yang memakai Rangka hari ini."
+        },
+        "kiro": {
+          "tanya": "Apa yang ditulis oleh Kiro?",
+          "jawab": "Kod produk, daripada lima spec, dalam {sesiLog} sesi yang dilog. Claude Code menjalankan saluran kerja di sekeliling Kiro, dan suntingan kecilnya disenaraikan dalam setiap log sesi."
+        },
+        "xray": {
+          "tanya": "Apa yang dikira oleh X-ray?",
+          "jawab": "Satu skrip mengikut import setiap aplikasi dan mengira baris yang datang daripada rangka. Itu {tempah} % bagi Tempah dan {hadir} % bagi Hadir."
+        }
+      },
       "kriteriaTajuk": "Di mana setiap kriteria penilaian dijawab",
       "kolumKriteria": "Kriteria",
       "kolumLihat": "Di mana untuk melihat",
@@ -87,7 +109,7 @@
           "nama": "Innovation/Idea",
           "lihat": "Mod X-ray: tekan X pada mana-mana skrin kedua-dua aplikasi."
         },
-        "persembahan": { "nama": "Presentation", "lihat": "Halaman ini, README dan empat langkah di atas." }
+        "persembahan": { "nama": "Presentation", "lihat": "Halaman ini, README dan lima langkah di atas." }
       }
     },
     "had": {
@@ -103,15 +125,14 @@
       "pembina": "Dibina di Malaysia oleh Aiman Malib · Sasa Teguh",
       "acara": "Kiroween 2026 · Skeleton Crew"
     },
-    "tajukMeta": "Rangka — Asas SaaS Malaysia",
+    "tajukMeta": "Rangka: satu rangka, dua aplikasi pejabat sekolah",
     "kadOgAlt": "Logo dan nama Rangka atas papan hijau Rangka",
-    "keteranganMeta": "Rangka ialah asas SaaS dua bahasa untuk sekolah dan perniagaan kecil Malaysia, dengan dua aplikasi dibina di atasnya.",
+    "keteranganMeta": "Satu rangka, dua aplikasi pejabat sekolah dalam Bahasa Melayu dan Inggeris. Tempah menempah bilik dan Hadir mengambil kehadiran. Tekan X pada mana-mana skrin untuk melihat rangkanya.",
     "bahasa": "Bahasa",
     "lokaliti": {
       "ms": "BM",
       "en": "EN"
     },
-    "masuk": "Log masuk",
     "cuba": {
       "tempah": "Cuba Tempah",
       "hadir": "Cuba Hadir"

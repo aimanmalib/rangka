@@ -40,7 +40,7 @@ export default async function LamanUtama({ params }: Props) {
 
   return (
     <div>
-      <Kepala tawarkanMasuk={pengguna === null} />
+      <Kepala />
       <main className={s.utama}>
         {organisasi.length > 0 && (
           <div className={s.dalam}>

@@ -10,6 +10,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import BarRangkaLaman from "@/kerangka/BarRangkaLaman";
 import styles from "./masuk.module.css";
+import PautanDemo from "./PautanDemo";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -34,6 +35,7 @@ export default async function MasukLaman({ params }: Props) {
         <h1 id="tajuk-masuk" className={styles.tajuk}>
           {t("tajuk")}
         </h1>
+        <PautanDemo />
         <section className={styles.kotak} aria-labelledby="tajuk-masuk">
           <Suspense fallback={null}>
             <BorangMasuk locale={locale} />

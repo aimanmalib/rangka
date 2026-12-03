@@ -14,6 +14,7 @@ import {
   cariFail,
   jadualMd,
   kiraAlatMcp,
+  kiraHookEjen,
   kiraKeperluan,
   kiraKredit,
   kiraKunciDaun,
@@ -36,6 +37,46 @@ function tulis(rel, teks) {
   writeFileSync(laluan, teks);
   return laluan;
 }
+
+describe("kiraHookEjen", () => {
+  const ejen = (hooks) => JSON.stringify({ name: "x", hooks });
+
+  it("counts every entry under every event", () => {
+    expect(kiraHookEjen(ejen({ agentSpawn: [{ command: "a" }], postToolUse: [{}, {}], stop: [{}] }))).toBe(4);
+  });
+  it("counts 0 without hooks, with an empty hooks object, or with a non-list event", () => {
+    expect(kiraHookEjen(JSON.stringify({ name: "x" }))).toBe(0);
+    expect(kiraHookEjen(ejen({}))).toBe(0);
+    expect(kiraHookEjen(ejen({ stop: "bash x.sh" }))).toBe(0);
+    expect(kiraHookEjen(ejen(null))).toBe(0);
+    expect(kiraHookEjen(ejen([{}]))).toBe(0);
+  });
+  it("throws on text that is not JSON", () => {
+    expect(() => kiraHookEjen("{")).toThrow(/JSON/);
+  });
+  it("reads the file .kiro/agents/rangka.json in kumpulAngka, not the IDE hook files", () => {
+    const r = join(sementara, "hook-ejen");
+    const t = (rel, teks) => {
+      const laluan = join(r, rel);
+      mkdirSync(dirname(laluan), { recursive: true });
+      writeFileSync(laluan, teks);
+    };
+    t("packages/aplikasi/src/xray/peratus.json", "{}");
+    t(".kiro/hooks/a.json", "{}");
+    t(".kiro/hooks/b.json", "{}");
+    t(".kiro/agents/rangka.json", ejen({ agentSpawn: [{}], postToolUse: [{}], stop: [{}, {}] }));
+    t(".kiro/agents/lain.json", ejen({ stop: [{}, {}, {}, {}, {}] }));
+    const a = kumpulAngka(r).kiro;
+    expect(a.hookEjen).toBe(4);
+    expect(a.hooks).toBe(2);
+    expect(a.ejen).toBe(2);
+    // no agent file: 0, not an error
+    const kosong = join(sementara, "tanpa-ejen");
+    mkdirSync(join(kosong, "packages/aplikasi/src/xray"), { recursive: true });
+    writeFileSync(join(kosong, "packages/aplikasi/src/xray/peratus.json"), "{}");
+    expect(kumpulAngka(kosong).kiro.hookEjen).toBe(0);
+  });
+});
 
 describe("kiraKredit", () => {
   it("sums the column, rounds to 2 decimals and lists empty or non-numeric cells", () => {
@@ -178,6 +219,7 @@ describe("kumpulAngka on a fixture repo", () => {
     expect(angka.i18n).toEqual({ kunci: 3, pasangan: 2 });
     expect(angka.kiro).toEqual({
       ejen: 1,
+      hookEjen: 0,
       hooks: 1,
       kredit: { abaikan: [], baris: 1, jumlah: 2.5 },
       mcpAlat: 1,
@@ -214,8 +256,9 @@ describe("the real script", () => {
 
     const bulat = (n) => Number.isInteger(n) && n >= 0;
     expect(Array.isArray(angka.aplikasi)).toBe(true);
-    expect(Object.keys(angka.kiro)).toEqual(["ejen", "hooks", "kredit", "mcpAlat", "sesiLog", "steering"]);
-    for (const k of ["ejen", "hooks", "mcpAlat", "sesiLog", "steering"]) expect(bulat(angka.kiro[k])).toBe(true);
+    expect(Object.keys(angka.kiro)).toEqual(["ejen", "hookEjen", "hooks", "kredit", "mcpAlat", "sesiLog", "steering"]);
+    for (const k of ["ejen", "hookEjen", "hooks", "mcpAlat", "sesiLog", "steering"])
+      expect(bulat(angka.kiro[k])).toBe(true);
     expect(Object.keys(angka.kiro.kredit)).toEqual(["abaikan", "baris", "jumlah"]);
     expect(bulat(angka.kiro.kredit.baris)).toBe(true);
     expect(Array.isArray(angka.kiro.kredit.abaikan)).toBe(true);

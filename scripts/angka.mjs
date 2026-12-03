@@ -128,6 +128,22 @@ export function kiraKunciDaun(nilai) {
   return 1;
 }
 
+/**
+ * Hook entries of a Kiro agent file: the sum of the lengths of the lists under its `hooks` object
+ * (`agentSpawn`, `postToolUse`, `stop` …). A file without `hooks` counts 0; text that is not JSON throws.
+ */
+export function kiraHookEjen(teks) {
+  let data;
+  try {
+    data = JSON.parse(teks);
+  } catch {
+    throw new Error("agent file is not valid JSON");
+  }
+  const hooks = data?.hooks;
+  if (hooks === null || typeof hooks !== "object" || Array.isArray(hooks)) return 0;
+  return Object.values(hooks).reduce((jumlah, senarai) => jumlah + (Array.isArray(senarai) ? senarai.length : 0), 0);
+}
+
 function bacaTeks(laluan) {
   return existsSync(laluan) ? readFileSync(laluan, "utf8") : null;
 }
@@ -173,6 +189,7 @@ export function kumpulAngka(akar) {
     .map((f) => readFileSync(join(folderMcp, f), "utf8"));
   const kredit = bacaTeks(join(akar, "docs", "kiro", "kredit.tsv"));
   const fail = ["apps", "packages", "scripts"].flatMap((d) => cariFail(join(akar, d), /\.test\.(?:ts|tsx|mjs)$/));
+  const ejenRangka = bacaTeks(join(akar, ".kiro", "agents", "rangka.json"));
   const laluanPeratus = join(akar, "packages", "aplikasi", "src", "xray", "peratus.json");
   if (!existsSync(laluanPeratus))
     throw new Error("packages/aplikasi/src/xray/peratus.json is missing, run pnpm xray:jana");
@@ -183,6 +200,7 @@ export function kumpulAngka(akar) {
     i18n: angkaI18n(akar),
     kiro: {
       ejen: kiraFailDalam(join(akar, ".kiro", "agents"), /\.json$/),
+      hookEjen: ejenRangka === null ? 0 : kiraHookEjen(ejenRangka),
       hooks: kiraFailDalam(join(akar, ".kiro", "hooks"), /\.json$/),
       kredit: kredit === null ? { abaikan: [], baris: 0, jumlah: 0 } : kiraKredit(kredit),
       mcpAlat: kiraAlatMcp(sumberMcp),
@@ -211,6 +229,7 @@ export function sumberAngka(laluan) {
     "i18n.kunci": "apps/*/mesej/ms.json, packages/*/mesej/ms.json",
     "i18n.pasangan": "apps/*/mesej/{ms,en}.json, packages/*/mesej/{ms,en}.json",
     "kiro.ejen": ".kiro/agents/*.json",
+    "kiro.hookEjen": ".kiro/agents/rangka.json",
     "kiro.hooks": ".kiro/hooks/*.json",
     "kiro.mcpAlat": "packages/mcp-rangka/src/**/*.ts",
     "kiro.sesiLog": "docs/kiro/sesi/*.md",

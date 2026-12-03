@@ -1,9 +1,10 @@
 {
   "ejen": 2,
-  "hooks": 2,
-  "kredit": 1834.34,
+  "hookEjen": 3,
+  "kredit": 1835.58,
+  "logHook": 174,
   "mcpAlat": 4,
-  "sesiLog": 207,
+  "sesiLog": 208,
   "spec": 5,
   "steering": 4
 }

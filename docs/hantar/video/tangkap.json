@@ -31,7 +31,7 @@
     }
   },
   "v3": {
-    "_nota": "Values for tangkap_v3.py (video v3, live demo). The Tempah grid opens on the first day after today (zone `zon`, up to `hari_cuba` days) whose grid shows a Free cell: today's earlier slots are past and read Not bookable. `xray_label_cari` = the X-ray label the zoom scene reads. `fon_bawah_selamat` = lowest CSS px of the phone screen a tapped button may reach (the bottom bar is below it); `grid_ofset_atas` = px left above the haunted-house table under the sticky top bar.",
+    "_nota": "Values for tangkap_v3.py (video v3, live demo). The Tempah grid opens on the first day after today (zone `zon`, up to `hari_cuba` days) whose grid shows a Free cell: today's earlier slots are past and read Not bookable. `xray_label_cari` = the X-ray label the zoom scene reads. `fon_bawah_selamat` = lowest CSS px of the phone screen a tapped button may reach (the bottom bar is below it); `grid_ofset_atas` = px left above the haunted-house table under the sticky top bar. `hadir_sesi` = the seeded open sesi the projector beat uses (apps/hadir/benih.json), joined by a phone with no cookies.",
     "zon": "Asia/Kuala_Lumpur",
     "hari_cuba": 7,
     "tempah_kunci": "guru",
@@ -39,6 +39,7 @@
     "hantu_kunci": "hantu",
     "xray_label_cari": "table",
     "fon_bawah_selamat": 590,
-    "grid_ofset_atas": 56
+    "grid_ofset_atas": 56,
+    "hadir_sesi": "Perhimpunan Mingguan"
   }
 }

@@ -26,6 +26,8 @@ import terasMs from "../../../../packages/teras/mesej/ms.json" with { type: "jso
 import benihHadir from "../../../hadir/benih.json" with { type: "json" };
 import hadirEn from "../../../hadir/mesej/en.json" with { type: "json" };
 import hadirMs from "../../../hadir/mesej/ms.json" with { type: "json" };
+import tempahEn from "../../../tempah/mesej/en.json" with { type: "json" };
+import tempahMs from "../../../tempah/mesej/ms.json" with { type: "json" };
 import en from "../../mesej/en.json" with { type: "json" };
 import ms from "../../mesej/ms.json" with { type: "json" };
 
@@ -205,6 +207,15 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     expect(teks.juri.langkah4).toContain(hadir.status.hadir.dibuka);
     expect(teks.juri.langkah4).toContain(hadir.hadir.senarai.paparan);
     expect(teks.juri.langkah4).toContain(hadir.hadir.senarai.buka);
+  });
+
+  it("impact row tells how to see a rule change: Tempah's own labels for Settings, slot length and Save", () => {
+    const tempah = { en: tempahEn, ms: tempahMs }[l].tempah.tetapan;
+    const lihat = teks.juri.kriteria.impak.lihat;
+    expect(tempah.tajuk.length).toBeGreaterThan(0);
+    expect(lihat).toContain(tempah.tajuk);
+    expect(lihat).toContain(tempah.peraturan.panjangSlot);
+    expect(lihat).toContain(tempah.peraturan.simpan);
   });
 
   it("FAQ: four details right after the steps and before the criteria table, no script", () => {

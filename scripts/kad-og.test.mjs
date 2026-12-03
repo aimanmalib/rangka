@@ -2,7 +2,18 @@ import { existsSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { akar, aplikasiKad, bacaToken, bahanKad, bungkus, kadSvg, lepasXml, lokalKad, periksaPng } from "./kad-og.mjs";
+import {
+  akar,
+  aplikasiKad,
+  bacaToken,
+  bahanKad,
+  bungkus,
+  bungkusKad,
+  kadSvg,
+  lepasXml,
+  lokalKad,
+  periksaPng,
+} from "./kad-og.mjs";
 
 const cssContoh = `
 /** a comment mentioning --papan without a value */
@@ -37,6 +48,22 @@ describe("bungkus", () => {
   it("keeps a short text as is", () => {
     expect(bungkus("a b c", 20)).toEqual(["a b c"]);
   });
+});
+
+describe("card sentence", () => {
+  for (const app of aplikasiKad) {
+    for (const lokal of lokalKad) {
+      it(`${app}/${lokal}: kadOg wraps into at most 3 lines with nothing cut`, async () => {
+        const { meta, keterangan } = await bahanKad(app, lokal);
+        expect(keterangan.length).toBeGreaterThan(0);
+        const { lebar, tinggi } = meta.kadOg;
+        const baris = bungkusKad(keterangan, lebar, tinggi);
+        expect(baris.length).toBeLessThanOrEqual(3);
+        expect(baris.some((b) => b.includes("…"))).toBe(false);
+        expect(baris.join(" ")).toBe(keterangan.split(/\s+/).filter(Boolean).join(" "));
+      });
+    }
+  }
 });
 
 describe("kadSvg", () => {

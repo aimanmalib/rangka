@@ -96,7 +96,7 @@
       "kriteria": {
         "impak": {
           "nama": "Potential Impact",
-          "lihat": "Two everyday office jobs on one base, in Malay and English, with every rule in a settings screen. No school uses it yet; see Limits below."
+          "lihat": "Two everyday office jobs on one base, in Malay and English. To see a rule change without code, open Settings in the Tempah demo, set Slot length (minutes) to 60 and press Save. No school uses it yet; see Limits below."
         },
         "teknologi": {
           "nama": "Technological Implementation",
@@ -128,6 +128,7 @@
     },
     "tajukMeta": "Rangka: one skeleton, two school-office apps",
     "kadOgAlt": "Rangka logo and name on the Rangka green board",
+    "kadOg": "One skeleton, two school-office apps in Malay and English.",
     "keteranganMeta": "One skeleton, two school-office apps in Malay and English. Tempah books rooms and Hadir takes attendance. Press X on any screen to see the skeleton.",
     "bahasa": "Language",
     "lokaliti": {
@@ -172,7 +173,7 @@
       "laluan": "apps/<nama>",
       "langkah2": "Write the app's spec in <kod>{spec}</kod>, then build it with the Kiro agent <kod>rangka</kod>. The agent can ask the skeleton through the MCP server, which has four tools: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> and <kod>cipta_skrin</kod>.",
       "spec": ".kiro/specs/<nama>/",
-      "langkah3": "The organisation's admin changes names, hours and colours from the Settings screen, without code."
+      "langkah3": "Each app's Settings screen holds that app's own rules: Tempah has slot length, booking limits, approval and the room list, and Hadir has the attendance code and its timing. The organisation's name, colour, time zone and opening hours are changed, after signing in, in the organisation form of the Rangka site app."
     }
   },
   "komponen": {

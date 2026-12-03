@@ -2,6 +2,8 @@
 //   node scripts/kad-og.mjs
 // Output: apps/<app>/public/og/<locale>.png at meta.kadOg.lebar x tinggi from that app's konfig.json.
 // Colours come from packages/ui/tokens.css, text from the app's message files, the icon from the app's own SVG.
+// The card sentence is `laman.kadOg` (laman) or `aplikasi.kadOg` (tempah, hadir): short enough for 3 lines with no
+// ellipsis (kad-og.test.mjs checks it). The meta descriptions (`laman.keteranganMeta`, `aplikasi.keterangan`) are not used.
 // sharp is not a direct dependency: it is resolved through next's own dependency (as in ikon-pwa.mjs).
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -67,17 +69,28 @@ export function bungkus(teks, aksara, barisMaksimum = barisMaks) {
   return baris;
 }
 
-/** The card as an SVG string. All geometry is a fraction of `lebar` and `tinggi`. */
-export function kadSvg({ lebar, tinggi, token, ikonSvg, nama, keterangan, hos }) {
+/** Margin, icon and text column of the card, and how many characters of the body text fit on one line. */
+export function geometriKad(lebar, tinggi) {
   const jidar = tinggi * 0.1;
   const saizIkon = tinggi * 0.5;
   const xTeks = jidar + saizIkon + jidar;
   const lebarTeks = lebar - xTeks - jidar;
-  const saizNama = tinggi * 0.15;
   const saizBadan = tinggi * 0.066;
-  const saizHos = tinggi * 0.04;
   const aksara = Math.max(1, Math.floor(lebarTeks / (saizBadan * lebarHurufNisbah)));
-  const baris = bungkus(keterangan, aksara);
+  return { jidar, saizIkon, xTeks, lebarTeks, saizBadan, aksara };
+}
+
+/** Wrap the card sentence exactly as `kadSvg` does: at most `barisMaks` lines. */
+export function bungkusKad(keterangan, lebar, tinggi) {
+  return bungkus(keterangan, geometriKad(lebar, tinggi).aksara, barisMaks);
+}
+
+/** The card as an SVG string. All geometry is a fraction of `lebar` and `tinggi`. */
+export function kadSvg({ lebar, tinggi, token, ikonSvg, nama, keterangan, hos }) {
+  const { jidar, saizIkon, xTeks, lebarTeks, saizBadan } = geometriKad(lebar, tinggi);
+  const saizNama = tinggi * 0.15;
+  const saizHos = tinggi * 0.04;
+  const baris = bungkusKad(keterangan, lebar, tinggi);
   const jarakBaris = saizBadan * 1.45;
   const yNama = tinggi * 0.36;
   const yGaris = yNama + saizNama * 0.4;
@@ -122,7 +135,8 @@ export async function bahanKad(app, lokal) {
   const mesej = await bacaJson(path.join(folder, "mesej", `${lokal}.json`));
   const laman = app === "laman";
   const nama = laman ? konfig.pwa.nama : mesej.aplikasi.nama;
-  const keterangan = laman ? mesej.laman.keteranganMeta : mesej.aplikasi.keterangan;
+  // kadOg is a short sentence written to fit the card; the meta description (keteranganMeta, keterangan) is longer and is not used here.
+  const keterangan = laman ? mesej.laman.kadOg : mesej.aplikasi.kadOg;
   const ikonSvg = await readFile(path.join(folder, "public", "ikon", laman ? "rangka.svg" : "aplikasi.svg"), "utf8");
   return { meta: konfig.meta, nama, keterangan, ikonSvg };
 }

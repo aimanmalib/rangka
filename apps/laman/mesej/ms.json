@@ -96,7 +96,7 @@
       "kriteria": {
         "impak": {
           "nama": "Potential Impact",
-          "lihat": "Dua kerja harian pejabat atas satu asas, dalam BM dan Inggeris, dengan setiap peraturan dalam skrin tetapan. Belum ada sekolah yang memakainya; lihat Had di bawah."
+          "lihat": "Dua kerja harian pejabat atas satu asas, dalam BM dan Inggeris. Untuk melihat peraturan berubah tanpa kod, buka Tetapan dalam demo Tempah, tetapkan Panjang slot (minit) kepada 60 dan tekan Simpan. Belum ada sekolah yang memakainya; lihat Had di bawah."
         },
         "teknologi": {
           "nama": "Technological Implementation",
@@ -128,6 +128,7 @@
     },
     "tajukMeta": "Rangka: satu rangka, dua aplikasi pejabat sekolah",
     "kadOgAlt": "Logo dan nama Rangka atas papan hijau Rangka",
+    "kadOg": "Satu rangka, dua aplikasi pejabat sekolah dalam Bahasa Melayu dan Inggeris.",
     "keteranganMeta": "Satu rangka, dua aplikasi pejabat sekolah dalam Bahasa Melayu dan Inggeris. Tempah menempah bilik dan Hadir mengambil kehadiran. Tekan X pada mana-mana skrin untuk melihat rangkanya.",
     "bahasa": "Bahasa",
     "lokaliti": {
@@ -172,7 +173,7 @@
       "laluan": "apps/<nama>",
       "langkah2": "Tulis spec aplikasi dalam <kod>{spec}</kod>, kemudian bina bersama ejen Kiro <kod>rangka</kod>. Ejen boleh bertanya kepada rangka melalui pelayan MCP dengan empat alat: <kod>senarai_modul</kod>, <kod>skema_tetapan</kod>, <kod>keperluan_spec</kod> dan <kod>cipta_skrin</kod>.",
       "spec": ".kiro/specs/<nama>/",
-      "langkah3": "Pentadbir organisasi menukar nama, waktu dan warna dari skrin Tetapan, tanpa kod."
+      "langkah3": "Skrin Tetapan setiap aplikasi memegang peraturan aplikasi itu sendiri: Tempah ada panjang slot, had tempahan, kelulusan dan senarai bilik, manakala Hadir ada kod kehadiran dan masanya. Nama, warna, zon masa dan waktu operasi organisasi diubah, selepas log masuk, dalam borang organisasi di aplikasi laman Rangka."
     }
   },
   "komponen": {

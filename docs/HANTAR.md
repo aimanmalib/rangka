@@ -14,7 +14,7 @@
 - [ ] Read every field once. Lines that speak about you and cannot be checked from the repository: your age, diploma and
       university and "Part of my work is small systems for schools and small offices" (Inspiration), "I have built booking and
       school systems before" (Pre-existing code), the studio sentence with your LinkedIn link (Best Startup Project) and the
-      Best Student Project field (your student e-mail and semester are blank slots: only you fill them).
+      Best Student Project field (filled from the owner's answers and records on 3 Dec: IUC, final year, no college student address).
 - [ ] YouTube video (`rangka-video-v3.mp4` if it exists, otherwise `rangka-video-v2.mp4`; never `rangka-video-akhir.mp4`) is **Public** and **"No, it's not made for kids"**; its link replaces the video line under "Try it".
 - [ ] Blog link added under "Try it" only after you publish a post you wrote or edited yourself.
 - [ ] Social Blitz: the link of the post that starts with #KiroweenHackathon26 goes in its own form field once the post is live.
@@ -253,20 +253,11 @@ The overview page is <https://rangka.sasateguh.com/en>. All names and data are f
 I built Rangka alone and I am a student, so every member of this team is a student.
 
 - School: Innovative University College (IUC), Malaysia
-- Programme and year: Diploma in Hajj and Umrah Management, [semester or year, from you], expected to finish in March 2027
-- Student email: [your student email]
+- Programme and year: Diploma in Hajj and Umrah Management, final year, expected to finish in March 2027
+- Student email: my college writes to me at my personal address, the email on my Devpost account
 - LinkedIn: <https://www.linkedin.com/in/aimanmalib>
 
-I can send proof of enrolment if you ask for it.
-
-> Use the version below instead ONLY if the college does not issue student e-mail addresses (the organisers ask entrants to say so
-> in the form: forum threads 45959 and 45821).
-
-```text
-- Student email: my college does not issue student email addresses. Please write to the email on my Devpost account.
-```
-
-and end the field with: "I can send my student card or an enrolment letter if you ask for it."
+I can send my student card or an enrolment letter if you ask for it.
 
 ## Best Startup Project
 

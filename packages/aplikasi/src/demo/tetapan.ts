@@ -46,6 +46,11 @@ function nombor(j: JulatDemo) {
 export function binaSkemaTetapanDemo(had: HadDemo) {
   const butang = z.strictObject({
     kunci: z.string().regex(/^[a-z0-9-]+$/, "must use only a-z, 0-9 and -"),
+    // Key of the template this button copies (its `demo_templat` row). Absent: the app's own template.
+    templat: z
+      .string()
+      .regex(/^[a-z0-9-]+$/, "must use only a-z, 0-9 and -")
+      .optional(),
     peranan: z.enum(peranan, "must be a skeleton role"),
     label: z.string().min(1, "must be a message key"),
   });

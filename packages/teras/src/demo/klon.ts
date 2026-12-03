@@ -38,8 +38,13 @@ export interface KonteksKlon {
 
 /** Registration point of an app: how its rows are cloned and how they are removed again. */
 export interface BahagianDemoAplikasi {
-  /** Value of `demo_templat.aplikasi` and `demo_organisasi.aplikasi` for this app. */
+  /** Value of `demo_templat.aplikasi` and `demo_organisasi.aplikasi` for this app. This is also its DEFAULT template key. */
   aplikasi: string;
+  /**
+   * Keys of the other templates this app owns (the `templat` of its demo buttons). The default template (key =
+   * `aplikasi`) is always owned and need not be listed. Absent: the app owns only its default template.
+   */
+  templat?: readonly string[];
   /** Copy the app rows of the template into the new organisation. Runs inside the clone transaction. */
   klon(tx: TxDemo, ctx: KonteksKlon): Promise<void>;
   /** Delete every app row of these organisations, children first. Selects by organisation id only, never by slug. */
@@ -49,6 +54,8 @@ export interface BahagianDemoAplikasi {
 export interface PilihanKlon {
   /** The template of the app: its organisation and the instant its relative times were seeded (`demo_templat`). */
   templat: { organisasiId: string; disemaiPada: number };
+  /** Template key written to `demo_organisasi.templat`. Default: the app name (`bahagian.aplikasi`). */
+  kunciTemplat?: string;
   /** The current instant in epoch ms (injected). */
   sekarang: number;
   /** Fills and returns that many random bytes from a cryptographically secure source (used for the slug). */
@@ -118,6 +125,7 @@ export async function klonDalamTx(tx: TxDemo, pilihan: PilihanKlon): Promise<Has
   await tx.insert(demoOrganisasi).values({
     organisasi_id: baharuOrgId,
     aplikasi: bahagian.aplikasi,
+    templat: pilihan.kunciTemplat ?? bahagian.aplikasi,
     dicipta_pada: sekarang,
     tamat_pada: tamatPada,
   });

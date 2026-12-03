@@ -67,7 +67,7 @@ by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles
 
 ## R5 — Rate limit and capacity
 **User story:** As the owner, I want a script not to be able to fill the disk, so that the public demo stays up.
-- The system SHALL limit starts per client address: at most N in the window of M minutes (settings, e.g. N per hour). Every start attempt counts, including a reuse.
+- The system SHALL limit starts per client address: at most N in the window of M minutes (settings; N is 60 per hour as shipped since J18-1). Every start attempt counts, including a reuse.
 - The client address SHALL be the `cf-connecting-ip` header only when the TCP peer is in the trusted proxy list of settings (Cloudflare ranges and the local reverse proxy).
   Otherwise the system SHALL use the peer address itself and ignore every client-supplied forwarding header.
 - Over the limit, the system SHALL refuse with a translated message that names the wait in minutes, and SHALL create nothing.
@@ -153,3 +153,16 @@ by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles
 - The route SHALL NOT sign anyone in to a non-demo organisation, to the template, or to an expired tenant, whatever `ke` says.
 - The new error `sertaiTiada` ("That demo session has ended. Start your own copy below.") SHALL exist in BM and EN. The block SHALL read all text from the root messages `demo.sertai.*`, use only existing tokens and classes, show a busy state against a double press, and work without JavaScript.
 - Tempah, the template, the projector view, the seed data and the deploy files SHALL NOT change.
+
+## R12 — A demo button can name its own template (J27)
+**User story:** As the owner, I want one app to offer more than one demo organisation, so that the same skeleton visibly runs two different tenants (for example Tempah's school and its haunted house).
+- A butang demo MAY name a template key (setting `templat`, characters `a-z`, `0-9` and `-`). The default template key of a button is the app name.
+- WHEN a button names a template key THEN the copy SHALL be cloned from the organisation of that key's `demo_templat` row. A button that names none SHALL clone the template of the app, as before.
+- A tenan demo SHALL remember the key of the template it was cloned from. A tenant with no recorded key (written before this requirement) SHALL count as a tenant of the app's default template.
+- A live tenant SHALL be reused only for a button of the SAME template. WHEN the visitor presses a button of another template THEN the system SHALL create a new tenant for it, and SHALL leave the first tenant untouched until it expires. One browser MAY therefore own one live tenant per template of one app (R1 reads "per template").
+- An app SHALL own its default template and every template its buttons name. A button that names a template its app does not own SHALL be treated as demo off for that button (redirect `?demo=mati`), with one log line that holds no visitor data, and SHALL create nothing.
+- The rate limit (R5) SHALL stay per app and address, one budget for all buttons of the app. The cap on live tenants SHALL stay per app and count the tenants of all its templates.
+- The sweep (R4) SHALL delete the expired tenants of every template the app owns, and SHALL never delete a template organisation. The reset (R7) SHALL delete the tenants of every owned template and SHALL write a `demo_templat` row for each owned template that has none. The reset SHALL refuse to run, before it deletes anything, when an app owns a template that is not in its template list.
+- The database change SHALL be one `ALTER TABLE ... ADD` statement (a nullable column). It SHALL NOT rebuild or drop `demo_organisasi`, because other tables reference it with cascading keys.
+- The two existing buttons of Tempah and Hadir SHALL behave exactly as before. The settings defaults file SHALL NOT name a template.
+- No display text is added in code. Wiring Tempah's third button, its seed and its messages is the next session (J27-2).

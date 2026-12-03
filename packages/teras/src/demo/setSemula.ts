@@ -9,7 +9,10 @@ import { demoTemplat, organisasi } from "../db/skema";
 import { bersihSemua } from "./bersih";
 import type { BahagianDemoAplikasi } from "./klon";
 
-/** The template organisation of one app: the `aplikasi` value of its `demo_templat` row and the slug of the organisation. */
+/**
+ * One template organisation: the key of its `demo_templat` row (`aplikasi`) and the slug of the organisation.
+ * The key is the app name for the default template of an app, or the `templat` key a demo button names.
+ */
 export interface TemplatDemo {
   aplikasi: string;
   slug: string;
@@ -33,6 +36,7 @@ export interface PilihanSetSemula {
 export interface HasilSetSemula {
   bil: number;
   ikutAplikasi: Record<string, number>;
+  ikutTemplat: Record<string, number>;
   tertinggal: number;
 }
 
@@ -42,6 +46,16 @@ export interface HasilSetSemula {
  * after the seed. Running it again from the state it leaves changes no table except `audit`.
  */
 export async function setSemulaDemo(db: Db, pilihan: PilihanSetSemula): Promise<HasilSetSemula> {
+  // Every extra template an app owns must be in the list, or its row would never be written and the sweep audit and the
+  // button that names it would find no template.
+  const dalamSenarai = new Set(pilihan.templat.map((t) => t.aplikasi));
+  for (const b of pilihan.bahagian) {
+    for (const kunci of b.templat ?? []) {
+      if (!dalamSenarai.has(kunci)) {
+        throw new Error(`Demo template "${kunci}" of "${b.aplikasi}" is not in the template list`);
+      }
+    }
+  }
   const hasil = await bersihSemua(db, { bahagian: pilihan.bahagian, sekarang: pilihan.sekarang });
   const sedia = new Map(
     (await db.select({ aplikasi: demoTemplat.aplikasi, disemai: demoTemplat.disemai_pada }).from(demoTemplat)).map(
@@ -65,7 +79,7 @@ export async function setSemulaDemo(db: Db, pilihan: PilihanSetSemula): Promise<
         aktorId: null,
         tindakan: "demo.setSemula",
         sasaran: `demo:${t.aplikasi}`,
-        butiran: { bilTenan: hasil.ikutAplikasi[t.aplikasi] ?? 0 },
+        butiran: { bilTenan: hasil.ikutTemplat[t.aplikasi] ?? 0 },
       });
     });
   }

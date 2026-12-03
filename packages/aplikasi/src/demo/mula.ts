@@ -59,10 +59,21 @@ async function mulakan(p: PilihanMula, request: Request, { butang, lokal }: Bora
   const dipilih = tetapan.butang.find((b) => b.kunci === butang);
   if (!tetapan.hidup || rahsia === null || dipilih === undefined) return alih(lokasiRalat(lokal, "mati"));
 
-  const db = await p.dapatDb();
-  const templat = await cariTemplat(db, p.aplikasi);
+  // The template this button copies and reuses: its own key, else the app's default template (the app name). The app
+  // must own it (its default or one listed in its app part); a button naming another app's template acts as demo off.
+  const kunciTemplat = dipilih.templat ?? p.aplikasi;
+  if (kunciTemplat !== p.aplikasi && !(p.bahagian.templat ?? []).includes(kunciTemplat)) {
+    console.error(`demo button "${dipilih.kunci}" names a template that ${p.aplikasi} does not own`);
+    return alih(lokasiRalat(lokal, "mati"));
+  }
 
-  // 2 and 3. Client address and rate limit. Every attempt counts, a reuse too.
+  const db = await p.dapatDb();
+  const templat = await cariTemplat(db, kunciTemplat);
+  // The rate-limit audit (`demo.had`) goes under the default template of the app, whichever button was pressed.
+  const templatLalai = kunciTemplat === p.aplikasi ? templat : await cariTemplat(db, p.aplikasi);
+
+  // 2 and 3. Client address and rate limit. One budget per app and address, shared by all buttons. Every attempt
+  // counts, a reuse too.
   const ip = ipKlien({
     peer: p.peer(request) ?? "",
     cfConnectingIp: request.headers.get("cf-connecting-ip"),
@@ -75,15 +86,22 @@ async function mulakan(p: PilihanMula, request: Request, { butang, lokal }: Bora
     ip,
     sekarang,
     had: tetapan.had,
-    templatOrgId: templat.organisasiId,
+    templatOrgId: templatLalai.organisasiId,
   });
   if (had.jenis === "had") return alih(lokasiRalat(lokal, "had", had.minit));
 
-  // 4. A session of a live demo tenant of THIS app is reused.
+  // 4. A session of a live demo tenant of THIS app and THIS template is reused. A tenant of another template is not.
   const auth = await p.dapatAuth();
   const sesiAda = await auth.api.getSession({ headers: request.headers });
   const tenanAda =
-    sesiAda === null ? null : await cariTenanHidup(db, { aplikasi: p.aplikasi, penggunaId: sesiAda.user.id, sekarang });
+    sesiAda === null
+      ? null
+      : await cariTenanHidup(db, {
+          aplikasi: p.aplikasi,
+          templat: kunciTemplat,
+          penggunaId: sesiAda.user.id,
+          sekarang,
+        });
 
   let tenan: TenanDemo;
   let penggunaId: string;
@@ -103,6 +121,7 @@ async function mulakan(p: PilihanMula, request: Request, { butang, lokal }: Bora
     // 5. A new tenant: sweep, cap, clone, user and audit in one transaction.
     const hasil = await mulaTenanBaharu(db, {
       templat,
+      kunciTemplat,
       bahagian: p.bahagian,
       sekarang,
       rawak: p.rawak ?? rawakLalai,

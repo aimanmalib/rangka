@@ -104,3 +104,11 @@ Where a property exists the test file is written first, then the code. Tests rea
   - _Requirements: R11_
 - [x] 34. Join block marked as part of the demo X-ray region (`data-rangka="demo"`, `data-demo-sertai`), `kawasan.json` lists `BlokSertai`.
   - _Requirements: R11_
+
+## J27 — a demo button names its own template
+
+- [ ] 35. J27-1 skeleton: spec R12, design section, `templat` in the button settings, migration `0002_demo_templat` (one `ALTER TABLE ... ADD`), `cariTenanHidup` and the clone take the template key, `mula.ts` picks template and reuse by it, the sweep and the reset handle every owned template; tests in `tetapan.test.ts`, `mulaTenan.test.ts`, `mula.property.test.ts`, `bersih.test.ts`, `setSemula.test.ts`, `db/demo.test.ts`. Tick when the tests pass.
+  - _Requirements: R12_
+  - _Properties: J27-a, J27-b, J27-c, J27-d_
+- [ ] 36. J27-2 Tempah: third button "Try the haunted house" (`templat` in Tempah's `konfig.json`, `templat` list in `demoTempah`, `templatRumahHantu()` and its seed in the reset script, messages `demo.cubaRumahHantu` in BM and EN).
+  - _Requirements: R12_

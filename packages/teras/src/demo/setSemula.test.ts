@@ -65,7 +65,12 @@ describe("setSemulaDemo (D6)", { timeout: MASA_HAD }, () => {
 
     const hasil = await jalan(T0 + 5);
 
-    expect(hasil).toEqual({ bil: 3, ikutAplikasi: { a1: 2, a2: 1 }, tertinggal: 0 });
+    expect(hasil).toEqual({
+      bil: 3,
+      ikutAplikasi: { a1: 2, a2: 1 },
+      ikutTemplat: { a1: 2, a2: 1 },
+      tertinggal: 0,
+    });
     const selepas = await tebukTeras(db);
     expect(selepas.demoOrganisasi).toEqual([]);
     expect(selepas.demoPengguna).toEqual([]);
@@ -128,6 +133,56 @@ describe("setSemulaDemo (D6)", { timeout: MASA_HAD }, () => {
       ["a1", T0 - MS_JAM],
       ["a2", T0 + 5],
     ]);
+  });
+
+  it("writes one demo_templat row for each template an app owns, and sweeps tenants of every one of them", async () => {
+    const lain = { aplikasi: "a1-lain", slug: "templat-a1-lain" };
+    const bahagianLain = [
+      { ...(bahagian[0] ?? bahagianUji("a1")), templat: [lain.aplikasi] },
+      bahagian[1] ?? bahagianUji("a2"),
+    ];
+    const semai = async (d: Db) => {
+      await semaiPalsu(d);
+      if ((await d.select().from(organisasi).where(eq(organisasi.slug, lain.slug))).length === 0) {
+        await buatOrganisasi(d, lain.slug, lain.slug);
+      }
+    };
+    const [asal] = await db.select().from(organisasi).where(eq(organisasi.slug, "templat-a1"));
+    await buatTenanUji(db, {
+      templat: { organisasiId: asal?.id ?? "", slug: "templat-a1", disemaiPada: T0 },
+      bahagian: bahagianLain[0] ?? bahagianUji("a1"),
+      sekarang: T0,
+      tamat: T0 + 100 * MS_JAM,
+      benih: 50,
+      kunciTemplat: lain.aplikasi,
+    });
+
+    const hasil = await setSemulaDemo(db, {
+      bahagian: bahagianLain,
+      sekarang: T0 + 5,
+      semai,
+      templat: [...templatTeras, lain],
+    });
+
+    expect(hasil.ikutTemplat).toEqual({ a1: 2, "a1-lain": 1, a2: 1 });
+    expect(await db.select().from(demoOrganisasi)).toEqual([]);
+    const barisTemplat = await db.select().from(demoTemplat);
+    expect(barisTemplat.map((t) => t.aplikasi).sort()).toEqual(["a1", "a1-lain", "a2"]);
+    const baris = (await db.select().from(audit)).filter((a) => a.tindakan === "demo.setSemula");
+    expect(baris.filter((a) => a.sasaran === "demo:a1-lain").map((a) => a.butiran)).toEqual([{ bilTenan: 1 }]);
+  });
+
+  it("refuses a reset when an app owns a template that is not in the template list, before it deletes anything", async () => {
+    const sebelum = await tebukTeras(db);
+    await expect(
+      setSemulaDemo(db, {
+        bahagian: [{ ...(bahagian[0] ?? bahagianUji("a1")), templat: ["hilang"] }],
+        sekarang: T0,
+        semai: semaiPalsu,
+        templat: templatTeras,
+      }),
+    ).rejects.toThrow(/template "hilang" of "a1" is not in the template list/);
+    expect(await tebukTeras(db)).toEqual(sebelum);
   });
 
   it("throws a plain error when a template organisation is missing after the seed", async () => {

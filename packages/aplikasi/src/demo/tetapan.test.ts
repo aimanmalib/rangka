@@ -69,6 +69,21 @@ describe("the app override", () => {
     expect(muat({ domainEmel: "contoh.test" }).hasil().tetapan.domainEmel).toBe("contoh.test");
   });
 
+  it("accepts a template key on a button, and a button without one", () => {
+    const butang = [
+      { kunci: "satu", peranan: "staf", label: "demo.cubaGuru" },
+      { kunci: "dua", peranan: "pentadbir", label: "demo.cubaAdmin", templat: "rumah-hantu" },
+    ];
+    expect(muat({ butang }).hasil().tetapan.butang).toEqual(butang);
+    expect("templat" in (tetapanDemoLalai.butang[0] ?? {})).toBe(false);
+  });
+
+  it("writes no template key into the defaults file", () => {
+    for (const b of (lalaiMentah as FailMentah).demo.butang as Record<string, unknown>[]) {
+      expect(b).not.toHaveProperty("templat");
+    }
+  });
+
   it("merges `had` key by key and replaces lists whole", () => {
     const butang = [{ kunci: "satu", peranan: "staf", label: "demo.cubaGuru" }];
     const ganti = { had: { permulaan: had.permulaan.min }, butang, proksiDipercayai: ["10.0.0.0/8"] };
@@ -108,6 +123,10 @@ describe("the app override", () => {
     ["had not an object", { had: 5 }, /tetapanDemo\.had/],
     ["role that is not a skeleton role", { butang: butangSatu({ peranan: "admin" }) }, /butang\.0\.peranan/],
     ["empty label", { butang: butangSatu({ label: "" }) }, /butang\.0\.label/],
+    ["template key with capitals", { butang: butangSatu({ templat: "Rumah" }) }, /butang\.0\.templat/],
+    ["template key with an underscore", { butang: butangSatu({ templat: "rumah_hantu" }) }, /butang\.0\.templat/],
+    ["template key empty", { butang: butangSatu({ templat: "" }) }, /butang\.0\.templat/],
+    ["template key not text", { butang: butangSatu({ templat: 5 }) }, /butang\.0\.templat/],
     ["empty button list while on", { hidup: true, butang: [] }, /tetapanDemo\.butang/],
     [
       "duplicate button key",

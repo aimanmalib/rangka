@@ -7,7 +7,7 @@
 // - pilihPenggunaDemo  step 6: the demo user of a role in a tenant
 // - tenanDemoLuput     the layout check: is this organisation a demo tenant past its expiry
 
-import { and, asc, eq, gt, lte } from "drizzle-orm";
+import { and, asc, eq, gt, lte, sql } from "drizzle-orm";
 import { catatAudit, type DbInsert, type DbSelect } from "../audit";
 import type { Db } from "../db/sambung";
 import { ahli, demoOrganisasi, demoPengguna, demoTemplat, organisasi } from "../db/skema";
@@ -32,7 +32,7 @@ export class RalatTemplatDemo extends Error {
   }
 }
 
-/** The template of an app: its organisation and the instant its relative times were seeded. Throws `RalatTemplatDemo`. */
+/** The template row of a template key (`demo_templat.aplikasi`; the default template of an app has the app name as key). */
 export async function cariTemplat(
   db: DbSelect,
   aplikasi: string,
@@ -47,12 +47,14 @@ export async function cariTemplat(
 }
 
 /**
- * The live demo tenant (`tamat_pada > sekarang`) of `aplikasi` that this user is a demo user of, or `null` when the user
- * is not a demo user, belongs to another app's tenant, or the tenant has expired. The marker tables decide, never a slug.
+ * The live demo tenant (`tamat_pada > sekarang`) of `aplikasi` AND template `templat` that this user is a demo user of,
+ * or `null` when the user is not a demo user, belongs to another app's tenant or another template's tenant, or the
+ * tenant has expired. A tenant row with a NULL `templat` (written before the column existed) counts as the app's default
+ * template, so it matches only `templat === aplikasi`. The marker tables decide, never a slug.
  */
 export async function cariTenanHidup(
   db: DbSelect,
-  p: { aplikasi: string; penggunaId: string; sekarang: number },
+  p: { aplikasi: string; templat: string; penggunaId: string; sekarang: number },
 ): Promise<TenanDemo | null> {
   const [baris] = await db
     .select({
@@ -67,6 +69,7 @@ export async function cariTenanHidup(
       and(
         eq(demoPengguna.pengguna_id, p.penggunaId),
         eq(demoOrganisasi.aplikasi, p.aplikasi),
+        sql`coalesce(${demoOrganisasi.templat}, ${demoOrganisasi.aplikasi}) = ${p.templat}`,
         gt(demoOrganisasi.tamat_pada, p.sekarang),
       ),
     )
@@ -121,6 +124,8 @@ export function catatMulaDemo(
 
 export interface PilihanTenanBaharu {
   templat: { organisasiId: string; disemaiPada: number };
+  /** Key of that template (its `demo_templat.aplikasi`), written to `demo_organisasi.templat`. Default: the app name. */
+  kunciTemplat?: string;
   bahagian: BahagianDemoAplikasi;
   sekarang: number;
   rawak: (bait: number) => Uint8Array;
@@ -151,6 +156,7 @@ export function mulaTenanBaharu(db: Db, p: PilihanTenanBaharu): Promise<HasilTen
 
     const klon = await klonDalamTx(tx, {
       templat: p.templat,
+      ...(p.kunciTemplat === undefined ? {} : { kunciTemplat: p.kunciTemplat }),
       sekarang,
       rawak: p.rawak,
       baruId: p.baruId,

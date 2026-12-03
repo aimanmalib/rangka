@@ -1,6 +1,7 @@
 // Tests of the demo tables in the teras journal (demo R1, R4): foreign-key behaviour, and the three journals
 // (teras, Tempah, Hadir) side by side on one database. Instants are arbitrary numbers; only their order matters.
 
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { eq, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
@@ -174,5 +175,32 @@ describe("demo tables: journals", () => {
     await migrasiDb(db, folderTeras);
     const jadual = await db.all<{ name: string }>(sql`SELECT name FROM sqlite_master WHERE type = 'table'`);
     expect(jadual.map((t) => t.name)).toEqual(expect.arrayContaining(jadualDemo));
+  });
+});
+
+describe("migration 0002_demo_templat", () => {
+  const sql0002 = () => readFileSync(`${folderTeras}/0002_demo_templat.sql`, "utf8");
+
+  it("is one ALTER TABLE ... ADD statement: no table rebuild, no DROP TABLE (a rebuild would cascade-delete)", () => {
+    const teks = sql0002();
+    expect(teks).not.toMatch(/DROP\s+TABLE/i);
+    expect(teks).not.toMatch(/CREATE\s+TABLE/i);
+    expect(teks).not.toMatch(/RENAME/i);
+    const pernyataan = teks
+      .split("--> statement-breakpoint")
+      .map((s) => s.trim())
+      .filter((s) => s !== "");
+    expect(pernyataan).toHaveLength(1);
+    expect(pernyataan[0]).toMatch(/^ALTER TABLE `demo_organisasi` ADD `templat` text;$/);
+  });
+
+  it("stores a row written without the column as NULL, and a row with a template key as given", async () => {
+    const db = await dbUjian();
+    await buatOrganisasi(db, "org-a", "demo-aaaa");
+    await buatOrganisasi(db, "org-b", "demo-bbbb");
+    await db.insert(demoOrganisasi).values([penanda("org-a"), { ...penanda("org-b"), templat: "rumah-hantu" }]);
+    const baris = await db.select().from(demoOrganisasi);
+    expect(baris.find((b) => b.organisasi_id === "org-a")?.templat).toBeNull();
+    expect(baris.find((b) => b.organisasi_id === "org-b")?.templat).toBe("rumah-hantu");
   });
 });

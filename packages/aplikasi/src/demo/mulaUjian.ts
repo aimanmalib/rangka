@@ -33,7 +33,16 @@ export function tetapanUji(override: Override = {}, rahsia: string | null = rahs
   });
 }
 
-export async function sediaMula(opsyen: { aplikasi?: string; bahagian?: BahagianDemoAplikasi } = {}) {
+export const slugTemplatLain = "rumah-hantu-bukit-kabus";
+
+/**
+ * `templatLain`: the key of a second template of the app (a button names it). Its `demo_templat` row points at the
+ * second seeded organisation (`slugTemplatLain`, another name and settings than the default template) and the app part
+ * lists it as owned.
+ */
+export async function sediaMula(
+  opsyen: { aplikasi?: string; bahagian?: BahagianDemoAplikasi; templatLain?: string } = {},
+) {
   const db = await dbUjian();
   await semaiTerasPenuh(db, { rahsia: rahsiaAuth });
   const [templat] = (await db.select().from(skema.organisasi)).filter((o) => o.slug === slugTemplatUji);
@@ -41,9 +50,23 @@ export async function sediaMula(opsyen: { aplikasi?: string; bahagian?: Bahagian
   await db
     .insert(skema.demoTemplat)
     .values({ aplikasi: aplikasiUji, organisasi_id: templat.id, disemai_pada: Date.now() - 3_600_000 });
+  let templatLainId: string | null = null;
+  if (opsyen.templatLain !== undefined) {
+    const lain = (await db.select().from(skema.organisasi)).find((o) => o.slug === slugTemplatLain);
+    if (lain === undefined) throw new Error("the seed did not create the second template organisation");
+    templatLainId = lain.id;
+    await db
+      .insert(skema.demoTemplat)
+      .values({ aplikasi: opsyen.templatLain, organisasi_id: lain.id, disemai_pada: Date.now() - 3_600_000 });
+  }
 
   const auth = ciptaAuth(db, { rahsia: rahsiaAuth, urlAsas: urlAsasMula, namaKuki: "ujian" });
-  const pengendali = buatPengendali(db, auth, opsyen);
+  const aplikasiMula = opsyen.aplikasi ?? aplikasiUji;
+  const bahagian = {
+    ...(opsyen.bahagian ?? bahagianUji(aplikasiMula)),
+    ...(opsyen.templatLain === undefined ? {} : { templat: [opsyen.templatLain] }),
+  };
+  const pengendali = buatPengendali(db, auth, { aplikasi: aplikasiMula, bahagian });
 
   /** Start, and check the headers every response of the handler must carry. */
   const minta = async (p: PilihanMinta = {}) => {
@@ -58,7 +81,7 @@ export async function sediaMula(opsyen: { aplikasi?: string; bahagian?: Bahagian
     const org = await db.select().from(skema.organisasi);
     return org.filter((o) => demo.some((d) => d.organisasi_id === o.id)).map((o) => o.slug);
   };
-  return { db, auth, templatId: templat.id, ...pengendali, minta, sesiDari, slugTenan };
+  return { db, auth, templatId: templat.id, templatLainId, ...pengendali, minta, sesiDari, slugTenan };
 }
 
 /** Every response of the handler, whatever its status, is never cached and never indexed. */

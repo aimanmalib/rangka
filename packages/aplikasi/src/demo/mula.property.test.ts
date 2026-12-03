@@ -6,12 +6,21 @@
 import { skema } from "@rangka/teras/pelayan";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
-import { ipBaharu, keahlian, kiraanMula, kukiDariJawapan, sediaMula, slugDari } from "./mulaUjian";
+import { ipBaharu, keahlian, kiraanMula, kukiDariJawapan, sediaMula, slugDari, tetapanUji } from "./mulaUjian";
 
 const MASA = 60_000;
 const BIL_LARIAN = 12;
+const TEMPLAT_LAIN = "rumah-hantu";
 
-const peranan = { admin: "pentadbir", guru: "staf" } as const;
+// Four buttons over two templates: the app's default one and a second one a button names.
+const butangDemo = [
+  { kunci: "admin", peranan: "pentadbir", label: "demo.cubaAdmin" },
+  { kunci: "guru", peranan: "staf", label: "demo.cubaGuru" },
+  { kunci: "hantu-admin", peranan: "pentadbir", label: "demo.cubaAdmin", templat: TEMPLAT_LAIN },
+  { kunci: "hantu-guru", peranan: "staf", label: "demo.cubaGuru", templat: TEMPLAT_LAIN },
+] as const;
+const peranan = { admin: "pentadbir", guru: "staf", "hantu-admin": "pentadbir", "hantu-guru": "staf" } as const;
+const templatButang = { admin: "asal", guru: "asal", "hantu-admin": "lain", "hantu-guru": "lain" } as const;
 type Butang = keyof typeof peranan;
 
 interface Langkah {
@@ -22,28 +31,30 @@ interface Langkah {
 
 const arbLangkah: fc.Arbitrary<Langkah> = fc.record({
   pelawat: fc.constantFrom(0, 1),
-  butang: fc.constantFrom<Butang>("admin", "guru"),
+  butang: fc.constantFrom<Butang>("admin", "guru", "hantu-admin", "hantu-guru"),
   pakaiKuki: fc.boolean(),
 });
 
 let s: Awaited<ReturnType<typeof sediaMula>>;
 
 beforeAll(async () => {
-  s = await sediaMula();
+  s = await sediaMula({ templatLain: TEMPLAT_LAIN });
+  s.tetapan.semasa = tetapanUji({ butang: [...butangDemo] });
 }, 120_000);
 
 interface Pelawat {
   kuki: string | null;
   slug: string | null;
+  templat: "asal" | "lain" | null;
 }
 
 describe("pengendaliMula (property): D1 isolation and D5 reuse against a model", { timeout: MASA }, () => {
-  it("a cookie keeps its visitor in one tenant, no cookie makes a new one, and two visitors never share", async () => {
+  it("reuse needs the same template; no cookie or another template makes a new tenant; visitors never share", async () => {
     await fc.assert(
       fc.asyncProperty(fc.array(arbLangkah, { minLength: 1, maxLength: 6 }), async (langkah) => {
         const pelawat: Pelawat[] = [
-          { kuki: null, slug: null },
-          { kuki: null, slug: null },
+          { kuki: null, slug: null, templat: null },
+          { kuki: null, slug: null, templat: null },
         ];
         const pernah = new Set<string>();
 
@@ -51,6 +62,8 @@ describe("pengendaliMula (property): D1 isolation and D5 reuse against a model",
           const aku = pelawat[l.pelawat] as Pelawat;
           const lain = pelawat[l.pelawat === 0 ? 1 : 0] as Pelawat;
           const guna = l.pakaiKuki && aku.kuki !== null;
+          // Reuse only for a button of the SAME template as the tenant the cookie holds.
+          const gunaSemula = guna && aku.templat === templatButang[l.butang];
           const sebelum = await kiraanMula(s.db, false);
 
           const res = await s.minta({
@@ -63,20 +76,21 @@ describe("pengendaliMula (property): D1 isolation and D5 reuse against a model",
           expect(slug).not.toBe("");
           const kini = await kiraanMula(s.db, false);
 
-          if (guna) {
+          if (gunaSemula) {
             // D5: the same tenant, no new organisation or user.
             expect(slug).toBe(aku.slug);
             expect(kini.organisasi).toBe(sebelum.organisasi);
             expect(kini.pengguna).toBe(sebelum.pengguna);
             expect(kini.demoOrganisasi).toBe(sebelum.demoOrganisasi);
           } else {
-            // A visitor without a cookie (or who chose not to send it) gets a tenant nobody had before.
+            // A visitor without a cookie, or pressing a button of another template, gets a tenant nobody had before.
             expect(pernah.has(slug)).toBe(false);
             expect(kini.demoOrganisasi).toBe(sebelum.demoOrganisasi + 1);
             pernah.add(slug);
           }
           aku.kuki = kukiDariJawapan(res);
           aku.slug = slug;
+          aku.templat = templatButang[l.butang];
 
           // The session is the demo user of the button's role, a member of that one tenant only.
           const sesi = await s.sesiDari(aku.kuki);

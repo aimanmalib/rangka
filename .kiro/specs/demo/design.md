@@ -16,8 +16,8 @@ scripts/demo-set-semula.ts            root script (tsx); package.json "demo:set-
 Files stay under 300 lines.
 
 ## Data model (teras migration `0001_demo`, same journal as the skeleton)
-- `demo_templat` (`aplikasi` text PK, `organisasi_id` → organisasi RESTRICT, `disemai_pada` ms): the template of each app and the instant its relative times were seeded. Written once by the seed (insert if absent).
-- `demo_organisasi` (`organisasi_id` PK → organisasi CASCADE, `aplikasi` text, `dicipta_pada`, `tamat_pada`, index on `tamat_pada`): the demo marker and expiry.
+- `demo_templat` (`aplikasi` text PK, `organisasi_id` → organisasi RESTRICT, `disemai_pada` ms): the template of each app and the instant its relative times were seeded. Written once by the seed (insert if absent). Since J27 the column `aplikasi` holds the **template key**: the app name for the app's default template, or the `templat` a button names. The name is kept because renaming a primary key would rebuild the table.
+- `demo_organisasi` (`organisasi_id` PK → organisasi CASCADE, `aplikasi` text, `templat` text NULL (J27), `dicipta_pada`, `tamat_pada`, index on `tamat_pada`): the demo marker and expiry. `templat` is the key of the template the tenant was cloned from; NULL (rows written before J27) means the app's default template.
 - `demo_pengguna` (`pengguna_id` PK → pengguna CASCADE, `organisasi_id` → organisasi CASCADE, `peranan`): lets the sweep delete users, because `ahli` cascades from the user, not to it.
 - `demo_had` (`kunci` text = keyed hash of (`aplikasi`, address), `tetingkap` integer = window index, `bil`, PK (`kunci`,`tetingkap`)): rate limit counter (below).
 App tables reference `organisasi` with RESTRICT, so the sweep deletes app rows first through the registered `padam` of that app, then the organisation. `tamat_pada` is checked by the layout too (R4).
@@ -26,9 +26,9 @@ App tables reference `organisasi` with RESTRICT, so the sweep deletes app rows f
 ```
 hidup: true | umurJam: 24 (bounds had.umurJam: min 1, maks 24) | awalanSlug: "demo-" (a-z0-9-, 1 to 12 characters) | panjangRawakByte: 10 (min 10)
 domainEmel: "demo.invalid"   // e-mail domain of demo users, a lowercase host name; a reserved TLD (RFC 2606), so no mail can ever go out
-had: { permulaan: 10, tetingkapMinit: 60 } | bilTenanMaks: 200
+had: { permulaan: 60, tetingkapMinit: 60 } | bilTenanMaks: 200   // permulaan was 10 until session J18-1, which set it to 60
 proksiDipercayai: [Cloudflare IPv4/IPv6 ranges…, "127.0.0.1/32", "::1/128"]   // list is data, edited in config; no 172.16.0.0/12: the peer is the last x-forwarded-for entry, never traefik itself
-butang: [ { kunci: "admin", peranan: "pentadbir", label: "demo.cubaAdmin" }, { kunci: "guru", peranan: "staf", label: "demo.cubaGuru" } ]
+butang: [ { kunci: "admin", peranan: "pentadbir", label: "demo.cubaAdmin" }, { kunci: "guru", peranan: "staf", label: "demo.cubaGuru" } ]   // an item may also carry templat (a-z, 0-9, -): the key of the template it copies (J27)
 daftarAwam: false
 ```
 The schema (zod) rejects an `umurJam` above `umurJamMaks`, an `awalanSlug` that makes a slug longer than 40, a button role that is not a skeleton role, and an empty button list while `hidup`.
@@ -149,3 +149,19 @@ Generators in `packages/teras/src/demo/ujian/penjana.ts`: `arbTemplat` (small ra
 **Why any sesi status.** A closed sesi still shows its own "not available" page after sign-in; the visitor lands in the right copy and is told so. Restricting to open sesi would send the visitor to the generic "session ended" error and a new copy, which is the bug again.
 **Properties.** J10-a: any string `uraiKeSertai` accepts round-trips to the same `laluan`. J10-b: `cariSertai` is non-null only for a live Hadir demo copy that is not the template and owns the sesi. J10-c: `pilihAhliSertai` returns only `pengguna` demo users of that organisation. J10-d: a refused join leaves `sesi`, `pengguna`, `ahli` and `audit` counts unchanged.
 **Rollback.** Delete `sertai.ts`, `sertaiHttp.ts` and the route; drop the `sertai` prop and the `ke` read in the Hadir sign-in page. The extra exports and the message keys are harmless.
+
+## J27 — a button names its own template (R12)
+**Cause.** One template per app: `demo_templat.aplikasi` was the primary key and `mula.ts` always cloned `cariTemplat(db, p.aplikasi)`; reuse looked up a live tenant by app and user only.
+
+**Model.** A *template key* identifies one `demo_templat` row. The default key of an app is its name (so every existing row is already right). A button names another key with `templat`. A tenant keeps `aplikasi` = the app name, so the rate limit, the cap, the sweep and the app's `padam` are unchanged; the new nullable column `demo_organisasi.templat` records the key. NULL = the app's default key.
+- **Settings.** `butang[].templat` optional, regex `^[a-z0-9-]+$`, like `kunci`. `demo.lalai.json` names none.
+- **Migration `0002_demo_templat`** (teras journal): `ALTER TABLE demo_organisasi ADD templat text;` Nothing else. A test reads the file and refuses `DROP TABLE`, `CREATE TABLE` and `RENAME`.
+- **App part.** `BahagianDemoAplikasi.templat?: readonly string[]` lists the other keys the app owns (the default is implicit). Tempah will list the haunted-house key in J27-2.
+- **Start handler.** `kunciTemplat = button.templat ?? aplikasi`. If it is not the app name and not in `bahagian.templat`: log one line, redirect `?demo=mati`, nothing read or written. Else `cariTemplat(db, kunciTemplat)` picks the clone source; `cariTenanHidup(db, { aplikasi, templat: kunciTemplat, … })` matches `coalesce(templat, aplikasi) = kunciTemplat`; `mulaTenanBaharu` passes `kunciTemplat` to the clone, which writes it. The `demo.had` audit stays under the app's default template. The counter key is still HMAC(app, address).
+- **Sweep.** `bersihLuput` and `bersihSemua` still select by `demo_organisasi.aplikasi`, so tenants of every owned template go. The `demo.tamat` audit goes under the default template row, else the first owned template that has a row. `bersihSemua` also returns `ikutTemplat` (tenants per key; NULL counted under the app name).
+- **Reset.** `setSemulaDemo` already writes one row per entry of its `templat` list; entries now carry a template key in `aplikasi`. Before deleting anything it throws when an owned key of a `bahagian` is missing from the list. The `demo.setSemula` audit of a key reports the tenants of that key (`ikutTemplat`), not of the whole app.
+- **Not done here:** the Tempah wiring (button in `konfig.json`, `templat` list, `templatRumahHantu()` in the reset script, messages), which is J27-2. `apps/hadir/src/demo/sertai.ts` still reads the template by the app name, which is right for Hadir.
+
+**Properties.** J27-a: for any sequence of presses over buttons of two templates, a cookie reaches its tenant again iff the button's template equals the template of that tenant; otherwise a new tenant is made (extends the D5 test in `mula.property.test.ts`). J27-b: a tenant cloned from template B has the name and settings of B. J27-c: a NULL row behaves as the default template. J27-d: the sweep removes an expired tenant of a non-default template and keeps a live one.
+
+**Rollback.** Revert the commit. The column is nullable and unused by older code, so a database that ran `0002` still works with the old build. To remove the column in a later migration, SQLite `ALTER TABLE ... DROP COLUMN` needs no table rebuild.

@@ -124,7 +124,11 @@ export const audit = sqliteTable(
 // unlike the Date-mode columns above.
 // ---------------------------------------------------------------------------
 
-/** The template organisation of each app and the instant its relative times were seeded. Written once by the seed. */
+/**
+ * One template organisation per TEMPLATE KEY and the instant its relative times were seeded. Written once by the seed.
+ * The column is still called `aplikasi` (renaming a primary key would rebuild the table): it holds the template key.
+ * The default template of an app has the app name as its key; a template that a demo button names has that key.
+ */
 export const demoTemplat = sqliteTable("demo_templat", {
   aplikasi: text("aplikasi").primaryKey(),
   organisasi_id: text("organisasi_id")
@@ -141,6 +145,8 @@ export const demoOrganisasi = sqliteTable(
       .primaryKey()
       .references(() => organisasi.id, { onDelete: "cascade" }),
     aplikasi: text("aplikasi").notNull(),
+    // Template key the tenant was cloned from. NULL (rows written before the column existed) means the app's default template.
+    templat: text("templat"),
     dicipta_pada: integer("dicipta_pada").notNull(),
     tamat_pada: integer("tamat_pada").notNull(),
   },

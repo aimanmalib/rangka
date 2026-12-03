@@ -37,10 +37,16 @@ export async function buatTenanUji(
     sekarang: number;
     tamat: number;
     benih: number;
+    /** Template key written to the marker (default: the app name). */
+    kunciTemplat?: string;
   },
 ): Promise<HasilKlon> {
-  const { templat, bahagian, sekarang, tamat, benih } = pilihan;
-  const hasil = await klonUji(db, templat, bahagian, { sekarang, benih });
+  const { templat, bahagian, sekarang, tamat, benih, kunciTemplat } = pilihan;
+  const hasil = await klonUji(db, templat, bahagian, {
+    sekarang,
+    benih,
+    ...(kunciTemplat === undefined ? {} : { kunciTemplat }),
+  });
   await db
     .update(demoOrganisasi)
     .set({ tamat_pada: tamat })

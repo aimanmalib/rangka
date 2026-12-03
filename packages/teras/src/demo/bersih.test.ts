@@ -79,6 +79,64 @@ describe("bersihLuput", { timeout: MASA_HAD }, () => {
     expect(await db.select().from(sesi).where(inArray(sesi.userId, penggunaHidup))).toHaveLength(penggunaHidup.length);
   });
 
+  it("deletes an expired tenant of a non-default template of the app, and not a live one", async () => {
+    const bahagian = { ...bahagianA1, templat: ["a1-lain"] };
+    const lama = await buatTenanUji(db, {
+      templat,
+      bahagian,
+      sekarang: SEMAI,
+      tamat: SEKARANG - 1,
+      benih: benih++,
+      kunciTemplat: "a1-lain",
+    });
+    const hidup = await buatTenanUji(db, {
+      templat,
+      bahagian,
+      sekarang: SEMAI,
+      tamat: SEKARANG + 1,
+      benih: benih++,
+      kunciTemplat: "a1-lain",
+    });
+    const asal = await tenan(bahagianA1, SEKARANG - 1);
+    const penggunaLama = [...lama.pengguna.values()].flat();
+    const penanda = await db.select().from(demoOrganisasi).where(eq(demoOrganisasi.organisasi_id, lama.organisasiId));
+    expect(penanda[0]).toMatchObject({ aplikasi: "a1", templat: "a1-lain" });
+
+    const hasil = await bersihLuput(db, { bahagian, sekarang: SEKARANG });
+
+    expect(hasil).toEqual({ bil: 2 });
+    expect(await ada(lama.organisasiId)).toBe(false);
+    expect(await ada(asal.organisasiId)).toBe(false);
+    expect(await ada(hidup.organisasiId)).toBe(true);
+    expect(await db.select().from(pengguna).where(inArray(pengguna.id, penggunaLama))).toHaveLength(0);
+    expect(await db.select().from(sesi).where(inArray(sesi.userId, penggunaLama))).toHaveLength(0);
+    // The audit goes under the default template row of the app.
+    expect((await auditTamat(templat.organisasiId)).at(-1)?.butiran).toEqual({
+      aplikasi: "a1",
+      bil: 2,
+      sebab: "luput",
+    });
+  });
+
+  it("bersihSemua removes tenants of every owned template and counts them per template key; NULL counts as the default", async () => {
+    const bahagian = { ...bahagianA1, templat: ["a1-lain"] };
+    await buatTenanUji(db, {
+      templat,
+      bahagian,
+      sekarang: SEMAI,
+      tamat: SEKARANG + MS_JAM,
+      benih: benih++,
+      kunciTemplat: "a1-lain",
+    });
+    const lama = await tenan(bahagianA1, SEKARANG + MS_JAM);
+    await db.update(demoOrganisasi).set({ templat: null }).where(eq(demoOrganisasi.organisasi_id, lama.organisasiId));
+
+    const hasil = await bersihSemua(db, { bahagian: [bahagian], sekarang: SEKARANG });
+
+    expect(hasil).toEqual({ bil: 2, ikutAplikasi: { a1: 2 }, ikutTemplat: { "a1-lain": 1, a1: 1 }, tertinggal: 0 });
+    expect(await db.select().from(demoOrganisasi)).toHaveLength(0);
+  });
+
   it("treats the expiry instant itself as expired and one millisecond later as live", async () => {
     const tepat = await tenan(bahagianA1, SEKARANG);
     const kemudian = await tenan(bahagianA1, SEKARANG + 1);
@@ -174,7 +232,7 @@ describe("bersihSemua", { timeout: MASA_HAD }, () => {
 
     const hasil = await bersihSemua(db, { bahagian: [bahagianA1, bahagianA2], sekarang: SEKARANG });
 
-    expect(hasil).toEqual({ bil: 2, ikutAplikasi: { a1: 1, a2: 1 }, tertinggal: 0 });
+    expect(hasil).toEqual({ bil: 2, ikutAplikasi: { a1: 1, a2: 1 }, ikutTemplat: { a1: 1, a2: 1 }, tertinggal: 0 });
     expect(await ada(a.organisasiId)).toBe(false);
     expect(await ada(b.organisasiId)).toBe(false);
     expect(await db.select().from(demoHad)).toHaveLength(0);
@@ -187,7 +245,7 @@ describe("bersihSemua", { timeout: MASA_HAD }, () => {
     const orfan = await tenan(bahagianA3, SEKARANG - 1);
     const panggilan: string[][] = [];
     const hasil = await bersihSemua(db, { bahagian: [bahagianUji("a1", panggilan)], sekarang: SEKARANG });
-    expect(hasil).toEqual({ bil: 0, ikutAplikasi: { a1: 0 }, tertinggal: 1 });
+    expect(hasil).toEqual({ bil: 0, ikutAplikasi: { a1: 0 }, ikutTemplat: {}, tertinggal: 1 });
     expect(panggilan).toEqual([]);
     expect(await ada(orfan.organisasiId)).toBe(true);
   });

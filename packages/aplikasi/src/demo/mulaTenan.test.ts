@@ -4,7 +4,17 @@
 import { skema } from "@rangka/teras/pelayan";
 import { ringkasanTeras } from "@rangka/teras/ujian/demo";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { aplikasiUji, keahlian, kiraanMula, kukiDariJawapan, sediaMula, slugDari, tetapanUji } from "./mulaUjian";
+import {
+  aplikasiUji,
+  ipBaharu,
+  keahlian,
+  kiraanMula,
+  kukiDariJawapan,
+  lokasi,
+  sediaMula,
+  slugDari,
+  tetapanUji,
+} from "./mulaUjian";
 import { terbitSesiDemo } from "./sesi";
 
 const MS_JAM = 3_600_000;
@@ -180,5 +190,104 @@ describe("pengendaliMula: D1 isolation", () => {
     const semuaAhli = await s.db.select().from(skema.ahli);
     expect(semuaAhli.filter((x) => x.organisasi_id === orgA).some((x) => x.pengguna_id === sb?.user.id)).toBe(false);
     expect(semuaAhli.filter((x) => x.organisasi_id === orgB).some((x) => x.pengguna_id === sa?.user.id)).toBe(false);
+  });
+});
+
+describe("pengendaliMula: a button that names its own template", () => {
+  const LAIN = "rumah-hantu";
+  const butang = [
+    { kunci: "admin", peranan: "pentadbir", label: "demo.cubaAdmin" },
+    { kunci: "guru", peranan: "staf", label: "demo.cubaGuru" },
+    { kunci: "hantu-admin", peranan: "pentadbir", label: "demo.cubaAdmin", templat: LAIN },
+    { kunci: "hantu-guru", peranan: "staf", label: "demo.cubaGuru", templat: LAIN },
+    { kunci: "asing", peranan: "staf", label: "demo.cubaGuru", templat: "bukan-milik-apl" },
+  ] as const;
+  let t: Awaited<ReturnType<typeof sediaMula>>;
+
+  beforeAll(async () => {
+    t = await sediaMula({ templatLain: LAIN });
+  }, 120_000);
+
+  afterEach(() => {
+    t.jam.nilai = null;
+    t.tetapan.semasa = tetapanUji({ butang: [...butang] });
+  });
+
+  const baris = async (slug: string) => {
+    const org = (await t.db.select().from(skema.organisasi)).find((o) => o.slug === slug);
+    const demo = (await t.db.select().from(skema.demoOrganisasi)).find((d) => d.organisasi_id === org?.id);
+    return { org, demo };
+  };
+  const namaOrg = async (id: string | null) =>
+    (await t.db.select().from(skema.organisasi)).find((o) => o.id === id)?.nama;
+
+  it("clones from the organisation of the named template and records its key", async () => {
+    t.tetapan.semasa = tetapanUji({ butang: [...butang] });
+    const hantu = await baris(slugDari(await t.minta({ butang: "hantu-admin" })));
+    expect(hantu.org?.nama).toBe(await namaOrg(t.templatLainId));
+    expect(hantu.demo?.templat).toBe(LAIN);
+    expect(hantu.demo?.aplikasi).toBe(aplikasiUji);
+
+    const biasa = await baris(slugDari(await t.minta({ butang: "admin" })));
+    expect(biasa.org?.nama).toBe(await namaOrg(t.templatId));
+    expect(biasa.org?.nama).not.toBe(hantu.org?.nama);
+    expect(biasa.demo?.templat).toBe(aplikasiUji);
+  });
+
+  it("does not reuse a tenant of template A for a button of template B, and reuses it for another button of A", async () => {
+    t.tetapan.semasa = tetapanUji({ butang: [...butang] });
+    const a = await t.minta({ butang: "admin" });
+    const kukiA = kukiDariJawapan(a);
+
+    const sebelum = (await kiraanMula(t.db, false)).demoOrganisasi;
+    const b = await t.minta({ butang: "hantu-admin", kuki: kukiA });
+    expect(slugDari(b)).not.toBe(slugDari(a));
+    expect((await kiraanMula(t.db, false)).demoOrganisasi).toBe(sebelum + 1);
+
+    // Another button of B with B's cookie: the same tenant, the other role.
+    const kukiB = kukiDariJawapan(b);
+    const b2 = await t.minta({ butang: "hantu-guru", kuki: kukiB });
+    expect(slugDari(b2)).toBe(slugDari(b));
+    expect((await kiraanMula(t.db, false)).demoOrganisasi).toBe(sebelum + 1);
+    const sesi = await t.sesiDari(kukiDariJawapan(b2));
+    expect((await keahlian(t.db, sesi?.user.id ?? ""))[0]?.peranan).toBe("staf");
+
+    // And back: a button of A with B's cookie makes a new tenant of A; A's own cookie still reaches the first one.
+    const a2 = await t.minta({ butang: "guru", kuki: kukiB });
+    expect(slugDari(a2)).not.toBe(slugDari(b));
+    expect(slugDari(a2)).not.toBe(slugDari(a));
+    expect(slugDari(await t.minta({ butang: "guru", kuki: kukiA }))).toBe(slugDari(a));
+  });
+
+  it("treats a tenant row with a NULL template as the default template of the app", async () => {
+    // Own database: the only demo tenant is the NULL row, so the update needs no WHERE.
+    const u = await sediaMula({ templatLain: LAIN });
+    u.tetapan.semasa = tetapanUji({ butang: [...butang] });
+    const a = await u.minta({ butang: "admin" });
+    await u.db.update(skema.demoOrganisasi).set({ templat: null });
+    expect((await u.db.select().from(skema.demoOrganisasi))[0]?.templat).toBeNull();
+    const kuki = kukiDariJawapan(a);
+
+    expect(slugDari(await u.minta({ butang: "guru", kuki }))).toBe(slugDari(a));
+    const sebelum = (await kiraanMula(u.db, false)).demoOrganisasi;
+    expect(slugDari(await u.minta({ butang: "hantu-guru", kuki }))).not.toBe(slugDari(a));
+    expect((await kiraanMula(u.db, false)).demoOrganisasi).toBe(sebelum + 1);
+  }, 120_000);
+
+  it("shares one rate-limit budget between the buttons of an app", async () => {
+    t.tetapan.semasa = tetapanUji({ butang: [...butang], had: { permulaan: 2, tetingkapMinit: 60 } });
+    const ip = ipBaharu();
+    expect(slugDari(await t.minta({ butang: "admin", ip }))).not.toBe("");
+    expect(slugDari(await t.minta({ butang: "hantu-admin", ip }))).not.toBe("");
+    expect(lokasi(await t.minta({ butang: "hantu-guru", ip }))).toContain("demo=had");
+    expect(lokasi(await t.minta({ butang: "guru", ip }))).toContain("demo=had");
+  });
+
+  it("answers as demo off, and creates nothing, for a button naming a template the app does not own", async () => {
+    t.tetapan.semasa = tetapanUji({ butang: [...butang] });
+    const sebelum = await kiraanMula(t.db);
+    const res = await t.minta({ butang: "asing" });
+    expect(lokasi(res)).toBe("/ms/masuk?demo=mati");
+    expect(await kiraanMula(t.db)).toEqual(sebelum);
   });
 });

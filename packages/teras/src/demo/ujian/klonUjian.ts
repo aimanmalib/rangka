@@ -49,10 +49,11 @@ export function klonUji(
   db: Db,
   templat: TemplatDisemai,
   bahagian: BahagianDemoAplikasi,
-  opsyen: { sekarang: number; benih: number },
+  opsyen: { sekarang: number; benih: number; kunciTemplat?: string },
 ): Promise<HasilKlon> {
   return klonTenan(db, {
     templat: { organisasiId: templat.organisasiId, disemaiPada: templat.disemaiPada },
+    ...(opsyen.kunciTemplat === undefined ? {} : { kunciTemplat: opsyen.kunciTemplat }),
     sekarang: opsyen.sekarang,
     rawak: ciptaRawakUjian(opsyen.benih),
     baruId: randomUUID,

@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-2C5749" alt="Lesen: MIT"></a> <img src="https://img.shields.io/badge/Kiroween%202026-Skeleton%20Crew-F2B705" alt="Kiroween 2026, Skeleton Crew"></p>
 
 <p align="center"><b>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</b> · <i>One bilingual skeleton, two different apps a school office can run on a phone.</i><br>
-<a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#tiga-langkah-untuk-juri">tiga langkah untuk juri</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+<a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#enam-langkah-untuk-juri">enam langkah untuk juri</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 ![Tempah pada skrin 1440 px dengan mod X-ray: label kuning menamakan bahagian rangka (bar atas, tukar bahasa, menu akaun, jadual, navigasi), keperluan spec dan sesi Kiro yang membinanya; panel kiri bawah menyatakan 57 % kod yang dimuat aplikasi ini datang dari rangka](docs/images/tempah-xray-1440.png)
 
@@ -17,24 +17,32 @@ Rangka ialah bahagian yang dikongsi sistem-sistem itu, dibina sekali: organisasi
 lalai dan had, log audit, teks Bahasa Melayu dan Inggeris, dan kerangka aplikasi yang diutamakan untuk telefon. Dua aplikasi yang
 membuat kerja sangat berbeza berdiri di atasnya. **Tempah** menempah bilik dan peralatan pada grid harian dengan kelulusan. **Hadir**
 mengambil kehadiran dengan kod berputar di projektor dan daftar masuk dari telefon setiap orang. Aplikasi ketiga, **Pinjam**, dijana
-dari rangka oleh Kiro dalam satu sesi yang dirakam. Tekan **X** pada mana-mana skrin dan rangka akan melukis dirinya.
+dari rangka oleh Kiro dalam satu sesi yang dirakam. Tekan **X** pada mana-mana skrin dan rangka akan melukis dirinya. Sesiapa sahaja juga boleh membuka salinan peribadi sebuah rumah
+hantu, organisasi ketiga pada Tempah yang sama, dengan satu butang; templat yang disalin oleh sesebuah butang datang dari tetapan
+(spec demo R12).
 
 Ini penyertaan saya untuk hackathon **Kiroween 2026**, kategori **Skeleton Crew**. Kiro menulis kod produk; bahagian
 [pengisytiharan AI](#pengisytiharan-ai) menyatakan siapa membuat apa.
 
-## Tiga langkah untuk juri
+## Enam langkah untuk juri
 
-1. Buka **<https://rangka.sasateguh.com/ms>**. Tukar bahasa di kanan atas.
-2. Buka Tempah atau Hadir dan tekan **"Cuba sebagai pentadbir"** atau **"Cuba sebagai guru"**. Tiada kata laluan. Anda mendapat salinan
-   peribadi sebuah sekolah rekaan, jadi apa yang anda buat tidak sampai kepada juri lain. Ia tamat sendiri dan demo diset semula setiap malam.
-3. Tekan **X** (atau butang X-ray di bar atas). Garis ukur kuning menanda setiap bahagian yang datang dari rangka, bersama keperluan spec
-   dan sesi Kiro yang membinanya. Panel menunjukkan berapa banyak kod aplikasi itu ialah rangka.
+Tiada pendaftaran dan tiada kata laluan. Setiap pelawat mendapat salinan peribadi sebuah sekolah rekaan. Ia dipadam selepas 24 jam.
+Butang tukar bahasa di kanan atas setiap halaman. Langkah yang sama ada dalam teks penyerahan dan pada halaman juri laman Rangka.
 
-| Aplikasi | URL hidup |
-| --- | --- |
-| Laman Rangka | <https://rangka.sasateguh.com/ms> |
-| Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> |
-| Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> |
+1. Buka <https://tempah-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**.
+2. Ketik sel bertanda **Kosong** dan tekan **Sahkan tempahan**. Buka **Kelulusan** dan luluskan satu tempahan yang menunggu.
+3. Tekan **X**, atau butang X-ray di bar atas.
+4. Buka <https://hadir-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**. Buka sesi bertanda **Dibuka**,
+   kemudian **Paparan projektor**. Kod berubah setiap 30 saat.
+5. Imbas kod QR dengan telefon anda dan tekan **Sertai sesi ini**. Taip kod itu. Kiraan pada projektor bertambah.
+6. Kembali ke halaman log masuk Tempah dan tekan **Cuba rumah hantu**. Rangka yang sama, aplikasi yang sama, penyewa yang sangat
+   berbeza.
+
+| Aplikasi | URL hidup | Apa yang boleh dicuba |
+| --- | --- | --- |
+| Laman Rangka | <https://rangka.sasateguh.com/ms> | rangka, dua aplikasi, kad demo |
+| Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> | pilih slot kosong pada hari bekerja dan tempah; luluskan atau tolak tempahan yang menunggu di Kelulusan; pada halaman log masuk, tekan Cuba rumah hantu untuk salinan peribadi Misty Hill Haunted House |
+| Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> | buka sesi bertanda Dibuka dan skrin projektornya: kod berubah ikut pemasa dan kiraan dikemas kini sendiri |
 
 Semua nama dan data dalam demo ialah rekaan. Pendaftaran awam ditutup.
 
@@ -69,12 +77,13 @@ Belum ada arahan untuk mencipta organisasi. Pejabat bermula dari fail benih, sam
 3. `pnpm seed`, jalankan Tempah seperti di atas (tanpa pemboleh ubah demo), log masuk di `/ms/masuk` dan buka `/ms/o/<slug>`.
 
 Disemak dari `git archive` bersih pada 1 Disember 2026: pejabat rekaan dengan satu bilik ditanam dengan kod keluar 0 dan pentadbirnya
-nampak bilik itu dalam Tempah. Organisasi demo bengkel dan rumah hantu masih ditanam di sebelah pejabat anda.
+nampak bilik itu dalam Tempah. Organisasi demo bengkel dan rumah hantu masih ditanam di sebelah pejabat anda. Sesiapa sahaja boleh membuka salinan peribadi rumah
+hantu dengan satu butang pada halaman log masuk Tempah, dan templat butang itu datang dari tetapan (spec demo R12).
 
 ## Ujian
 
 Diukur pada 2 Disember 2026 atas komit `6e9cbef` (gerbang di Depot CI): lint, semakan jenis dan **2,887 ujian vitest dalam 273 fail
-lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 31 skrip ujian pelayar WebKit (iPhone 13, 320 px,
+lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 38 skrip ujian pelayar WebKit (iPhone 13, 320 px,
 1440 px, BM dan EN). Ujian sifat menemui pepijat sebenar, contohnya tempahan merentas pertukaran waktu musim panas yang diterima walaupun
 slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/angka.mjs --md` atau dari larian yang dinamakan.
 
@@ -92,9 +101,9 @@ Kiro menulis kod produk melalui Kiro CLI dengan model `auto` dan `claude-haiku-4
 Claude Code berjalan dalam saluran automatik di pelayan saya. Ia menulis prompt tugasan, menyemak setiap perubahan,
 menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. Ia juga menderaf README ini dan dokumen lain dalam repo
 ini daripada log dan keputusan ujian repo. Ia juga menderaf spec pertama, yang dijana semula oleh Kiro daripada kod pada 1 Dis 2026
-(sesi `J3-1`). Penganjur meminta kerja alat AI lain dibina semula oleh Kiro dan didedahkan (forum 45975); pembahagian Kiro /
-Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo ialah rekaan. Log: `docs/kiro/sesi/` (207 log),
-kredit: `docs/kiro/kredit.tsv`. Video demo dirakam pada komit `f54b257`, ketika repositori ada 189 log sesi, jadi kad nombor dalam video menunjukkan kiraan hari itu; kiraan dalam README ini datang dari `docs/kiro/angka-beku.md`.
+(sesi `J3-1`). Narasi video demo ialah klon suara AI suara saya sendiri yang dibuat dengan ElevenLabs, dinyatakan pada kad penutup video.
+Pembahagian Kiro / Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo
+ialah rekaan. Log: `docs/kiro/sesi/` (207 log), kredit: `docs/kiro/kredit.tsv`.
 
 ## Lesen
 

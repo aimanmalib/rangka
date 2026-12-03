@@ -13,6 +13,12 @@ ran the tests and deployed. My build gate refuses any change under `apps/`, `pac
 a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **207 session logs**. Each one has the
 prompt, the model, the start and end time, the credits, the files Kiro wrote, the hook output and anything Claude Code changed by hand.
 
+Round 4 (3 Dec 2026, sessions `J17-1` to `J27-2`) ran as independent Kiro sessions in parallel git worktrees, merged by rebase. The
+shared host has little memory: `J27-2` was killed twice by a 6 GB cap and resumed with `kiro-cli chat --resume-id`, and nothing on disk
+was lost. The agent's shell allow-list refused compound commands (`J27-1` ran nothing and concluded the shell was off), so the prompts
+now list the exact command shapes. In `J27-2` Kiro added `anjakanIkutHari` beyond its prompt: a demo copy made on another weekday
+could move a booking of an open day onto a closed day. We kept it after review because order is preserved and tests cover it.
+
 ## The numbers
 
 | What | Value | Source |

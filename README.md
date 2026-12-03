@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2C5749" alt="Licence: MIT"></a> <img src="https://img.shields.io/badge/Kiroween%202026-Skeleton%20Crew-F2B705" alt="Kiroween 2026, Skeleton Crew"></p>
 
 <p align="center"><b>One bilingual skeleton, two different apps a school office can run on a phone.</b> · <i>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</i><br>
-<a href="https://rangka.sasateguh.com/en"><b>live site</b></a> · <a href="https://tempah-rangka.sasateguh.com/en/masuk?demo=1">Tempah demo</a> · <a href="https://hadir-rangka.sasateguh.com/en/masuk?demo=1">Hadir demo</a> · <a href="#three-steps-for-judges">three steps for judges</a> · <a href="docs/HOW-WE-USED-KIRO.md">how we used Kiro</a> · <a href="docs/GLOSSARY.md">glossary</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+<a href="https://rangka.sasateguh.com/en"><b>live site</b></a> · <a href="https://tempah-rangka.sasateguh.com/en/masuk?demo=1">Tempah demo</a> · <a href="https://hadir-rangka.sasateguh.com/en/masuk?demo=1">Hadir demo</a> · <a href="#six-steps-for-judges">six steps for judges</a> · <a href="docs/HOW-WE-USED-KIRO.md">how we used Kiro</a> · <a href="docs/GLOSSARY.md">glossary</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 ![Tempah, the booking app, on a 1440 px screen with X-ray mode on: yellow labels name the skeleton parts (top bar, language switch, account menu, table, navigation), the requirement and the Kiro session that built each one; the panel at the bottom left says 57 % of the code this app loads is skeleton](docs/images/tempah-xray-1440.png)
 
@@ -17,23 +17,29 @@ Rangka ("skeleton" in Malay) is the part those systems share, built once: organi
 defaults and limits, an audit log, Malay and English text, and a phone-first app shell. Two apps that do very different jobs sit on
 top of it. **Tempah** books rooms and equipment on a day grid with approvals. **Hadir** takes attendance with a rotating code on a
 projector and a check-in from each phone. A third app, **Pinjam**, was generated from the skeleton by Kiro in one recorded session.
-Press **X** on any screen and the skeleton draws itself.
+Press **X** on any screen and the skeleton draws itself. Any visitor can also open a private copy of a haunted house, a third
+organisation on the same Tempah, with one button; which template a button copies is a setting (demo spec R12).
 
 This is my entry for the **Kiroween 2026** hackathon, category **Skeleton Crew**. Kiro wrote the product code; the
 [AI disclosure](#ai-disclosure) says exactly who did what.
 
-## Three steps for judges
+## Six steps for judges
 
-1. Open **<https://rangka.sasateguh.com/en>**. The language switch is at the top right.
-2. Open Tempah or Hadir and press **"Try as admin"** or **"Try as teacher"**. No password. You get your own private copy of a
-   fictional school, so nothing you do reaches another judge. It expires on its own and the demo resets every night.
-3. Press **X** (or the X-ray button in the top bar). Yellow measuring lines mark every part that comes from the skeleton, with the
-   spec requirement and the Kiro session that built it. The panel shows how much of the app's code is skeleton.
+No sign-up and no password. Each visitor gets a private copy of a fictional school. It is deleted after 24 hours. The language
+switch is at the top right of every page. The same steps are in the submission text and on the judges' page of the Rangka site.
+
+1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
+2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
+3. Press **X**, or the X-ray button in the top bar.
+4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. Open the session marked **Open**, then
+   **Projector view**. The code changes every 30 seconds.
+5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
+6. Back on Tempah's sign-in page, press **Try the haunted house**. Same skeleton, same app, a very different tenant.
 
 | App | Live URL | What to try |
 | --- | --- | --- |
 | Rangka site | <https://rangka.sasateguh.com/en> | the skeleton, the two apps, the demo cards |
-| Tempah (booking) | <https://tempah-rangka.sasateguh.com/en> | pick free slots on a weekday and book them; approve or refuse waiting bookings under Approvals; open Report and download the CSV |
+| Tempah (booking) | <https://tempah-rangka.sasateguh.com/en> | pick free slots on a weekday and book them; approve or refuse waiting bookings under Approvals; open Report and download the CSV; on the sign-in page, press Try the haunted house for a private copy of Misty Hill Haunted House |
 | Hadir (attendance) | <https://hadir-rangka.sasateguh.com/en> | open the session marked Open and its projector screen: the code changes on a timer and the count updates by itself |
 
 All names and data in the demo are fictional. Public sign-up is closed.
@@ -87,7 +93,8 @@ There is no command yet that creates an organisation. An office starts from the 
 3. `pnpm seed`, start Tempah as above (no demo secret needed), sign in at `/en/masuk` and open `/en/o/<slug>`.
 
 Checked from a clean `git archive` on 1 December 2026: a fictional office with one room seeded with exit code 0 and its admin saw that
-room in Tempah. The workshop and haunted-house demo organisations are still seeded next to yours.
+room in Tempah. The workshop and haunted-house demo organisations are still seeded next to yours. Any visitor can open a private copy of the
+haunted house with one button on Tempah's sign-in page, and the button's template comes from settings (demo spec R12).
 
 ## Where each judging criterion is answered
 
@@ -127,7 +134,7 @@ Measured on 2 December 2026 on commit `6e9cbef` (the gate run on Depot CI, `bash
   found real bugs. Tempah P10 (two bookings at once on two connections) showed that the libsql driver kept a lock after `SQLITE_BUSY`,
   and the core database connection was rebuilt around one write queue per file (decision D18). Tempah P1 found that a booking across a
   daylight-saving change in New York was accepted even though its slots do not exist; the service now refuses it (D27).
-- **Browser tests:** 31 Python Playwright scripts in `e2e/` on WebKit with the iPhone 13 profile, 320 px and 1440 px, in BM and EN. One
+- **Browser tests:** 38 Python Playwright scripts in `e2e/` on WebKit with the iPhone 13 profile, 320 px and 1440 px, in BM and EN. One
   example: `e2e/hadir_aliran.py` reads the code from the projector screen like a person would, types it on a phone and watches the
   count go from 0 to 1.
 - **Accessibility:** Lighthouse accessibility 100 on every Tempah and Hadir page checked (`e2e/lighthouse_a11y.py`, decision D77).
@@ -166,12 +173,11 @@ Two AI tools worked on this repository in different roles, and a third made the 
 Kiro wrote the product code, through Kiro CLI with the `auto` and `claude-haiku-4.5` models and, for one module, Kiro Crew's Task
 Runner. Claude Code ran in an automated pipeline on my server. It wrote the task prompts, reviewed each change, ran the tests and
 made the small fixes listed in the session logs. It also drafted the first skeleton spec, which Kiro regenerated on 1 Dec 2026 in
-session `J3-1`. The narration of the demo video is an AI clone of my own voice made with ElevenLabs, declared on the video's end card. The demo video was recorded at commit `f54b257`, when the repository had 189 session logs, so its number cards show the counts of that day; the counts in this README come from `docs/kiro/angka-beku.md`.
+session `J3-1`. The narration of the demo video is an AI clone of my own voice made with ElevenLabs, declared on the video's end card.
 
 Kiro wrote the two README sections "How Kiro was used" and "How AI was used" in session `J12-1`, with the `rangka-dokumen` agent.
-Claude Code drafted the rest of this README and the other documents from the repo's logs and test results, unless
-[AI_USAGE.md](AI_USAGE.md) names a Kiro session for a document; that file lists each document. The organisers asked that work from
-other AI tools be rebuilt by Kiro and disclosed (forum thread 45975); the Kiro / Claude Code split is counted in
+Claude Code drafted the rest of this README and the other documents, unless [AI_USAGE.md](AI_USAGE.md) names a Kiro session for a
+document; that file lists each document. The Kiro / Claude Code split is counted in
 [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). All names and data in the demo are fictional.
 
 ## Pre-existing work
@@ -187,7 +193,7 @@ systems before, in separate private codebases; no code, schema or assets from th
 | [docs/HOW-WE-USED-KIRO.md](docs/HOW-WE-USED-KIRO.md) | every Kiro feature, how it was used, the numbers and the evidence |
 | [AI_USAGE.md](AI_USAGE.md) | every AI tool used to make Rangka, what each one made, and the file that proves it |
 | [Glossary](docs/GLOSSARY.md) | the Malay words in code, folders and screens |
-| [docs/02-DECISIONS.md](docs/02-DECISIONS.md) | 112 decisions, each with why, what was measured and how to roll it back |
+| [docs/02-DECISIONS.md](docs/02-DECISIONS.md) | 123 decisions, each with why, what was measured and how to roll it back |
 | [docs/QUALITY-SWEEP.md](docs/QUALITY-SWEEP.md) | the WebKit sweep of the live URLs and what it fixed |
 | [docs/kiro/KIRO-FEATURES.md](docs/kiro/KIRO-FEATURES.md) | what the Kiro docs say, what CLI 2.37.0 supports, where Rangka uses it |
 | [docs/REKA.md](docs/REKA.md) | the design brief (Malay) |

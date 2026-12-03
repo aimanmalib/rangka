@@ -7,7 +7,7 @@
 <p align="center"><b>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</b> · <i>One bilingual skeleton, two different apps a school office can run on a phone.</i><br>
 <a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#enam-langkah-untuk-juri">enam langkah untuk juri</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-![Tempah pada skrin 1440 px dengan mod X-ray: label kuning menamakan bahagian rangka (bar atas, tukar bahasa, menu akaun, jadual, navigasi), keperluan spec dan sesi Kiro yang membinanya; panel kiri bawah menyatakan 57 % kod yang dimuat aplikasi ini datang dari rangka](docs/images/tempah-xray-1440.png)
+![Tempah pada skrin 1440 px dengan mod X-ray: label kuning menamakan bahagian rangka (bar atas, tukar bahasa, menu akaun, jadual, navigasi), keperluan spec dan sesi Kiro yang membinanya; panel kiri bawah menyatakan 56 % kod yang dimuat aplikasi ini datang dari rangka](docs/images/tempah-xray-1440.png)
 
 Pejabat kecil di Malaysia, seperti pejabat sekolah, jawatankuasa surau atau syarikat sepuluh orang, bergantung pada beberapa sistem
 kecil: siapa menempah dewan, siapa hadir mesyuarat. Setiap satu biasanya dibina dari kosong, dalam satu bahasa, dengan waktu operasi

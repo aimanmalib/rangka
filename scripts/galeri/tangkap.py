@@ -60,12 +60,18 @@ def hari_bekerja(mula: date, n: int) -> list[str]:
 
 
 def tarikh_terisi(pg: Page, url: str, slug: str) -> str:
-    """The coming weekday with the most booked cells (the demo copy has bookings on weekdays)."""
+    """The coming weekday with the most bookings on the grid (the demo copy has bookings on weekdays).
+    Counts booking cells only: a cell whose text is neither the free label nor the not-bookable label (the labels come from
+    apps/tempah/mesej/en.json), so a day whose past slots show "Not bookable" does not win by its empty cells."""
+    mesej = json.loads((AKAR / "apps/tempah/mesej/en.json").read_text())["tempah"]["slot"]
+    kosong, tidak = mesej["kosong"], mesej["tidakBoleh"]
     terbaik = (-1, "")
     for t in hari_bekerja(date.today(), 5):
         pg.goto(f"{url}/en/o/{slug}?tarikh={t}", wait_until="domcontentloaded", timeout=60_000)
         tunggu(pg, 300)
-        n = pg.locator("main td").count() - pg.locator("main td button[data-sel]").count()
+        n = pg.evaluate("""([kosong, tidak]) => [...document.querySelectorAll('main [data-sel]')]
+          .filter(e => e.tagName !== 'BUTTON').filter(e => { const s = e.innerText.trim(); return s && s !== kosong && s !== tidak; })
+          .length""", [kosong, tidak])
         terbaik = max(terbaik, (n, t))
     return terbaik[1]
 

@@ -2002,7 +2002,13 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   rc 0; "reset twice = same state" LULUS once the comparison ignores the random booking ids the template restore writes.
   `e2e/label_penuh.py` (J24) 68 of 68. The full gate on Depot CI (`scripts/gerbang-ujian.sh`, 4 vCPU runner) is green on `d19e13f`
   and on the `j27` branch at `cd586ca`; both times the only red before regeneration was the X-ray freshness test after code changes.
-  Live checks after the deploy are added below.
+- **Measured live (3 Dec 2026, after the deploy of `c1a20dc`):** `e2e/laluan_juri.py` against the three live hosts, WebKit iPhone 13 and
+  1440, BM and EN: 52 of 52 LULUS, including (d) three Tempah demo buttons and (g) the haunted-house copy; about 12 demo starts from
+  one address in a minute without the limit (J18). `e2e/label_penuh.py` live: 68 of 68. The third freeze (J25, `c3c59cd`) is
+  deployed at `4acf575`; the full Depot CI gate there: 275 test files, 2,985 tests passed, `semak-i18n` 0 problems,
+  `semak-angka-teks` LULUS. Gallery images 01 to 05 and 08, the README hero capture and the social card were captured again from the
+  live apps (X-ray panel: Tempah 56 %, 14,906 code lines); `scripts/galeri/tangkap.py` now picks the weekday with the most bookings
+  by counting booking cells only (it had counted "Not bookable" cells of past slots and chose a day with one booking).
 - **Rollback:** per item, `git revert` its commit and deploy the app with `deploy/deploy.sh --apl <app>`; the new migration
   `packages/teras/drizzle/0002_demo_templat.sql` only adds a nullable column, so an older image runs on the migrated database. To hide
   only the haunted-house button: remove its entry from `apps/tempah/konfig.json` `tetapan.tetapanDemo.butang` and deploy Tempah.

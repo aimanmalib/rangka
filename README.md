@@ -7,7 +7,7 @@
 <p align="center"><b>One bilingual skeleton, two different apps a school office can run on a phone.</b> · <i>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</i><br>
 <a href="https://rangka.sasateguh.com/en"><b>live site</b></a> · <a href="https://tempah-rangka.sasateguh.com/en/masuk?demo=1">Tempah demo</a> · <a href="https://hadir-rangka.sasateguh.com/en/masuk?demo=1">Hadir demo</a> · <a href="#six-steps-for-judges">six steps for judges</a> · <a href="docs/HOW-WE-USED-KIRO.md">how we used Kiro</a> · <a href="docs/GLOSSARY.md">glossary</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-![Tempah, the booking app, on a 1440 px screen with X-ray mode on: yellow labels name the skeleton parts (top bar, language switch, account menu, table, navigation), the requirement and the Kiro session that built each one; the panel at the bottom left says 57 % of the code this app loads is skeleton](docs/images/tempah-xray-1440.png)
+![Tempah, the booking app, on a 1440 px screen with X-ray mode on: yellow labels name the skeleton parts (top bar, language switch, account menu, table, navigation), the requirement and the Kiro session that built each one; the panel at the bottom left says 56 % of the code this app loads is skeleton](docs/images/tempah-xray-1440.png)
 
 Small offices in Malaysia, such as a school office, a surau committee or a ten-person company, run on a few small systems: who
 booked the hall, who came to the meeting. Each one is usually built from nothing, in one language, with the opening hours and the

@@ -296,7 +296,7 @@ better-auth · next-intl · zod · uqr · jsqr · csv-parse · fast-check · vit
 | 24 hours per demo copy | `.kiro/specs/demo/requirements.md` (expiry from settings, default 24 h) |
 | 56 % and 48 % skeleton | `packages/aplikasi/src/xray/peratus.json`, frozen in `docs/kiro/angka-beku.md` |
 | 221 logs, 1,975.08 credits (205 rows), 885 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `e57fc3c`, fourth freeze) |
-| 184 logs record the hook, 56 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
+| 186 logs record the hook, 56 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
 | 8 min 6 s and 5.73 credits for Pinjam | `docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md`, `docs/kiro/kredit.tsv` |
 | 74 s and 1.43 credits; 8.12 credits and 26 failing tests | `docs/kiro/sesi/P3-1-skema-db.md`, `docs/kiro/sesi/P3-2-tetapan-audit.md` |
 | about 7.5 credits for three concept sketches | `docs/kiro/kredit.tsv` row P1 (16.45 = steering 0.92 + sketch K1 ~2.5 + K2/K3 ~5 + polish ~8) |

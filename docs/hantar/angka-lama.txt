@@ -23,3 +23,11 @@
 870 (keys|in 6)
 173 of the
 191 credit rows
+# Third freeze (J25, c3c59cd), stale since the fourth freeze (J28, e57fc3c).
+1,970\.22
+\b219 (session |Kiro session )?logs?\b
+\b219 in all
+\b219 of
+203 rows
+184 of the
+203 credit rows

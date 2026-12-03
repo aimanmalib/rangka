@@ -17,7 +17,7 @@
 
 | Fact | Where it comes from |
 | --- | --- |
-| Kiro wrote the product code; there is one session log per Kiro run, 219 in all | `docs/kiro/angka-beku.md` (`kiro.sesiLog`) |
+| Kiro wrote the product code; there is one session log per Kiro run, 221 in all | `docs/kiro/angka-beku.md` (`kiro.sesiLog`) |
 | One spec task = one Kiro session = one commit; the schema task took 74 seconds and 1.43 credits | `docs/kiro/sesi/P3-1-skema-db.md` |
 | A hook runs the matching test after every file Kiro writes; it caught a daylight-saving bug nobody was looking for | `docs/HOW-WE-USED-KIRO.md` "Hooks" |
 | Press X in the app and the skeleton draws itself, with the Kiro session that built each part | live demo |

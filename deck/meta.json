@@ -36,7 +36,7 @@
   "links": []
  },
  {
-  "text": "Kiroween 2026 · Skeleton Crew\nBuilt with Kiro, counted from the repository\n219\nKiro session logs, each with its prompt and credits\n1,970.22\nKiro credits logged\n5\nspecs, requirements first in EARS style\n48\ncorrectness properties, as fast-check tests\n2\ncustom agents\n4\nMCP server tools of our own\n\nSource: docs/kiro/angka-beku.md (node scripts/angka.mjs --md, third freeze)",
+  "text": "Kiroween 2026 · Skeleton Crew\nBuilt with Kiro, counted from the repository\n221\nKiro session logs, each with its prompt and credits\n1,975.08\nKiro credits logged\n5\nspecs, requirements first in EARS style\n48\ncorrectness properties, as fast-check tests\n2\ncustom agents\n4\nMCP server tools of our own\n\nSource: docs/kiro/angka-beku.md (node scripts/angka.mjs --md, fourth freeze)",
   "links": []
  },
  {

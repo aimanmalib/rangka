@@ -2,8 +2,8 @@
 
 > Text v5 for the owner (jury round 4, J21: Best Student Project, the after-hours fix J17, the haunted-house button J27, the AI
 > section cut to what the rules and the organisers ask for). Paste field by field into the Devpost form at
-> <https://kiroween.devpost.com/>. The owner presses Submit, or tells the hand session to. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the third freeze,
-> `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at commit `c3c59cd`, 3 December 2026), the same numbers the README and
+> <https://kiroween.devpost.com/>. The owner presses Submit, or tells the hand session to. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the fourth freeze,
+> `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at commit `e57fc3c`, 3 December 2026), the same numbers the README and
 > the judges' page use. After that commit only the session-log and credit counts may grow. The video was recorded earlier, at
 > commit `f54b257`, and its number cards show the counts of that day. Other sources are listed at the end of this file.
 
@@ -72,7 +72,7 @@ No sign-up and no password. Each visitor gets a private copy of a fictional scho
 to share and attendance to take. Rangka puts both jobs on a phone, in two languages, with the opening hours, slot length and
 approval rules in a settings screen. No school uses it yet. I say so again under Limitations.
 
-**Technological Implementation.** Kiro wrote the product code from five specs. There are 219 session logs in the repository, each
+**Technological Implementation.** Kiro wrote the product code from five specs. There are 221 session logs in the repository, each
 with its prompt, model, time and credits. I used two Kiro surfaces: the CLI for the build and Crew's Task Runner for one module.
 Two custom agents, hooks, our own MCP server and a Kiro power each did real work. "How Kiro was used" below answers every question in the rules.
 
@@ -127,8 +127,8 @@ recorded run: 8 minutes 6 seconds and 5.73 credits.
 ## How we built it
 
 Kiro wrote the product code. Kiro CLI runs headless on my server as the custom agent `rangka`, usually one spec task per run. A
-build gate rejects any change under `apps/` or `packages/` that has no new Kiro session log beside it. The 219 logs are in
-`docs/kiro/sesi/`. `docs/kiro/kredit.tsv` adds up to 1,970.22 credits.
+build gate rejects any change under `apps/` or `packages/` that has no new Kiro session log beside it. The 221 logs are in
+`docs/kiro/sesi/`. `docs/kiro/kredit.tsv` adds up to 1,975.08 credits.
 
 Claude Code ran the pipeline around Kiro: task prompts, test runs and deploys. The specs and the project documents are Kiro's
 (agents `rangka` and `rangka-dokumen`). Claude Code's own small edits are listed in each session log, and `AI_USAGE.md` lists what it
@@ -192,7 +192,7 @@ blog draft and `AI_USAGE.md`, one logged session each.
 
 **Agent hooks.** The agent runs three hooks through one script, `scripts/kait/kait.mjs`. `postToolUse` fires after every file Kiro
 writes and runs only the matching check: the language-key check for message files, vitest for the package or app that changed.
-`stop` runs the language check and the typecheck. 184 of the 219 session logs record the hook, and 56 of them record it reporting a
+`stop` runs the language check and the typecheck. 186 of the 221 session logs record the hook, and 56 of them record it reporting a
 failing or timed-out check (`docs/kiro/bahagian-kiro.md`). The daylight-saving bug first appeared as
 `[kait] Error: Property failed after 14 tests` in one of them.
 
@@ -290,7 +290,7 @@ better-auth · next-intl · zod · uqr · jsqr · csv-parse · fast-check · vit
 | 30-second code | `apps/hadir/konfig.json` → `saatPutaran` |
 | 24 hours per demo copy | `.kiro/specs/demo/requirements.md` (expiry from settings, default 24 h) |
 | 56 % and 48 % skeleton | `packages/aplikasi/src/xray/peratus.json`, frozen in `docs/kiro/angka-beku.md` |
-| 219 logs, 1,970.22 credits (203 rows), 885 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `c3c59cd`, third freeze) |
+| 221 logs, 1,975.08 credits (205 rows), 885 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `e57fc3c`, fourth freeze) |
 | 184 logs record the hook, 56 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
 | 8 min 6 s and 5.73 credits for Pinjam | `docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md`, `docs/kiro/kredit.tsv` |
 | 74 s and 1.43 credits; 8.12 credits and 26 failing tests | `docs/kiro/sesi/P3-1-skema-db.md`, `docs/kiro/sesi/P3-2-tetapan-audit.md` |

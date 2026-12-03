@@ -26,8 +26,8 @@ kiro-cli chat --no-interactive --agent rangka --trust-workspace --trust-tools=fs
 
 A second AI tool, Claude Code, wrote the task prompts, reviewed each change, ran the tests and deployed. It also wrote the first
 version of the skeleton spec, which Kiro regenerated from the code on 1 December 2026 (session `J3-1`, 20.11 credits). Kiro wrote
-the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 219 of
-them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,970.22.
+the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 221 of
+them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,975.08.
 
 The size of the task matters more than the prompt. The database schema task took 74 seconds and 1.43 credits. The settings task
 cost 8.12 credits and needed a second, cheaper session (0.96 credits, `claude-haiku-4.5`), because the first one wrote test fixtures

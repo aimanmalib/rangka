@@ -1,19 +1,19 @@
-Frozen at commit c3c59cd on 2026-12-03 (third freeze, J25): `node scripts/angka.mjs --md` on that commit's tree. Only `kiro.sesiLog`, `kiro.kredit.baris` and `kiro.kredit.jumlah` may grow after it (later Kiro document sessions).
+Frozen at commit e57fc3c on 2026-12-03 (fourth freeze, J28): `node scripts/angka.mjs --md` on that commit's tree. Only `kiro.sesiLog`, `kiro.kredit.baris` and `kiro.kredit.jumlah` may grow after it (later Kiro document sessions).
 
 | Number | Value | Source |
 |---|---|---|
 | `aplikasi` | hadir, laman, pinjam, tempah | `apps/*/package.json` |
-| `dokumen.keputusan` | 123 | `docs/02-DECISIONS.md` |
+| `dokumen.keputusan` | 125 | `docs/02-DECISIONS.md` |
 | `i18n.kunci` | 885 | `apps/*/mesej/ms.json, packages/*/mesej/ms.json` |
 | `i18n.pasangan` | 6 | `apps/*/mesej/{ms,en}.json, packages/*/mesej/{ms,en}.json` |
 | `kiro.ejen` | 2 | `.kiro/agents/*.json` |
 | `kiro.hookEjen` | 3 | `.kiro/agents/rangka.json` |
 | `kiro.hooks` | 2 | `.kiro/hooks/*.json` |
 | `kiro.kredit.abaikan` | - | `docs/kiro/kredit.tsv` |
-| `kiro.kredit.baris` | 203 | `docs/kiro/kredit.tsv` |
-| `kiro.kredit.jumlah` | 1970.22 | `docs/kiro/kredit.tsv` |
+| `kiro.kredit.baris` | 205 | `docs/kiro/kredit.tsv` |
+| `kiro.kredit.jumlah` | 1975.08 | `docs/kiro/kredit.tsv` |
 | `kiro.mcpAlat` | 4 | `packages/mcp-rangka/src/**/*.ts` |
-| `kiro.sesiLog` | 219 | `docs/kiro/sesi/*.md` |
+| `kiro.sesiLog` | 221 | `docs/kiro/sesi/*.md` |
 | `kiro.steering` | 4 | `.kiro/steering/*.md` |
 | `peratusRangka.hadir.aplikasi.baris` | 9025 | `packages/aplikasi/src/xray/peratus.json` |
 | `peratusRangka.hadir.aplikasi.fail` | 128 | `packages/aplikasi/src/xray/peratus.json` |

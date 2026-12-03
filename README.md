@@ -164,8 +164,8 @@ Every number in this README comes from `node scripts/angka.mjs --md` (counts fro
 Two AI tools worked on this repository in different roles, and a third made the video narration voice.
 
 - **Kiro wrote the product code.** The build pipeline refuses any change under `apps/` or `packages/` that comes without a new Kiro
-  session log in `docs/kiro/sesi/` (219 logs) with the prompt, model, start and end time, credits and files touched.
-  `docs/kiro/kredit.tsv` adds up to 1,970.22 credits.
+  session log in `docs/kiro/sesi/` (221 logs) with the prompt, model, start and end time, credits and files touched.
+  `docs/kiro/kredit.tsv` adds up to 1,975.08 credits.
 - **Claude Code orchestrated.** It ran in an automated pipeline on my server: it wrote the task prompts, ran Kiro, reviewed each
   change, ran the tests and deployed. Small fixes it made itself are listed under "Edited by Claude Code" in the session log of that change.
 

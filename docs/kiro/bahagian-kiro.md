@@ -1,7 +1,7 @@
 # Who wrote what: Kiro and Claude Code, counted from the session logs
 
 Generated output of `node scripts/bahagian-kiro.mjs --md` (the script was written by Kiro in sessions `J3-2` to `J3-6`), run on
-3 Dec 2026 at commit `c3c59cd`, the commit of the third number freeze (`docs/kiro/angka-beku.md`, J25; no Kiro session between
+3 Dec 2026 at commit `e57fc3c`, the commit of the fourth number freeze (`docs/kiro/angka-beku.md`, J28; no Kiro session between
 that commit and this run). The Line column quotes each session log as written. Regenerate with the same command.
 
 The hook numbers count what the session logs SAY about the hook, not the hook output itself. `hook.logGagal` is a floor: the raw
@@ -10,15 +10,15 @@ more sessions than the logs record.
 
 | Measure | Value | Rule |
 |---|---|---|
-| `sesi.log` | 219 | Files `*.md` directly in `docs/kiro/sesi/`. |
+| `sesi.log` | 221 | Files `*.md` directly in `docs/kiro/sesi/`. |
 | `produk.failKini` | 939 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
 | `kiro.failDinamai` | 277 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
 | `kiro.failDinamaiMasihAda` | 261 | Of those, the files that exist in the working tree now. |
-| `kiro.logBentukPendek` | 181 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
-| `claude.logBahagian` | 183 | Logs with an "Edited by Claude Code" section. |
+| `kiro.logBentukPendek` | 183 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
+| `claude.logBahagian` | 185 | Logs with an "Edited by Claude Code" section. |
 | `claude.sebutan` | 65 | Product paths (file or short form) in those sections, once per log; listed below. |
 | `claude.failBerbeza` | 35 | Distinct file paths among them. |
-| `hook.logPostToolUse` | 184 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
+| `hook.logPostToolUse` | 186 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
 | `hook.logGagal` | 56 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
 
 #### Paths Claude Code named in its "Edited by Claude Code" sections

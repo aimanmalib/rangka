@@ -104,7 +104,7 @@ menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. 
 ini daripada log dan keputusan ujian repo. Ia juga menderaf spec pertama, yang dijana semula oleh Kiro daripada kod pada 1 Dis 2026
 (sesi `J3-1`). Narasi video demo ialah klon suara AI suara saya sendiri yang dibuat dengan ElevenLabs, dinyatakan pada kad penutup video.
 Pembahagian Kiro / Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo
-ialah rekaan. Log: `docs/kiro/sesi/` (219 log), kredit: `docs/kiro/kredit.tsv`.
+ialah rekaan. Log: `docs/kiro/sesi/` (221 log), kredit: `docs/kiro/kredit.tsv`.
 
 ## Lesen
 

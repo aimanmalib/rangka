@@ -6,18 +6,18 @@
     },
     "peratusRangka": 48,
     "rangka": {
-      "baris": 8299,
+      "baris": 8420,
       "fail": 152
     }
   },
   "tempah": {
     "aplikasi": {
-      "baris": 6426,
+      "baris": 6486,
       "fail": 101
     },
     "peratusRangka": 56,
     "rangka": {
-      "baris": 8299,
+      "baris": 8420,
       "fail": 152
     }
   }

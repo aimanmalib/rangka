@@ -254,6 +254,11 @@
           "id": "J10-2",
           "kredit": 1.2,
           "log": "docs/kiro/sesi/J10-2-penanda-xray-sertai.md"
+        },
+        {
+          "id": "J27-2",
+          "kredit": null,
+          "log": "docs/kiro/sesi/J27-2-butang-rumah-hantu.md"
         }
       ],
       "spec": "demo R3"

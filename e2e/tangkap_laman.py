@@ -8,6 +8,9 @@ on the phone), wait two animation frames, take a PNG, then write WebP files with
   <keluar>/<app>-<face>-<lang>.webp        X-ray on; desktop 1440 px wide, phone 585 px wide (half of the 3x capture)
   <keluar>/<app>-<face>-<lang>-tanpa.webp  the same demo copy a moment earlier, X-ray off (J16: the hero's first frame)
 
+Tempah opens on the coming weekday (after today, in the skeleton's default time zone) with the most booking cells among the days that
+still show a Free cell: after the morning, today's earlier slots read Not bookable, and a hero full of them says nothing (J28).
+
 The laman shows these files with <img>; they are generated output, never edited by hand. Rerun after a visible change in
 the apps, then commit the WebP files.
 
@@ -19,15 +22,18 @@ Exit code 1 when a capture fails (that file is then left as it was).
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
-
-from playwright.sync_api import sync_playwright
+from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 from demo_asas import AKAR, konteks_demo, limpah, tekan_demo
+from playwright.sync_api import sync_playwright
 from xray import hidupkan
 from xray_js import DUA_BINGKAI_JS
 
@@ -42,6 +48,31 @@ class _Catat:
         print(f"{'LULUS' if lulus else 'GAGAL'} {nama} {butir}", flush=True)
 
 
+SLOT = {l: json.loads((AKAR / f"apps/tempah/mesej/{l}.json").read_text())["tempah"]["slot"] for l in ("en", "ms")}
+ZON = json.loads((AKAR / "packages/teras/tetapan.lalai.json").read_text())["zonMasa"]
+
+
+def hari_hero(pg, lang: str) -> str:
+    """The coming weekday (5 after today, zone ZON) with the most booking cells among the days that show a Free cell."""
+    asas = pg.url.split("?")[0]
+    d, terbaik = datetime.now(ZoneInfo(ZON)).date(), (-1, "")
+    for _ in range(7):
+        d += timedelta(days=1)
+        if d.weekday() >= 5:
+            continue
+        pg.goto(f"{asas}?{urlencode({'tarikh': d.isoformat()})}", wait_until="networkidle")
+        sel = pg.evaluate("""() => [...document.querySelectorAll('main tbody td')].map(e => e.innerText.trim())""")
+        bebas = sum(1 for t in sel if t == SLOT[lang]["kosong"])
+        tempahan = sum(1 for t in sel if t and t not in (SLOT[lang]["kosong"], SLOT[lang]["tidakBoleh"]))
+        print(f"  {d.isoformat()}: Free {bebas}, bookings {tempahan}", flush=True)
+        if bebas:
+            terbaik = max(terbaik, (tempahan, d.isoformat()))
+    if not terbaik[1]:
+        raise RuntimeError("no coming weekday shows a Free cell")
+    pg.goto(f"{asas}?{urlencode({'tarikh': terbaik[1]})}", wait_until="networkidle")
+    return terbaik[1]
+
+
 def tangkap(b, app: str, face: str, lang: str, png: Path, png_tanpa: Path) -> None:
     opts = {"viewport": {"width": 1440, "height": 900}} if face == "1440" else dict(b._rangka_ip13)
     ctx, _ = konteks_demo(b, opts, f"{app}-{face}-{lang}")
@@ -50,6 +81,8 @@ def tangkap(b, app: str, face: str, lang: str, png: Path, png_tanpa: Path) -> No
         pg.goto(f"{URL[app]}/{lang}/masuk?demo=1", wait_until="networkidle")
         tekan_demo(pg, lang, "admin", 45.0)
         pg.wait_for_load_state("networkidle")
+        if app == "tempah":
+            print(f"{app} {face}-{lang}: day {hari_hero(pg, lang)}", flush=True)
         pg.evaluate(DUA_BINGKAI_JS)
         pg.screenshot(path=str(png_tanpa))
         hidupkan(_Catat(), pg, f"{app} {face}-{lang}", face == "ip13")

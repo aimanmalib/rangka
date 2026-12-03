@@ -95,3 +95,8 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
   - _Properties: P16_
 - [x] 24. Record Tempah decisions (settings table, triggers, grid phase split, shared glue) in `docs/02-DECISIONS.md` with rollback notes; write the session logs in `docs/kiro/sesi/`.
   - _Requirements: R1_
+
+## J17-1 — day grid opens on the next open day when today's slots have passed
+
+- [x] 25. `tarikhAwal` takes `masihAdaSlot` (the page computes it with `janaSlot` for today) and returns `sebab` ("tutup" or "berlalu") when it jumps; the page shows `tempah.grid.lompatSlotBerlalu`; tests and one property in `paparan.awal.test.ts`.
+  - _Requirements: R8_

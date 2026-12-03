@@ -13,24 +13,35 @@ export function tarikhDipilih(param: string | string[] | undefined, hariIni: str
   return nilai;
 }
 
+export type SebabLompat = "tutup" | "berlalu";
+export type HasilTarikhAwal =
+  | { tarikh: string; dilompat: false }
+  | { tarikh: string; dilompat: true; sebab: SebabLompat };
+
 /**
  * The date the day grid opens on. A valid `?tarikh` inside today … today + `hariKeHadapan` is the visitor's choice and is
- * kept, even when that day is closed (the grid then says so). With no valid `?tarikh`: today when it is open; when today
- * is closed, the first open date within the days-ahead window (`dilompat` true, the page says so); when no day in the
- * window is open, today.
+ * kept, even when that day is closed (the grid then says so). With no valid `?tarikh`: today when it is open and still
+ * has a slot that can be booked (`masihAdaSlot`, computed by the caller from today's slots); when today is closed, the
+ * first open date within the days-ahead window (`dilompat` true, `sebab` "tutup"); when today is open but nothing is left
+ * to book, the first open date after today within the window (`sebab` "berlalu"); when no such day exists, today.
  */
 export function tarikhAwal(
   param: string | string[] | undefined,
   hariIni: string,
   hariKeHadapan: number,
   waktuOperasi: WaktuOperasiHari,
-): { tarikh: string; dilompat: boolean } {
+  masihAdaSlot: boolean,
+): HasilTarikhAwal {
   const nilai = satuNilai(param);
   const dipilih = nilai !== undefined && tarikhSah(nilai) && tarikhDipilih(nilai, hariIni, hariKeHadapan) === nilai;
   if (dipilih) return { tarikh: nilai, dilompat: false };
-  if (hariBuka(hariIni, waktuOperasi)) return { tarikh: hariIni, dilompat: false };
-  const buka = hariBukaPertama(hariIni, waktuOperasi, hariKeHadapan);
-  return buka === null ? { tarikh: hariIni, dilompat: false } : { tarikh: buka, dilompat: true };
+  const terbuka = hariBuka(hariIni, waktuOperasi);
+  if (terbuka && masihAdaSlot) return { tarikh: hariIni, dilompat: false };
+  const buka = terbuka
+    ? hariBukaPertama(tambahHari(hariIni, 1), waktuOperasi, hariKeHadapan - 1)
+    : hariBukaPertama(hariIni, waktuOperasi, hariKeHadapan);
+  if (buka === null) return { tarikh: hariIni, dilompat: false };
+  return { tarikh: buka, dilompat: true, sebab: terbuka ? "berlalu" : "tutup" };
 }
 
 /** Every bookable date for the strip: today, then one per day up to the days-ahead setting. */

@@ -104,6 +104,7 @@
       "hariTutup": "Tutup pada tarikh ini",
       "hariTutupKeterangan": "Tiada slot untuk dipilih pada tarikh ini. Pilih hari lain.",
       "lompatHariBuka": "Tutup hari ini. Memaparkan {tarikh}, hari buka berikutnya.",
+      "lompatSlotBerlalu": "Slot hari ini sudah berlalu. Memaparkan {tarikh}, hari buka berikutnya.",
       "tiadaSumber": "Tiada sumber untuk dipaparkan",
       "tiadaSumberKeterangan": "Tiada apa-apa di sini, cuma tulang. Tiada sumber aktif untuk jenis ini. Pilih jenis lain."
     },

@@ -54,7 +54,22 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   const db = await dapatDb();
   const [tempah, t] = await Promise.all([bacaTetapanTempah(db, org.id), getTranslations()]);
   const hariIni = tarikhDiZon(sekarang, tetapan.zonMasa);
-  const { tarikh, dilompat } = tarikhAwal(q.tarikh, hariIni, tempah.hariKeHadapan, tetapan.waktuOperasi);
+  const slotHariIni = janaSlot({
+    tarikh: hariIni,
+    zon: tetapan.zonMasa,
+    waktuOperasi: tetapan.waktuOperasi,
+    panjangSlotMinit: tempah.panjangSlotMinit,
+    hariKeHadapan: tempah.hariKeHadapan,
+    sekarang,
+  });
+  const awal = tarikhAwal(
+    q.tarikh,
+    hariIni,
+    tempah.hariKeHadapan,
+    tetapan.waktuOperasi,
+    slotHariIni.some((s) => s.boleh),
+  );
+  const tarikh = awal.tarikh;
   const jenis = jenisDipilih(q.jenis, tempah.jenisSumber);
 
   const sumberJenis = await senaraiSumber(db, { organisasiId: org.id, aktorId: konteks.pengguna.id, jenis });
@@ -160,9 +175,11 @@ export default async function PaparanHari({ params, searchParams }: Props) {
     <main className={a.lajur}>
       <GarisUkur label={t("tempah.garis")} />
       <h1 className={a.tajuk}>{tarikhPanjang(locale, tarikh)}</h1>
-      {dilompat ? (
+      {awal.dilompat ? (
         <p className={a.teks} role="status">
-          {t("tempah.grid.lompatHariBuka", { tarikh: tarikhPanjang(locale, tarikh) })}
+          {t(awal.sebab === "berlalu" ? "tempah.grid.lompatSlotBerlalu" : "tempah.grid.lompatHariBuka", {
+            tarikh: tarikhPanjang(locale, tarikh),
+          })}
         </p>
       ) : null}
       <div className={a.bahagian}>

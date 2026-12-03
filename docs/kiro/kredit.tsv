@@ -191,3 +191,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-02	J11-1	0.59	2219.08	meter sesi Kiro + kiro-cli /usage	README: baris ujian dari gerbang Depot 2 Dis (6e9cbef), ayat video f54b257 / 189 log, jadual dokumen AI_USAGE (auto, --agent rangka-dokumen V2); 1780.33 → 1780.92/4000
 2026-12-02	J11-2	4.24	2214.84	meter sesi Kiro + kiro-cli /usage	laman: kredit Kiro sentiasa dua tempat perpuluhan (konfig perpuluhan + pilihanAngka), pepijat "1,830.1" di halaman juri (auto, --agent rangka V2); 1780.92 → 1785.16/4000
 2026-12-03	J18-1	1.24	2213.60	meter sesi Kiro + kiro-cli /usage	had permulaan demo 10 -> 60 sejam setiap sambungan, nilai konfig sahaja (auto, --agent rangka V2); 1785.16 → 1786.40/4000
+2026-12-03	J17-1	8.04	2205.56	meter sesi Kiro (J19-1 serentak; /usage tidak dipisah)	tempah: grid buka hari buka berikutnya bila semua slot hari ini sudah berlalu, mesej lompatSlotBerlalu, spec R8 (auto, --agent rangka V2); /usage 1786.40 → 1804.97/4000 untuk J17-1 + J19-1

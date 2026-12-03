@@ -97,6 +97,8 @@ Terms (BM, English meaning): **sumber** resource; **tempahan** booking; **slot**
 - WHEN a user opens Tempah THEN the system SHALL show a date strip and a grid of slots (rows) by active sumber (columns) for the
   chosen local date, matching the K1 concept: free, taken with the booking title, the user's current selection, and conflict.
 - The grid SHALL use the opening hours and slot length from settings and SHALL show a closed day as an empty state with a translated message.
+- WHEN no date is chosen AND today is closed THEN the grid SHALL open on the first open day within the days-ahead window AND SHALL say that today is closed.
+- WHEN no date is chosen AND no slot of today can still be booked THEN the grid SHALL open on the first open day after today within the days-ahead window AND SHALL say that today's slots have passed. A date the visitor chose is always kept, and when no later day in the window is open the grid stays on today.
 - WHEN a user selects a free range THEN the system SHALL show a single confirm action labelled with the range in local time.
 - IF a selected range now conflicts (someone booked it first) THEN the system SHALL mark it with the conflict style (`--semak`) and a
   text label, never colour alone, and SHALL NOT create the tempahan.

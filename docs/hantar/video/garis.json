@@ -288,8 +288,10 @@
       "github.com/aimanmalib/rangka"
     ],
     "tutup_kredit": [
-      "Product code and docs written by Kiro, one logged session each.",
-      "Claude Code ran the pipeline and assembled this video."
+      "Built in Malaysia by Aiman, Sasa Teguh · Kiroween 2026, Skeleton Crew",
+      "Narration: AI clone of my own voice (ElevenLabs) · no music",
+      "Product code written by Kiro · every session logged in docs/kiro/sesi",
+      "Claude Code ran the pipeline and assembled this video · AI_USAGE.md"
     ],
     "buka_k": "Tempah · room booking · live demo on a phone",
     "buka_h": ["A room booking app for a school office.", "Press X. The skeleton shows."],

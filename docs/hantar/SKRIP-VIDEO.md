@@ -13,13 +13,14 @@
   pembekuan ketiga (c3c59cd) di skrin dan dalam narasi; (3) rentak baharu 1:14–1:21: butang demo ketiga "Try the haunted house"
   ditekan → salinan peribadi Rumah Hantu Bukit Kabus; (4) baris penutup dibaca "…room for a third app." (v2: "third" didengar
   "tip"/"tail"; v3 = satu daripada lapan ambilan, bacaan berkoma, yang ketiga-tiga penyalin — Scribe, whisper small.en, whisper medium —
-  dengar "third"); (5) kad akhir = dua ayat peranan + URL sahaja (tiada baris suara, ikut arahan 3 Dis).
+  dengar "third"); (5) kad akhir = URL + empat baris: bait, suara klon AI, "Product code written by Kiro", "Claude Code ran the pipeline and
+  assembled this video" (draf v3 "Product code and docs written by Kiro" ditolak: Claude Code menulis kebanyakan dokumen, `AI_USAGE.md`).
 - **Cerita (V7, V9):** bingkai 0 = produk SEBENAR di telefon, sudah log masuk → kekunci X melukis rangka → siapa + kenapa (10,238 sekolah,
   bersumber) dalam 20 s pertama → Tempah → Hadir dari demo HIDUP (`hadir-rangka.sasateguh.com`) → satu label X-ray dibaca → tiga penyewa →
   butang demo rumah hantu (v3) → lima spec + rakaman SEBENAR Kiro (≤ 15 s, dizum, tanpa ringkasan penutup) → fail sebenar + angka beku →
   kad akhir (v3: peranan Kiro dan Claude Code + URL).
 - **Narasi (V2):** suara klon pemilik (ElevenLabs, EN, `vp suara`; baris yang teksnya sama dipakai semula dari cache). v2 mengisytiharnya
-  pada kad akhir; kad akhir v3 tidak menyebut suara (arahan 3 Dis) — `AI_USAGE.md` dan `README.md` masih berkata "declared on the end card".
+  pada kad akhir, dan v3 juga ("Narration: AI clone of my own voice (ElevenLabs) · no music", baris yang dipetik `AI_USAGE.md`).
 - **Audio (V3–V6, V8):** tanpa muzik; SFX Kenney CC0 sahaja (klik, hentak lembut); −16.5 LUFS, puncak ≤ −1.5 dBTP (`siap.sh`).
 
 ## Babak (v3)
@@ -35,7 +36,7 @@
 | 6b | 1:14–1:21 | BAHARU v3: halaman log masuk Tempah (demo hidup, `?demo=1`), butang ketiga "Try the haunted house" ditekan (riak pada kotak butang sebenar) → grid salinan peribadi Rumah Hantu Bukit Kabus (bar ungu; Hall of Mirrors, Coffin Room, Bone Corridor; sel Free) | "Same skeleton, another tenant." → "Your own haunted house." |
 | 7 | 1:21–1:39 | Lima spec (`angka.mjs`) + hook `postToolUse`; rakaman P12c-2 0–72 s dalam dua potongan dizum (`rakaman.potongan`) + tiga baris alat sebenar | jam UTC + 5.73 kredit + nota kelajuan |
 | 8 | 1:39–1:55 | 3 kad fail sebenar (sifat P10, hook, `bahasa.md`) → 6 angka beku (pembekuan ketiga) | `scripts/angka.mjs` = `angka-beku.md` |
-| 9 | 1:55–2:02 | Kad akhir: logo, "One skeleton, two apps, and room for a third app.", 3 URL + repo, "Product code and docs written by Kiro, one logged session each. Claude Code ran the pipeline and assembled this video." | |
+| 9 | 1:55–2:02 | Kad akhir: logo, "One skeleton, two apps, and room for a third app.", 3 URL + repo, bait + "Narration: AI clone of my own voice (ElevenLabs) · no music" + "Product code written by Kiro · every session logged in docs/kiro/sesi" + "Claude Code ran the pipeline and assembled this video · AI_USAGE.md" | |
 
 ## Cara menghasilkan semula
 

@@ -31,8 +31,9 @@ switch is at the top right of every page. The same steps are in the submission t
 1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
 2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
 3. Press **X**, or the X-ray button in the top bar.
-4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. Open the session marked **Open**, then
-   **Projector view**. The code changes every 30 seconds.
+4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. In the list, tap **Perhimpunan Mingguan**
+   (marked **Open**), then **Projector view**. The code changes every 30 seconds. The button **Open a session** above the list
+   starts a new, empty session instead.
 5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
 6. Back on Tempah's sign-in page, press **Try the haunted house**. Same skeleton, same app, a very different tenant.
 
@@ -40,7 +41,7 @@ switch is at the top right of every page. The same steps are in the submission t
 | --- | --- | --- |
 | Rangka site | <https://rangka.sasateguh.com/en> | the skeleton, the two apps, the demo cards |
 | Tempah (booking) | <https://tempah-rangka.sasateguh.com/en> | pick free slots on a weekday and book them; approve or refuse waiting bookings under Approvals; open Report and download the CSV; on the sign-in page, press Try the haunted house for a private copy of Misty Hill Haunted House |
-| Hadir (attendance) | <https://hadir-rangka.sasateguh.com/en> | open the session marked Open and its projector screen: the code changes on a timer and the count updates by itself |
+| Hadir (attendance) | <https://hadir-rangka.sasateguh.com/en> | open the session Perhimpunan Mingguan (marked Open) and its projector screen: the code changes on a timer and the count updates by itself |
 
 All names and data in the demo are fictional. Public sign-up is closed.
 
@@ -106,7 +107,7 @@ The five criteria in the official rules, in their wording.
 | Technological Implementation | [docs/HOW-WE-USED-KIRO.md](docs/HOW-WE-USED-KIRO.md): CLI and Crew, custom agent, hooks, specs, steering, MCP, property tests and powers, each with its evidence file, and what was not used |
 | Design | the live apps on a phone; [docs/QUALITY-SWEEP.md](docs/QUALITY-SWEEP.md) |
 | Innovation/Idea | X-ray mode: press X on any screen |
-| Presentation | the video, the eight gallery images and the three judge steps above |
+| Presentation | the video, the eight gallery images and the six judge steps above |
 
 ## How Kiro was used
 

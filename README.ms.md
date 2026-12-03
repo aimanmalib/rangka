@@ -32,8 +32,9 @@ Butang tukar bahasa di kanan atas setiap halaman. Langkah yang sama ada dalam te
 1. Buka <https://tempah-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**.
 2. Ketik sel bertanda **Kosong** dan tekan **Sahkan tempahan**. Buka **Kelulusan** dan luluskan satu tempahan yang menunggu.
 3. Tekan **X**, atau butang X-ray di bar atas.
-4. Buka <https://hadir-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**. Buka sesi bertanda **Dibuka**,
-   kemudian **Paparan projektor**. Kod berubah setiap 30 saat.
+4. Buka <https://hadir-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**. Dalam senarai, ketik **Perhimpunan Mingguan**
+   (bertanda **Dibuka**), kemudian **Paparan projektor**. Kod berubah setiap 30 saat. Butang **Buka sesi** di atas senarai
+   memulakan sesi baharu yang kosong.
 5. Imbas kod QR dengan telefon anda dan tekan **Sertai sesi ini**. Taip kod itu. Kiraan pada projektor bertambah.
 6. Kembali ke halaman log masuk Tempah dan tekan **Cuba rumah hantu**. Rangka yang sama, aplikasi yang sama, penyewa yang sangat
    berbeza.
@@ -42,7 +43,7 @@ Butang tukar bahasa di kanan atas setiap halaman. Langkah yang sama ada dalam te
 | --- | --- | --- |
 | Laman Rangka | <https://rangka.sasateguh.com/ms> | rangka, dua aplikasi, kad demo |
 | Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> | pilih slot kosong pada hari bekerja dan tempah; luluskan atau tolak tempahan yang menunggu di Kelulusan; pada halaman log masuk, tekan Cuba rumah hantu untuk salinan peribadi Misty Hill Haunted House |
-| Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> | buka sesi bertanda Dibuka dan skrin projektornya: kod berubah ikut pemasa dan kiraan dikemas kini sendiri |
+| Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> | buka sesi Perhimpunan Mingguan (bertanda Dibuka) dan skrin projektornya: kod berubah ikut pemasa dan kiraan dikemas kini sendiri |
 
 Semua nama dan data dalam demo ialah rekaan. Pendaftaran awam ditutup.
 

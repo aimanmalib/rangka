@@ -26,9 +26,9 @@ could move a booking of an open day onto a closed day. We kept it after review b
 | Kiro session logs | 219 | `docs/kiro/sesi/*.md` |
 | Credits logged | 1,970.22 over 203 rows | `docs/kiro/kredit.tsv` |
 | Specs | 5 (`rangka-teras`, `tempah`, `hadir`, `demo`, `pinjam`) | `.kiro/specs/` |
-| Requirements | 10 + 14 + 14 + 11 + 4 | `## R<n>` headings in each `requirements.md` |
+| Requirements | 10 + 14 + 14 + 12 + 4 | `## R<n>` headings in each `requirements.md` |
 | Correctness properties | Tempah 16, Hadir 19, demo 10, skeleton 3 (48) | each `design.md` |
-| Spec tasks | 22 + 24 + 36 + 34, all ticked except demo tasks 28 to 33 (the J10 fix, built and tested in J10-1, boxes left unticked); Pinjam has requirements only | each `tasks.md` |
+| Spec tasks | 22 + 26 + 36 + 36, all ticked except 6 of the 36 demo tasks (28 to 33, the J10 "join the scanned demo session" fix, built and tested in J10-1, boxes left unticked); Pinjam has requirements only | each `tasks.md` |
 | Property test files (fast-check) | 45 | `*.property.test.ts` |
 | Test files | 275 | `*.test.{ts,tsx,mjs}` under `apps/`, `packages/`, `scripts/` |
 | Browser test scripts | 38 | `e2e/*.py` |

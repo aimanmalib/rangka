@@ -23,6 +23,9 @@ import { gambarProduk, gambarProdukTanpa, pautanResit } from "@/lib/konfigJuri";
 import { demoUntukLaman, konfigLaman, pilihanAngka, urlDemoLaman } from "@/lib/konfigLaman";
 import terasEn from "../../../../packages/teras/mesej/en.json" with { type: "json" };
 import terasMs from "../../../../packages/teras/mesej/ms.json" with { type: "json" };
+import benihHadir from "../../../hadir/benih.json" with { type: "json" };
+import hadirEn from "../../../hadir/mesej/en.json" with { type: "json" };
+import hadirMs from "../../../hadir/mesej/ms.json" with { type: "json" };
 import en from "../../mesej/en.json" with { type: "json" };
 import ms from "../../mesej/ms.json" with { type: "json" };
 
@@ -192,6 +195,16 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
 
   it("step 5 names the join button with the exact label of the sign-in block (root messages)", () => {
     expect(teks.juri.langkah5).toContain(terasMesej[l].demo.sertai.butang);
+  });
+
+  it("step 4 names the open seeded Hadir session and the exact Hadir labels", () => {
+    const terbuka = benihHadir.sesi.filter((x: { ditutup: boolean }) => !x.ditutup);
+    expect(terbuka).toHaveLength(1);
+    const hadir = { en: hadirEn, ms: hadirMs }[l];
+    expect(teks.juri.langkah4).toContain(terbuka[0]?.tajuk ?? "\u0000");
+    expect(teks.juri.langkah4).toContain(hadir.status.hadir.dibuka);
+    expect(teks.juri.langkah4).toContain(hadir.hadir.senarai.paparan);
+    expect(teks.juri.langkah4).toContain(hadir.hadir.senarai.buka);
   });
 
   it("FAQ: four details right after the steps and before the criteria table, no script", () => {

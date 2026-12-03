@@ -38,7 +38,7 @@
           "label": "the admin approves or refuses"
         }
       ],
-      "kapsyen": "Tempah on an iPhone: tap the free slots, one button books them, and an admin approves or refuses. Overlaps are refused by the service and by the database.",
+      "kapsyen": "Tempah on an iPhone: tap the free slots, one button books them, and an admin approves or refuses. Overlaps are refused.",
       "sumber": "live demo (admin); overlap: apps/tempah/src/servis + trigger, decision D34"
     },
     {
@@ -58,7 +58,7 @@
           "label": "phone check-in"
         }
       ],
-      "kapsyen": "Hadir: the code on the projector changes every 30 seconds by default, each person types it on their phone and the count updates by itself.",
+      "kapsyen": "Hadir: the code on the projector changes every 30 seconds; each person types it on a phone and the count goes up.",
       "sumber": "live demo (admin); 30 s = apps/hadir/konfig.json tetapan saatPutaran"
     },
     {
@@ -76,7 +76,7 @@
           "jenis": "telefon"
         }
       ],
-      "kapsyen": "X-ray mode in Hadir: each label names the skeleton part, the spec requirement and the Kiro session that built it. A script counts the code each app loads: Tempah {peratusRangka.tempah.peratusRangka} %, Hadir {peratusRangka.hadir.peratusRangka} % skeleton.",
+      "kapsyen": "X-ray mode in Hadir: each label names the skeleton part, its spec requirement and the Kiro session that built it.",
       "sumber": "packages/aplikasi/src/xray/peratus.json (scripts/peratus-rangka.mjs)"
     },
     {
@@ -96,7 +96,7 @@
           "label": "Hadir settings"
         }
       ],
-      "kapsyen": "Settings screens in both apps: opening hours, slot length, approvals, resource types and code timing change without touching code.",
+      "kapsyen": "Settings in both apps: slot length, booking limits, approval, resource types and code timing change without code.",
       "sumber": "live demo (admin), /o/<slug>/tetapan in each app"
     },
     {
@@ -121,7 +121,7 @@
           "label": "a haunted house"
         }
       ],
-      "kapsyen": "One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house. Name, colour and hours are settings, and the haunted house added no code. The haunted house has three fictional rooms and two evening bookings, one waiting for approval; the workshop starts with no rooms until its admin adds some.",
+      "kapsyen": "One skeleton, three fictional organisations: a school, a woodwork shop and a haunted house that added no code.",
       "sumber": "packages/teras/benih.json (three organisations), decision D92"
     },
     {
@@ -135,7 +135,7 @@
           "jenis": "terminal"
         }
       ],
-      "kapsyen": "Kiro CLI generates Pinjam, a third app, from `pnpm rangka baharu` and writes its spec requirements and first screen in one recorded run: 8 min 6 s, 5.73 credits.",
+      "kapsyen": "Kiro CLI builds Pinjam, a third app, from `pnpm rangka baharu` in one recorded run: 8 min 6 s, 5.73 credits.",
       "sumber": "docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md, docs/kiro/kredit.tsv"
     },
     {
@@ -144,7 +144,7 @@
       "tajuk": "How the pieces fit",
       "kecil": "{kiro.sesiLog} Kiro session logs · {spec.bilangan} specs · {ujian.sifat} property test files",
       "gambar": [],
-      "kapsyen": "How the pieces fit: the skeleton packages, the two apps on top, and the Kiro steering, specs, custom agent, hooks and MCP server that built them.",
+      "kapsyen": "How the pieces fit: the skeleton packages, the two apps on top, and the Kiro steering, specs, agent, hooks and MCP.",
       "sumber": "node scripts/angka.mjs --md"
     }
   ],

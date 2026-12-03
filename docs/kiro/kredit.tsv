@@ -198,3 +198,6 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-03	J17-3	4.28	2167.06	meter sesi Kiro + kiro-cli /usage	ujian tempah: pembantu hariAnjakTempah ikut peraturan J17-2, benih 564862156 dihasilkan semula dahulu (auto, --agent rangka V2)
 2026-12-03	J24-1	5.00	2162.06	meter sesi Kiro (worktree j24; J27-2 serentak)	ui: label nav bawah dua baris, nama organisasi penuh di telefon, e2e label_penuh.py (auto, --agent rangka V2)
 2026-12-03	J24-2	2.50	2159.56	meter sesi Kiro (worktree j24)	ui: nama organisasi tiga baris pada <= 360 px; semakan label langkau teks pembaca skrin (auto, --agent rangka V2)
+2026-12-03	J27-1	29.51	2130.05	meter sesi Kiro + kiro-cli /usage (1832.94 → 1862.46)	demo rangka: butang boleh menamakan templat sendiri, demo_organisasi.templat (satu ALTER), padanan semula ikut templat, spec R12 (auto, --agent rangka V2)
+2026-12-03	J27-2	38.34	2091.71	kiro-cli /usage 1862.46 → 1908.30 tolak J24-1 + J24-2 serentak (3 larian, --resume-id; 2 dibunuh had memori skop)	tempah: butang ketiga Try the haunted house, templat tempah-rumah-hantu, 9 tempahan benih, anjakanIkutHari, e2e (d)+(g) (auto, --agent rangka V2)
+2026-12-03	J19-3	8.90	2082.81	meter sesi Kiro (worktree j19c)	laman: langkah keenam rumah hantu + baris Innovation; angka.mjs dokumen.keputusan (auto, --agent rangka V2)

@@ -1979,3 +1979,30 @@ Original source of D1: the project requirements (§4.2), kept outside the reposi
   it replaces) and moves the previous image to the `:undur` tag, so the net use per deploy is at most about 0.5 GB until the host
   guard prunes the untagged image. 8 GB leaves room for more than ten deploys and for the host's own guard steps.
 - **Rollback:** set the three values back to 20. Raise them again after judging ends (29 Jan 2027) or when the host has room.
+
+## D123: Jury round 4 fixes on the live demo, and a third demo button for the haunted house (3 Dec 2026, Kiro sessions J17-1 to J27-2, checks by Claude Code)
+
+- **Decision:** the round-4 items of the pre-submission judge (`~/PASTE-KIROWEEN-2026-PRAHANTAR.md` §5b) are built and deployed:
+  J17 (a grid whose day has no bookable slot left opens on the next open day and says why; a demo copy puts day 0 of the template
+  on that same date, one shared rule `tarikhGridDibuka`), J18 (60 demo starts an hour per connection, not 10), J19 (the judges'
+  page: title and link card without "SaaS skeleton", no dead "Sign in", agent hooks and hook-quoting logs counted from the repo,
+  steps that match the submission text, a four-question FAQ, a YouTube link from config), J24 (no cut-off labels on a phone).
+  J27 adds what the judge listed as needing the owner's word and the owner's 3 Dec instruction («tingkatkan … hingga beku») gave:
+  a demo button may name its own template organisation, and Tempah's third button, "Try the haunted house", gives a private copy
+  of Misty Hill Haunted House on the same app and skeleton. Copies never put a booking of an open day on a closed day
+  (`anjakanIkutHari`, added by Kiro beyond its prompt and kept after review).
+- **How the sessions ran:** every product change is a logged Kiro CLI session (`docs/kiro/sesi/J17-1` … `J27-2`). Independent
+  items ran in parallel git worktrees (`~/rangka-wt/`), merged by rebase. From J24-1 on, each Kiro run sits in a user systemd scope
+  (4 CPUs, nice 15, 12 GB, `VITEST_MAX_WORKERS=3`): the host is shared and the demo slows down when it is loaded. J27-2 was killed
+  twice by a 6 GB cap and resumed with `--resume-id`; nothing on disk was lost.
+- **Measured (3 Dec 2026, before deploy):** e2e on local dev servers in WebKit, iPhone 13 and 1440, BM and EN, new demo copies:
+  `e2e/laluan_juri.py` full run rc 0, with (d) three demo buttons on Tempah and two on Hadir and (g) "Try the haunted house" → a grid
+  with Hall of Mirrors / Bilik Cermin, 3 bookings, 1 waiting, 21 Free cells; on the test clock Friday 4 Dec 23:30 Malaysia time
+  (→ Monday, the "today's slots have passed" line, 3 bookings with 1 waiting, 101 Free cells) and Saturday 5 Dec 09:00 (→ Monday):
+  rc 0; "reset twice = same state" LULUS once the comparison ignores the random booking ids the template restore writes.
+  `e2e/label_penuh.py` (J24) 68 of 68. The full gate on Depot CI (`scripts/gerbang-ujian.sh`, 4 vCPU runner) is green on `d19e13f`
+  and on the `j27` branch at `cd586ca`; both times the only red before regeneration was the X-ray freshness test after code changes.
+  Live checks after the deploy are added below.
+- **Rollback:** per item, `git revert` its commit and deploy the app with `deploy/deploy.sh --apl <app>`; the new migration
+  `packages/teras/drizzle/0002_demo_templat.sql` only adds a nullable column, so an older image runs on the migrated database. To hide
+  only the haunted-house button: remove its entry from `apps/tempah/konfig.json` `tetapan.tetapanDemo.butang` and deploy Tempah.

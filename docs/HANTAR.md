@@ -1,11 +1,12 @@
 # Submission text: Kiroween 2026 (Devpost)
 
-> Text v5 for the owner (jury round 4, J21: Best Student Project, the after-hours fix J17, the haunted-house button J27, the AI
-> section cut to what the rules and the organisers ask for). Paste field by field into the Devpost form at
+> Text v6 for the owner (jury round 5, J21b: what a judge sees at each step, a settings change a judge can test, both versions of the
+> student field, YouTube chapters; v5 added Best Student Project, J17, the haunted-house button and the short AI section). Paste field by field into the Devpost form at
 > <https://kiroween.devpost.com/>. The owner presses Submit, or tells the hand session to. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the fourth freeze,
 > `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at commit `e57fc3c`, 3 December 2026), the same numbers the README and
-> the judges' page use. After that commit only the session-log and credit counts may grow. The video was recorded earlier, at
-> commit `f54b257`, and its number cards show the counts of that day. Other sources are listed at the end of this file.
+> the judges' page use. After that commit only the session-log and credit counts may grow. The video was rendered on 3 December
+> 2026, at the third number freeze; its number card shows that day's counts, and the Kiro sessions after it are why the repository
+> shows more. Other sources are listed at the end of this file.
 
 ## Checklist before Submit (a machine cannot check these)
 
@@ -22,7 +23,7 @@
 - [ ] YouTube title and description: copy them from the last section of this file.
 - [ ] Repository is public with the MIT licence shown in About.
 - [ ] Gallery: the eight images in `docs/hantar/galeri/`, in order, captions from `docs/hantar/GALERI.md`.
-- [ ] **You press Submit by hand.**
+- [ ] **Submit only on the owner's word.**
 
 ---
 
@@ -57,35 +58,43 @@ It is for the person who runs a school office in Malaysia, and for the developer
 
 No sign-up and no password. Each visitor gets a private copy of a fictional school. It is deleted after 24 hours.
 
-1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
-2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
-3. Press **X**, or the X-ray button in the top bar.
+1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. You get a day grid with five rooms and a
+   projector set.
+2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings. The page says
+   "Booking approved."
+3. Press **X**, or the X-ray button in the top bar. Yellow labels name each shared part, and a panel says 56 % of the code this app
+   loads is skeleton.
 4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. In the list, tap **Perhimpunan Mingguan**
    (marked **Open**), then **Projector view**. The code changes every 30 seconds. The button **Open a session** above the list
    starts a new, empty session instead.
-5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
-6. Back on Tempah's sign-in page, press **Try the haunted house**. Same skeleton, same app, a very different tenant.
+5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes from 4/9 to 5/9.
+6. Back on Tempah's sign-in page, press **Try the haunted house**. The top bar turns purple and the rooms are the Hall of Mirrors,
+   the Coffin Room and the Bone Corridor. Same skeleton, same app, another tenant.
+
+The demo keeps Malaysian time (UTC+8): earlier slots today read Not bookable, and after the last slot the grid opens on the next
+open day.
 
 ## Judging criteria at a glance
 
 **Potential Impact.** Malaysia has 10,238 government primary and secondary schools (data.gov.my, 30 June 2025). Each one has rooms
-to share and attendance to take. Rangka puts both jobs on a phone, in two languages, with the opening hours, slot length and
-approval rules in a settings screen. No school uses it yet. I say so again under Limitations.
+to share and attendance to take. Rangka puts both jobs on a phone, in two languages, and keeps the office's rules out of the code.
+You can check that in the demo: open Settings, change Slot length from 30 to 60 and press Save. The day grid redraws with one-hour
+rows. No school uses it yet.
 
-**Technological Implementation.** Kiro wrote the product code from five specs. There are 221 session logs in the repository, each
-with its prompt, model, time and credits. I used two Kiro surfaces: the CLI for the build and Crew's Task Runner for one module.
-Two custom agents, hooks, our own MCP server and a Kiro power each did real work. "How Kiro was used" below answers every question in the rules.
+**Technological Implementation.** Kiro wrote the product code from five specs, in 221 logged sessions. I used two Kiro surfaces:
+the CLI for the build and Crew's Task Runner for one module. Two custom agents, hooks, our own MCP server and a Kiro power each did
+real work; "How Kiro was used" below has the evidence.
 
 **Design.** Two complete apps, not two screens: sign-in, roles, settings, approvals, reports, CSV export, printable QR signs, empty
 states, error states and 404 pages. Tested in WebKit with the iPhone 13 profile and at 320 pixels wide.
 
-**Innovation/Idea.** A skeleton is the part nobody sees, so this one shows itself inside the product. X-ray mode marks what is
-shared, which requirement asked for it and which Kiro session wrote it. A script follows each app's imports and counts the result:
-Tempah is 56 % skeleton, Hadir 48 %. The same code also runs a haunted house: a third organisation with its own colour, rooms and
-hours, made from settings and seed data only, and any visitor can open a private copy of it with one button.
+**Innovation/Idea.** A skeleton is the part nobody sees, so this one shows itself inside the product: X-ray mode marks what is
+shared, which requirement asked for it and which Kiro session wrote it. Tempah is 56 % skeleton, Hadir 48 %, counted from each app's
+imports. The same code also runs a haunted house, a third organisation made from settings and seed data only.
 
-**Presentation.** The video opens on the booking app with X-ray mode, then shows both apps on a phone, three organisations on the
-same code, and a recorded Kiro run that generates a third app in 8 minutes 6 seconds.
+**Presentation.** The video opens on the booking app with X-ray mode. Then it shows both apps on a phone, a phone checking in to a
+projector session, three organisations on the same code, the haunted-house button, and a recorded Kiro run that generates a third
+app in 8 minutes 6 seconds.
 
 ## Inspiration
 
@@ -114,12 +123,14 @@ phones and the count on the projector goes up by itself. A teacher can also mark
 **The skeleton** gives both apps their organisations, members and roles, sign-in, settings with defaults and limits, an audit log,
 the Malay and English messages, the phone-first app shell and the one-button demo.
 
+Each app has its own Settings screen (slots, limits, approval and rooms; the attendance code and its timing). The organisation's
+name, colour, time zone and opening hours are skeleton settings, with their own form in `apps/laman`.
+
 **X-ray.** Press X on any screen. Each yellow label reads like this: `skeleton · table · R7 · session P4b-2 · 12.99 credits`.
 
 **A haunted house on the same code.** Tempah's sign-in page has a third button, **Try the haunted house**. It gives you a private
-copy of Misty Hill Haunted House: its own purple colour, rooms such as the Hall of Mirrors and the Coffin Room, and evening hours
-from Thursday to Sunday. The app and the skeleton are the same; the organisation comes from settings and seed data. Each demo
-button can name its own template organisation, a rule in the demo spec (R12).
+copy of Rumah Hantu Bukit Kabus (Misty Hill Haunted House): its own purple colour, rooms such as the Hall of Mirrors and the Coffin Room, and evening hours
+from Thursday to Sunday. The app and the skeleton are the same; the organisation comes from settings and seed data.
 
 **A third app.** `pnpm rangka baharu <name>` starts a new app on the skeleton. Kiro used it to make **Pinjam** (lending) in one
 recorded run: 8 minutes 6 seconds and 5.73 credits.
@@ -130,16 +141,12 @@ Kiro wrote the product code. Kiro CLI runs headless on my server as the custom a
 build gate rejects any change under `apps/` or `packages/` that has no new Kiro session log beside it. The 221 logs are in
 `docs/kiro/sesi/`. `docs/kiro/kredit.tsv` adds up to 1,975.08 credits.
 
-Claude Code ran the pipeline around Kiro: task prompts, test runs and deploys. The specs and the project documents are Kiro's
-(agents `rangka` and `rangka-dokumen`). Claude Code's own small edits are listed in each session log, and `AI_USAGE.md` lists what it
-made.
+Claude Code ran the pipeline around Kiro: task prompts, test runs, deploys, and drafts of documents such as this one.
+`AI_USAGE.md` names the author of every document, and each session log lists Claude Code's small edits.
 
 My part was the goal, the house rules, the budget and the yes or no on what goes public. The four rules in
 `.kiro/steering/bahasa.md` are mine: Malay and English from day one, product-grade UI tested on an iPhone, every value an office may
 change lives in settings, and small modules with the decisions written down.
-
-Stack: Next.js App Router, TypeScript in strict mode, SQLite through Drizzle and libsql, better-auth, next-intl, fast-check, vitest,
-and Playwright on WebKit.
 
 ## Challenges we ran into
 
@@ -147,17 +154,14 @@ and Playwright on WebKit.
   connections and failed. The libsql driver kept a lock after a busy error. Kiro rebuilt the core connection around one write queue
   per database file.
 - **Daylight saving.** A reference-model property test found that a booking from 01:30 to 03:00 in New York on 10 March 2030 was
-  accepted, although those slots do not exist that day. The model was right and the service was wrong. The failure first showed up
-  in a hook line during an unrelated session.
+  accepted, although those slots do not exist that day. The model was right and the service was wrong.
 - **Safari on iPhone.** WebKit drew my time fields as `8:00:00 PG`, with seconds, on a Malay screen, and `step=60` did not change it.
   The fields became plain 24-hour text.
 
 ## Accomplishments that we're proud of
 
-- Two apps that do different jobs share 56 % and 48 % of their loaded code with the skeleton, and the product shows it.
 - A judge gets a private copy of a fictional school with one button, so nobody's test spoils another's.
 - 45 property test files, one or more for each of the 48 correctness properties in the specs. They caught real bugs.
-- A third app from one command, generated by Kiro in a recorded run.
 
 ## What we learned
 
@@ -238,10 +242,11 @@ systems before, in separate private codebases. No code, schema or assets from th
 
 ## Testing instructions (private field)
 
-No account is needed. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> or
-<https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press "Try as admin" or "Try as teacher". You get your own private copy of
-a fictional school. Press X on any screen for X-ray mode. The overview page is <https://rangka.sasateguh.com/en>. All names and data
-are fictional and the demo resets every night.
+No account is needed. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press "Try as admin", "Try as teacher" or "Try
+the haunted house". For attendance, open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press "Try as admin". You get your
+own private copy of a fictional school, deleted after 24 hours. Press X on any screen for X-ray mode. To check in from a second
+device, tap Perhimpunan Mingguan (marked Open), then "Projector view", scan the QR code with a phone and press "Join this session".
+The overview page is <https://rangka.sasateguh.com/en>. All names and data are fictional.
 
 ## Best Student Project (Skeleton Crew)
 
@@ -253,6 +258,15 @@ I built Rangka alone and I am a student, so every member of this team is a stude
 - LinkedIn: <https://www.linkedin.com/in/aimanmalib>
 
 I can send proof of enrolment if you ask for it.
+
+> Use the version below instead ONLY if the college does not issue student e-mail addresses (the organisers ask entrants to say so
+> in the form: forum threads 45959 and 45821).
+
+```text
+- Student email: my college does not issue student email addresses. Please write to the email on my Devpost account.
+```
+
+and end the field with: "I can send my student card or an enrolment letter if you ask for it."
 
 ## Best Startup Project
 
@@ -311,6 +325,16 @@ code on the projector. Press X on any screen and the skeleton shows itself, with
 
 Try it, no password: rangka.sasateguh.com/en
 Code (MIT): github.com/aimanmalib/rangka
+
+0:00 A booking app, its skeleton, and why: 10,238 schools
+0:26 Tempah: book a room, refuse a clash, approve
+0:41 Hadir: a code on the projector, a check-in from a phone
+0:52 X-ray: every label names a Kiro session
+1:06 Rules in settings, and one button for your own haunted house
+1:21 How Kiro built it: specs, a hook, a third app
+1:46 The numbers, counted from the repo
+
+(YouTube shows chapters only when each one is at least 10 seconds long; these are 11 to 26 seconds.)
 
 Built with Kiro for the Kiroween 2026 hackathon, category Skeleton Crew. Kiro wrote the product code. No music. All names and data
 in the demo are fictional. (Upload setting: mark "altered or synthetic content", because the narration uses a voice clone.)

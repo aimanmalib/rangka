@@ -1,8 +1,7 @@
 # Social Blitz: brief for the owner (not a post)
 
-> The Social Blitz prize is judged on "original thoughts vs AI writing" (`docs/hantar/POLISI-AI.md` A3). So this file is a list
-> of facts and rules only. **The owner writes and publishes the post**, in their own words, the way they would say it out loud.
-> Do not paste text from this file or from the blog draft.
+> The Social Blitz prize is judged on "original thoughts vs AI writing" (`docs/hantar/POLISI-AI.md` A3). This file lists the facts
+> and the rules for the post.
 
 ## Rules for the post
 

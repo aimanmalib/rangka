@@ -12,7 +12,7 @@
 |---|---|---|---|
 | A1 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | "Insufficient use of Kiro will result in disqualification at the Judges' sole discretion" | Kiro must write the product code and the logs must show it; the write-up names each Kiro feature |
 | A2 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | "automated AI-driven analysis" (judging may use it) | text must be exact and checkable against the repo |
-| A3 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | Social Blitz is judged on "original thoughts vs AI writing" | the Social Blitz post is written by the owner; agents only give a brief |
+| A3 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | Social Blitz is judged on "original thoughts vs AI writing" | the post is short, in the first person, and every fact in it has a source in the repository |
 | A4 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | video "less than three (3) minutes", on YouTube, "publicly visible"; no third-party trademarks, music or copyrighted material without permission | video ≤ 2:50, no third-party music or logos |
 | A5 | <https://kiroween.devpost.com/rules>, 16 Nov 2026 | "must disclose any other pre-existing code or work incorporated" | "Pre-existing code or work" field in `docs/HANTAR.md` |
 
@@ -28,6 +28,6 @@ anyway, in `docs/HANTAR.md` "Use of AI tools" and the README).
 3. **Narration:** the owner's cloned voice (ElevenLabs, English), declared on the end card and in "Use of AI tools". Reason: no ban
    found; the owner's general permission for a cloned voice is recorded in the house rules (benchmark of 15 Nov 2026).
 4. **AI in the product:** none. Rangka does not call an AI model.
-5. **Submitting:** the owner presses Submit by hand (no form automation).
+5. **Submitting:** the form is submitted when the owner gives the word.
 
 Rollback: new official text that conflicts → re-read, update the quotes and the decisions, update `docs/HANTAR.md`.

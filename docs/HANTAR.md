@@ -60,8 +60,9 @@ No sign-up and no password. Each visitor gets a private copy of a fictional scho
 1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
 2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
 3. Press **X**, or the X-ray button in the top bar.
-4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. Open the session marked **Open**, then
-   **Projector view**. The code changes every 30 seconds.
+4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. In the list, tap **Perhimpunan Mingguan**
+   (marked **Open**), then **Projector view**. The code changes every 30 seconds. The button **Open a session** above the list
+   starts a new, empty session instead.
 5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
 6. Back on Tempah's sign-in page, press **Try the haunted house**. Same skeleton, same app, a very different tenant.
 

@@ -1,7 +1,7 @@
 # Who wrote what: Kiro and Claude Code, counted from the session logs
 
 Generated output of `node scripts/bahagian-kiro.mjs --md` (the script was written by Kiro in sessions `J3-2` to `J3-6`), run on
-2 Dec 2026 at commit `b209007`, the commit of the second number freeze (`docs/kiro/angka-beku.md`, J11; no Kiro session between
+3 Dec 2026 at commit `c3c59cd`, the commit of the third number freeze (`docs/kiro/angka-beku.md`, J25; no Kiro session between
 that commit and this run). The Line column quotes each session log as written. Regenerate with the same command.
 
 The hook numbers count what the session logs SAY about the hook, not the hook output itself. `hook.logGagal` is a floor: the raw
@@ -10,16 +10,16 @@ more sessions than the logs record.
 
 | Measure | Value | Rule |
 |---|---|---|
-| `sesi.log` | 207 | Files `*.md` directly in `docs/kiro/sesi/`. |
-| `produk.failKini` | 934 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
-| `kiro.failDinamai` | 262 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
-| `kiro.failDinamaiMasihAda` | 246 | Of those, the files that exist in the working tree now. |
-| `kiro.logBentukPendek` | 170 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
-| `claude.logBahagian` | 171 | Logs with an "Edited by Claude Code" section. |
+| `sesi.log` | 219 | Files `*.md` directly in `docs/kiro/sesi/`. |
+| `produk.failKini` | 939 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
+| `kiro.failDinamai` | 277 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
+| `kiro.failDinamaiMasihAda` | 261 | Of those, the files that exist in the working tree now. |
+| `kiro.logBentukPendek` | 181 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
+| `claude.logBahagian` | 183 | Logs with an "Edited by Claude Code" section. |
 | `claude.sebutan` | 65 | Product paths (file or short form) in those sections, once per log; listed below. |
 | `claude.failBerbeza` | 35 | Distinct file paths among them. |
-| `hook.logPostToolUse` | 173 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
-| `hook.logGagal` | 52 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
+| `hook.logPostToolUse` | 184 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
+| `hook.logGagal` | 56 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
 
 #### Paths Claude Code named in its "Edited by Claude Code" sections
 
@@ -93,4 +93,4 @@ more sessions than the logs record.
 
 #### Sessions where the postToolUse hook reported a failing check
 
-J1-1-cta-juri, J1-2-hari-penuh, J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J10-1-sertai-sesi-demo, J10-2-penanda-xray-sertai, J11-2-kredit-dua-perpuluhan, J15-2-eksperimen-spec, J16-1-wira-xray-resit, J16-3-resit-telefon-kapsyen, J2-1-halaman-juri, J2-2-halaman-juri-baiki, J9a-1-kata-benih-pelayan, P11b-20-demo-butang, P12-1-alat-set-semula, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P6-9-grid-semakan-reka, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P7-7-bar-tempah-panel, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-18-mesej-hadir, P9-35-pastikan-dibenarkan, P9-4-hadir-jana-kulit, P9-42-saya-semakan, P9-5-hasil-ke-teras, P9-50-zon-ke-teras, P9-7-panel-ke-ui, P9-9-layout-ke-aplikasi
+J1-1-cta-juri, J1-2-hari-penuh, J1-3-sauh-hari-sifar, J1-4-rumah-satu, J1-5-halaman-rumah, J1-6-url-masuk-demo, J10-1-sertai-sesi-demo, J10-2-penanda-xray-sertai, J11-2-kredit-dua-perpuluhan, J15-2-eksperimen-spec, J16-1-wira-xray-resit, J16-3-resit-telefon-kapsyen, J17-2-sauh-klon-hari-grid, J17-3-ujian-sauh-klon, J19-1-laman-juri-benar, J2-1-halaman-juri, J2-2-halaman-juri-baiki, J27-1-templat-setiap-butang, J9a-1-kata-benih-pelayan, P11b-20-demo-butang, P12-1-alat-set-semula, P12b-3-ui-xray, P12c-2-aplikasi-ketiga-pinjam, P4-3-kerangka-papan, P4-4-baiki-semakan, P4b-1-kerangka-ui, P4b-10-jadual-telefon, P4b-2-komponen-pwa, P4b-3-baiki-jadual, P4b-4-ikon-svg, P4b-7-baiki-rupa, P5-1-penjana, P5-2-mcp-rangka, P5-4-gilap-laman, P6-6-servis-tempahan, P6-7-benih-sifat, P6-9-grid-semakan-reka, P7-13-kelulusan, P7-14-semakan-kelulusan, P7-16-tetapan-tempah, P7-18-navigasi-tempah, P7-2-masuk-tempah, P7-5-aliran-tempah, P7-7-bar-tempah-panel, P8-1-laporan-penggunaan, P8-6-eksport-csv, P8-8-qr-cetak-sumber, P8-9-kontras-dan-keadaan, P9-18-mesej-hadir, P9-35-pastikan-dibenarkan, P9-4-hadir-jana-kulit, P9-42-saya-semakan, P9-5-hasil-ke-teras, P9-50-zon-ke-teras, P9-7-panel-ke-ui, P9-9-layout-ke-aplikasi

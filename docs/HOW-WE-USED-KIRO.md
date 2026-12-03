@@ -10,7 +10,7 @@ account on every commit because the pipeline commits Kiro's work.
 Kiro CLI 2.37.0 runs headless on my server: `kiro-cli chat --no-interactive --agent rangka --trust-tools=<narrow list>`, one spec task
 per run, on my own Kiro account. A second tool, Claude Code, wrote the task prompts and drafted the first spec (Kiro regenerated it on 1 Dec 2026), ran Kiro, reviewed the result,
 ran the tests and deployed. My build gate refuses any change under `apps/`, `packages/`, `konsep/` or `powers/` that does not come with
-a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **207 session logs**. Each one has the
+a new session log in `docs/kiro/sesi/` and a new line in `docs/kiro/kredit.tsv`. There are **219 session logs**. Each one has the
 prompt, the model, the start and end time, the credits, the files Kiro wrote, the hook output and anything Claude Code changed by hand.
 
 Round 4 (3 Dec 2026, sessions `J17-1` to `J27-2`) ran as independent Kiro sessions in parallel git worktrees, merged by rebase. The
@@ -23,18 +23,18 @@ could move a booking of an open day onto a closed day. We kept it after review b
 
 | What | Value | Source |
 | --- | --- | --- |
-| Kiro session logs | 207 | `docs/kiro/sesi/*.md` |
-| Credits logged | 1,834.34 over 191 rows | `docs/kiro/kredit.tsv` |
+| Kiro session logs | 219 | `docs/kiro/sesi/*.md` |
+| Credits logged | 1,970.22 over 203 rows | `docs/kiro/kredit.tsv` |
 | Specs | 5 (`rangka-teras`, `tempah`, `hadir`, `demo`, `pinjam`) | `.kiro/specs/` |
 | Requirements | 10 + 14 + 14 + 11 + 4 | `## R<n>` headings in each `requirements.md` |
 | Correctness properties | Tempah 16, Hadir 19, demo 10, skeleton 3 (48) | each `design.md` |
 | Spec tasks | 22 + 24 + 36 + 34, all ticked except demo tasks 28 to 33 (the J10 fix, built and tested in J10-1, boxes left unticked); Pinjam has requirements only | each `tasks.md` |
 | Property test files (fast-check) | 45 | `*.property.test.ts` |
-| Test files | 273 | `*.test.{ts,tsx,mjs}` under `apps/`, `packages/`, `scripts/` |
-| Browser test scripts | 37 | `e2e/*.py` |
+| Test files | 275 | `*.test.{ts,tsx,mjs}` under `apps/`, `packages/`, `scripts/` |
+| Browser test scripts | 38 | `e2e/*.py` |
 | Steering files | 4 | `.kiro/steering/` |
 | MCP tools in our server | 4 | `packages/mcp-rangka/src/pelayan.ts` |
-| Message keys, BM with an EN twin | 870 in 6 file pairs | `mesej/{ms,en}.json` |
+| Message keys, BM with an EN twin | 885 in 6 file pairs | `mesej/{ms,en}.json` |
 
 Where the credits went, by slice (summed from `docs/kiro/kredit.tsv`):
 
@@ -50,9 +50,10 @@ Where the credits went, by slice (summed from `docs/kiro/kredit.tsv`):
 | P20 | link-preview metadata and the social card script | 11.56 |
 | J1–J4 | jury round 2: judge path and demo buttons, judge page, skeleton spec regenerated, who-wrote-what script, Kiroween touches | 138.25 |
 | J9a–J16 | jury round 3: seed password on the server, one Open Hadir session per demo copy, join the scanned demo copy, documents by the `rangka-dokumen` agent, judge page hero and Receipts, the vibe-against-spec experiment, README before the second freeze, two decimals for credits on the judges' page | 90.11 |
+| J17–J27 | jury round 4: the grid and demo copies after a day's last slot, 60 demo starts an hour, judge page title, steps and FAQ, no cut-off labels on a phone, a demo button that names its template and the haunted-house button, README round 4 | 135.88 |
 
-The sessions after the first freeze (J9a-1 to J11-2) are in these tables since the second freeze on 2 Dec 2026
-(`docs/kiro/angka-beku.md`, commit `b209007`).
+The sessions after the first freeze (J9a-1 to J11-2) are in these tables since the second freeze on 2 Dec 2026, and the round-4
+sessions (J18-1 to J20-1) since the third freeze on 3 Dec 2026 (`docs/kiro/angka-beku.md`, commit `c3c59cd`).
 
 ## CLI, Crew and IDE
 
@@ -82,7 +83,7 @@ decisions written down. `tech.md` adds one hard rule: no `backdrop-filter` and n
 The build gate also refuses that CSS in a diff.
 
 The rule that paid off most is the message-file rule. Kiro never wrote Malay or English text into a component; it added keys to
-`mesej/ms.json` and `mesej/en.json`, and the hook below checked them after each write. Today 870 keys have a twin and
+`mesej/ms.json` and `mesej/en.json`, and the hook below checked them after each write. Today 885 keys have a twin and
 `node scripts/semak-i18n.mjs` reports 0 problems.
 
 ## Specs
@@ -155,8 +156,8 @@ Both custom agents (`.kiro/agents/rangka.json` and `rangka-dokumen.json`) run th
 - `agentSpawn`: the i18n check. It is configured but never fired in a headless V2 session (decision D12); it did run in the V3 session
   that used the power (D16).
 
-Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 2 Dec 2026: 173 of the 207 session logs
-name the `postToolUse` hook (or "agent hooks") or quote its `[kait]` lines, and in 52 of them the session log records that the hook
+Hooks print `[kait]` lines and never block a write. Counted by `scripts/bahagian-kiro.mjs` on 3 Dec 2026: 184 of the 219 session logs
+name the `postToolUse` hook (or "agent hooks") or quote its `[kait]` lines, and in 56 of them the session log records that the hook
 reported a failing or timed-out check, by the rule printed in the table two sections below (the list of those sessions is there too).
 That is a floor, not a full count: the raw hook output (`KAIT_LOG`, not in the repository) shows failures in more sessions than the
 logs record. Example from `P7-14`:
@@ -212,28 +213,28 @@ third app, Pinjam, by itself in one recorded terminal session, then wrote its sp
 
 Press X in Tempah or Hadir. `scripts/asal-usul.mjs` reads the session logs and finds, for each skeleton region on the screen, the first
 session that built it and its credits; `scripts/peratus-rangka.mjs` follows the imports of each app and counts how much of the code it
-loads comes from `packages/`: Tempah 57 %, Hadir 48 %. Both scripts and the X-ray UI were written by Kiro (`P12b-*`, decision D91).
+loads comes from `packages/`: Tempah 56 %, Hadir 48 %. Both scripts and the X-ray UI were written by Kiro (`P12b-*`, decision D91).
 
 ## Who wrote what, counted from the logs
 
 The organisers asked (forum thread 45975, 30 Nov 2026) that work done with another AI coding tool be rebuilt by Kiro and disclosed.
 This section is the disclosure in numbers. `node scripts/bahagian-kiro.mjs --md` (written by Kiro in `J3-2` to `J3-6`) reads every
-session log and prints the table below (output of 2 Dec 2026, at the second freeze). It counts files and log sections, not lines: it cannot tell
+session log and prints the table below (output of 3 Dec 2026, at the third freeze). It counts files and log sections, not lines: it cannot tell
 which lines in a file each tool wrote, so it reports no line shares. Kiro's numbers in this repo (sessions, credits, files) do not
 include Claude Code's work.
 
 | Measure | Value | Rule |
 |---|---|---|
-| `sesi.log` | 207 | Files `*.md` directly in `docs/kiro/sesi/`. |
-| `produk.failKini` | 934 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
-| `kiro.failDinamai` | 262 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
-| `kiro.failDinamaiMasihAda` | 246 | Of those, the files that exist in the working tree now. |
-| `kiro.logBentukPendek` | 170 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
-| `claude.logBahagian` | 171 | Logs with an "Edited by Claude Code" section. |
+| `sesi.log` | 219 | Files `*.md` directly in `docs/kiro/sesi/`. |
+| `produk.failKini` | 939 | Files now under `apps/`, `packages/`, `powers/` and `.kiro/specs/` (not `node_modules`, `.next`, `dist`, `.turbo`). |
+| `kiro.failDinamai` | 277 | Distinct file paths named in the Kiro sections of the logs; folders, globs and brace lists are not counted as files. |
+| `kiro.failDinamaiMasihAda` | 261 | Of those, the files that exist in the working tree now. |
+| `kiro.logBentukPendek` | 181 | Logs whose Kiro section has a code span that is not a file path (a short name or a folder); their files cannot be counted exactly from the text. |
+| `claude.logBahagian` | 183 | Logs with an "Edited by Claude Code" section. |
 | `claude.sebutan` | 65 | Product paths (file or short form) in those sections, once per log; listed below. |
 | `claude.failBerbeza` | 35 | Distinct file paths among them. |
-| `hook.logPostToolUse` | 173 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
-| `hook.logGagal` | 52 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
+| `hook.logPostToolUse` | 184 | Logs that have a `## Hook…` heading section, or whose hook section (bullet, heading or inline `Hook log:` / `Hook output:` sentence) mentions `postToolUse`, `agent hooks` or `[kait]`. |
+| `hook.logGagal` | 56 | Of those, logs whose hook section says problems, masalah, fail, red, timed out or timeout; a count of zero ("0 problems", "0 masalah", "0 failed", "0 timeouts") does not count (listed below). |
 
 The full list of product paths Claude Code named in its "Edited by Claude Code" sections, one row per log with the quoted line, is
 in [docs/kiro/bahagian-kiro.md](kiro/bahagian-kiro.md) (65 rows, 35 distinct file paths).

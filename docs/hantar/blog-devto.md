@@ -26,8 +26,8 @@ kiro-cli chat --no-interactive --agent rangka --trust-workspace --trust-tools=fs
 
 A second AI tool, Claude Code, wrote the task prompts, reviewed each change, ran the tests and deployed. It also wrote the first
 version of the skeleton spec, which Kiro regenerated from the code on 1 December 2026 (session `J3-1`, 20.11 credits). Kiro wrote
-the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 207 of
-them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,834.34.
+the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 219 of
+them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,970.22.
 
 The size of the task matters more than the prompt. The database schema task took 74 seconds and 1.43 credits. The settings task
 cost 8.12 credits and needed a second, cheaper session (0.96 credits, `claude-haiku-4.5`), because the first one wrote test fixtures
@@ -39,7 +39,7 @@ The custom agent `rangka` has a `postToolUse` hook. After each file Kiro writes,
 the Malay/English key check for message files, vitest for the package that changed. The `stop` hook runs the key check and the
 typecheck when the session ends.
 
-The house rule in my steering file is simple: no display text in code, and every Malay key has an English twin. There are 870 keys
+The house rule in my steering file is simple: no display text in code, and every Malay key has an English twin. There are 885 keys
 in the Malay message files, and the same check guards the English ones. A missing English key shows up as a hook line in the same
 session, not in a review a day later.
 
@@ -68,7 +68,7 @@ For each fix, the logs show a sabotage check: put the bug back and the property 
 
 The part I like most is in the product itself. Press X in either app and yellow measuring lines mark every part that comes from the
 skeleton, with the spec requirement and the Kiro session that built it, read from the session logs. A script counts the code each
-app loads: Tempah is 57 % skeleton, Hadir 48 %.
+app loads: Tempah is 56 % skeleton, Hadir 48 %.
 
 And a third app is one command away. Kiro ran `pnpm rangka baharu pinjam`, then wrote its spec requirements and first screen in one
 recorded run: 8 minutes 6 seconds, 5.73 credits. The app is called Pinjam. It is not deployed.

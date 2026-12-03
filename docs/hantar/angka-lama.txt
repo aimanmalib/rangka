@@ -14,3 +14,12 @@
 1,830\.10
 \b206 (session )?logs
 206 in all
+# Second freeze (J11, b209007), stale since the third freeze (J25, c3c59cd).
+1,834\.34
+\b207 (session |Kiro session )?logs?\b
+\b207 in all
+\b207 of
+191 rows
+870 (keys|in 6)
+173 of the
+191 credit rows

@@ -1,0 +1,37 @@
+{
+  "enjin": "pakej-juri",
+  "versi": "ccbb90b49c8b",
+  "masa": "2026-12-03T06:45:10Z",
+  "pdf": "docs/deck.pdf",
+  "sha256_pdf": "c4570255710f11ac01d89e0207ad2d3c0d94d35ad3a0b7fc6fd4bbf823d5217a",
+  "bait_pdf": 2335167,
+  "html": "deck/index.html",
+  "slaid": 10,
+  "pptx": null,
+  "kandungan": {
+    "fail": "deck/kandungan.json",
+    "sha256": "595c9d464fe77324ebf8b3ea719d56dcb1127625ac0da4da00d3790c41576ce7"
+  },
+  "sumber": [
+    "README.md",
+    "docs/HANTAR.md",
+    "docs/kiro/angka-beku.md",
+    "docs/HOW-WE-USED-KIRO.md"
+  ],
+  "tema": {
+    "fail": [
+      "deck/tema.css"
+    ],
+    "token": {
+      "latar": "--latar",
+      "dakwat": "--dakwat",
+      "aksen": "--aksen",
+      "lembut": "--lembut",
+      "garis": "--garis",
+      "fon_teks": "--font-text",
+      "fon_paparan": "--font-display",
+      "fon_mono": "--font-mono"
+    },
+    "fon_dibuang": []
+  }
+}

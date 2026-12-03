@@ -1,0 +1,72 @@
+[
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nRangka\n\nOne skeleton, two school-office apps. Press X on any screen to see the bones and the Kiro session that built each one.\n\nhttps://rangka.sasateguh.com/en\n\nAiman Malib (Malaysia). Solo, a diploma student. Kiroween 2026 · Skeleton Crew",
+  "links": [
+   {
+    "href": "https://rangka.sasateguh.com/en",
+    "x": 128,
+    "y": 889.8125,
+    "w": 356,
+    "h": 32
+   }
+  ]
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nPotential Impact\nSmall systems, built from nothing\nMalaysia has 10,238 government primary and secondary schools (data.gov.my). Each one has rooms to share and attendance to take.\nEach small system usually starts from nothing: sign-in, roles, Malay and English, a settings screen, an audit log.\nWhen the rules live in the code, the office waits for a developer every time a rule changes.",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nTechnological Implementation\nOne skeleton, two different apps\nThe skeleton is packages/: organisations, roles, sign-in, settings with defaults and limits, audit log, messages, app shell, demo.\nTempah books rooms. Hadir takes attendance. Each app is one folder in apps/.\npnpm rangka baharu <name> starts a third app; Kiro made Pinjam with it in one recorded run.\nHow the pieces fit",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nDesign\nTempah books rooms from a phone\nTap the free slots and book with one button.\nA clash turns the cells red; the service and a database trigger both refuse the overlap.\nAn admin approves, reads a usage report, downloads a CSV and prints a QR sign per room.\nTempah on an iPhone, live demo",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nDesign\nHadir takes attendance with a code\nThe code on the projector changes every 30 seconds.\nPeople scan the QR code, press Join this session and type the code. The count goes up by itself.\nBoth apps in Malay and English, tested in WebKit on the iPhone 13 profile and at 320 pixels wide.\nHadir projector view and a phone check-in",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nInnovation/Idea\nPress X: the skeleton shows itself\nYellow lines mark every shared part, with the spec requirement behind it, the Kiro session that built it and its cost.\nA script follows each app's imports and counts what it loads: Tempah is 56 % skeleton, Hadir 48 %.\nX-ray mode in Hadir",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nInnovation/Idea\nSame skeleton, a haunted house\nTempah's sign-in page has a third button: Try the haunted house.\nIt gives you a private copy of Misty Hill Haunted House: its own colour, rooms and evening hours.\nSame app, same skeleton. The organisation comes from settings and seed data; each demo button names its template (demo spec R12).\nOne skeleton, three fictional organisations",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nBuilt with Kiro, counted from the repository\n219\nKiro session logs, each with its prompt and credits\n1,970.22\nKiro credits logged\n5\nspecs, requirements first in EARS style\n48\ncorrectness properties, as fast-check tests\n2\ncustom agents\n4\nMCP server tools of our own\n\nSource: docs/kiro/angka-beku.md (node scripts/angka.mjs --md, third freeze)",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nTechnological Implementation\nHow Kiro was used\nKiro CLI, headless, as the custom agent rangka: one spec task per session, a narrow tool allow-list.\nA postToolUse hook runs the matching test after every write; it caught a daylight-saving booking bug nobody was looking for.\nSteering: no display text in code, every Malay message has an English twin.\nOne task built twice: the spec run cost 5.21 credits against 1.51 for vibe coding and wrote 26 tests against 7.",
+  "links": []
+ },
+ {
+  "text": "Kiroween 2026 · Skeleton Crew\nPresentation\nTry it in two minutes\nNo sign-up, no password: each visitor gets a private copy of a fictional school, deleted after 24 hours.\nhttps://tempah-rangka.sasateguh.com/en/masuk?demo=1 → Try as admin → book a Free cell → approve → press X.\nhttps://hadir-rangka.sasateguh.com/en/masuk?demo=1 → Try as admin → Projector view → scan the QR code.\nBack on Tempah: Try the haunted house. Code (MIT): https://github.com/aimanmalib/rangka",
+  "links": [
+   {
+    "href": "https://tempah-rangka.sasateguh.com/en/masuk?demo=1",
+    "x": 168,
+    "y": 298.96875,
+    "w": 834,
+    "h": 44
+   },
+   {
+    "href": "https://hadir-rangka.sasateguh.com/en/masuk?demo=1",
+    "x": 168,
+    "y": 412.75,
+    "w": 800,
+    "h": 44
+   },
+   {
+    "href": "https://github.com/aimanmalib/rangka",
+    "x": 960,
+    "y": 480.640625,
+    "w": 552,
+    "h": 44
+   }
+  ]
+ }
+]

@@ -76,7 +76,7 @@ open day.
 
 ## Judging criteria at a glance
 
-**Potential Impact.** Malaysia has 10,238 government primary and secondary schools (data.gov.my, 30 June 2025). Each one has rooms
+**Potential Impact.** Malaysia has 10,238 government primary and secondary schools ([data.gov.my](https://data.gov.my/data-catalogue/schools_district), 30 June 2025). Each one has rooms
 to share and attendance to take. Rangka puts both jobs on a phone, in two languages, and keeps the office's rules out of the code.
 You can check that in the demo: open Settings, change Slot length from 30 to 60 and press Save. The day grid redraws with one-hour
 rows. No school uses it yet.
@@ -291,7 +291,7 @@ better-auth · next-intl · zod · uqr · jsqr · csv-parse · fast-check · vit
 
 | Number | Source |
 | --- | --- |
-| 10,238 schools (7,778 primary + 2,460 secondary, 30 June 2025) | data.gov.my catalogue `schools_district`, rows "Malaysia / All Districts", read 21 Nov 2026 |
+| 10,238 schools (7,778 primary + 2,460 secondary, 30 June 2025) | <https://data.gov.my/data-catalogue/schools_district>, rows "Malaysia / All Districts", read 21 Nov 2026 |
 | 30-second code | `apps/hadir/konfig.json` → `saatPutaran` |
 | 24 hours per demo copy | `.kiro/specs/demo/requirements.md` (expiry from settings, default 24 h) |
 | 56 % and 48 % skeleton | `packages/aplikasi/src/xray/peratus.json`, frozen in `docs/kiro/angka-beku.md` |

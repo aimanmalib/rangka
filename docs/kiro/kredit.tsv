@@ -190,3 +190,4 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-02	J15-3	0.98	2219.67	meter sesi Kiro + kiro-cli /usage	HOW-WE-USED-KIRO: jadual eksperimen vibe lawan spec dari log J15-1 dan J15-2 (auto, --agent rangka-dokumen V2); 1779.35 → 1780.33/4000
 2026-12-02	J11-1	0.59	2219.08	meter sesi Kiro + kiro-cli /usage	README: baris ujian dari gerbang Depot 2 Dis (6e9cbef), ayat video f54b257 / 189 log, jadual dokumen AI_USAGE (auto, --agent rangka-dokumen V2); 1780.33 → 1780.92/4000
 2026-12-02	J11-2	4.24	2214.84	meter sesi Kiro + kiro-cli /usage	laman: kredit Kiro sentiasa dua tempat perpuluhan (konfig perpuluhan + pilihanAngka), pepijat "1,830.1" di halaman juri (auto, --agent rangka V2); 1780.92 → 1785.16/4000
+2026-12-03	J18-1	1.24	2213.60	meter sesi Kiro + kiro-cli /usage	had permulaan demo 10 -> 60 sejam setiap sambungan, nilai konfig sahaja (auto, --agent rangka V2); 1785.16 → 1786.40/4000

@@ -5,7 +5,7 @@
     "awalanSlug": "demo-",
     "panjangRawakByte": 10,
     "domainEmel": "demo.invalid",
-    "had": { "permulaan": 10, "tetingkapMinit": 60 },
+    "had": { "permulaan": 60, "tetingkapMinit": 60 },
     "bilTenanMaks": 200,
     "proksiDipercayai": [
       "173.245.48.0/20",

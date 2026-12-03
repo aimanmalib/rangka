@@ -100,3 +100,8 @@ Property numbers (P1…P16) refer to `design.md` → "Correctness properties". E
 
 - [x] 25. `tarikhAwal` takes `masihAdaSlot` (the page computes it with `janaSlot` for today) and returns `sebab` ("tutup" or "berlalu") when it jumps; the page shows `tempah.grid.lompatSlotBerlalu`; tests and one property in `paparan.awal.test.ts`.
   - _Requirements: R8_
+
+## J17-2 — a demo copy's day 0 is the day the grid opens on
+
+- [x] 26. `tarikhGridDibuka` in `domain/paparan.ts` (`janaSlot` + `tarikhAwal`, no `?tarikh`) is used by the day grid page and by `klonTempah` for the anchor date in both branches; tests in `klon.test.ts`, `klon.property.test.ts`, `paparan.awal.test.ts`.
+  - _Requirements: R8_

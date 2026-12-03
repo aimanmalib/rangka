@@ -5,7 +5,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { hadHariUjian, ISNIN, slotUjian } from "../ujian/dasarTempahan";
 import type { WaktuOperasiHari } from "./hariBuka";
-import { tarikhAwal } from "./paparan";
+import { tarikhAwal, tarikhGridDibuka } from "./paparan";
 import { janaSlot } from "./slot";
 
 const ZON = "Asia/Kuala_Lumpur";
@@ -156,5 +156,37 @@ describe("tarikhAwal when today's slots have passed (J17-1)", () => {
         },
       ),
     );
+  });
+});
+
+describe("tarikhGridDibuka (J17-2): the one rule shared by the page and the demo clone", () => {
+  function pada(hari: string, minit: number) {
+    const mula = tempatanKeUtc(hari, minit, ZON);
+    if (mula === null) throw new Error("test time does not exist");
+    return tarikhGridDibuka({
+      sekarang: new Date(mula),
+      zon: ZON,
+      waktuOperasi: isnJum as Tetapan["waktuOperasi"],
+      panjangSlotMinit: slotUjian,
+      hariKeHadapan: had,
+    });
+  }
+
+  it("gives what tarikhAwal gives with today's slots from janaSlot, with no ?tarikh", () => {
+    for (const [hari, minit] of [
+      [ISNIN, MULA_SLOT_AKHIR - 1],
+      [ISNIN, MULA_SLOT_AKHIR],
+      [jumaat, TUTUP + 60],
+      [sabtu, 600],
+      [ahad, 0],
+    ] as const) {
+      const ada = masihAdaSlot(hari, minit, isnJum, had);
+      expect(pada(hari, minit)).toEqual(tarikhAwal(undefined, hari, had, isnJum, ada));
+    }
+  });
+
+  it("Friday after hours and Saturday both open on Monday", () => {
+    expect(pada(jumaat, TUTUP + 60).tarikh).toBe(isnin2);
+    expect(pada(sabtu, 600).tarikh).toBe(isnin2);
   });
 });

@@ -1,9 +1,9 @@
 // View model of the day grid page (R5, R8). Pure: no DB, no React, no clock reads (today is a parameter).
 
-import { satuNilai, tambahHari, tarikhSah } from "@rangka/teras";
+import { satuNilai, tambahHari, tarikhDiZon, tarikhSah } from "@rangka/teras";
 import { bertindih } from "./bertindih";
 import { hariBuka, hariBukaPertama, type WaktuOperasiHari } from "./hariBuka";
-import { type KeadaanSlot, keadaanSlot, type Slot } from "./slot";
+import { janaSlot, type KeadaanSlot, keadaanSlot, type ParamSlot, type Slot } from "./slot";
 
 /** `?tarikh` if it is a real date within today … today + `hariKeHadapan`, otherwise today. */
 export function tarikhDipilih(param: string | string[] | undefined, hariIni: string, hariKeHadapan: number): string {
@@ -42,6 +42,36 @@ export function tarikhAwal(
     : hariBukaPertama(hariIni, waktuOperasi, hariKeHadapan);
   if (buka === null) return { tarikh: hariIni, dilompat: false };
   return { tarikh: buka, dilompat: true, sebab: terbuka ? "berlalu" : "tutup" };
+}
+
+/**
+ * The date the day grid opens on for a visitor at the instant `sekarang`: `tarikhAwal` with today's slots from `janaSlot`.
+ * The day grid page and the demo clone (day 0 of a copy) both call this, so the rule exists once.
+ */
+export function tarikhGridDibuka(p: {
+  sekarang: Date;
+  zon: string;
+  waktuOperasi: ParamSlot["waktuOperasi"];
+  panjangSlotMinit: number;
+  hariKeHadapan: number;
+  param?: string | string[] | undefined;
+}): HasilTarikhAwal {
+  const hariIni = tarikhDiZon(p.sekarang, p.zon);
+  const slotHariIni = janaSlot({
+    tarikh: hariIni,
+    zon: p.zon,
+    waktuOperasi: p.waktuOperasi,
+    panjangSlotMinit: p.panjangSlotMinit,
+    hariKeHadapan: p.hariKeHadapan,
+    sekarang: p.sekarang,
+  });
+  return tarikhAwal(
+    p.param,
+    hariIni,
+    p.hariKeHadapan,
+    p.waktuOperasi,
+    slotHariIni.some((s) => s.boleh),
+  );
 }
 
 /** Every bookable date for the strip: today, then one per day up to the days-ahead setting. */

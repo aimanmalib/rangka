@@ -7,11 +7,15 @@
 
 import { anjakHariTempatan, bacaanTempatan, tambahHari } from "@rangka/teras";
 import type { Db } from "@rangka/teras/pelayan";
+import { bacaTetapan } from "@rangka/teras/pelayan";
 import { hariUbahJamUjian, zonUjian } from "@rangka/teras/ujian";
 import { arbSekarang, klonUji, type TemplatDisemai } from "@rangka/teras/ujian/demo";
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { dbUjianTempah } from "../db/ujian";
+import { hariBuka } from "../domain/hariBuka";
+import { tarikhGridDibuka } from "../domain/paparan";
+import { bacaTetapanTempah } from "../servis/tetapan";
 import { demoTempah } from "./index";
 import { semaiTemplatTempah } from "./ujian/fixture";
 import {
@@ -94,6 +98,32 @@ describe("klon Tempah (property)", { timeout: MASA_HAD }, () => {
           }
         }
         expect(adaBertindih(salinan)).toBe(false);
+      }),
+      { numRuns: BIL_LARIAN },
+    );
+  });
+
+  // Validates demo R2 (J17-2): day 0 of a copy is the date the day grid opens on at the copy's creation instant.
+  it("J17-2: for any instant and zone the earliest copied tempahan is on the date tarikhAwal gives with no ?tarikh", async () => {
+    await fc.assert(
+      fc.asyncProperty(arbMasa, arbZon, arbBenih, async (sekarang, zon, benih) => {
+        await tetapZon(db, templat.organisasiId, zon);
+        const { waktuOperasi } = await bacaTetapan(db, templat.organisasiId);
+        const tempah = await bacaTetapanTempah(db, templat.organisasiId);
+        const sasaran = tarikhGridDibuka({
+          sekarang: new Date(sekarang),
+          zon,
+          waktuOperasi,
+          panjangSlotMinit: tempah.panjangSlotMinit,
+          hariKeHadapan: tempah.hariKeHadapan,
+        }).tarikh;
+        fc.pre(hariBuka(sasaran, waktuOperasi)); // the window holds an open day
+
+        const hasil = await klonUji(db, templat, demoTempah, { sekarang, benih });
+        const tarikh = (await proyeksiTempahan(db, hasil.organisasiId))
+          .map((t) => bacaanTempatan(zon, t.mula).tarikh)
+          .sort();
+        expect(tarikh[0]).toBe(sasaran);
       }),
       { numRuns: BIL_LARIAN },
     );

@@ -12,7 +12,7 @@ import {
   jenisDipilih,
   pautanHari,
   senaraiTarikh,
-  tarikhAwal,
+  tarikhGridDibuka,
   tarikhPanjang,
   tarikhRingkas,
 } from "@/domain/paparan";
@@ -54,21 +54,14 @@ export default async function PaparanHari({ params, searchParams }: Props) {
   const db = await dapatDb();
   const [tempah, t] = await Promise.all([bacaTetapanTempah(db, org.id), getTranslations()]);
   const hariIni = tarikhDiZon(sekarang, tetapan.zonMasa);
-  const slotHariIni = janaSlot({
-    tarikh: hariIni,
+  const awal = tarikhGridDibuka({
+    sekarang,
     zon: tetapan.zonMasa,
     waktuOperasi: tetapan.waktuOperasi,
     panjangSlotMinit: tempah.panjangSlotMinit,
     hariKeHadapan: tempah.hariKeHadapan,
-    sekarang,
+    param: q.tarikh,
   });
-  const awal = tarikhAwal(
-    q.tarikh,
-    hariIni,
-    tempah.hariKeHadapan,
-    tetapan.waktuOperasi,
-    slotHariIni.some((s) => s.boleh),
-  );
   const tarikh = awal.tarikh;
   const jenis = jenisDipilih(q.jenis, tempah.jenisSumber);
 

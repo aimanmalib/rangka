@@ -31,6 +31,7 @@ by visitors); **pelawat** visitor; **butang demo** one of the two buttons. Roles
 - Every instant SHALL be shifted by the time between the template's seed time and now, so that "today", "next few days" and an open sesi that started
   minutes ago look current. Tempah shifts by whole local days of the organisation zone, so slot boundaries and weekdays stay valid; Hadir shifts
   by exact milliseconds so the open sesi keeps its age.
+- For Tempah, day 0 of a copy (the template's earliest tempahan) SHALL land on the date the day grid opens on at the copy's creation instant, for a visitor without `?tarikh`: today when it is open and still has a slot that can be booked, otherwise the next open day (J17-2).
 - Nothing is copied that is secret or per-run: no password, no stored kod, no wrong-attempt counter, no sessions, no audit rows.
 - The template itself SHALL stay unchanged by any clone.
 

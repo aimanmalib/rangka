@@ -12,7 +12,10 @@ import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sumber, tempahan, tetapanTempah } from "../db/skema";
 import { dbUjianTempah } from "../db/ujian";
-import { anjakanHariBuka, hariBukaPertama } from "../domain/hariBuka";
+import { anjakanHariBuka, hariBuka } from "../domain/hariBuka";
+import { tarikhGridDibuka } from "../domain/paparan";
+import { janaSlot } from "../domain/slot";
+import { bacaTetapanTempah } from "../servis/tetapan";
 import { demoTempah } from "./index";
 import { type HasilKlonTempah, klonTempah } from "./klon";
 import { semaiTemplatTempah } from "./ujian/fixture";
@@ -249,14 +252,15 @@ describe("klon Tempah: day 0 is read from the earliest template tempahan", { tim
   });
 });
 
-describe("klon Tempah: day 0 lands on the first open day of the copy", { timeout: MASA_HAD }, () => {
-  it("the earliest tempahan of the copy is on the first open local date on or after the clone date, for every weekday", async () => {
+describe("klon Tempah: day 0 lands on the date the day grid opens on", { timeout: MASA_HAD }, () => {
+  it("the earliest tempahan of the copy is on the date the grid opens on at the clone instant, for every weekday and hour", async () => {
     const dbPagi = await dbUjianTempah();
     // Template seeded on a Monday at 05:00 local: the day-0 slots are still ahead, so day 0 is the seed date itself.
     const semaiPagi = Date.UTC(2030, 0, 6, 21, 0, 0);
     const templatPagi = await semaiTemplatTempah(dbPagi, semaiPagi);
     await tetapZon(dbPagi, templatPagi.organisasiId, ZON);
     const { waktuOperasi } = await bacaTetapan(dbPagi, templatPagi.organisasiId);
+    const tempah = await bacaTetapanTempah(dbPagi, templatPagi.organisasiId);
     const awalAsal = Math.min(...(await proyeksiTempahan(dbPagi, templatPagi.organisasiId)).map((t) => t.mula));
     expect(bacaanTempatan(ZON, awalAsal).tarikh).toBe(bacaanTempatan(ZON, semaiPagi).tarikh);
 
@@ -264,14 +268,97 @@ describe("klon Tempah: day 0 lands on the first open day of the copy", { timeout
       const sekarang = semaiPagi + i * MS_SEHARI + 11 * MS_JAM + i * 12_345; // spread over weekdays and hours
       const hasil = await klonUji(dbPagi, templatPagi, demoTempah, { sekarang, benih: 20 + i });
       const salinan = await proyeksiTempahan(dbPagi, hasil.organisasiId);
-      const hariKlon = bacaanTempatan(ZON, sekarang).tarikh;
-      const sasaran = hariBukaPertama(hariKlon, waktuOperasi);
-      expect(sasaran).not.toBeNull();
+      const sasaran = tarikhGridDibuka({
+        sekarang: new Date(sekarang),
+        zon: ZON,
+        waktuOperasi,
+        panjangSlotMinit: tempah.panjangSlotMinit,
+        hariKeHadapan: tempah.hariKeHadapan,
+      }).tarikh;
       const tarikh = salinan.map((t) => bacaanTempatan(ZON, t.mula).tarikh).sort();
       expect(tarikh[0]).toBe(sasaran);
       // the day-0 rows of benih.json are all on that first day
       expect(tarikh.filter((d) => d === sasaran).length).toBeGreaterThanOrEqual(3);
       expect(adaBertindih(salinan)).toBe(false);
     }
+  });
+});
+
+describe("klon Tempah: day 0 after the last slot of the day has started (J17-2)", { timeout: MASA_HAD }, () => {
+  const SEMAI_PAGI = Date.UTC(2030, 0, 6, 21, 0, 0); // Monday 05:00 local
+  let dbJ: Db;
+  let templatJ: TemplatDisemai;
+  let waktuOperasi: Awaited<ReturnType<typeof bacaTetapan>>["waktuOperasi"];
+  let tempah: Awaited<ReturnType<typeof bacaTetapanTempah>>;
+
+  beforeAll(async () => {
+    dbJ = await dbUjianTempah();
+    templatJ = await semaiTemplatTempah(dbJ, SEMAI_PAGI);
+    await tetapZon(dbJ, templatJ.organisasiId, ZON);
+    waktuOperasi = (await bacaTetapan(dbJ, templatJ.organisasiId)).waktuOperasi;
+    tempah = await bacaTetapanTempah(dbJ, templatJ.organisasiId);
+  }, MASA_HAD);
+
+  /** Local date of the earliest tempahan of a copy made at `sekarang`. */
+  async function hariPertama(sekarang: number, benih: number): Promise<string | undefined> {
+    const hasil = await klonUji(dbJ, templatJ, demoTempah, { sekarang, benih });
+    const salinan = await proyeksiTempahan(dbJ, hasil.organisasiId);
+    return salinan.map((t) => bacaanTempatan(ZON, t.mula).tarikh).sort()[0];
+  }
+
+  /** Start instant of the last slot of an open local date, read from the settings through `janaSlot`. */
+  function mulaSlotAkhir(tarikh: string): number {
+    const slot = janaSlot({
+      tarikh,
+      zon: ZON,
+      waktuOperasi,
+      panjangSlotMinit: tempah.panjangSlotMinit,
+      hariKeHadapan: tempah.hariKeHadapan,
+      sekarang: new Date(0),
+    });
+    const akhir = slot[slot.length - 1];
+    if (akhir === undefined) throw new Error("the test day has no slot");
+    return akhir.mula;
+  }
+
+  const RABU = "2030-01-09";
+  const KHAMIS = "2030-01-10";
+  const JUMAAT = "2030-01-11";
+  const ISNIN_DEPAN = "2030-01-14";
+
+  it("an open weekday before its last slot starts keeps day 0 on that day", async () => {
+    expect(hariBuka(RABU, waktuOperasi)).toBe(true);
+    expect(await hariPertama(mulaSlotAkhir(RABU) - 60_000, 31)).toBe(RABU);
+  });
+
+  it("an open weekday after its last slot started puts day 0 on the next open day", async () => {
+    expect(hariBuka(KHAMIS, waktuOperasi)).toBe(true);
+    expect(await hariPertama(mulaSlotAkhir(RABU), 32)).toBe(KHAMIS);
+    expect(await hariPertama(mulaSlotAkhir(RABU) + 60_000, 33)).toBe(KHAMIS);
+  });
+
+  it("a Friday after hours puts day 0 on Monday", async () => {
+    expect(hariBuka(JUMAAT, waktuOperasi)).toBe(true);
+    expect(hariBuka("2030-01-12", waktuOperasi)).toBe(false);
+    expect(await hariPertama(mulaSlotAkhir(JUMAAT) + 60_000, 34)).toBe(ISNIN_DEPAN);
+  });
+
+  it("a Saturday still puts day 0 on Monday", async () => {
+    const sabtu = Date.UTC(2030, 0, 12, 3, 0, 0); // 11:00 local
+    expect(await hariPertama(sabtu, 35)).toBe(ISNIN_DEPAN);
+  });
+
+  it("a template with no tempahan shifts the first open date of the seed to the same day 0", async () => {
+    const d = await dbUjianTempah();
+    const t = await semaiTemplatTempah(d, SEMAI_PAGI);
+    await tetapZon(d, t.organisasiId, ZON);
+    await d.delete(tempahan).where(eq(tempahan.organisasi_id, t.organisasiId));
+    const sekarang = Date.UTC(2030, 0, 11, 15, 0, 0); // Friday 23:00 local
+    const hasil = await klonUji(d, t, demoTempah, { sekarang, benih: 36 });
+    const asal = await proyeksiSumber(d, t.organisasiId);
+    const baharu = await proyeksiSumber(d, hasil.organisasiId);
+    const hari = anjakanHariBuka("2030-01-07", ISNIN_DEPAN, waktuOperasi) ?? Number.NaN;
+    expect(asal.length).toBeGreaterThan(0);
+    for (const [i, s] of asal.entries()) expect((baharu[i]?.dicipta ?? 0) - s.dicipta).toBe(hari * MS_SEHARI);
   });
 });

@@ -1,7 +1,8 @@
 // Tempah part of the demo clone (demo R2). Copies the Tempah rows of the template organisation into a new demo
 // organisation, inside the transaction that `klonTenan` opened.
 //
-// Instants move by WHOLE LOCAL DAYS of the organisation zone (`anjakanDariAsal`: the first open date of the copy minus the
+// Instants move by WHOLE LOCAL DAYS of the organisation zone (`anjakanDariAsal`: the date the day grid opens on at the
+// copy's creation instant minus the
 // local date of the template's earliest tempahan; then `anjakHariTempatan`), so a tempahan keeps its
 // local clock time and so its slot boundaries. The weekday is not kept (the shift is a number of days, not of weeks).
 // Relative order is kept, so the overlap triggers hold, with one exception: a tempahan that lands inside the hour a
@@ -13,6 +14,8 @@ import { bacaTetapan, type KonteksKlon, type TxDemo } from "@rangka/teras/pelaya
 import { asc, eq, min } from "drizzle-orm";
 import { sumber, tempahan, tetapanTempah } from "../db/skema";
 import { anjakanDariAsal, anjakanHariBuka } from "../domain/hariBuka";
+import { tarikhGridDibuka } from "../domain/paparan";
+import { bacaTetapanTempah } from "../servis/tetapan";
 
 export interface HasilKlonTempah {
   sumber: number;
@@ -30,15 +33,23 @@ export interface HasilKlonTempah {
  * because that column may be empty and the tempahan itself is still valid.
  */
 export async function klonTempah(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlonTempah> {
-  // The shift puts day 0 of the template on the first open day of the copy. Day 0 is read from the DATA: the local date of
-  // the earliest template tempahan (any status). With no tempahan it falls back to the first open date on or after the
-  // seed date. The copy has the template's settings, so the template's opening hours are the copy's too.
+  // The shift puts day 0 of the template on the date the day grid opens on at the copy's creation instant
+  // (`tarikhGridDibuka`, the rule of the page itself). Day 0 is read from the DATA: the local date of the earliest
+  // template tempahan (any status). With no tempahan it falls back to the first open date on or after the seed date.
+  // The copy has the template's settings, so the template's opening hours and Tempah settings are the copy's too.
   const { waktuOperasi } = await bacaTetapan(tx, ctx.templatOrgId);
+  const tempah = await bacaTetapanTempah(tx, ctx.templatOrgId);
   const [awal] = await tx
     .select({ mula: min(tempahan.mula) })
     .from(tempahan)
     .where(eq(tempahan.organisasi_id, ctx.templatOrgId));
-  const tarikhKlon = tarikhDiZon(new Date(ctx.sekarang), ctx.zon);
+  const tarikhKlon = tarikhGridDibuka({
+    sekarang: new Date(ctx.sekarang),
+    zon: ctx.zon,
+    waktuOperasi,
+    panjangSlotMinit: tempah.panjangSlotMinit,
+    hariKeHadapan: tempah.hariKeHadapan,
+  }).tarikh;
   const hariAnjak =
     (awal?.mula == null
       ? anjakanHariBuka(tarikhDiZon(new Date(ctx.disemaiPada), ctx.zon), tarikhKlon, waktuOperasi)

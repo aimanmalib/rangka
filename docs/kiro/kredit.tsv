@@ -194,3 +194,5 @@ tarikh	potongan	kredit_dipakai	baki	sumber	nota
 2026-12-03	J17-1	8.04	2205.56	meter sesi Kiro (J19-1 serentak; /usage tidak dipisah)	tempah: grid buka hari buka berikutnya bila semua slot hari ini sudah berlalu, mesej lompatSlotBerlalu, spec R8 (auto, --agent rangka V2); /usage 1786.40 → 1804.97/4000 untuk J17-1 + J19-1
 2026-12-03	J19-1	19.93	2185.63	meter sesi Kiro (worktree j19; J17-1 dan J17-2 serentak)	laman: tajuk + kad pautan tanpa SaaS skeleton, Sign in buntu dibuang, hook ejen + log yang memetik hook dikira dari repo, lima langkah, FAQ empat soalan, pautan YouTube dari konfig (auto, --agent rangka V2)
 2026-12-03	J19-2	2.42	2183.21	meter sesi Kiro (worktree j19)	laman: satu pautan kepala ke #untuk-juri, bukan dua (auto, --agent rangka V2)
+2026-12-03	J17-2	11.87	2171.34	meter sesi Kiro (J19-2 serentak)	tempah: salinan demo menyauh hari 0 templat pada tarikh grid dibuka (tarikhGridDibuka dikongsi grid + klon), spec demo R2 (auto, --agent rangka V2)
+2026-12-03	J17-3	4.28	2167.06	meter sesi Kiro + kiro-cli /usage	ujian tempah: pembantu hariAnjakTempah ikut peraturan J17-2, benih 564862156 dihasilkan semula dahulu (auto, --agent rangka V2)

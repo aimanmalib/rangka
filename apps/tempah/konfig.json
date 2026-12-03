@@ -22,6 +22,13 @@
   },
   "tetapan": {
     "demo": { "slug": "sk-cempaka-biru" },
+    "tetapanDemo": {
+      "butang": [
+        { "kunci": "admin", "peranan": "pentadbir", "label": "demo.cubaAdmin" },
+        { "kunci": "guru", "peranan": "staf", "label": "demo.cubaGuru" },
+        { "kunci": "hantu", "peranan": "pentadbir", "label": "demo.cubaRumahHantu", "templat": "tempah-rumah-hantu" }
+      ]
+    },
     "auth": { "urlAsasLalai": "http://localhost:3101" },
     "borang": { "panjangTajukMaks": 80, "panjangSebabMaks": 200, "panjangLabelJenisMaks": 40, "bilJenisMaks": 20 },
     "senarai": { "hadTempahanSaya": 100, "hadKelulusan": 100 },

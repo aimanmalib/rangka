@@ -4,8 +4,9 @@
 import type { Db } from "@rangka/teras/pelayan";
 import { semaiTemplatTeras, type TemplatDisemai } from "@rangka/teras/ujian/demo";
 import benihMentah from "../../../benih.json" with { type: "json" };
+import hantuMentah from "../../../benih-rumah-hantu.json" with { type: "json" };
 import { semaiTempah, skemaBenihTempah } from "../../benih/benih";
-import { aplikasiTemplatTempah } from "../index";
+import { aplikasiTemplatTempah, kunciTemplatRumahHantu } from "../index";
 
 /**
  * Seed the template of Tempah into `db` (teras and Tempah migrations applied) and write its `demo_templat` row.
@@ -15,6 +16,14 @@ import { aplikasiTemplatTempah } from "../index";
 export async function semaiTemplatTempah(db: Db, sekarang: number): Promise<TemplatDisemai> {
   const data = skemaBenihTempah.parse(benihMentah);
   const templat = await semaiTemplatTeras(db, { aplikasi: aplikasiTemplatTempah, slug: data.organisasi, sekarang });
+  await semaiTempah(db, data, new Date(sekarang));
+  return templat;
+}
+
+/** The same for the haunted house: its `demo_templat` row has the key `tempah-rumah-hantu`. */
+export async function semaiTemplatRumahHantu(db: Db, sekarang: number): Promise<TemplatDisemai> {
+  const data = skemaBenihTempah.parse(hantuMentah);
+  const templat = await semaiTemplatTeras(db, { aplikasi: kunciTemplatRumahHantu, slug: data.organisasi, sekarang });
   await semaiTempah(db, data, new Date(sekarang));
   return templat;
 }

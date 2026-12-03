@@ -153,6 +153,42 @@ describe("BorangMasuk with the demo prop", () => {
   });
 });
 
+describe("optional helper line under a button", () => {
+  const dengan = [...butang, { kunci: "hantu", label: "demo.cubaRumahHantu" }] as const;
+
+  function paparkan(l: Lokal, senarai: readonly { kunci: string; label: string }[]): string {
+    return renderToStaticMarkup(
+      <NextIntlClientProvider locale={l} messages={mesej[l]}>
+        <ButangDemo
+          lokal={l}
+          butang={senarai}
+          umurJam={umurJam}
+          tetingkapMinit={tetingkapMinit}
+          ralat={null}
+          minit={null}
+        />
+      </NextIntlClientProvider>,
+    );
+  }
+
+  it.each(lokal)("shows the helper of a label that has one, once, and links it to its button (%s)", (l) => {
+    const html = paparkan(l, dengan);
+    const teks = esc(terjemah(l)("demo.cubaRumahHantuBantuan" as "demo.cubaAdmin"));
+    expect(html.split(teks)).toHaveLength(2);
+    expect(html).toContain(esc(terjemah(l)("demo.cubaRumahHantu" as "demo.cubaAdmin")));
+    const id = html.match(/aria-describedby="([^"]+)"/)?.[1];
+    expect(id).toBeDefined();
+    expect(html).toContain(`<p id="${id}"`);
+    expect(html.match(/aria-describedby=/g)).toHaveLength(1);
+  });
+
+  it.each(lokal)("adds no helper and no aria-describedby for buttons without one (%s)", (l) => {
+    const html = paparkan(l, butang);
+    expect(html).not.toContain("aria-describedby");
+    expect(html).not.toContain("bantuan");
+  });
+});
+
 describe("demo errors", () => {
   const kod = ["mati", "had", "penuh", "gagal", "sertaiTiada"] as const;
   const kombinasi = lokal.flatMap((l) => kod.map((k) => [l, k] as const));

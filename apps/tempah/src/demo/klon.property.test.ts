@@ -13,7 +13,7 @@ import { arbSekarang, klonUji, type TemplatDisemai } from "@rangka/teras/ujian/d
 import fc from "fast-check";
 import { beforeAll, describe, expect, it } from "vitest";
 import { dbUjianTempah } from "../db/ujian";
-import { hariBuka } from "../domain/hariBuka";
+import { anjakanIkutHari, hariBuka } from "../domain/hariBuka";
 import { tarikhGridDibuka } from "../domain/paparan";
 import { bacaTetapanTempah } from "../servis/tetapan";
 import { demoTempah } from "./index";
@@ -66,6 +66,14 @@ describe("klon Tempah (property)", { timeout: MASA_HAD }, () => {
         const asal = await proyeksiTempahan(db, templat.organisasiId);
         const sumberAsal = await proyeksiSumber(db, templat.organisasiId);
         const hari = await hariAnjakTempah(db, templat.organisasiId, templat.disemaiPada, sekarang);
+        const waktuOperasiAsal = (await bacaTetapan(db, templat.organisasiId)).waktuOperasi;
+        // The plain whole-day shift holds unless it would put an open-day booking on a closed day (then the copy keeps
+        // the order of open days instead; a booking must still sit on an open day).
+        const { tetap } = anjakanIkutHari(
+          asal.map((a) => bacaanTempatan(zon, a.mula).tarikh),
+          hari,
+          waktuOperasiAsal,
+        );
 
         const hasil = await klonUji(db, templat, demoTempah, { sekarang, benih });
 
@@ -90,11 +98,14 @@ describe("klon Tempah (property)", { timeout: MASA_HAD }, () => {
           const lokalA = bacaanTempatan(zon, a.mula);
           const lokalB = bacaanTempatan(zon, b?.mula ?? 0);
           expect(lokalB.minitHari).toBe(lokalA.minitHari);
-          expect(lokalB.tarikh).toBe(tambahHari(lokalA.tarikh, hari));
+          if (tetap) expect(lokalB.tarikh).toBe(tambahHari(lokalA.tarikh, hari));
+          else expect(hariBuka(lokalB.tarikh, waktuOperasiAsal)).toBe(true);
           if (zon === ZON_TANPA_UBAH) {
-            expect((b?.mula ?? 0) - a.mula).toBe(hari * MS_SEHARI);
+            if (tetap) {
+              expect((b?.mula ?? 0) - a.mula).toBe(hari * MS_SEHARI);
+              expect(anjakHariTempatan(b?.tamat ?? 0, -hari, zon)).toBe(a.tamat);
+            }
             expect((b?.tamat ?? 0) - (b?.mula ?? 0)).toBe(a.tamat - a.mula);
-            expect(anjakHariTempatan(b?.tamat ?? 0, -hari, zon)).toBe(a.tamat);
           }
         }
         expect(adaBertindih(salinan)).toBe(false);

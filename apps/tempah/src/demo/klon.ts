@@ -4,7 +4,9 @@
 // Instants move by WHOLE LOCAL DAYS of the organisation zone (`anjakanDariAsal`: the date the day grid opens on at the
 // copy's creation instant minus the
 // local date of the template's earliest tempahan; then `anjakHariTempatan`), so a tempahan keeps its
-// local clock time and so its slot boundaries. The weekday is not kept (the shift is a number of days, not of weeks).
+// local clock time and so its slot boundaries. The weekday is not kept (the shift is a number of days, not of weeks),
+// except that a booking of an open day never lands on a closed day: when the one shift would do that, each open date keeps
+// its place in the sequence of open days instead (`anjakanIkutHari`).
 // Relative order is kept, so the overlap triggers hold, with one exception: a tempahan that lands inside the hour a
 // spring-forward change skips is moved to the same minute after the gap, and two neighbours there could then overlap.
 // School hours are far from the usual change time, and the trigger would abort the whole clone rather than store an overlap.
@@ -13,7 +15,7 @@ import { anjakHariTempatan, hariPenuh, tarikhDiZon } from "@rangka/teras";
 import { bacaTetapan, type KonteksKlon, type TxDemo } from "@rangka/teras/pelayan";
 import { asc, eq, min } from "drizzle-orm";
 import { sumber, tempahan, tetapanTempah } from "../db/skema";
-import { anjakanDariAsal, anjakanHariBuka } from "../domain/hariBuka";
+import { anjakanDariAsal, anjakanHariBuka, anjakanIkutHari } from "../domain/hariBuka";
 import { tarikhGridDibuka } from "../domain/paparan";
 import { bacaTetapanTempah } from "../servis/tetapan";
 
@@ -95,6 +97,12 @@ export async function klonTempah(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlo
     .orderBy(asc(tempahan.mula), asc(tempahan.id));
   const tempahanBaharu: (typeof tempahan.$inferInsert)[] = [];
   let dilangkau = 0;
+  // Per template date: the plain shift, unless it would put a booking of an open day on a closed day (see `anjakanIkutHari`).
+  const { hari: hariIkutTarikh } = anjakanIkutHari(
+    tempahanAsal.map((t) => tarikhDiZon(new Date(t.mula), ctx.zon)),
+    hariAnjak,
+    waktuOperasi,
+  );
   for (const t of tempahanAsal) {
     const sumberId = petaSumber.get(t.sumber_id);
     const penggunaId = ctx.peta.pengguna.get(t.pengguna_id);
@@ -102,6 +110,8 @@ export async function klonTempah(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlo
       dilangkau += 1;
       continue;
     }
+    const gesermula = (x: number): number =>
+      anjakHariTempatan(x, hariIkutTarikh.get(tarikhDiZon(new Date(t.mula), ctx.zon)) ?? hariAnjak, ctx.zon);
     tempahanBaharu.push({
       ...t,
       id: ctx.baruId(),
@@ -109,8 +119,8 @@ export async function klonTempah(tx: TxDemo, ctx: KonteksKlon): Promise<HasilKlo
       sumber_id: sumberId,
       pengguna_id: penggunaId,
       diputuskan_oleh: t.diputuskan_oleh === null ? null : (ctx.peta.pengguna.get(t.diputuskan_oleh) ?? null),
-      mula: geser(t.mula),
-      tamat: geser(t.tamat),
+      mula: gesermula(t.mula),
+      tamat: gesermula(t.tamat),
       dicipta_pada: geser(t.dicipta_pada),
       dikemas_kini_pada: geser(t.dikemas_kini_pada),
     });

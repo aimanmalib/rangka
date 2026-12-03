@@ -39,6 +39,69 @@
       "tajuk": "Larian Uji Lorong Tulang",
       "oleh": "staf",
       "status": "menunggu"
+    },
+    {
+      "sumber": "bilik-keranda",
+      "hari": 0,
+      "mula": "21:00",
+      "tamat": "22:00",
+      "tajuk": "Set Semula Bilik Keranda",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "lorong-tulang",
+      "hari": 0,
+      "mula": "22:00",
+      "tamat": "23:00",
+      "tajuk": "Ujian Mesin Kabus",
+      "oleh": "staf",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "bilik-cermin",
+      "hari": 1,
+      "mula": "21:30",
+      "tamat": "22:30",
+      "tajuk": "Raptai Pelakon Penakut",
+      "oleh": "staf",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "bilik-keranda",
+      "hari": 2,
+      "mula": "19:30",
+      "tamat": "20:30",
+      "tajuk": "Taklimat Krew Malam Pembukaan",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "bilik-cermin",
+      "hari": 2,
+      "mula": "20:30",
+      "tamat": "21:30",
+      "tajuk": "Cubaan Kostum Pelakon",
+      "oleh": "staf",
+      "status": "menunggu"
+    },
+    {
+      "sumber": "bilik-cermin",
+      "hari": 3,
+      "mula": "19:00",
+      "tamat": "20:00",
+      "tajuk": "Ujian Kabus Bilik Cermin",
+      "oleh": "pentadbir",
+      "status": "diluluskan"
+    },
+    {
+      "sumber": "bilik-keranda",
+      "hari": 4,
+      "mula": "22:00",
+      "tamat": "23:30",
+      "tajuk": "Set Semula Keranda Akhir Minggu",
+      "oleh": "staf",
+      "status": "menunggu"
     }
   ]
 }

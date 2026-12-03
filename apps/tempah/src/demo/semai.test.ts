@@ -59,7 +59,7 @@ describe("semaiSemulaTempah", { timeout: 60_000 }, () => {
     expect(hasil.tempahan).toBe(data.tempahan.length);
 
     const baris = await semuaTempahan(db);
-    expect(baris).toHaveLength(2);
+    expect(baris).toHaveLength(data.tempahan.length);
     for (const r of baris) expect(r.mula).toBeGreaterThanOrEqual(T1);
     const pertama = baris.find((r) => r.tajuk === nol[0]?.tajuk);
     expect(pertama && tarikhMula(pertama.mula)).toBe(tarikhDiZon(new Date(T1), zon));
@@ -69,21 +69,28 @@ describe("semaiSemulaTempah", { timeout: 60_000 }, () => {
   it.each([
     ["seven days later", T2],
     ["eleven days later, on a closed Monday", T3],
-  ])("re-anchors on a run %s: two bookings, none on the old dates, day 0 on the next open night", async (_n, t) => {
+  ])("re-anchors on a run %s: every booking, none on the old dates, each on its open night", async (_n, t) => {
     const db = await sediakan();
     await semaiSemulaTempah(db, data, new Date(T1));
     const lama = new Set((await semuaTempahan(db)).map((r) => r.id));
 
     await semaiSemulaTempah(db, data, new Date(t));
     const baris = await semuaTempahan(db);
-    expect(baris).toHaveLength(2);
+    expect(baris).toHaveLength(data.tempahan.length);
     for (const r of baris) {
       expect(lama.has(r.id)).toBe(false);
       expect(r.mula).toBeGreaterThanOrEqual(t);
     }
+    // every row of the file is on the date its `hari` names
+    for (const f of data.tempahan) {
+      const r = baris.find((x) => x.tajuk === f.tajuk);
+      expect(r && tarikhMula(r.mula), f.tajuk).toBe(
+        f.hari === 0 ? hariNol(t) : hariBukaKe(f.hari, new Date(t), zon, waktu),
+      );
+    }
     const pertama = baris.find((r) => r.tajuk === nol[0]?.tajuk);
     expect(pertama && tarikhMula(pertama.mula)).toBe(hariNol(t));
-    const kedua = baris.find((r) => r.tajuk !== nol[0]?.tajuk);
+    const kedua = baris.find((r) => r.tajuk === data.tempahan.find((x) => x.hari === 1)?.tajuk);
     expect(kedua && tarikhMula(kedua.mula)).toBe(hariSatu(t));
     if (t === T3) expect(waktu[hariMingguTarikh(tarikhDiZon(new Date(t), zon))]).toBeNull();
   });
@@ -111,9 +118,12 @@ describe("semaiSemulaTempah", { timeout: 60_000 }, () => {
     });
     expect(lawat.ok).toBe(true);
 
-    await expect(semaiSemulaTempah(db, data, new Date(T2))).resolves.toEqual({ sumber: 0, tempahan: 2 });
+    await expect(semaiSemulaTempah(db, data, new Date(T2))).resolves.toEqual({
+      sumber: 0,
+      tempahan: data.tempahan.length,
+    });
     const baris = await semuaTempahan(db);
-    expect(baris).toHaveLength(2);
+    expect(baris).toHaveLength(data.tempahan.length);
     expect(baris.some((r) => r.tajuk === "Tempahan pelawat")).toBe(false);
   });
 
@@ -131,11 +141,14 @@ describe("semaiSemulaTempah", { timeout: 60_000 }, () => {
   it("documents why it exists: semaiTempah alone keeps the first-run dates a week later", async () => {
     const db = await sediakan();
     await semaiTempah(db, data, new Date(T1));
+    const pertama = (await semuaTempahan(db)).map((r) => `${r.tajuk}|${r.mula}`).sort();
     const hasil = await semaiTempah(db, data, new Date(T2));
     expect(hasil.tempahan).toBe(0);
     const baris = await semuaTempahan(db);
-    expect(baris).toHaveLength(2);
-    for (const r of baris) expect(r.mula).toBeLessThan(T2);
+    expect(baris).toHaveLength(data.tempahan.length);
+    // nothing moved: the rows still sit on the dates of the first run (the last day-4 row is already a week ahead)
+    expect(baris.map((r) => `${r.tajuk}|${r.mula}`).sort()).toEqual(pertama);
+    expect(baris.some((r) => r.mula < T2)).toBe(true);
   });
 });
 

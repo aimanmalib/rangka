@@ -15,7 +15,7 @@ import { demoHadir } from "../apps/hadir/src/demo";
 import { semaiHadirDemo, templatHadir } from "../apps/hadir/src/demo/semai";
 import { migrasiTempah } from "../apps/tempah/src/db/sedia";
 import { demoTempah } from "../apps/tempah/src/demo";
-import { semaiTempahDemo, templatTempah } from "../apps/tempah/src/demo/semai";
+import { semaiTempahDemo, templatRumahHantu, templatTempah } from "../apps/tempah/src/demo/semai";
 import { migrasiDb, sambungDb } from "../packages/teras/src/db/sambung";
 import { semaiTerasPenuh } from "../packages/teras/src/demo/semaiTeras";
 import { setSemulaDemo } from "../packages/teras/src/demo/setSemula";
@@ -55,7 +55,7 @@ async function utama(): Promise<void> {
       // Hadir seeds at the reset instant; a template sesi that the lazy close shut is reopened against the template instant (J9).
       await semaiHadirDemo(d, saatSemai(templatHadir().aplikasi), sekarang);
     },
-    templat: [templatTempah(), templatHadir()],
+    templat: [templatTempah(), templatRumahHantu(), templatHadir()],
   });
   console.log(`tenan dipadam: ${hasil.bil}`);
   if (hasil.tertinggal > 0) console.log(`tenan tertinggal: ${hasil.tertinggal}`);

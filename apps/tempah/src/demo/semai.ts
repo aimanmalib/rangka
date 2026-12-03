@@ -1,6 +1,6 @@
 // The Tempah seed for the demo reset script (`scripts/demo-set-semula.ts`): `semaiTempah` on the same `benih.json` as
 // `src/benih/jalan.ts` (here restoring the template to its file first), without that file's process handling.
-// Also names the template.
+// Also names the two templates (the school and the haunted house).
 
 import { type Db, skema, type TemplatDemo } from "@rangka/teras/pelayan";
 import { and, eq } from "drizzle-orm";
@@ -8,13 +8,23 @@ import dataBenih from "../../benih.json";
 import dataRumahHantu from "../../benih-rumah-hantu.json";
 import { type BenihTempah, type HasilSemaiTempah, semaiTempah, skemaBenihTempah } from "../benih/benih";
 import { sumber, tempahan } from "../db/skema";
-import { aplikasiTemplatTempah } from "./index";
+import { aplikasiTemplatTempah, kunciTemplatRumahHantu } from "./index";
 
 const bacaBenih = () => skemaBenihTempah.parse(dataBenih);
 
 /** The template organisation of Tempah (the organisation of its `benih.json`). */
 export function templatTempah(): TemplatDemo {
   return { aplikasi: aplikasiTemplatTempah, slug: bacaBenih().organisasi };
+}
+
+const bacaBenihRumahHantu = () => skemaBenihTempah.parse(dataRumahHantu);
+
+/**
+ * The second template of Tempah: the haunted house, named by the demo button `hantu` (key `tempah-rumah-hantu`).
+ * Its organisation is the `organisasi` of `benih-rumah-hantu.json`.
+ */
+export function templatRumahHantu(): TemplatDemo {
+  return { aplikasi: kunciTemplatRumahHantu, slug: bacaBenihRumahHantu().organisasi };
 }
 
 /**
@@ -91,5 +101,5 @@ export async function pulihTemplatTempah(db: Db, data: BenihTempah, sekarang: Da
  */
 export async function semaiTempahDemo(db: Db, saatTemplat: number, sekarang: number): Promise<void> {
   await pulihTemplatTempah(db, bacaBenih(), new Date(saatTemplat));
-  await semaiSemulaTempah(db, skemaBenihTempah.parse(dataRumahHantu), new Date(sekarang));
+  await semaiSemulaTempah(db, bacaBenihRumahHantu(), new Date(sekarang));
 }

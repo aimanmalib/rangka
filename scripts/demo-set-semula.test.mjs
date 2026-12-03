@@ -81,10 +81,13 @@ function zonPameran() {
 }
 
 /**
- * The tempahan table must hold exactly 2 rows of the showcase organisation (other organisations have their own), each starting on a
+ * The tempahan table must hold exactly the rows of `apps/tempah/benih-rumah-hantu.json` for the showcase organisation (other
+ * organisations have their own), each starting on a
  * local date (the table stores UTC `mula`, no date column) that is not before today in its zone.
  */
 async function semakTempahanPameran() {
+  const bilFail = JSON.parse(readFileSync(join(akar, "apps", "tempah", "benih-rumah-hantu.json"), "utf8")).tempahan
+    .length;
   const zon = zonPameran();
   const format = new Intl.DateTimeFormat("en-CA", { timeZone: zon });
   const hariIni = format.format(new Date());
@@ -96,7 +99,7 @@ async function semakTempahanPameran() {
       sql: "SELECT organisasi_id, mula FROM tempahan WHERE organisasi_id = ?",
       args: [org.rows[0][0]],
     });
-    expect(rs.rows).toHaveLength(2);
+    expect(rs.rows).toHaveLength(bilFail);
     for (const baris of rs.rows) {
       expect(baris[0]).toBe(org.rows[0][0]);
       const tarikh = format.format(new Date(Number(baris[1])));
@@ -124,7 +127,7 @@ describe("demo-set-semula.ts", { timeout: MASA_HAD }, () => {
     expect(satu.status, satu.stderr).toBe(0);
     const selepasSatu = await tebuk();
     expect(Object.keys(selepasSatu)).toContain("demo_templat");
-    expect(selepasSatu.demo_templat).toHaveLength(2);
+    expect(selepasSatu.demo_templat).toHaveLength(3); // Tempah, the Tempah haunted house, Hadir
     expect(selepasSatu.demo_organisasi).toEqual([]);
     expect(selepasSatu.demo_had).toEqual([]);
     await semakTempahanPameran();

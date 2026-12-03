@@ -14,6 +14,9 @@ WebKit, two profiles (iPhone 13 and 1440x900), BM and EN. Each check prints LULU
   (f) Hadir /<lang>/masuk?demo=1 -> "Try as admin" -> the sessions list of the NEW demo copy has exactly one sesi with the
       "Open" badge (text from the Hadir message file), and its projector view `/paparan` shows a code of digits only, of
       the expected length (--kod-digit, default 6). It never signs in to the template organisation.
+  (g) Tempah /<lang>/masuk?demo=1 -> "Try the haunted house" (the third button, J27-2) -> the grid of the NEW copy names the
+      first sumber of apps/tempah/benih-rumah-hantu.json ("Hall of Mirrors" / "Bilik Cermin") and holds >= 1 booking.
+  (d) expects three demo buttons on Tempah and two on Hadir, read from each app's settings.
 --sabtu: the Tempah server runs with the test clock on a Saturday (e2e/jam_palsu.mjs, RANGKA_JAM_PALSU); only (c) is
   run there, and the grid must show the next open day (the date in ?tarikh-less view is not the server's Saturday),
   carry the "next open day" line, and hold >= 3 booking cells and >= 1 Free cell.
@@ -47,8 +50,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Page, sync_playwright
 
-from demo_asas import (AKAR, Semakan, asal_url, baca_json, bersih_demo, cari_butang, foto, konteks_demo, langkah,
-                       limpah, tekan_demo)
+from demo_asas import (AKAR, BORANG_MULA, Semakan, asal_url, baca_json, bersih_demo, cari_butang, foto, konteks_demo,
+                       langkah, limpah, tekan_demo, tetapan_demo_app)
 
 LANG = ("en", "ms")
 BLOK_DEMO = "[data-rangka=demo]"
@@ -147,13 +150,32 @@ def semak_grid(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None, l
 def semak_rumah(s: Semakan, pg: Page, url: str, app: str, lang: str, label: str, d: Path | None) -> None:
     """(d) + (e)."""
     pg.goto(f"{url}/{lang}", wait_until="networkidle", timeout=120_000)
-    ada = {k: cari_butang(pg, lang, k)[0].count() for k in ("admin", "guru")}
-    s.rekod(f"{label} {lang} (d) {app} rumah: butang demo", all(v == 1 for v in ada.values()), ada)
+    # The buttons are read from the app's own settings: three on Tempah (admin, teacher, haunted house), two on Hadir.
+    kunci_app = [b["kunci"] for b in tetapan_demo_app(app)["butang"]]
+    ada = {k: cari_butang(pg, lang, k, app)[0].count() for k in kunci_app}
+    jumlah = pg.locator(BORANG_MULA).count()
+    s.rekod(f"{label} {lang} (d) {app} rumah: {len(kunci_app)} butang demo",
+            len(kunci_app) == (3 if app == "tempah" else 2) and all(v == 1 for v in ada.values())
+            and jumlah == len(kunci_app), {**ada, "borang": jumlah})
     foto(pg, d, f"juri-{label}-{lang}-{app}-rumah")
     pg.goto(f"{url}/{lang}/masuk", wait_until="networkidle", timeout=120_000)
     k = blok_di_atas(pg)
     s.rekod(f"{label} {lang} (e) {app} /masuk: demo di atas borang",
             k["blok"] is not None and k["emel"] is not None and k["blok"] < k["emel"], k)
+
+
+def semak_rumah_hantu(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None) -> None:
+    """(g): "Try the haunted house" -> the grid of the new copy shows its first sumber and at least one booking."""
+    pg.goto(f"{a.tempah}/{lang}/masuk?demo=1", wait_until="networkidle", timeout=120_000)
+    slug, saat = tekan_demo(pg, lang, "hantu", a.bajet_s, "tempah")
+    g = isi_grid(pg, lang)
+    sumber = baca_json(AKAR / "apps/tempah/benih-rumah-hantu.json")["sumber"][0]
+    nama = sumber["namaEn" if lang == "en" else "namaMs"]
+    ada_nama = nama in pg.inner_text("main")
+    sw, cw = limpah(pg)
+    s.rekod(f"{label} {lang} (g) rumah hantu: grid {nama} + tempahan", ada_nama and g["tempahan"] >= 1 and sw <= cw,
+            {**g, "saat": saat, "scrollWidth": sw, "clientWidth": cw, "slug_awalan": slug[:5]})
+    foto(pg, d, f"juri-{label}-{lang}-rumah-hantu")
 
 
 def semak_hadir_buka(s: Semakan, pg: Page, a, lang: str, label: str, d: Path | None) -> None:
@@ -211,6 +233,7 @@ def jalan(s: Semakan, b, p, a, d: Path | None) -> None:
                     langkah(s, f"{label} {lang} (c)", lambda: semak_grid(s, pg, a, lang, label, d, False))
                 for app, url in (("tempah", a.tempah), ("hadir", a.hadir)):
                     langkah(s, f"{label} {lang} (d/e) {app}", lambda: semak_rumah(s, pg, url, app, lang, label, d))
+                langkah(s, f"{label} {lang} (g)", lambda: semak_rumah_hantu(s, pg, a, lang, label, d))
                 langkah(s, f"{label} {lang} (f)", lambda: semak_hadir_buka(s, pg, a, lang, label, d))
             finally:
                 ctx.close()

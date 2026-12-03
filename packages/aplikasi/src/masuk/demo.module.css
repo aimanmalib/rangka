@@ -44,6 +44,15 @@
   margin: 0;
 }
 
+/* Baris bantuan pilihan di bawah satu butang. / Optional helper line under a button. */
+.bantuan {
+  font-family: var(--fon-badan);
+  font-size: var(--saiz-xs);
+  line-height: 1.5;
+  color: var(--lembut);
+  margin: var(--ruang-1) 0 0;
+}
+
 .butang {
   width: 100%;
   min-height: 44px;

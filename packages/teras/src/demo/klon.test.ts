@@ -73,6 +73,7 @@ describe("klonTenan: teras tables (D2)", { timeout: MASA_HAD }, () => {
     expect(penanda).toEqual({
       organisasi_id: hasil.organisasiId,
       aplikasi: bahagianKosong.aplikasi,
+      templat: "ujian",
       dicipta_pada: SEKARANG,
       tamat_pada: SEKARANG + tetapanKlonUjian.umurJam * MS_JAM,
     });

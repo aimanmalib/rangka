@@ -81,21 +81,38 @@ export default function ButangDemo({
           </p>
         )}
         <div className={styles.senarai}>
-          {butang.map((b) => (
-            <form
-              key={b.kunci}
-              method="post"
-              action="/api/demo/mula"
-              className={styles.borang}
-              onSubmit={(e) => hantar(e, b.kunci)}
-            >
-              <input type="hidden" name="lokal" value={lokal} />
-              <input type="hidden" name="butang" value={b.kunci} />
-              <button type="submit" className={styles.butang} disabled={sibuk !== null} aria-busy={sibuk === b.kunci}>
-                {sibuk === b.kunci ? t("demo.sedang") : t(b.label)}
-              </button>
-            </form>
-          ))}
+          {butang.map((b) => {
+            // Optional helper line: the message `<label>Bantuan`, read only when it exists (no layout change otherwise).
+            const kunciBantuan = `${b.label}Bantuan`;
+            const adaBantuan = t.has(kunciBantuan);
+            const idBantuan = `${idTajuk}-${b.kunci}`;
+            return (
+              <form
+                key={b.kunci}
+                method="post"
+                action="/api/demo/mula"
+                className={styles.borang}
+                onSubmit={(e) => hantar(e, b.kunci)}
+              >
+                <input type="hidden" name="lokal" value={lokal} />
+                <input type="hidden" name="butang" value={b.kunci} />
+                <button
+                  type="submit"
+                  className={styles.butang}
+                  disabled={sibuk !== null}
+                  aria-busy={sibuk === b.kunci}
+                  aria-describedby={adaBantuan ? idBantuan : undefined}
+                >
+                  {sibuk === b.kunci ? t("demo.sedang") : t(b.label)}
+                </button>
+                {adaBantuan && (
+                  <p id={idBantuan} className={styles.bantuan}>
+                    {t(kunciBantuan)}
+                  </p>
+                )}
+              </form>
+            );
+          })}
         </div>
       </section>
       {diAtas ? pemisah : null}

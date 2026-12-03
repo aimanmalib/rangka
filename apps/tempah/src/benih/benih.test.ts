@@ -60,9 +60,25 @@ describe("benih-rumah-hantu.json", () => {
   const org = terasMentah.organisasi.find((o) => o.slug === hantu.organisasi);
   const minit = (jam: string) => Number(jam.slice(0, 2)) * 60 + Number(jam.slice(3, 5));
 
-  it("parses with the schema and has 3 sumber and 2 tempahan", () => {
+  it("parses with the schema and has 3 sumber and 9 tempahan, in both statuses that matter for the demo", () => {
     expect(hantu.sumber).toHaveLength(3);
-    expect(hantu.tempahan).toHaveLength(2);
+    expect(hantu.tempahan).toHaveLength(9);
+    expect(new Set(hantu.tempahan.map((t) => t.status))).toEqual(new Set(["diluluskan", "menunggu"]));
+    for (const t of hantu.tempahan) expect(t.hari).toBeLessThanOrEqual(4);
+  });
+
+  it("never puts two bookings of one sumber on overlapping times when days 0 and 1 fall on one date", () => {
+    // day 0 collapses into day 1 when the first day-0 start has passed, so rows of days 0 and 1 are compared together
+    const kumpulan = (a: number, b: number) => hantu.tempahan.filter((t) => t.hari === a || t.hari === b);
+    for (const lot of [kumpulan(0, 1), ...[2, 3, 4].map((h) => kumpulan(h, h))]) {
+      for (const a of lot) {
+        for (const b of lot) {
+          if (a !== b && a.sumber === b.sumber) {
+            expect(minit(a.mula) < minit(b.tamat) && minit(b.mula) < minit(a.tamat)).toBe(false);
+          }
+        }
+      }
+    }
   });
 
   it("names an organisation of the teras seed whose members include its pentadbir and staf", () => {

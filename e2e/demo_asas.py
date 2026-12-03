@@ -69,9 +69,11 @@ def mesej_teras(lang: str, kunci: str, **param: object) -> str:
     return nilai
 
 
-def teks_butang(lang: str, kunci: str) -> str:
-    """The visible text of the button `kunci`: its label key looked up in packages/teras/mesej/<lang>.json."""
-    butang = next(b for b in tetapan_demo()["butang"] if b["kunci"] == kunci)
+def teks_butang(lang: str, kunci: str, aplikasi: str | None = None) -> str:
+    """The visible text of the button `kunci`: its label key looked up in packages/teras/mesej/<lang>.json.
+    `aplikasi`: the buttons of that app (its konfig.json override included); without it, the defaults file."""
+    senarai = (tetapan_demo_app(aplikasi) if aplikasi else tetapan_demo())["butang"]
+    butang = next(b for b in senarai if b["kunci"] == kunci)
     nilai = baca_json(AKAR / f"packages/teras/mesej/{lang}.json")
     for bahagian in butang["label"].split("."):
         nilai = nilai[bahagian]
@@ -159,19 +161,19 @@ def foto(pg: Page, d: Path | None, nama: str) -> None:
         pg.screenshot(path=str(d / f"{nama}.png"))
 
 
-def cari_butang(pg: Page, lang: str, kunci: str):
+def cari_butang(pg: Page, lang: str, kunci: str, aplikasi: str | None = None):
     """The submit button `kunci` of the demo start form on the current page, and its visible text."""
-    teks = teks_butang(lang, kunci)
+    teks = teks_butang(lang, kunci, aplikasi)
     return pg.locator(f"{BORANG_MULA}:has(input[name=butang][value='{kunci}'])").get_by_role("button", name=teks, exact=True), teks
 
 
-def tekan_demo(pg: Page, lang: str, kunci: str, bajet_s: float = 30.0) -> tuple[str, float]:
+def tekan_demo(pg: Page, lang: str, kunci: str, bajet_s: float = 30.0, aplikasi: str | None = None) -> tuple[str, float]:
     """Press the button `kunci` in the start form (a real POST, no fetch) and wait for `/<lang>/o/<awalanSlug>…`.
 
     Returns (slug, seconds from the press to the arrival). Raises when the button is missing or the home is not reached in time.
     """
     awalan = tetapan_demo()["awalanSlug"]
-    butang, teks = cari_butang(pg, lang, kunci)
+    butang, teks = cari_butang(pg, lang, kunci, aplikasi)
     try:
         butang.wait_for(timeout=15_000)
     except TamatMasa as e:

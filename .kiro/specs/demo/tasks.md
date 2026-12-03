@@ -107,8 +107,8 @@ Where a property exists the test file is written first, then the code. Tests rea
 
 ## J27 — a demo button names its own template
 
-- [ ] 35. J27-1 skeleton: spec R12, design section, `templat` in the button settings, migration `0002_demo_templat` (one `ALTER TABLE ... ADD`), `cariTenanHidup` and the clone take the template key, `mula.ts` picks template and reuse by it, the sweep and the reset handle every owned template; tests in `tetapan.test.ts`, `mulaTenan.test.ts`, `mula.property.test.ts`, `bersih.test.ts`, `setSemula.test.ts`, `db/demo.test.ts`. Tick when the tests pass.
+- [x] 35. J27-1 skeleton: spec R12, design section, `templat` in the button settings, migration `0002_demo_templat` (one `ALTER TABLE ... ADD`), `cariTenanHidup` and the clone take the template key, `mula.ts` picks template and reuse by it, the sweep and the reset handle every owned template; tests in `tetapan.test.ts`, `mulaTenan.test.ts`, `mula.property.test.ts`, `bersih.test.ts`, `setSemula.test.ts`, `db/demo.test.ts`. Tick when the tests pass.
   - _Requirements: R12_
   - _Properties: J27-a, J27-b, J27-c, J27-d_
-- [ ] 36. J27-2 Tempah: third button "Try the haunted house" (`templat` in Tempah's `konfig.json`, `templat` list in `demoTempah`, `templatRumahHantu()` and its seed in the reset script, messages `demo.cubaRumahHantu` in BM and EN).
+- [x] 36. J27-2 Tempah: third button "Try the haunted house" (`templat` in Tempah's `konfig.json`, `templat` list in `demoTempah`, `templatRumahHantu()` and its seed in the reset script, messages `demo.cubaRumahHantu` and the helper line `demo.cubaRumahHantuBantuan` in BM and EN; 7 more seed bookings; the clone keeps open-day order when one whole-day shift would land a booking on a closed day, `anjakanIkutHari`; e2e `laluan_juri.py` checks (d) and (g)).
   - _Requirements: R12_

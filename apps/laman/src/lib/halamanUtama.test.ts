@@ -19,7 +19,7 @@ import Xray from "@/app/[locale]/_laman/Xray";
 import juri from "@/app/[locale]/juri.module.css";
 import PautanDemo from "@/app/[locale]/masuk/PautanDemo";
 import angka from "@/lib/angka.json" with { type: "json" };
-import { gambarProduk, gambarProdukTanpa, pautanResit } from "@/lib/konfigJuri";
+import { gambarProduk, gambarProdukTanpa, pautanResit, sahkanVideo, urlVideo } from "@/lib/konfigJuri";
 import { demoUntukLaman, konfigLaman, pilihanAngka, urlDemoLaman } from "@/lib/konfigLaman";
 import terasEn from "../../../../packages/teras/mesej/en.json" with { type: "json" };
 import terasMs from "../../../../packages/teras/mesej/ms.json" with { type: "json" };
@@ -252,9 +252,26 @@ describe.each(lokal)("halaman utama (%s)", (l) => {
     for (const a of [j.kiro.jawab, j.xray.jawab]) expect(a.replace(/\{[^}]*\}/g, "")).not.toMatch(/\d/);
   });
 
+  it("video: the real konfig.json holds a URL that sahkanVideo accepts and urlVideo returns, and the page links it", () => {
+    const mentah = JSON.parse(readFileSync(new URL("../../konfig.json", import.meta.url), "utf8")) as {
+      video: unknown;
+    };
+    const video = sahkanVideo(mentah.video);
+    const url = urlVideo(video);
+    expect(url).not.toBeNull();
+    expect(url).toBe(konfigLaman.video.youtube);
+    const html = render(UntukJuri, l);
+    const pautan = html.match(/<a [^>]*data-video=""[^>]*>[^<]*<\/a>/)?.[0] ?? "";
+    expect(pautan).toContain(`href="${url}"`);
+    expect(pautan).toContain(`>${teks.juri.video}</a>`);
+  });
+
+  it("Presentation row names the video in both languages", () => {
+    expect(teks.juri.kriteria.persembahan.lihat.toLowerCase()).toContain("video");
+  });
+
   it("video: no link while video.youtube is empty, one link that opens a new tab when it holds a YouTube URL", () => {
-    expect(konfigLaman.video.youtube).toBe("");
-    expect(render(UntukJuri, l)).not.toContain("data-video");
+    expect(render(UntukJuri, l, { video: { youtube: "" } })).not.toContain("data-video");
     expect(render(UntukJuri, l, { video: { youtube: "" } })).not.toContain(teks.juri.video);
     const url = "https://www.youtube.com/watch?v=abc123";
     const html = render(UntukJuri, l, { video: { youtube: url } });

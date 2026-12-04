@@ -4,15 +4,17 @@ published: false
 tags: kiro, kiroween, nextjs, typescript
 ---
 
-<!-- Draft for the owner to edit and publish on dev.to. Drafted by Kiro in session J12-3 from the repository's session logs.
-     Every number comes from docs/kiro/angka-beku.md (frozen set) or from the session log named next to it. Replace the video link once the video is public. -->
+<!-- Draft for dev.to, published as Kiro drafted it. Drafted by Kiro in session J12-3 from the repository's session logs; first lines updated in J33-1.
+     Every number comes from docs/kiro/angka-beku.md (frozen set) or from the session log named next to it. -->
 
-*This post is part of the Kiroween 2026 hackathon (category: Skeleton Crew). Kiro drafted it from the session logs and I edited it.*
+*This post is part of the Kiroween 2026 hackathon (category: Skeleton Crew). Kiro drafted it from the session logs.*
+
+The 2-minute demo video: https://youtu.be/EYYB7c-8pg4
 
 Every small system I build for a school or a small office starts with the same five parts: sign-in, roles, Malay and English,
 a settings screen so the office can change things without calling me, and an audit log so there is a record of who changed what.
 
-Malaysia has 10,238 government primary and secondary schools (data.gov.my, June 2025). Each one has rooms to share and
+Malaysia has 10,238 government primary and secondary schools ([data.gov.my](https://data.gov.my/data-catalogue/schools_district), June 2025). Each one has rooms to share and
 attendance to take. For Kiroween's Skeleton Crew category I built those five parts once, as **Rangka** ("skeleton" in Malay), and
 put two different apps on top: **Tempah** books rooms, **Hadir** takes attendance with a code on the projector.
 
@@ -26,8 +28,8 @@ kiro-cli chat --no-interactive --agent rangka --trust-workspace --trust-tools=fs
 
 A second AI tool, Claude Code, wrote the task prompts, reviewed each change, ran the tests and deployed. It also wrote the first
 version of the skeleton spec, which Kiro regenerated from the code on 1 December 2026 (session `J3-1`, 20.11 credits). Kiro wrote
-the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 221 of
-them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,975.08.
+the product code. My build gate refuses any change to `apps/` or `packages/` that comes without a new session log. There are 224 of
+them, each with the prompt, the model, the time, the credits and the files Kiro touched. The credits add up to 1,989.93.
 
 The size of the task matters more than the prompt. The database schema task took 74 seconds and 1.43 credits. The settings task
 cost 8.12 credits and needed a second, cheaper session (0.96 credits, `claude-haiku-4.5`), because the first one wrote test fixtures
@@ -39,7 +41,7 @@ The custom agent `rangka` has a `postToolUse` hook. After each file Kiro writes,
 the Malay/English key check for message files, vitest for the package that changed. The `stop` hook runs the key check and the
 typecheck when the session ends.
 
-The house rule in my steering file is simple: no display text in code, and every Malay key has an English twin. There are 885 keys
+The house rule in my steering file is simple: no display text in code, and every Malay key has an English twin. There are 888 keys
 in the Malay message files, and the same check guards the English ones. A missing English key shows up as a hook line in the same
 session, not in a review a day later.
 

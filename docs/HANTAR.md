@@ -2,9 +2,9 @@
 
 > Text v6 for the owner (jury round 5, J21b: what a judge sees at each step, a settings change a judge can test, both versions of the
 > student field, YouTube chapters; v5 added Best Student Project, J17, the haunted-house button and the short AI section). Paste field by field into the Devpost form at
-> <https://kiroween.devpost.com/>. The owner presses Submit, or tells the hand session to. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the fourth freeze,
-> `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at commit `e57fc3c`, 3 December 2026), the same numbers the README and
-> the judges' page use. After that commit only the session-log and credit counts may grow. The video was rendered on 3 December
+> <https://kiroween.devpost.com/>. The owner presses Submit, or tells the hand session to. Who may write what: `docs/hantar/POLISI-AI.md`. Every number below comes from the fifth and final freeze,
+> `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` on the commit of the last Kiro documents session, 4 December 2026), the same numbers the README and
+> the judges' page use. No Kiro session runs after it. The video was rendered on 3 December
 > 2026, at the third number freeze; its number card shows that day's counts, and the Kiro sessions after it are why the repository
 > shows more. Other sources are listed at the end of this file.
 
@@ -38,7 +38,7 @@ Skeleton Crew. Bonus prizes: Best Student Project (Skeleton Crew), Best Startup 
 
 ## Try it
 - Live app: <https://rangka.sasateguh.com/en> (Tempah: <https://tempah-rangka.sasateguh.com/en>, Hadir: <https://hadir-rangka.sasateguh.com/en>)
-- Video: the YouTube link is added here after the owner uploads the video.
+- Video (2 min 2 s): <https://youtu.be/EYYB7c-8pg4>
 - Repository: <https://github.com/aimanmalib/rangka>
 
 ## About the project
@@ -81,7 +81,7 @@ to share and attendance to take. Rangka puts both jobs on a phone, in two langua
 You can check that in the demo: open Settings, change Slot length from 30 to 60 and press Save. The day grid redraws with one-hour
 rows. No school uses it yet.
 
-**Technological Implementation.** Kiro wrote the product code from five specs, in 221 logged sessions. I used two Kiro surfaces:
+**Technological Implementation.** Kiro wrote the product code from five specs, in 224 logged sessions. I used two Kiro surfaces:
 the CLI for the build and Crew's Task Runner for one module. Two custom agents, hooks, our own MCP server and a Kiro power each did
 real work; "How Kiro was used" below has the evidence.
 
@@ -138,8 +138,8 @@ recorded run: 8 minutes 6 seconds and 5.73 credits.
 ## How we built it
 
 Kiro wrote the product code. Kiro CLI runs headless on my server as the custom agent `rangka`, usually one spec task per run. A
-build gate rejects any change under `apps/` or `packages/` that has no new Kiro session log beside it. The 221 logs are in
-`docs/kiro/sesi/`. `docs/kiro/kredit.tsv` adds up to 1,975.08 credits.
+build gate rejects any change under `apps/` or `packages/` that has no new Kiro session log beside it. The 224 logs are in
+`docs/kiro/sesi/`. `docs/kiro/kredit.tsv` adds up to 1,989.93 credits.
 
 Claude Code ran the pipeline around Kiro: task prompts, test runs, deploys, and drafts of documents such as this one.
 `AI_USAGE.md` names the author of every document, and each session log lists Claude Code's small edits.
@@ -196,7 +196,7 @@ blog draft and `AI_USAGE.md`, one logged session each.
 
 **Agent hooks.** The agent runs three hooks through one script, `scripts/kait/kait.mjs`. `postToolUse` fires after every file Kiro
 writes and runs only the matching check: the language-key check for message files, vitest for the package or app that changed.
-`stop` runs the language check and the typecheck. 186 of the 221 session logs record the hook, and 56 of them record it reporting a
+`stop` runs the language check and the typecheck. 189 of the 224 session logs record the hook, and 56 of them record it reporting a
 failing or timed-out check (`docs/kiro/bahagian-kiro.md`). The daylight-saving bug first appeared as
 `[kait] Error: Property failed after 14 tests` in one of them.
 
@@ -213,7 +213,7 @@ check.
 
 **Steering docs.** Four files, always included: product, tech, structure and `bahasa` (language). The rule that paid off most is in
 `bahasa.md`: no display text in code, and every Malay message key has an English twin. Kiro never wrote text into a component. It
-added keys to the message files, and `node scripts/semak-i18n.mjs` checks 885 keys in 6 file pairs. The second is a hard rule in
+added keys to the message files, and `node scripts/semak-i18n.mjs` checks 888 keys in 6 file pairs. The second is a hard rule in
 `tech.md`: no `backdrop-filter` and no `filter: blur`. They have crashed WebKit on iPhone for me before.
 
 **MCP.** Our own server, `packages/mcp-rangka`, with four tools: list skeleton modules, read the settings schema, read a spec's
@@ -295,8 +295,8 @@ better-auth · next-intl · zod · uqr · jsqr · csv-parse · fast-check · vit
 | 30-second code | `apps/hadir/konfig.json` → `saatPutaran` |
 | 24 hours per demo copy | `.kiro/specs/demo/requirements.md` (expiry from settings, default 24 h) |
 | 56 % and 48 % skeleton | `packages/aplikasi/src/xray/peratus.json`, frozen in `docs/kiro/angka-beku.md` |
-| 221 logs, 1,975.08 credits (205 rows), 885 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md` at `e57fc3c`, fourth freeze) |
-| 186 logs record the hook, 56 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
+| 224 logs, 1,989.93 credits (208 rows), 888 keys in 6 pairs, 45 property files, 48 properties, spec counts | `docs/kiro/angka-beku.md` (`node scripts/angka.mjs --md`, fifth and final freeze, 4 December 2026) |
+| 189 of the 224 logs record the hook, 56 record a failing check | `docs/kiro/bahagian-kiro.md` (`node scripts/bahagian-kiro.mjs --md`) |
 | 8 min 6 s and 5.73 credits for Pinjam | `docs/kiro/sesi/P12c-2-aplikasi-ketiga-pinjam.md`, `docs/kiro/kredit.tsv` |
 | 74 s and 1.43 credits; 8.12 credits and 26 failing tests | `docs/kiro/sesi/P3-1-skema-db.md`, `docs/kiro/sesi/P3-2-tetapan-audit.md` |
 | about 7.5 credits for three concept sketches | `docs/kiro/kredit.tsv` row P1 (16.45 = steering 0.92 + sketch K1 ~2.5 + K2/K3 ~5 + polish ~8) |

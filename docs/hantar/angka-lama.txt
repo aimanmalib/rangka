@@ -4,8 +4,9 @@
 1,594
 804 keys
 # First freeze (J6, 2cb87c7), stale since the second freeze (J11). The video lines "had 189 session logs" / "ada 189 log sesi"
-# name the commit the submitted video shows and stay; the pattern skips 'had 189' and 'ada 189' only.
-([^da] |[(*|])189\b
+# name the commit the submitted video shows and stay; the pattern skips 'had 189' and 'ada 189' only. Narrowed at the fifth freeze (J33,
+# 4 Dec 2026) to '189 logs' / '189 session logs': 189 is now the count of logs that record the hook, written '189 of the 224'.
+([^da] |[(*|])189 (Kiro )?(session )?logs?\b
 1,744\.23
 173 rows
 859 keys
@@ -32,3 +33,13 @@
 184 of the
 203 credit rows
 \b184 logs
+# Fourth freeze (J28, e57fc3c), stale since the fifth and final freeze (J33, 4 Dec 2026).
+1,975\.08
+\b221 (session |Kiro session )?logs?\b
+\b221 in all
+\b221 of
+205 rows
+186 of the
+205 credit rows
+\b186 logs
+885 (keys|in 6)

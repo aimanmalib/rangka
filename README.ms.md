@@ -5,7 +5,9 @@
 <p align="center"><a href="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-2C5749" alt="Lesen: MIT"></a> <img src="https://img.shields.io/badge/Kiroween%202026-Skeleton%20Crew-F2B705" alt="Kiroween 2026, Skeleton Crew"></p>
 
 <p align="center"><b>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</b> · <i>One bilingual skeleton, two different apps a school office can run on a phone.</i><br>
-<a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#enam-langkah-untuk-juri">enam langkah untuk juri</a> · <a href="docs/deck.pdf">dek (PDF)</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+<a href="https://youtu.be/EYYB7c-8pg4"><b>▶︎ video demo, 122 s</b></a> · <a href="https://rangka.sasateguh.com/ms"><b>laman hidup</b></a> · <a href="https://tempah-rangka.sasateguh.com/ms/masuk?demo=1">demo Tempah</a> · <a href="https://hadir-rangka.sasateguh.com/ms/masuk?demo=1">demo Hadir</a> · <a href="#enam-langkah-untuk-juri">enam langkah untuk juri</a> · <a href="docs/deck.pdf">dek (PDF)</a> · <a href="docs/HOW-WE-USED-KIRO.md">cara Kiro dipakai (EN)</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center">Video ini dirender pada 3 Disember 2026, pada pembekuan nombor ketiga; kad nomborannya menunjukkan kiraan hari itu, dan sesi Kiro selepasnya ialah sebab repositori menunjukkan lebih banyak.</p>
 
 ![Tempah pada skrin 1440 px dengan mod X-ray: label kuning menamakan bahagian rangka (bar atas, tukar bahasa, menu akaun, jadual, navigasi), keperluan spec dan sesi Kiro yang membinanya; panel kiri bawah menyatakan 56 % kod yang dimuat aplikasi ini datang dari rangka](docs/images/tempah-xray-1440.png)
 
@@ -29,20 +31,21 @@ Ini penyertaan saya untuk hackathon **Kiroween 2026**, kategori **Skeleton Crew*
 Tiada pendaftaran dan tiada kata laluan. Setiap pelawat mendapat salinan peribadi sebuah sekolah rekaan. Ia dipadam selepas 24 jam.
 Butang tukar bahasa di kanan atas setiap halaman. Langkah yang sama ada dalam teks penyerahan dan pada halaman juri laman Rangka.
 
-1. Buka <https://tempah-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**.
-2. Ketik sel bertanda **Kosong** dan tekan **Sahkan tempahan**. Buka **Kelulusan** dan luluskan satu tempahan yang menunggu.
-3. Tekan **X**, atau butang X-ray di bar atas.
+1. Buka <https://tempah-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**. Anda mendapat grid harian dengan lima bilik dan satu set projektor.
+2. Ketik sel bertanda **Kosong** dan tekan **Sahkan tempahan**. Buka **Kelulusan** dan luluskan satu tempahan yang menunggu. Halaman menyebut "Tempahan diluluskan."
+3. Tekan **X**, atau butang X-ray di bar atas. Label kuning menamakan setiap bahagian kongsi, dan satu panel menyatakan 56 % kod yang dimuat aplikasi ini datang dari rangka.
 4. Buka <https://hadir-rangka.sasateguh.com/ms/masuk?demo=1> dan tekan **Cuba sebagai pentadbir**. Dalam senarai, ketik **Perhimpunan Mingguan**
    (bertanda **Dibuka**), kemudian **Paparan projektor**. Kod berubah setiap 30 saat. Butang **Buka sesi** di atas senarai
    memulakan sesi baharu yang kosong.
-5. Imbas kod QR dengan telefon anda dan tekan **Sertai sesi ini**. Taip kod itu. Kiraan pada projektor bertambah.
-6. Kembali ke halaman log masuk Tempah dan tekan **Cuba rumah hantu**. Rangka yang sama, aplikasi yang sama, penyewa yang sangat
-   berbeza.
+5. Imbas kod QR dengan telefon anda dan tekan **Sertai sesi ini**. Taip kod itu. Kiraan pada projektor naik dari 4/9 ke 5/9.
+6. Kembali ke halaman log masuk Tempah dan tekan **Cuba rumah hantu**. Bar atas bertukar ungu dan bilik-biliknya ialah Bilik Cermin, Bilik Keranda dan Lorong Tulang. Rangka yang sama, aplikasi yang sama, penyewa lain.
+
+Sekolah demo mengikut waktu sekolah Malaysia (UTC+8), jadi slot awal hari ini tertulis Tidak boleh ditempah. Jika semua slot hari ini sudah berlalu, grid terbuka pada hari buka berikutnya dan menyatakannya.
 
 | Aplikasi | URL hidup | Apa yang boleh dicuba |
 | --- | --- | --- |
 | Laman Rangka | <https://rangka.sasateguh.com/ms> | rangka, dua aplikasi, kad demo |
-| Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> | pilih slot kosong pada hari bekerja dan tempah; luluskan atau tolak tempahan yang menunggu di Kelulusan; pada halaman log masuk, tekan Cuba rumah hantu untuk salinan peribadi Misty Hill Haunted House |
+| Tempah (tempahan) | <https://tempah-rangka.sasateguh.com/ms> | pilih slot kosong pada hari bekerja dan tempah; luluskan atau tolak tempahan yang menunggu di Kelulusan; pada halaman log masuk, tekan Cuba rumah hantu untuk salinan peribadi Rumah Hantu Bukit Kabus (Misty Hill Haunted House) |
 | Hadir (kehadiran) | <https://hadir-rangka.sasateguh.com/ms> | buka sesi Perhimpunan Mingguan (bertanda Dibuka) dan skrin projektornya: kod berubah ikut pemasa dan kiraan dikemas kini sendiri |
 
 Semua nama dan data dalam demo ialah rekaan. Pendaftaran awam ditutup.
@@ -83,7 +86,7 @@ hantu dengan satu butang pada halaman log masuk Tempah, dan templat butang itu d
 
 ## Ujian
 
-Diukur pada 2 Disember 2026 atas komit `6e9cbef` (gerbang di Depot CI): lint, semakan jenis dan **2,887 ujian vitest dalam 273 fail
+Diukur pada 4 Disember 2026 atas komit `b9ac1a1` (gerbang di Depot CI, `bash scripts/gerbang-ujian.sh`): lint, semakan jenis dan **2,999 ujian vitest dalam 275 fail
 lulus**; semakan mesej BM/EN 0 masalah. Ada 45 fail ujian sifat (fast-check) dan 38 skrip ujian pelayar WebKit (iPhone 13, 320 px,
 1440 px, BM dan EN). Ujian sifat menemui pepijat sebenar, contohnya tempahan merentas pertukaran waktu musim panas yang diterima walaupun
 slotnya tidak wujud (keputusan D27). Setiap nombor datang dari `node scripts/angka.mjs --md` atau dari larian yang dinamakan.
@@ -104,7 +107,7 @@ menjalankan ujian dan membuat pembaikan kecil yang disenaraikan dalam log sesi. 
 ini daripada log dan keputusan ujian repo. Ia juga menderaf spec pertama, yang dijana semula oleh Kiro daripada kod pada 1 Dis 2026
 (sesi `J3-1`). Narasi video demo ialah klon suara AI suara saya sendiri yang dibuat dengan ElevenLabs, dinyatakan pada kad penutup video.
 Pembahagian Kiro / Claude Code dikira dalam [docs/kiro/bahagian-kiro.md](docs/kiro/bahagian-kiro.md). Semua nama dan data dalam demo
-ialah rekaan. Log: `docs/kiro/sesi/` (221 log), kredit: `docs/kiro/kredit.tsv`.
+ialah rekaan. Log: `docs/kiro/sesi/` (224 log), kredit: `docs/kiro/kredit.tsv`.
 
 ## Lesen
 

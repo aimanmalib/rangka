@@ -5,7 +5,9 @@
 <p align="center"><a href="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/rangka/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2C5749" alt="Licence: MIT"></a> <img src="https://img.shields.io/badge/Kiroween%202026-Skeleton%20Crew-F2B705" alt="Kiroween 2026, Skeleton Crew"></p>
 
 <p align="center"><b>One bilingual skeleton, two different apps a school office can run on a phone.</b> · <i>Satu rangka dwibahasa, dua aplikasi berbeza yang pejabat sekolah boleh guna dari telefon.</i><br>
-<a href="https://rangka.sasateguh.com/en"><b>live site</b></a> · <a href="https://tempah-rangka.sasateguh.com/en/masuk?demo=1">Tempah demo</a> · <a href="https://hadir-rangka.sasateguh.com/en/masuk?demo=1">Hadir demo</a> · <a href="#six-steps-for-judges">six steps for judges</a> · <a href="docs/deck.pdf">deck (PDF)</a> · <a href="docs/HOW-WE-USED-KIRO.md">how we used Kiro</a> · <a href="docs/GLOSSARY.md">glossary</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+<a href="https://youtu.be/EYYB7c-8pg4"><b>▶︎ demo video, 122 s</b></a> · <a href="https://rangka.sasateguh.com/en"><b>live site</b></a> · <a href="https://tempah-rangka.sasateguh.com/en/masuk?demo=1">Tempah demo</a> · <a href="https://hadir-rangka.sasateguh.com/en/masuk?demo=1">Hadir demo</a> · <a href="#six-steps-for-judges">six steps for judges</a> · <a href="docs/deck.pdf">deck (PDF)</a> · <a href="docs/HOW-WE-USED-KIRO.md">how we used Kiro</a> · <a href="docs/GLOSSARY.md">glossary</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center">The video was rendered on 3 December 2026, at the third number freeze; its number card shows that day's counts, and the Kiro sessions after it are why the repository shows more.</p>
 
 ![Tempah, the booking app, on a 1440 px screen with X-ray mode on: yellow labels name the skeleton parts (top bar, language switch, account menu, table, navigation), the requirement and the Kiro session that built each one; the panel at the bottom left says 56 % of the code this app loads is skeleton](docs/images/tempah-xray-1440.png)
 
@@ -28,19 +30,21 @@ This is my entry for the **Kiroween 2026** hackathon, category **Skeleton Crew**
 No sign-up and no password. Each visitor gets a private copy of a fictional school. It is deleted after 24 hours. The language
 switch is at the top right of every page. The same steps are in the submission text and on the judges' page of the Rangka site.
 
-1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**.
-2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings.
-3. Press **X**, or the X-ray button in the top bar.
+1. Open <https://tempah-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. You get a day grid with five rooms and a projector set.
+2. Tap a cell marked **Free** and press **Confirm booking**. Open **Approvals** and approve one of the waiting bookings. The page says "Booking approved."
+3. Press **X**, or the X-ray button in the top bar. Yellow labels name each shared part, and a panel says 56 % of the code this app loads is skeleton.
 4. Open <https://hadir-rangka.sasateguh.com/en/masuk?demo=1> and press **Try as admin**. In the list, tap **Perhimpunan Mingguan**
    (marked **Open**), then **Projector view**. The code changes every 30 seconds. The button **Open a session** above the list
    starts a new, empty session instead.
-5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes up.
-6. Back on Tempah's sign-in page, press **Try the haunted house**. Same skeleton, same app, a very different tenant.
+5. Scan the QR code with your phone and press **Join this session**. Type the code. The count on the projector goes from 4/9 to 5/9.
+6. Back on Tempah's sign-in page, press **Try the haunted house**. The top bar turns purple and the rooms are the Hall of Mirrors, the Coffin Room and the Bone Corridor. Same skeleton, same app, another tenant.
+
+The demo school keeps Malaysian school hours (UTC+8), so earlier slots today read Not bookable. If all of today's slots have passed, the grid opens on the next open day and says so.
 
 | App | Live URL | What to try |
 | --- | --- | --- |
 | Rangka site | <https://rangka.sasateguh.com/en> | the skeleton, the two apps, the demo cards |
-| Tempah (booking) | <https://tempah-rangka.sasateguh.com/en> | pick free slots on a weekday and book them; approve or refuse waiting bookings under Approvals; open Report and download the CSV; on the sign-in page, press Try the haunted house for a private copy of Misty Hill Haunted House |
+| Tempah (booking) | <https://tempah-rangka.sasateguh.com/en> | pick free slots on a weekday and book them; approve or refuse waiting bookings under Approvals; open Report and download the CSV; on the sign-in page, press Try the haunted house for a private copy of Rumah Hantu Bukit Kabus (Misty Hill Haunted House) |
 | Hadir (attendance) | <https://hadir-rangka.sasateguh.com/en> | open the session Perhimpunan Mingguan (marked Open) and its projector screen: the code changes on a timer and the count updates by itself |
 
 All names and data in the demo are fictional. Public sign-up is closed.
@@ -103,11 +107,11 @@ The five criteria in the official rules, in their wording.
 
 | Criterion (official wording) | Where to look |
 | --- | --- |
-| Potential Impact | two office jobs on one base, in Malay and English, with every rule in a settings screen; [Use it for your own office](#use-it-for-your-own-office) shows how an office starts; "Limits and honest notes" says plainly that no school uses it yet |
+| Potential Impact | two office jobs on one base, in Malay and English; to see a rule change without code, open Settings in the Tempah demo, set Slot length to 60 and press Save; [Use it for your own office](#use-it-for-your-own-office) shows how an office starts; "Limits and honest notes" says plainly that no school uses it yet |
 | Technological Implementation | [docs/HOW-WE-USED-KIRO.md](docs/HOW-WE-USED-KIRO.md): CLI and Crew, custom agent, hooks, specs, steering, MCP, property tests and powers, each with its evidence file, and what was not used |
 | Design | the live apps on a phone; [docs/QUALITY-SWEEP.md](docs/QUALITY-SWEEP.md) |
 | Innovation/Idea | X-ray mode: press X on any screen |
-| Presentation | the video, the eight gallery images and the six judge steps above |
+| Presentation | the video (122 s), the eight gallery images and the six judge steps above |
 
 ## How Kiro was used
 
@@ -128,8 +132,8 @@ The Kiro IDE and Kiro on the web were not used: no `IDE-*` or `WEB-*` session lo
 
 ## Tests
 
-Measured on 2 December 2026 on commit `6e9cbef` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
-**2,887 vitest tests in 273 files passed**, BM/EN message check 0 problems.
+Measured on 4 December 2026 on commit `b9ac1a1` (the gate run on Depot CI, `bash scripts/gerbang-ujian.sh`): lint, typecheck and
+**2,999 vitest tests in 275 files passed**, BM/EN message check 0 problems.
 
 - **Property-based tests:** 45 `*.property.test.ts` files with fast-check, one or more per correctness property in the specs. They
   found real bugs. Tempah P10 (two bookings at once on two connections) showed that the libsql driver kept a lock after `SQLITE_BUSY`,
@@ -164,8 +168,8 @@ Every number in this README comes from `node scripts/angka.mjs --md` (counts fro
 Two AI tools worked on this repository in different roles, and a third made the video narration voice.
 
 - **Kiro wrote the product code.** The build pipeline refuses any change under `apps/` or `packages/` that comes without a new Kiro
-  session log in `docs/kiro/sesi/` (221 logs) with the prompt, model, start and end time, credits and files touched.
-  `docs/kiro/kredit.tsv` adds up to 1,975.08 credits.
+  session log in `docs/kiro/sesi/` (224 logs) with the prompt, model, start and end time, credits and files touched.
+  `docs/kiro/kredit.tsv` adds up to 1,989.93 credits.
 - **Claude Code orchestrated.** It ran in an automated pipeline on my server: it wrote the task prompts, ran Kiro, reviewed each
   change, ran the tests and deployed. Small fixes it made itself are listed under "Edited by Claude Code" in the session log of that change.
 
